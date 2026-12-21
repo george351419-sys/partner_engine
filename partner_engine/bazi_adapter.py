@@ -374,7 +374,7 @@ def _is_blank(v: Any) -> bool:
 # 主入口
 # ---------------------------------------------------------------------------
 def build_chart(person: dict, as_of_year: int = 2026, hour_override: int | None = None,
-                skip_dayun: bool = False) -> Chart:
+                skip_dayun: bool = False, require_sex: bool = True) -> Chart:
     if not isinstance(person, dict):
         raise RefuseAnalysis("CL4", "人员信息缺失")
     name = str(person.get("name") or "未命名")
@@ -442,7 +442,7 @@ def build_chart(person: dict, as_of_year: int = 2026, hour_override: int | None 
         raise RefuseAnalysis("CL4", f"{name}：出生日期缺失，拒出报告")
     if h is None:
         raise RefuseAnalysis("CL3-RANGE", f"{name}：出生时辰未知，需三候选时辰区间评估")
-    if sex is None:
+    if sex is None and require_sex:
         # 性别缺失：不拒（是否拒由引擎按"股权关系是否成立"决定）；占位 male 仅用于调用上游
         reasons.append("性别缺失：以占位性别完成排盘，不计算大运；若股权关系成立则 CL4 拒出")
 
@@ -527,7 +527,7 @@ def build_chart(person: dict, as_of_year: int = 2026, hour_override: int | None 
             diff_min = 0.0
         if abs(diff_min) > K.CL_TRUE_SOLAR_DIFF_MINUTES:
             reasons.append(f"真太阳时校正 {diff_min:+.1f} 分钟（>30），按校正后时间排盘：{pm.get('原始公历', '—')} → {pm.get('公历', '—')}（不降级）")
-    if sex is None:
+    if sex is None and require_sex:
         cl = "CL2"
         reasons.append("性别缺失：未计算大运")
 
@@ -581,5 +581,12 @@ def build_chart(person: dict, as_of_year: int = 2026, hour_override: int | None 
     )
 
 
-def chart_for_hour(person: dict, hour: int, as_of_year: int = 2026, skip_dayun: bool = False) -> Chart:
-    return build_chart(person, as_of_year=as_of_year, hour_override=hour, skip_dayun=skip_dayun)
+def chart_for_hour(person: dict, hour: int, as_of_year: int = 2026, skip_dayun: bool = False,
+                   require_sex: bool = True) -> Chart:
+    return build_chart(person, as_of_year=as_of_year, hour_override=hour,
+                       skip_dayun=skip_dayun, require_sex=require_sex)
+
+
+def candidate_hours_for(person: dict | None = None) -> tuple[int, ...]:
+    """未知时辰时的候选时辰 provider；群组不得在编排层硬编码 3^m。"""
+    return CANDIDATE_HOURS

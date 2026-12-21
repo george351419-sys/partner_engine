@@ -2,32 +2,45 @@
 """K 能力覆盖（7.7.3 + 8.3）：有效项门槛、缺口度 q、覆盖率 cov、封顶 K_Cap。"""
 from __future__ import annotations
 
+import math
+
 from . import constants as K
 
 
-def _parse_score(v):
+def parse_capability_score(v):
+    """解析能力分；非法 / 布尔 / 非有限数值返回 None（不抛异常）。"""
     if v is None:
         return None
     if isinstance(v, dict):
         v = v.get("score")
+    if isinstance(v, bool):
+        return None
+    if isinstance(v, int):
+        return v
+    if isinstance(v, float):
+        return int(v) if math.isfinite(v) else None
     if isinstance(v, str):
-        v = v.strip()
-        if v == "":
+        s = v.strip()
+        if s == "":
             return None
         try:
-            v = float(v)
-        except ValueError:
+            fv = float(s)
+        except (ValueError, OverflowError):
             return None
-    if isinstance(v, (int, float)):
-        return int(v)
+        return int(fv) if math.isfinite(fv) else None
     return None
 
 
-def _parse_evidence(v) -> str:
+def parse_capability_evidence(v) -> str:
     if isinstance(v, dict):
         ev = v.get("evidence")
         return (str(ev).strip() if ev is not None else "")
     return ""
+
+
+# 兼容旧内部调用名
+_parse_score = parse_capability_score
+_parse_evidence = parse_capability_evidence
 
 
 def k_capability(capability: dict | None, project_type: str) -> dict:

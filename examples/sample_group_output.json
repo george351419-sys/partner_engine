@@ -1,0 +1,5563 @@
+{
+  "cl": "CL2",
+  "cl3": {
+    "candidate_errors": {},
+    "candidate_hours_by_member": {},
+    "combo_count": 1,
+    "combo_limit": 500,
+    "evaluated": false,
+    "policy": "未知时辰按 candidate_hours_for 笛卡尔积评估；全候选一致才保留；不做候选平均；不稳定字段置 null 并列入 unstable_sections/fields；跨盘三支候选排除未知时辰成员的时柱。",
+    "triggered": false,
+    "unknown_hour_members": []
+  },
+  "cl_reasons": [
+    "出生地按城市「徐州」中心经度 117.28°E 估算真太阳时（城市推定，CL2）",
+    "距时辰边界 10.9 分钟（≤15）：时柱双解提示，建议核对精确出生时间",
+    "距节气边界 19.8 小时（≤24）：年柱/月柱双解提示，建议复核交节时刻",
+    "出生地按城市「上海」中心经度 121.47°E 估算真太阳时（城市推定，CL2）"
+  ],
+  "coalition": {
+    "member_ids": [
+      "A",
+      "B",
+      "C"
+    ],
+    "notes": [
+      "MWC/阻断联盟/否决玩家是特定表决规则下的结构性权力，不是个人能力、贡献或价值判断。",
+      "本模型只覆盖股东会加权表决；董事会席位、类别股、关联回避、弃权与法定人数需独立扩展。",
+      "比例为基点整数，门槛按有理数精确比较（如 2/3 不写成 66.7%）。"
+    ],
+    "power_indices": {
+      "banzhaf": "not_implemented_M0",
+      "shapley_shubik": "not_implemented_M0"
+    },
+    "rules": [
+      {
+        "blocking_coalitions": [
+          [
+            "A",
+            "B"
+          ],
+          [
+            "A",
+            "C"
+          ],
+          [
+            "B",
+            "C"
+          ],
+          [
+            "A",
+            "B",
+            "C"
+          ]
+        ],
+        "body": "shareholders",
+        "deadlock": false,
+        "effective_unanimity": false,
+        "evidence": {
+          "blocking_count": 4,
+          "minimal_blocking_count": 3,
+          "mwc_count": 3,
+          "veto_rule": "成员 i 是结构性否决玩家 ⇔ 去掉 i 后的全体成员联盟仍不能获胜",
+          "winning_count": 4
+        },
+        "member_ids": [
+          "A",
+          "B",
+          "C"
+        ],
+        "minimal_blocking_coalitions": [
+          [
+            "A",
+            "B"
+          ],
+          [
+            "A",
+            "C"
+          ],
+          [
+            "B",
+            "C"
+          ]
+        ],
+        "minimal_blocking_membership_count": {
+          "A": 2,
+          "B": 2,
+          "C": 2
+        },
+        "minimal_winning_coalitions": [
+          [
+            "A",
+            "B"
+          ],
+          [
+            "A",
+            "C"
+          ],
+          [
+            "B",
+            "C"
+          ]
+        ],
+        "model": "二元赞成/反对；未投赞成者不进入赞成联盟；M0 不建模弃权与法定人数",
+        "mwc_membership_count": {
+          "A": 2,
+          "B": 2,
+          "C": 2
+        },
+        "rule_id": "R1",
+        "threshold": {
+          "den": 2,
+          "num": 1,
+          "operator": "gt"
+        },
+        "topic": "普通经营",
+        "total_weight_bp": 10000,
+        "veto_members": [],
+        "veto_players": [],
+        "weight_source": "voting_bp",
+        "weights_bp": {
+          "A": 4000,
+          "B": 3000,
+          "C": 3000
+        },
+        "winning_coalitions": [
+          [
+            "A",
+            "B"
+          ],
+          [
+            "A",
+            "C"
+          ],
+          [
+            "B",
+            "C"
+          ],
+          [
+            "A",
+            "B",
+            "C"
+          ]
+        ]
+      },
+      {
+        "blocking_coalitions": [
+          [
+            "A"
+          ],
+          [
+            "C"
+          ],
+          [
+            "A",
+            "B"
+          ],
+          [
+            "A",
+            "C"
+          ],
+          [
+            "B",
+            "C"
+          ],
+          [
+            "A",
+            "B",
+            "C"
+          ]
+        ],
+        "body": "shareholders",
+        "deadlock": false,
+        "effective_unanimity": false,
+        "evidence": {
+          "blocking_count": 6,
+          "minimal_blocking_count": 2,
+          "mwc_count": 1,
+          "veto_rule": "成员 i 是结构性否决玩家 ⇔ 去掉 i 后的全体成员联盟仍不能获胜",
+          "winning_count": 2
+        },
+        "member_ids": [
+          "A",
+          "B",
+          "C"
+        ],
+        "minimal_blocking_coalitions": [
+          [
+            "A"
+          ],
+          [
+            "C"
+          ]
+        ],
+        "minimal_blocking_membership_count": {
+          "A": 1,
+          "B": 0,
+          "C": 1
+        },
+        "minimal_winning_coalitions": [
+          [
+            "A",
+            "C"
+          ]
+        ],
+        "model": "二元赞成/反对；未投赞成者不进入赞成联盟；M0 不建模弃权与法定人数",
+        "mwc_membership_count": {
+          "A": 1,
+          "B": 0,
+          "C": 1
+        },
+        "rule_id": "R2",
+        "threshold": {
+          "den": 3,
+          "num": 2,
+          "operator": "gte"
+        },
+        "topic": "重大事项",
+        "total_weight_bp": 10000,
+        "veto_members": [
+          "C"
+        ],
+        "veto_players": [
+          "A",
+          "C"
+        ],
+        "weight_source": "voting_bp",
+        "weights_bp": {
+          "A": 4000,
+          "B": 3000,
+          "C": 3000
+        },
+        "winning_coalitions": [
+          [
+            "A",
+            "C"
+          ],
+          [
+            "A",
+            "B",
+            "C"
+          ]
+        ]
+      }
+    ],
+    "status": "ok"
+  },
+  "digest_sha256": "05425052529cf6fed7d3b05e22f06dad15c141bf8b8e6df95355ba31236d14e5",
+  "emergence": {
+    "branch_patterns": {
+      "excluded_single_person_count": 0,
+      "excluded_single_person_pattern_ids": [],
+      "hour_pillars_included": {
+        "A": true,
+        "B": true,
+        "C": true
+      },
+      "notes": [
+        "三合/三会成为候选必须跨至少 2 名成员；单人原局成局不进入群组主结构。",
+        "只称跨盘三支共现候选，不判合化成功；transformation 固定为「未判」。",
+        "三刑只作三支共现候选；同支/自刑不在跨盘处理，子卯刑留在双人 pair 关系层。",
+        "跨盘三支候选不进入任何 0—100 分数。"
+      ],
+      "patterns": [
+        {
+          "branches": [
+            "亥",
+            "卯",
+            "未"
+          ],
+          "contributors": [
+            {
+              "branch": "卯",
+              "member": "A",
+              "pillar": "hour"
+            },
+            {
+              "branch": "亥",
+              "member": "B",
+              "pillar": "month"
+            },
+            {
+              "branch": "卯",
+              "member": "B",
+              "pillar": "day"
+            },
+            {
+              "branch": "未",
+              "member": "B",
+              "pillar": "hour"
+            }
+          ],
+          "cross_person": true,
+          "element": "木",
+          "evidence_grade": "low",
+          "label": "跨盘三支共现（三合候选；未判成化）",
+          "member_stances": {
+            "A": "中性",
+            "B": "中性"
+          },
+          "members": [
+            "A",
+            "B"
+          ],
+          "pattern_code": "SANHE",
+          "pattern_id": "PAT-SANHE-木",
+          "pattern_kind": "三合候选",
+          "transformation": "未判"
+        }
+      ],
+      "rule_version": "group-0.1.0"
+    },
+    "element_profile": {
+      "elements": [
+        {
+          "element": "木",
+          "member_stance": {
+            "A": "中性",
+            "B": "中性",
+            "C": "喜用"
+          },
+          "member_supply": {
+            "A": 0.1315,
+            "B": 0.2048,
+            "C": 0.0679
+          },
+          "stance_counts": {
+            "中性": 2,
+            "喜用": 1,
+            "忌神": 0,
+            "未列": 0
+          },
+          "stance_members": {
+            "中性": [
+              "A",
+              "B"
+            ],
+            "喜用": [
+              "C"
+            ],
+            "忌神": [],
+            "未列": []
+          },
+          "supply_max": 0.2048,
+          "supply_mean_aux": 0.1347,
+          "supply_min": 0.0679,
+          "supply_spread": 0.1369
+        },
+        {
+          "element": "火",
+          "member_stance": {
+            "A": "中性",
+            "B": "喜用",
+            "C": "喜用"
+          },
+          "member_supply": {
+            "A": 0.1673,
+            "B": 0.0361,
+            "C": 0.1132
+          },
+          "stance_counts": {
+            "中性": 1,
+            "喜用": 2,
+            "忌神": 0,
+            "未列": 0
+          },
+          "stance_members": {
+            "中性": [
+              "A"
+            ],
+            "喜用": [
+              "B",
+              "C"
+            ],
+            "忌神": [],
+            "未列": []
+          },
+          "supply_max": 0.1673,
+          "supply_mean_aux": 0.1056,
+          "supply_min": 0.0361,
+          "supply_spread": 0.1312
+        },
+        {
+          "element": "土",
+          "member_stance": {
+            "A": "喜用",
+            "B": "喜用",
+            "C": "忌神"
+          },
+          "member_supply": {
+            "A": 0.3028,
+            "B": 0.3855,
+            "C": 0.5094
+          },
+          "stance_counts": {
+            "中性": 0,
+            "喜用": 2,
+            "忌神": 1,
+            "未列": 0
+          },
+          "stance_members": {
+            "中性": [],
+            "喜用": [
+              "A",
+              "B"
+            ],
+            "忌神": [
+              "C"
+            ],
+            "未列": []
+          },
+          "supply_max": 0.5094,
+          "supply_mean_aux": 0.3993,
+          "supply_min": 0.3028,
+          "supply_spread": 0.2066
+        },
+        {
+          "element": "金",
+          "member_stance": {
+            "A": "喜用",
+            "B": "中性",
+            "C": "忌神"
+          },
+          "member_supply": {
+            "A": 0.3785,
+            "B": 0.1004,
+            "C": 0.1472
+          },
+          "stance_counts": {
+            "中性": 1,
+            "喜用": 1,
+            "忌神": 1,
+            "未列": 0
+          },
+          "stance_members": {
+            "中性": [
+              "B"
+            ],
+            "喜用": [
+              "A"
+            ],
+            "忌神": [
+              "C"
+            ],
+            "未列": []
+          },
+          "supply_max": 0.3785,
+          "supply_mean_aux": 0.2087,
+          "supply_min": 0.1004,
+          "supply_spread": 0.2781
+        },
+        {
+          "element": "水",
+          "member_stance": {
+            "A": "中性",
+            "B": "中性",
+            "C": "喜用"
+          },
+          "member_supply": {
+            "A": 0.0199,
+            "B": 0.2731,
+            "C": 0.1623
+          },
+          "stance_counts": {
+            "中性": 2,
+            "喜用": 1,
+            "忌神": 0,
+            "未列": 0
+          },
+          "stance_members": {
+            "中性": [
+              "A",
+              "B"
+            ],
+            "喜用": [
+              "C"
+            ],
+            "忌神": [],
+            "未列": []
+          },
+          "supply_max": 0.2731,
+          "supply_mean_aux": 0.1518,
+          "supply_min": 0.0199,
+          "supply_spread": 0.2532
+        }
+      ],
+      "member_ids": [
+        "A",
+        "B",
+        "C"
+      ],
+      "notes": [
+        "五行仅作命理结构特征与关系象义，不是可转移资源、团队能力或科学验证的互补。",
+        "中性单列（chart_element_stance：喜用优先、其次中性、其次忌神、否则未列）。",
+        "均值仅为辅助；成员分布、极差与逐人明细优先于均值。"
+      ]
+    },
+    "friction": {
+      "basis": "full",
+      "edges": [
+        {
+          "complement_counts": {
+            "六合": 2,
+            "半合": 2,
+            "相生": 10
+          },
+          "complement_total": 14,
+          "pair": [
+            "A",
+            "B"
+          ],
+          "tension_counts": {
+            "六害": 2,
+            "相克": 1,
+            "相破": 2
+          },
+          "tension_total": 5
+        },
+        {
+          "complement_counts": {
+            "相生": 10
+          },
+          "complement_total": 10,
+          "pair": [
+            "A",
+            "C"
+          ],
+          "tension_counts": {
+            "六害": 4,
+            "相克": 1,
+            "相破": 2
+          },
+          "tension_total": 7
+        },
+        {
+          "complement_counts": {
+            "五合": 2,
+            "六合": 1,
+            "相生": 6
+          },
+          "complement_total": 9,
+          "pair": [
+            "B",
+            "C"
+          ],
+          "tension_counts": {
+            "六冲": 1,
+            "六害": 2,
+            "局部刑": 1,
+            "相克": 4,
+            "相破": 2
+          },
+          "tension_total": 10
+        }
+      ],
+      "friction_cut": {
+        "cross_minus_within": 12,
+        "cross_tension": 17,
+        "has_singleton": true,
+        "method": "exhaustive_canonical_bipartition_N_le_8",
+        "metric": "exploratory_friction_cut",
+        "normalized_score": 0.5455,
+        "note": "跨组摩擦计数高、组内低的探索性二分；不是成熟断层线指标，不做高/中/低确定性判断。",
+        "partition": [
+          [
+            "A",
+            "B"
+          ],
+          [
+            "C"
+          ]
+        ],
+        "status": "ok",
+        "threshold_status": "uncalibrated_exploratory",
+        "within_tension": 5
+      },
+      "incident_tension": {
+        "A": 12,
+        "B": 15,
+        "C": 17
+      },
+      "member_ids": [
+        "A",
+        "B",
+        "C"
+      ],
+      "notes": [
+        "张力边 = 原始负性关系条数（六冲/局部刑/子卯刑/六害/相破/天干相冲相克等），不按权重相加、未校准。",
+        "不生成「高/中/低冲突」确定性结论；张力求数仅作探索性可视化。",
+        "friction_cut 为工程探索指标，不是经验证的组织学断层线（faultline）指标。"
+      ],
+      "pair_count": 3,
+      "rule_version": "group-0.1.0",
+      "tension_density": 7.3333,
+      "total_tension": 22
+    },
+    "role_coverage": {
+      "directions": [
+        {
+          "backup": null,
+          "current_owner": null,
+          "current_owner_note": "M0 不将现实职位/命理信号自动映射为六向能力；请结合 group_capability 人工核验",
+          "direction": "经营与获利",
+          "levels": {
+            "A": "弱",
+            "B": "中间",
+            "C": "弱"
+          },
+          "middle_members": [
+            "B"
+          ],
+          "reality_evidence_status": "未核验",
+          "state": "mixed_or_unverified",
+          "strong_members": [],
+          "unknown_members": [],
+          "weak_members": [
+            "A",
+            "C"
+          ]
+        },
+        {
+          "backup": null,
+          "current_owner": null,
+          "current_owner_note": "M0 不将现实职位/命理信号自动映射为六向能力；请结合 group_capability 人工核验",
+          "direction": "创意与输出",
+          "levels": {
+            "A": "弱",
+            "B": "弱",
+            "C": "强"
+          },
+          "middle_members": [],
+          "reality_evidence_status": "未核验",
+          "state": "single_source",
+          "strong_members": [
+            "C"
+          ],
+          "unknown_members": [],
+          "weak_members": [
+            "A",
+            "B"
+          ]
+        },
+        {
+          "backup": null,
+          "current_owner": null,
+          "current_owner_note": "M0 不将现实职位/命理信号自动映射为六向能力；请结合 group_capability 人工核验",
+          "direction": "决策与管理",
+          "levels": {
+            "A": "中间",
+            "B": "弱",
+            "C": "中间"
+          },
+          "middle_members": [
+            "A",
+            "C"
+          ],
+          "reality_evidence_status": "未核验",
+          "state": "mixed_or_unverified",
+          "strong_members": [],
+          "unknown_members": [],
+          "weak_members": [
+            "B"
+          ]
+        },
+        {
+          "backup": null,
+          "current_owner": null,
+          "current_owner_note": "M0 不将现实职位/命理信号自动映射为六向能力；请结合 group_capability 人工核验",
+          "direction": "资源与支持",
+          "levels": {
+            "A": "强",
+            "B": "弱",
+            "C": "强"
+          },
+          "middle_members": [],
+          "reality_evidence_status": "未核验",
+          "state": "multi_source",
+          "strong_members": [
+            "A",
+            "C"
+          ],
+          "unknown_members": [],
+          "weak_members": [
+            "B"
+          ]
+        },
+        {
+          "backup": null,
+          "current_owner": null,
+          "current_owner_note": "M0 不将现实职位/命理信号自动映射为六向能力；请结合 group_capability 人工核验",
+          "direction": "行动与竞争",
+          "levels": {
+            "A": "弱",
+            "B": "中间",
+            "C": "弱"
+          },
+          "middle_members": [
+            "B"
+          ],
+          "reality_evidence_status": "未核验",
+          "state": "mixed_or_unverified",
+          "strong_members": [],
+          "unknown_members": [],
+          "weak_members": [
+            "A",
+            "C"
+          ]
+        },
+        {
+          "backup": null,
+          "current_owner": null,
+          "current_owner_note": "M0 不将现实职位/命理信号自动映射为六向能力；请结合 group_capability 人工核验",
+          "direction": "风险与承载",
+          "levels": {
+            "A": "弱",
+            "B": "弱",
+            "C": "强"
+          },
+          "middle_members": [],
+          "reality_evidence_status": "未核验",
+          "state": "single_source",
+          "strong_members": [
+            "C"
+          ],
+          "unknown_members": [],
+          "weak_members": [
+            "A",
+            "B"
+          ]
+        }
+      ],
+      "member_ids": [
+        "A",
+        "B",
+        "C"
+      ],
+      "notes": [
+        "六向为既有六向口径（强/中间/弱），本模块只做盘面候选信号覆盖，不代表现实能力。",
+        "state：single_source 单人强信号 / multi_source 多人强信号 / gap 全员弱信号 / mixed_or_unverified 无强信号但非全弱。",
+        "现实能力证据状态、主责与备份人需结合 L5 履历、试岗与绩效另行确认。"
+      ],
+      "state_counts": {
+        "gap": 0,
+        "mixed_or_unverified": 3,
+        "multi_source": 1,
+        "single_source": 2
+      }
+    },
+    "ten_god_profile": {
+      "categories": [
+        "比劫",
+        "食伤",
+        "财",
+        "官杀",
+        "印"
+      ],
+      "dominant_category_by_member": {
+        "A": "印",
+        "B": "比劫",
+        "C": "印"
+      },
+      "interview_hypotheses": [
+        {
+          "category": "官杀",
+          "forbidden_inference": "天生适合 CEO/管理者",
+          "hypothesis": "对规则、责任、约束和压力的象义关注"
+        },
+        {
+          "category": "财",
+          "forbidden_inference": "一定会赚钱、擅长销售",
+          "hypothesis": "对资源、交换、经营议题的象义关注"
+        },
+        {
+          "category": "印",
+          "forbidden_inference": "一定有学历、善于培养人",
+          "hypothesis": "对学习、知识、支持、制度资源的象义关注"
+        },
+        {
+          "category": "食伤",
+          "forbidden_inference": "一定有创造力或执行力",
+          "hypothesis": "对表达、产出、创意、方法的象义关注"
+        },
+        {
+          "category": "比劫",
+          "forbidden_inference": "一定争权、一定不适合合伙",
+          "hypothesis": "对同类协作、竞争、边界与资源分配的象义关注"
+        }
+      ],
+      "member_category_shares": {
+        "A": {
+          "印": 0.3516,
+          "官杀": 0.2198,
+          "比劫": 0.2198,
+          "财": 0.1758,
+          "食伤": 0.033
+        },
+        "B": {
+          "印": 0.0638,
+          "官杀": 0.266,
+          "比劫": 0.3191,
+          "财": 0.2447,
+          "食伤": 0.1064
+        },
+        "C": {
+          "印": 0.5437,
+          "官杀": 0.0971,
+          "比劫": 0.0291,
+          "财": 0.1165,
+          "食伤": 0.2136
+        }
+      },
+      "member_ids": [
+        "A",
+        "B",
+        "C"
+      ],
+      "notes": [
+        "十神占比只用于形成访谈/试岗假设，不是能力评估或职位任命依据。",
+        "实际角色覆盖以履历、作品、试岗、绩效和团队反馈为准。"
+      ]
+    }
+  },
+  "evaluation_status": "evaluated",
+  "evidence_ledger": [
+    {
+      "calc_version": "0.7.8/group-0.1.0",
+      "claim": "成员 A 个体命盘画像",
+      "claim_id": "E-L1-A",
+      "claim_text": "成员 A 个体命盘画像",
+      "evidence": [
+        "A"
+      ],
+      "four": {
+        "advice": "以现实履历、作品、试岗和绩效核验能力；不以命盘给个人评级。",
+        "interpretation": "个体命盘独立分析，中性单列；命盘结构仅作传统关系假设。",
+        "panmian": "member=A 四柱 庚午 庚辰 庚午 己卯；日主 庚；喜用 土/金；中性 水/木/火；忌神(不含中性) ",
+        "rule": "build_chart(require_sex=False, skip_dayun=True) + chart_element_stance（中性单列）"
+      },
+      "id": "E-L1-A",
+      "impact": "中",
+      "input_snapshot": {
+        "as_of_year": 2026,
+        "cl": "CL2",
+        "group_digest": "c9530030267be93ec3f902ea235a74d5a9112861431ab583884b66d478e77589",
+        "group_rule_version": "group-0.1.0",
+        "member_ids": [
+          "A",
+          "B",
+          "C"
+        ]
+      },
+      "kind": "individual",
+      "rule_id": "L1-INDIVIDUAL",
+      "rule_version": "group-0.1.0"
+    },
+    {
+      "calc_version": "0.7.8/group-0.1.0",
+      "claim": "成员 B 个体命盘画像",
+      "claim_id": "E-L1-B",
+      "claim_text": "成员 B 个体命盘画像",
+      "evidence": [
+        "B"
+      ],
+      "four": {
+        "advice": "以现实履历、作品、试岗和绩效核验能力；不以命盘给个人评级。",
+        "interpretation": "个体命盘独立分析，中性单列；命盘结构仅作传统关系假设。",
+        "panmian": "member=B 四柱 戊辰 癸亥 己卯 辛未；日主 己；喜用 火/土；中性 金/水/木；忌神(不含中性) ",
+        "rule": "build_chart(require_sex=False, skip_dayun=True) + chart_element_stance（中性单列）"
+      },
+      "id": "E-L1-B",
+      "impact": "中",
+      "input_snapshot": {
+        "as_of_year": 2026,
+        "cl": "CL2",
+        "group_digest": "c9530030267be93ec3f902ea235a74d5a9112861431ab583884b66d478e77589",
+        "group_rule_version": "group-0.1.0",
+        "member_ids": [
+          "A",
+          "B",
+          "C"
+        ]
+      },
+      "kind": "individual",
+      "rule_id": "L1-INDIVIDUAL",
+      "rule_version": "group-0.1.0"
+    },
+    {
+      "calc_version": "0.7.8/group-0.1.0",
+      "claim": "成员 C 个体命盘画像",
+      "claim_id": "E-L1-C",
+      "claim_text": "成员 C 个体命盘画像",
+      "evidence": [
+        "C"
+      ],
+      "four": {
+        "advice": "以现实履历、作品、试岗和绩效核验能力；不以命盘给个人评级。",
+        "interpretation": "个体命盘独立分析，中性单列；命盘结构仅作传统关系假设。",
+        "panmian": "member=C 四柱 戊辰 戊午 辛丑 壬辰；日主 辛；喜用 水/木/火；中性 ；忌神(不含中性) 土/金",
+        "rule": "build_chart(require_sex=False, skip_dayun=True) + chart_element_stance（中性单列）"
+      },
+      "id": "E-L1-C",
+      "impact": "中",
+      "input_snapshot": {
+        "as_of_year": 2026,
+        "cl": "CL2",
+        "group_digest": "c9530030267be93ec3f902ea235a74d5a9112861431ab583884b66d478e77589",
+        "group_rule_version": "group-0.1.0",
+        "member_ids": [
+          "A",
+          "B",
+          "C"
+        ]
+      },
+      "kind": "individual",
+      "rule_id": "L1-INDIVIDUAL",
+      "rule_version": "group-0.1.0"
+    },
+    {
+      "calc_version": "0.7.8/group-0.1.0",
+      "claim": "双人关系 A~B：有向十神/五行 + D1/D2/D5/D9a + 关系全量枚举",
+      "claim_id": "E-L2-1",
+      "claim_text": "双人关系 A~B：有向十神/五行 + D1/D2/D5/D9a + 关系全量枚举",
+      "evidence": [
+        [
+          "A",
+          "B"
+        ]
+      ],
+      "four": {
+        "advice": "将双向差异用于沟通/职责假设，并以真实协作记录验证。",
+        "interpretation": "A 看 B 与 B 看 A 分别计算；日支只作关系象义，D2 只作十神结构象义。",
+        "panmian": "pair=['A', 'B']；关系明细 25 条；有向元素明细 可用",
+        "rule": "group_pairwise.build_pair_card；跨成员 same_chart=False；D4 折叠分不复用"
+      },
+      "id": "E-L2-1",
+      "impact": "中",
+      "input_snapshot": {
+        "as_of_year": 2026,
+        "cl": "CL2",
+        "group_digest": "c9530030267be93ec3f902ea235a74d5a9112861431ab583884b66d478e77589",
+        "group_rule_version": "group-0.1.0",
+        "member_ids": [
+          "A",
+          "B",
+          "C"
+        ]
+      },
+      "kind": "pair",
+      "rule_id": "L2-PAIR",
+      "rule_version": "group-0.1.0"
+    },
+    {
+      "calc_version": "0.7.8/group-0.1.0",
+      "claim": "双人关系 A~C：有向十神/五行 + D1/D2/D5/D9a + 关系全量枚举",
+      "claim_id": "E-L2-2",
+      "claim_text": "双人关系 A~C：有向十神/五行 + D1/D2/D5/D9a + 关系全量枚举",
+      "evidence": [
+        [
+          "A",
+          "C"
+        ]
+      ],
+      "four": {
+        "advice": "将双向差异用于沟通/职责假设，并以真实协作记录验证。",
+        "interpretation": "A 看 B 与 B 看 A 分别计算；日支只作关系象义，D2 只作十神结构象义。",
+        "panmian": "pair=['A', 'C']；关系明细 26 条；有向元素明细 可用",
+        "rule": "group_pairwise.build_pair_card；跨成员 same_chart=False；D4 折叠分不复用"
+      },
+      "id": "E-L2-2",
+      "impact": "中",
+      "input_snapshot": {
+        "as_of_year": 2026,
+        "cl": "CL2",
+        "group_digest": "c9530030267be93ec3f902ea235a74d5a9112861431ab583884b66d478e77589",
+        "group_rule_version": "group-0.1.0",
+        "member_ids": [
+          "A",
+          "B",
+          "C"
+        ]
+      },
+      "kind": "pair",
+      "rule_id": "L2-PAIR",
+      "rule_version": "group-0.1.0"
+    },
+    {
+      "calc_version": "0.7.8/group-0.1.0",
+      "claim": "双人关系 B~C：有向十神/五行 + D1/D2/D5/D9a + 关系全量枚举",
+      "claim_id": "E-L2-3",
+      "claim_text": "双人关系 B~C：有向十神/五行 + D1/D2/D5/D9a + 关系全量枚举",
+      "evidence": [
+        [
+          "B",
+          "C"
+        ]
+      ],
+      "four": {
+        "advice": "将双向差异用于沟通/职责假设，并以真实协作记录验证。",
+        "interpretation": "A 看 B 与 B 看 A 分别计算；日支只作关系象义，D2 只作十神结构象义。",
+        "panmian": "pair=['B', 'C']；关系明细 21 条；有向元素明细 可用",
+        "rule": "group_pairwise.build_pair_card；跨成员 same_chart=False；D4 折叠分不复用"
+      },
+      "id": "E-L2-3",
+      "impact": "中",
+      "input_snapshot": {
+        "as_of_year": 2026,
+        "cl": "CL2",
+        "group_digest": "c9530030267be93ec3f902ea235a74d5a9112861431ab583884b66d478e77589",
+        "group_rule_version": "group-0.1.0",
+        "member_ids": [
+          "A",
+          "B",
+          "C"
+        ]
+      },
+      "kind": "pair",
+      "rule_id": "L2-PAIR",
+      "rule_version": "group-0.1.0"
+    },
+    {
+      "calc_version": "0.7.8/group-0.1.0",
+      "claim": "群体五行分布画像",
+      "claim_id": "E-L3-ELEM",
+      "claim_text": "群体五行分布画像",
+      "evidence": [],
+      "four": {
+        "advice": "把五行差异当作访谈问题，不作为资源分配依据。",
+        "interpretation": "五行分布展示成员差异，不等同团队拥有某元素能力或可转移资源。",
+        "panmian": "木 喜用1/中性2/忌神0；火 喜用2/中性1/忌神0；土 喜用2/中性0/忌神1；金 喜用1/中性1/忌神1；水 喜用1/中性2/忌神0",
+        "rule": "逐成员 supply_share + target_stance；中性单列；不输出单一 A(i→j) 值"
+      },
+      "id": "E-L3-ELEM",
+      "impact": "中",
+      "input_snapshot": {
+        "as_of_year": 2026,
+        "cl": "CL2",
+        "group_digest": "c9530030267be93ec3f902ea235a74d5a9112861431ab583884b66d478e77589",
+        "group_rule_version": "group-0.1.0",
+        "member_ids": [
+          "A",
+          "B",
+          "C"
+        ]
+      },
+      "kind": "emergence",
+      "rule_id": "L3-ELEMENT",
+      "rule_version": "group-0.1.0"
+    },
+    {
+      "calc_version": "0.7.8/group-0.1.0",
+      "claim": "群体十神功能画像",
+      "claim_id": "E-L3-TG",
+      "claim_text": "群体十神功能画像",
+      "evidence": [],
+      "four": {
+        "advice": "用访谈/试岗核验假设，不按十神直接任命 CEO/销售/财务。",
+        "interpretation": "十神功能仅作访谈假设，不直接映射职位或能力。",
+        "panmian": "成员主导十神大类：A=印；B=比劫；C=印",
+        "rule": "十神大类占比聚合（仅象义）"
+      },
+      "id": "E-L3-TG",
+      "impact": "中",
+      "input_snapshot": {
+        "as_of_year": 2026,
+        "cl": "CL2",
+        "group_digest": "c9530030267be93ec3f902ea235a74d5a9112861431ab583884b66d478e77589",
+        "group_rule_version": "group-0.1.0",
+        "member_ids": [
+          "A",
+          "B",
+          "C"
+        ]
+      },
+      "kind": "emergence",
+      "rule_id": "L3-TEN-GOD",
+      "rule_version": "group-0.1.0"
+    },
+    {
+      "calc_version": "0.7.8/group-0.1.0",
+      "claim": "六向盘面候选覆盖",
+      "claim_id": "E-L3-ROLE",
+      "claim_text": "六向盘面候选覆盖",
+      "evidence": [],
+      "four": {
+        "advice": "单点/缺口方向建立备份与试岗计划，不把命理强信号直接当能力证明。",
+        "interpretation": "盘面候选覆盖不代表现实能力；现实能力证据状态标为未核验。",
+        "panmian": "经营与获利=mixed_or_unverified；创意与输出=single_source；决策与管理=mixed_or_unverified；资源与支持=multi_source；行动与竞争=mixed_or_unverified；风险与承载=single_source",
+        "rule": "six_directions（强/中间/弱）→ single_source/multi_source/gap/mixed_or_unverified"
+      },
+      "id": "E-L3-ROLE",
+      "impact": "中",
+      "input_snapshot": {
+        "as_of_year": 2026,
+        "cl": "CL2",
+        "group_digest": "c9530030267be93ec3f902ea235a74d5a9112861431ab583884b66d478e77589",
+        "group_rule_version": "group-0.1.0",
+        "member_ids": [
+          "A",
+          "B",
+          "C"
+        ]
+      },
+      "kind": "emergence",
+      "rule_id": "L3-ROLE-COVERAGE",
+      "rule_version": "group-0.1.0"
+    },
+    {
+      "calc_version": "0.7.8/group-0.1.0",
+      "claim": "跨盘三支共现候选：跨盘三支共现（三合候选；未判成化） ['亥', '卯', '未']",
+      "claim_id": "E-L3-PAT-1",
+      "claim_text": "跨盘三支共现候选：跨盘三支共现（三合候选；未判成化） ['亥', '卯', '未']",
+      "evidence": [
+        "A",
+        "B"
+      ],
+      "four": {
+        "advice": "作为传统命理结构参考，不作合化成功或团队能力结论。",
+        "interpretation": "仅结构候选（evidence_grade=low, transformation=未判）；不进分数。",
+        "panmian": "members=['A', 'B']；contributors=[('A', 'hour', '卯'), ('B', 'month', '亥'), ('B', 'day', '卯'), ('B', 'hour', '未')]",
+        "rule": "branch_patterns.scan_cross_member_patterns；cross_person=True；不判合化"
+      },
+      "id": "E-L3-PAT-1",
+      "impact": "低",
+      "input_snapshot": {
+        "as_of_year": 2026,
+        "cl": "CL2",
+        "group_digest": "c9530030267be93ec3f902ea235a74d5a9112861431ab583884b66d478e77589",
+        "group_rule_version": "group-0.1.0",
+        "member_ids": [
+          "A",
+          "B",
+          "C"
+        ]
+      },
+      "kind": "emergence",
+      "rule_id": "L3-BRANCH-PATTERN",
+      "rule_version": "group-0.1.0"
+    },
+    {
+      "calc_version": "0.7.8/group-0.1.0",
+      "claim": "摩擦网络与探索性 friction_cut",
+      "claim_id": "E-L3-FRIC",
+      "claim_text": "摩擦网络与探索性 friction_cut",
+      "evidence": [],
+      "four": {
+        "advice": "高张力边集中时前置沟通机制、争议解决与退出条款。",
+        "interpretation": "不是经验证的组织学断层线；不生成高/中/低冲突确定性结论。",
+        "panmian": "pair=3；total_tension=22；cut=[['A', 'B'], ['C']]；score=0.5455",
+        "rule": "原始负性关系计数；friction_cut 穷举二分（未校准）"
+      },
+      "id": "E-L3-FRIC",
+      "impact": "中",
+      "input_snapshot": {
+        "as_of_year": 2026,
+        "cl": "CL2",
+        "group_digest": "c9530030267be93ec3f902ea235a74d5a9112861431ab583884b66d478e77589",
+        "group_rule_version": "group-0.1.0",
+        "member_ids": [
+          "A",
+          "B",
+          "C"
+        ]
+      },
+      "kind": "emergence",
+      "rule_id": "L3-FRICTION",
+      "rule_version": "group-0.1.0"
+    },
+    {
+      "calc_version": "0.7.8/group-0.1.0",
+      "claim": "股东会表决「普通经营」：MWC / 阻断联盟 / 否决玩家",
+      "claim_id": "E-L4-1",
+      "claim_text": "股东会表决「普通经营」：MWC / 阻断联盟 / 否决玩家",
+      "evidence": [],
+      "four": {
+        "advice": "将 MWC、阻断情形、否决范围、僵局处理与退出机制写进章程/协议，并请法律顾问审核。",
+        "interpretation": "MWC=[['A', 'B'], ['A', 'C'], ['B', 'C']]；最小阻断=[['A', 'B'], ['A', 'C'], ['B', 'C']]；否决玩家=[]；deadlock=False；这是规则下的结构性权力，不是个人能力/价值判断。",
+        "panmian": "weights={'A': 4000, 'B': 3000, 'C': 3000}；threshold={'num': 1, 'den': 2, 'operator': 'gt'}；veto=[]",
+        "rule": "coalition.analyze_weighted_rule：N≤8 精确穷举，Fraction 门槛比较"
+      },
+      "id": "E-L4-1",
+      "impact": "高",
+      "input_snapshot": {
+        "as_of_year": 2026,
+        "cl": "CL2",
+        "group_digest": "c9530030267be93ec3f902ea235a74d5a9112861431ab583884b66d478e77589",
+        "group_rule_version": "group-0.1.0",
+        "member_ids": [
+          "A",
+          "B",
+          "C"
+        ]
+      },
+      "kind": "governance",
+      "rule_id": "L4-R1",
+      "rule_version": "group-0.1.0"
+    },
+    {
+      "calc_version": "0.7.8/group-0.1.0",
+      "claim": "股东会表决「重大事项」：MWC / 阻断联盟 / 否决玩家",
+      "claim_id": "E-L4-2",
+      "claim_text": "股东会表决「重大事项」：MWC / 阻断联盟 / 否决玩家",
+      "evidence": [],
+      "four": {
+        "advice": "将 MWC、阻断情形、否决范围、僵局处理与退出机制写进章程/协议，并请法律顾问审核。",
+        "interpretation": "MWC=[['A', 'C']]；最小阻断=[['A'], ['C']]；否决玩家=['A', 'C']；deadlock=False；这是规则下的结构性权力，不是个人能力/价值判断。",
+        "panmian": "weights={'A': 4000, 'B': 3000, 'C': 3000}；threshold={'num': 2, 'den': 3, 'operator': 'gte'}；veto=['C']",
+        "rule": "coalition.analyze_weighted_rule：N≤8 精确穷举，Fraction 门槛比较"
+      },
+      "id": "E-L4-2",
+      "impact": "高",
+      "input_snapshot": {
+        "as_of_year": 2026,
+        "cl": "CL2",
+        "group_digest": "c9530030267be93ec3f902ea235a74d5a9112861431ab583884b66d478e77589",
+        "group_rule_version": "group-0.1.0",
+        "member_ids": [
+          "A",
+          "B",
+          "C"
+        ]
+      },
+      "kind": "governance",
+      "rule_id": "L4-R2",
+      "rule_version": "group-0.1.0"
+    },
+    {
+      "calc_version": "0.7.8/group-0.1.0",
+      "claim": "现实能力矩阵（逐项证据状态）",
+      "claim_id": "E-L5-CAP",
+      "claim_text": "现实能力矩阵（逐项证据状态）",
+      "evidence": [],
+      "four": {
+        "advice": "逐项确认主责/备份/试岗；能力缺口用招聘、外包、顾问或培训补位。",
+        "interpretation": "≥4 分须证据才已核验；3 分中间；≤2 分较弱；未填不当作缺口。",
+        "panmian": "project_type=P1；items=5",
+        "rule": "group_capability（复用 K_ITEMS/K_WEIGHTS；不输出 K 等级或总分）"
+      },
+      "id": "E-L5-CAP",
+      "impact": "中",
+      "input_snapshot": {
+        "as_of_year": 2026,
+        "cl": "CL2",
+        "group_digest": "c9530030267be93ec3f902ea235a74d5a9112861431ab583884b66d478e77589",
+        "group_rule_version": "group-0.1.0",
+        "member_ids": [
+          "A",
+          "B",
+          "C"
+        ]
+      },
+      "kind": "capability",
+      "rule_id": "L5-CAPABILITY",
+      "rule_version": "group-0.1.0"
+    },
+    {
+      "calc_version": "0.7.8/group-0.1.0",
+      "claim": "留一敏感性：单点依赖与治理退出",
+      "claim_id": "E-SENS",
+      "claim_text": "留一敏感性：单点依赖与治理退出",
+      "evidence": [],
+      "four": {
+        "advice": "针对单点方向安排备份/交接；治理上预设僵局与退出处理条款。",
+        "interpretation": "只提示单点/备份缺口，不代表成员可裁掉或价值排序。",
+        "panmian": "sole_source=[{'member': 'C', 'direction': '创意与输出'}, {'member': 'C', 'direction': '风险与承载'}]；deadlock_on_exit=[{'member': 'A', 'rule_id': 'R2', 'topic': '重大事项'}]",
+        "rule": "leave_one_out：重算六向覆盖、跨盘三支、摩擦切分、固定权重门槛的治理联盟"
+      },
+      "id": "E-SENS",
+      "impact": "中",
+      "input_snapshot": {
+        "as_of_year": 2026,
+        "cl": "CL2",
+        "group_digest": "c9530030267be93ec3f902ea235a74d5a9112861431ab583884b66d478e77589",
+        "group_rule_version": "group-0.1.0",
+        "member_ids": [
+          "A",
+          "B",
+          "C"
+        ]
+      },
+      "kind": "sensitivity",
+      "rule_id": "L5-LOO",
+      "rule_version": "group-0.1.0"
+    },
+    {
+      "calc_version": "0.7.8/group-0.1.0",
+      "claim": "board_seats 仅记录展示；M0 不计算董事会席位与董事会表决",
+      "claim_id": "E-WARN-1",
+      "claim_text": "board_seats 仅记录展示；M0 不计算董事会席位与董事会表决",
+      "evidence": [],
+      "four": {
+        "advice": "按提示补齐授权、治理规则或权重。",
+        "interpretation": "提示不阻塞命理结构分析；涉及治理/隐私时需补正。",
+        "panmian": "输入校验提示",
+        "rule": "group_models.validate_group_input"
+      },
+      "id": "E-WARN-1",
+      "impact": "低",
+      "input_snapshot": {
+        "as_of_year": 2026,
+        "cl": "CL2",
+        "group_digest": "c9530030267be93ec3f902ea235a74d5a9112861431ab583884b66d478e77589",
+        "group_rule_version": "group-0.1.0",
+        "member_ids": [
+          "A",
+          "B",
+          "C"
+        ]
+      },
+      "kind": "limitation",
+      "rule_id": "INPUT-WARNING",
+      "rule_version": "group-0.1.0"
+    },
+    {
+      "calc_version": "0.7.8/group-0.1.0",
+      "claim": "产品边界：命理只提供传统视角的关系假设",
+      "claim_id": "E-BOUNDARY",
+      "claim_text": "产品边界：命理只提供传统视角的关系假设",
+      "evidence": [],
+      "four": {
+        "advice": "商业决策必须以现实能力、合同、职责分工、试岗与治理机制为依据。",
+        "interpretation": "命理观察不能包装为经过科学验证的商业能力或成功概率。",
+        "panmian": "八字命盘、十神、五行、冲合刑害皆属传统命理体系",
+        "rule": "群组规则 vgroup-0.1.0：明确非科学验证，不输出成功概率/团队总分/个人排名"
+      },
+      "id": "E-BOUNDARY",
+      "impact": "高",
+      "input_snapshot": {
+        "as_of_year": 2026,
+        "cl": "CL2",
+        "group_digest": "c9530030267be93ec3f902ea235a74d5a9112861431ab583884b66d478e77589",
+        "group_rule_version": "group-0.1.0",
+        "member_ids": [
+          "A",
+          "B",
+          "C"
+        ]
+      },
+      "kind": "limitation",
+      "rule_id": "PRODUCT-BOUNDARY",
+      "rule_version": "group-0.1.0"
+    }
+  ],
+  "group_capability": {
+    "matrix": [
+      {
+        "coverage_note": "多点已核验",
+        "high_without_evidence_members": [],
+        "item": "产品研发",
+        "members": [
+          {
+            "evidence_present": true,
+            "member": "A",
+            "score": 4,
+            "status": "已核验"
+          },
+          {
+            "evidence_present": true,
+            "member": "B",
+            "score": 4,
+            "status": "已核验"
+          },
+          {
+            "evidence_present": false,
+            "member": "C",
+            "score": null,
+            "status": "未填"
+          }
+        ],
+        "middle_members": [],
+        "unfilled_members": [
+          "C"
+        ],
+        "verified_members": [
+          "A",
+          "B"
+        ],
+        "weak_members": [],
+        "weight": 0.25
+      },
+      {
+        "coverage_note": "仅中间分/待试岗",
+        "high_without_evidence_members": [],
+        "item": "市场销售",
+        "members": [
+          {
+            "evidence_present": true,
+            "member": "A",
+            "score": 3,
+            "status": "中间"
+          },
+          {
+            "evidence_present": false,
+            "member": "B",
+            "score": null,
+            "status": "未填"
+          },
+          {
+            "evidence_present": false,
+            "member": "C",
+            "score": null,
+            "status": "未填"
+          }
+        ],
+        "middle_members": [
+          "A"
+        ],
+        "unfilled_members": [
+          "B",
+          "C"
+        ],
+        "verified_members": [],
+        "weak_members": [],
+        "weight": 0.3
+      },
+      {
+        "coverage_note": "单点已核验",
+        "high_without_evidence_members": [],
+        "item": "财务管理",
+        "members": [
+          {
+            "evidence_present": false,
+            "member": "A",
+            "score": null,
+            "status": "未填"
+          },
+          {
+            "evidence_present": false,
+            "member": "B",
+            "score": null,
+            "status": "未填"
+          },
+          {
+            "evidence_present": true,
+            "member": "C",
+            "score": 4,
+            "status": "已核验"
+          }
+        ],
+        "middle_members": [],
+        "unfilled_members": [
+          "A",
+          "B"
+        ],
+        "verified_members": [
+          "C"
+        ],
+        "weak_members": [],
+        "weight": 0.2
+      },
+      {
+        "coverage_note": "单点已核验",
+        "high_without_evidence_members": [],
+        "item": "运营管理",
+        "members": [
+          {
+            "evidence_present": false,
+            "member": "A",
+            "score": null,
+            "status": "未填"
+          },
+          {
+            "evidence_present": true,
+            "member": "B",
+            "score": 3,
+            "status": "中间"
+          },
+          {
+            "evidence_present": true,
+            "member": "C",
+            "score": 5,
+            "status": "已核验"
+          }
+        ],
+        "middle_members": [
+          "B"
+        ],
+        "unfilled_members": [
+          "A"
+        ],
+        "verified_members": [
+          "C"
+        ],
+        "weak_members": [],
+        "weight": 0.15
+      },
+      {
+        "coverage_note": "单点已核验",
+        "high_without_evidence_members": [],
+        "item": "组织领导",
+        "members": [
+          {
+            "evidence_present": true,
+            "member": "A",
+            "score": 4,
+            "status": "已核验"
+          },
+          {
+            "evidence_present": false,
+            "member": "B",
+            "score": null,
+            "status": "未填"
+          },
+          {
+            "evidence_present": false,
+            "member": "C",
+            "score": null,
+            "status": "未填"
+          }
+        ],
+        "middle_members": [],
+        "unfilled_members": [
+          "B",
+          "C"
+        ],
+        "verified_members": [
+          "A"
+        ],
+        "weak_members": [],
+        "weight": 0.1
+      }
+    ],
+    "member_ids": [
+      "A",
+      "B",
+      "C"
+    ],
+    "notes": [
+      "M0 不输出 K 等级、覆盖率总评或群体能力总分；仅展示逐项、逐人的现实能力证据状态。",
+      "≥4 分须有证据才视为已核验；3 分需试岗/访谈；≤2 分标记较弱；未填不当作缺口。",
+      "能力项按项目类型权重排序展示；权重本身来自既有 K_WEIGHTS，未针对群组重新校准。"
+    ],
+    "present": true,
+    "project_name": "创业经营（产品＋销售）",
+    "project_type": "P1",
+    "required_items": [
+      "产品研发",
+      "市场销售",
+      "财务管理",
+      "运营管理",
+      "组织领导"
+    ],
+    "status": "ok"
+  },
+  "members": {
+    "A": {
+      "birth": {
+        "city": "徐州",
+        "d": 5,
+        "h": 8,
+        "h_input": 8,
+        "m": 5,
+        "minute": 0,
+        "province": null,
+        "timezone": "Asia/Shanghai",
+        "timezone_assumed": false,
+        "y": 1990
+      },
+      "chart": {
+        "birth": {
+          "calendar": "solar",
+          "city": "徐州",
+          "d": 5,
+          "h": 8,
+          "leap": false,
+          "lon": 117.2841,
+          "lon_assumed": true,
+          "lon_city": "徐州",
+          "lon_level": "city",
+          "m": 5,
+          "minute": 0,
+          "province": "",
+          "time_basis": "auto",
+          "truesun": true,
+          "y": 1990
+        },
+        "day_element": "金",
+        "day_master": "庚",
+        "element_stance": {
+          "土": "喜用",
+          "木": "中性",
+          "水": "中性",
+          "火": "中性",
+          "金": "喜用"
+        },
+        "element_supply": {
+          "土": 0.3028,
+          "木": 0.1315,
+          "水": 0.0199,
+          "火": 0.1673,
+          "金": 0.3785
+        },
+        "is_strong": false,
+        "is_weak": true,
+        "jishen": [
+          "水",
+          "木",
+          "火"
+        ],
+        "jishen_excluding_neutral": [],
+        "neutral": [
+          "水",
+          "木",
+          "火"
+        ],
+        "pillars": [
+          {
+            "gan": "庚",
+            "zhi": "午"
+          },
+          {
+            "gan": "庚",
+            "zhi": "辰"
+          },
+          {
+            "gan": "庚",
+            "zhi": "午"
+          },
+          {
+            "gan": "己",
+            "zhi": "卯"
+          }
+        ],
+        "pillars_text": [
+          "庚午",
+          "庚辰",
+          "庚午",
+          "己卯"
+        ],
+        "primary_gan": "甲",
+        "primary_wuxings": [
+          "木"
+        ],
+        "ten_god_shares": {
+          "印": 0.3516,
+          "官杀": 0.2198,
+          "比劫": 0.2198,
+          "财": 0.1758,
+          "食伤": 0.033
+        },
+        "upstream": {
+          "clean_level": "清纯",
+          "engine_version": "season_v3+direction_v7+geju_v2+tiaohou_v2",
+          "final_xiyong": {
+            "decision_scope": "季节交集方向融合（工程启发式）",
+            "decision_status": "heuristic",
+            "favored": [
+              "木",
+              "火",
+              "土"
+            ],
+            "primary_gan": "甲",
+            "primary_wuxings": [
+              "木"
+            ]
+          },
+          "ge_note": "逆用，格神有力、相神到位、无有力忌神 → 成格",
+          "ge_status": "成格",
+          "geju": "偏印格",
+          "paipan_meta": {
+            "time_convention": "年/月柱按北京时间节气历表；真太阳时只校正日/时柱；sect不改写物理时刻",
+            "八字": "庚午 庚辰 庚午 己卯",
+            "公历": "1990-05-05 06:49:08",
+            "农历": "一九九〇年四月十一",
+            "原始公历": "1990-05-05 08:00:00",
+            "夏令时回拨": true,
+            "性别": "male",
+            "日主": "庚",
+            "时辰来源": "明确钟点",
+            "真太阳时校正分钟": -10.9,
+            "节气参考公历": "1990-05-05 07:00:00"
+          },
+          "tag": "身弱无根",
+          "tiaohou": "庚 日 辰 月：调候用神 甲、丁，首用 甲；仅藏：丁；原局缺：甲；忌：庚（自动抽取，需复核）",
+          "xiyong_wangshuai": {
+            "category": "生扶",
+            "disliked": [],
+            "favored": [
+              "土",
+              "金"
+            ],
+            "neutral": [
+              "水",
+              "木",
+              "火"
+            ],
+            "principle": "中和区扶抑降权，以格局和调候取舍为主，扶抑仅作辅助。",
+            "strength_of_preference": "soft"
+          }
+        },
+        "wangshuai_tag": "身弱无根",
+        "warnings": [],
+        "yongshen": [
+          "土",
+          "金"
+        ]
+      },
+      "cl": "CL2",
+      "cl3_range": false,
+      "cl_reasons": [
+        "出生地按城市「徐州」中心经度 117.28°E 估算真太阳时（城市推定，CL2）",
+        "距时辰边界 10.9 分钟（≤15）：时柱双解提示，建议核对精确出生时间",
+        "距节气边界 19.8 小时（≤24）：年柱/月柱双解提示，建议复核交节时刻"
+      ],
+      "hour_known": true,
+      "hour_used": 8,
+      "id": "A",
+      "name": "林川",
+      "reality": {
+        "actual_role": "CEO",
+        "board_seats": 1,
+        "capability_note": null,
+        "equity_bp": 4000,
+        "full_time": true,
+        "notes": null,
+        "veto_topics": [],
+        "voting_bp": 4000
+      },
+      "sex": "male",
+      "six_directions": {
+        "levels": {
+          "决策与管理": "中间",
+          "创意与输出": "弱",
+          "经营与获利": "弱",
+          "行动与竞争": "弱",
+          "资源与支持": "强",
+          "风险与承载": "弱"
+        },
+        "note": "六向为 v0.1 工程近似（基线/斜率未校准）",
+        "raw": {
+          "决策与管理": 0.2725,
+          "创意与输出": 0.033,
+          "经营与获利": 0.1258,
+          "行动与竞争": 0.1451,
+          "资源与支持": 0.3055,
+          "风险与承载": 0.4886
+        },
+        "scores": {
+          "决策与管理": 61.0,
+          "创意与输出": 29.0,
+          "经营与获利": 39.0,
+          "行动与竞争": 45.0,
+          "资源与支持": 65.0,
+          "风险与承载": 47.0
+        }
+      }
+    },
+    "B": {
+      "birth": {
+        "city": "上海",
+        "d": 20,
+        "h": 14,
+        "h_input": 14,
+        "m": 11,
+        "minute": 30,
+        "province": null,
+        "timezone": "Asia/Shanghai",
+        "timezone_assumed": false,
+        "y": 1988
+      },
+      "chart": {
+        "birth": {
+          "calendar": "solar",
+          "city": "上海",
+          "d": 20,
+          "h": 14,
+          "leap": false,
+          "lon": 121.4737,
+          "lon_assumed": true,
+          "lon_city": "上海",
+          "lon_level": "city",
+          "m": 11,
+          "minute": 30,
+          "province": "",
+          "time_basis": "auto",
+          "truesun": true,
+          "y": 1988
+        },
+        "day_element": "土",
+        "day_master": "己",
+        "element_stance": {
+          "土": "喜用",
+          "木": "中性",
+          "水": "中性",
+          "火": "喜用",
+          "金": "中性"
+        },
+        "element_supply": {
+          "土": 0.3855,
+          "木": 0.2048,
+          "水": 0.2731,
+          "火": 0.0361,
+          "金": 0.1004
+        },
+        "is_strong": false,
+        "is_weak": true,
+        "jishen": [
+          "金",
+          "水",
+          "木"
+        ],
+        "jishen_excluding_neutral": [],
+        "neutral": [
+          "金",
+          "水",
+          "木"
+        ],
+        "pillars": [
+          {
+            "gan": "戊",
+            "zhi": "辰"
+          },
+          {
+            "gan": "癸",
+            "zhi": "亥"
+          },
+          {
+            "gan": "己",
+            "zhi": "卯"
+          },
+          {
+            "gan": "辛",
+            "zhi": "未"
+          }
+        ],
+        "pillars_text": [
+          "戊辰",
+          "癸亥",
+          "己卯",
+          "辛未"
+        ],
+        "primary_gan": "丙",
+        "primary_wuxings": [
+          "火"
+        ],
+        "ten_god_shares": {
+          "印": 0.0638,
+          "官杀": 0.266,
+          "比劫": 0.3191,
+          "财": 0.2447,
+          "食伤": 0.1064
+        },
+        "upstream": {
+          "clean_level": "清纯",
+          "engine_version": "season_v3+direction_v7+geju_v2+tiaohou_v2",
+          "final_xiyong": {
+            "decision_scope": "季节交集方向融合（工程启发式）",
+            "decision_status": "heuristic",
+            "favored": [
+              "火",
+              "木",
+              "金"
+            ],
+            "primary_gan": "丙",
+            "primary_wuxings": [
+              "火"
+            ]
+          },
+          "ge_note": "顺用，格神有力、相神到位、无有力忌神 → 成格",
+          "ge_status": "成格",
+          "geju": "正财格",
+          "paipan_meta": {
+            "time_convention": "年/月柱按北京时间节气历表；真太阳时只校正日/时柱；sect不改写物理时刻",
+            "八字": "戊辰 癸亥 己卯 辛未",
+            "公历": "1988-11-20 14:35:53",
+            "农历": "一九八八年十月十二",
+            "原始公历": "1988-11-20 14:30:00",
+            "夏令时回拨": false,
+            "性别": "female",
+            "日主": "己",
+            "时辰来源": "明确钟点",
+            "真太阳时校正分钟": 5.9,
+            "节气参考公历": "1988-11-20 14:30:00"
+          },
+          "tag": "中和偏弱",
+          "tiaohou": "己 日 亥 月：调候用神 丙、甲，首用 丙；仅藏：甲；原局缺：丙；忌：戊、癸（自动抽取，需复核）",
+          "xiyong_wangshuai": {
+            "category": "生扶",
+            "disliked": [],
+            "favored": [
+              "火",
+              "土"
+            ],
+            "neutral": [
+              "金",
+              "水",
+              "木"
+            ],
+            "principle": "中和区扶抑降权，以格局和调候取舍为主，扶抑仅作辅助。",
+            "strength_of_preference": "soft"
+          }
+        },
+        "wangshuai_tag": "中和偏弱",
+        "warnings": [],
+        "yongshen": [
+          "火",
+          "土"
+        ]
+      },
+      "cl": "CL2",
+      "cl3_range": false,
+      "cl_reasons": [
+        "出生地按城市「上海」中心经度 121.47°E 估算真太阳时（城市推定，CL2）"
+      ],
+      "hour_known": true,
+      "hour_used": 14,
+      "id": "B",
+      "name": "苏禾",
+      "reality": {
+        "actual_role": "CTO",
+        "board_seats": 1,
+        "capability_note": null,
+        "equity_bp": 3000,
+        "full_time": true,
+        "notes": null,
+        "veto_topics": [],
+        "voting_bp": 3000
+      },
+      "sex": "female",
+      "six_directions": {
+        "levels": {
+          "决策与管理": "弱",
+          "创意与输出": "弱",
+          "经营与获利": "中间",
+          "行动与竞争": "中间",
+          "资源与支持": "弱",
+          "风险与承载": "弱"
+        },
+        "note": "六向为 v0.1 工程近似（基线/斜率未校准）",
+        "raw": {
+          "决策与管理": 0.1851,
+          "创意与输出": 0.1064,
+          "经营与获利": 0.1963,
+          "行动与竞争": 0.234,
+          "资源与支持": 0.1532,
+          "风险与承载": 0.3758
+        },
+        "scores": {
+          "决策与管理": 43.0,
+          "创意与输出": 43.0,
+          "经营与获利": 53.0,
+          "行动与竞争": 63.0,
+          "资源与支持": 35.0,
+          "风险与承载": 34.0
+        }
+      }
+    },
+    "C": {
+      "birth": {
+        "city": "上海",
+        "d": 15,
+        "h": 8,
+        "h_input": 8,
+        "m": 6,
+        "minute": 30,
+        "province": null,
+        "timezone": "Asia/Shanghai",
+        "timezone_assumed": false,
+        "y": 1988
+      },
+      "chart": {
+        "birth": {
+          "calendar": "solar",
+          "city": "上海",
+          "d": 15,
+          "h": 8,
+          "leap": false,
+          "lon": 121.4737,
+          "lon_assumed": true,
+          "lon_city": "上海",
+          "lon_level": "city",
+          "m": 6,
+          "minute": 30,
+          "province": "",
+          "time_basis": "auto",
+          "truesun": true,
+          "y": 1988
+        },
+        "day_element": "金",
+        "day_master": "辛",
+        "element_stance": {
+          "土": "忌神",
+          "木": "喜用",
+          "水": "喜用",
+          "火": "喜用",
+          "金": "忌神"
+        },
+        "element_supply": {
+          "土": 0.5094,
+          "木": 0.0679,
+          "水": 0.1623,
+          "火": 0.1132,
+          "金": 0.1472
+        },
+        "is_strong": true,
+        "is_weak": false,
+        "jishen": [
+          "土",
+          "金"
+        ],
+        "jishen_excluding_neutral": [
+          "土",
+          "金"
+        ],
+        "neutral": [],
+        "pillars": [
+          {
+            "gan": "戊",
+            "zhi": "辰"
+          },
+          {
+            "gan": "戊",
+            "zhi": "午"
+          },
+          {
+            "gan": "辛",
+            "zhi": "丑"
+          },
+          {
+            "gan": "壬",
+            "zhi": "辰"
+          }
+        ],
+        "pillars_text": [
+          "戊辰",
+          "戊午",
+          "辛丑",
+          "壬辰"
+        ],
+        "primary_gan": "壬",
+        "primary_wuxings": [
+          "土"
+        ],
+        "ten_god_shares": {
+          "印": 0.5437,
+          "官杀": 0.0971,
+          "比劫": 0.0291,
+          "财": 0.1165,
+          "食伤": 0.2136
+        },
+        "upstream": {
+          "clean_level": "清纯",
+          "engine_version": "season_v3+direction_v7+geju_v2+tiaohou_v2",
+          "final_xiyong": {
+            "decision_scope": "季节交集方向融合（工程启发式）",
+            "decision_status": "heuristic",
+            "favored": [
+              "土",
+              "水",
+              "木"
+            ],
+            "primary_gan": "壬",
+            "primary_wuxings": [
+              "土"
+            ]
+          },
+          "ge_note": "杀印相生，格神有力、相神到位、无有力忌神 → 成格",
+          "ge_status": "成格",
+          "geju": "七杀格",
+          "paipan_meta": {
+            "time_convention": "年/月柱按北京时间节气历表；真太阳时只校正日/时柱；sect不改写物理时刻",
+            "八字": "戊辰 戊午 辛丑 壬辰",
+            "公历": "1988-06-15 07:35:53",
+            "农历": "一九八八年五月初二",
+            "原始公历": "1988-06-15 08:30:00",
+            "夏令时回拨": true,
+            "性别": "male",
+            "日主": "辛",
+            "时辰来源": "明确钟点",
+            "真太阳时校正分钟": 5.9,
+            "节气参考公历": "1988-06-15 07:30:00"
+          },
+          "tag": "身旺",
+          "tiaohou": "辛 日 午 月：调候用神 壬、己（原书并用／无定序，不作首用加权）；已透：壬；仅藏：己",
+          "xiyong_wangshuai": {
+            "category": "克泄耗",
+            "disliked": [
+              "土",
+              "金"
+            ],
+            "favored": [
+              "水",
+              "木",
+              "火"
+            ],
+            "neutral": [],
+            "principle": "身旺（偏旺），喜克、泄、耗以达平衡，忌再加印比生扶。",
+            "strength_of_preference": "normal"
+          }
+        },
+        "wangshuai_tag": "身旺",
+        "warnings": [],
+        "yongshen": [
+          "水",
+          "木",
+          "火"
+        ]
+      },
+      "cl": "CL2",
+      "cl3_range": false,
+      "cl_reasons": [
+        "出生地按城市「上海」中心经度 121.47°E 估算真太阳时（城市推定，CL2）"
+      ],
+      "hour_known": true,
+      "hour_used": 8,
+      "id": "C",
+      "name": "周宁",
+      "reality": {
+        "actual_role": "COO",
+        "board_seats": 1,
+        "capability_note": null,
+        "equity_bp": 3000,
+        "full_time": true,
+        "notes": null,
+        "veto_topics": [
+          "重大事项"
+        ],
+        "voting_bp": 3000
+      },
+      "sex": "male",
+      "six_directions": {
+        "levels": {
+          "决策与管理": "中间",
+          "创意与输出": "强",
+          "经营与获利": "弱",
+          "行动与竞争": "弱",
+          "资源与支持": "强",
+          "风险与承载": "强"
+        },
+        "note": "六向为 v0.1 工程近似（基线/斜率未校准）",
+        "raw": {
+          "决策与管理": 0.2757,
+          "创意与输出": 0.2136,
+          "经营与获利": 0.1505,
+          "行动与竞争": 0.1029,
+          "资源与支持": 0.3636,
+          "风险与承载": 0.6969
+        },
+        "scores": {
+          "决策与管理": 61.0,
+          "创意与输出": 65.0,
+          "经营与获利": 44.0,
+          "行动与竞争": 37.0,
+          "资源与支持": 77.0,
+          "风险与承载": 72.0
+        }
+      }
+    }
+  },
+  "meta": {
+    "as_of_year": 2026,
+    "calc_versions": {
+      "coalition": {
+        "label": "L4 股东会治理沙盘",
+        "source": "partner_engine",
+        "version": "group-0.1.0"
+      },
+      "group_capability": {
+        "label": "L5 现实能力矩阵",
+        "source": "partner_engine",
+        "version": "group-0.1.0"
+      },
+      "group_emergence": {
+        "label": "L3 群体结构（五行/十神/六向/跨盘三支）",
+        "source": "partner_engine",
+        "version": "group-0.1.0"
+      },
+      "group_individual": {
+        "label": "L1 个体命盘画像",
+        "source": "partner_engine",
+        "version": "group-0.1.0"
+      },
+      "group_pairwise": {
+        "label": "L2 双人有向网络",
+        "source": "partner_engine",
+        "version": "group-0.1.0"
+      },
+      "group_sensitivity": {
+        "label": "留一敏感性与稳定性",
+        "source": "partner_engine",
+        "version": "group-0.1.0"
+      }
+    },
+    "disclaimer": "八字、十神、五行、冲合刑害与跨盘结构均属传统命理视角的关系假设，不是经过科学验证的商业能力或成功概率；商业决策必须以现实能力、合同、治理机制与法律意见为依据。",
+    "engine_version": "0.7.8",
+    "governance_notes": "示例数据，仅用于演示群组引擎输出结构；不构成法律意见。",
+    "group_rule_version": "group-0.1.0",
+    "hour_unknown_members": [],
+    "input_digest_sha256": "c9530030267be93ec3f902ea235a74d5a9112861431ab583884b66d478e77589",
+    "input_snapshot": {
+      "consent": {
+        "birth_data_authorized": true
+      },
+      "hour_unknown_members": [],
+      "member_count": 3,
+      "member_ids": [
+        "A",
+        "B",
+        "C"
+      ],
+      "mode": "business_group",
+      "note": "仅保存成员 ID / 可信度 / 摘要；出生原文请由调用方保管并取得授权"
+    },
+    "input_warnings": [
+      "board_seats 仅记录展示；M0 不计算董事会席位与董事会表决"
+    ],
+    "member_count": 3,
+    "member_ids": [
+      "A",
+      "B",
+      "C"
+    ],
+    "n_pairs": 3,
+    "prd_version": "v3.3",
+    "privacy_note": "出生信息属于个人信息；录入、分析、导出需取得授权，并保留删除机制。",
+    "schema_version": "group-0.1",
+    "spec_version": "v1.7"
+  },
+  "mode": "business_group",
+  "ok": true,
+  "pairs": [
+    {
+      "directed": {
+        "i_to_j": {
+          "day_branch_net_note": "source 日支藏干相对 target 日主净利（沿用旧 D5 符号口径，仅作关系象义）",
+          "day_branch_net_to_target": 1.0,
+          "element_support": [
+            {
+              "element": "木",
+              "source_share": 0.1315,
+              "target_stance": "中性"
+            },
+            {
+              "element": "火",
+              "source_share": 0.1673,
+              "target_stance": "喜用"
+            },
+            {
+              "element": "土",
+              "source_share": 0.3028,
+              "target_stance": "喜用"
+            },
+            {
+              "element": "金",
+              "source_share": 0.3785,
+              "target_stance": "中性"
+            },
+            {
+              "element": "水",
+              "source_share": 0.0199,
+              "target_stance": "中性"
+            }
+          ],
+          "source": "A",
+          "target": "B",
+          "ten_god_view_of_target": {
+            "day_master_category": "印",
+            "day_master_ten_god": "正印",
+            "note": "仅按天干层面计算；十神是相对日主定义的关系，不是固定人格或能力标签",
+            "source_day_master": "庚",
+            "target_day_master": "己",
+            "target_visible_stems": [
+              {
+                "category": "印",
+                "gan": "戊",
+                "pillar": "year",
+                "pillar_cn": "年",
+                "ten_god": "偏印"
+              },
+              {
+                "category": "食伤",
+                "gan": "癸",
+                "pillar": "month",
+                "pillar_cn": "月",
+                "ten_god": "伤官"
+              },
+              {
+                "category": "印",
+                "gan": "己",
+                "pillar": "day",
+                "pillar_cn": "日",
+                "ten_god": "正印"
+              },
+              {
+                "category": "比劫",
+                "gan": "辛",
+                "pillar": "hour",
+                "pillar_cn": "时",
+                "ten_god": "劫财"
+              }
+            ]
+          }
+        },
+        "j_to_i": {
+          "day_branch_net_note": "source 日支藏干相对 target 日主净利（沿用旧 D5 符号口径，仅作关系象义）",
+          "day_branch_net_to_target": -1.0,
+          "element_support": [
+            {
+              "element": "木",
+              "source_share": 0.2048,
+              "target_stance": "中性"
+            },
+            {
+              "element": "火",
+              "source_share": 0.0361,
+              "target_stance": "中性"
+            },
+            {
+              "element": "土",
+              "source_share": 0.3855,
+              "target_stance": "喜用"
+            },
+            {
+              "element": "金",
+              "source_share": 0.1004,
+              "target_stance": "喜用"
+            },
+            {
+              "element": "水",
+              "source_share": 0.2731,
+              "target_stance": "中性"
+            }
+          ],
+          "source": "B",
+          "target": "A",
+          "ten_god_view_of_target": {
+            "day_master_category": "食伤",
+            "day_master_ten_god": "伤官",
+            "note": "仅按天干层面计算；十神是相对日主定义的关系，不是固定人格或能力标签",
+            "source_day_master": "己",
+            "target_day_master": "庚",
+            "target_visible_stems": [
+              {
+                "category": "食伤",
+                "gan": "庚",
+                "pillar": "year",
+                "pillar_cn": "年",
+                "ten_god": "伤官"
+              },
+              {
+                "category": "食伤",
+                "gan": "庚",
+                "pillar": "month",
+                "pillar_cn": "月",
+                "ten_god": "伤官"
+              },
+              {
+                "category": "食伤",
+                "gan": "庚",
+                "pillar": "day",
+                "pillar_cn": "日",
+                "ten_god": "伤官"
+              },
+              {
+                "category": "比劫",
+                "gan": "己",
+                "pillar": "hour",
+                "pillar_cn": "时",
+                "ten_god": "比肩"
+              }
+            ]
+          }
+        }
+      },
+      "legacy_d3_reference": {
+        "c_AB": -0.0598,
+        "c_BA": -0.0281,
+        "note": "旧 D3 单一参考值（含 neutral 并入忌神的历史口径）；群组主结论使用 directed.element_support 逐元素明细",
+        "score": 47.8,
+        "subtype": "中性"
+      },
+      "members": {
+        "i": "A",
+        "j": "B"
+      },
+      "meta": {
+        "d4_legacy_score_exposed": false,
+        "include_hour": true,
+        "notes": [
+          "D1 相克评分在本群组采用中性单列（不并入忌神），沿用旧 D1 分值档位",
+          "D2 为十神权力象义五型，不可当作现实治理权力",
+          "D5 日支仅为传统关系象义观察，不可等同商业核心利益宫",
+          "跨成员同支不算自刑；三合/三会/三刑完整结构在 L3 候选层处理"
+        ],
+        "rule_version": "group-0.1.0"
+      },
+      "pair": [
+        "A",
+        "B"
+      ],
+      "pair_key": "A~B",
+      "relations": [
+        {
+          "hour_involved": false,
+          "kind": "stem",
+          "relation_types": [
+            "相生"
+          ],
+          "source_char": "庚",
+          "source_member": "A",
+          "source_pillar": "year",
+          "target_char": "戊",
+          "target_member": "B",
+          "target_pillar": "year"
+        },
+        {
+          "hour_involved": false,
+          "kind": "stem",
+          "relation_types": [
+            "相生"
+          ],
+          "source_char": "庚",
+          "source_member": "A",
+          "source_pillar": "year",
+          "target_char": "癸",
+          "target_member": "B",
+          "target_pillar": "month"
+        },
+        {
+          "hour_involved": false,
+          "kind": "stem",
+          "relation_types": [
+            "相生"
+          ],
+          "source_char": "庚",
+          "source_member": "A",
+          "source_pillar": "year",
+          "target_char": "己",
+          "target_member": "B",
+          "target_pillar": "day"
+        },
+        {
+          "hour_involved": false,
+          "kind": "branch",
+          "relation_types": [
+            "相破"
+          ],
+          "source_char": "午",
+          "source_member": "A",
+          "source_pillar": "year",
+          "target_char": "卯",
+          "target_member": "B",
+          "target_pillar": "day"
+        },
+        {
+          "hour_involved": true,
+          "kind": "stem",
+          "relation_types": [
+            "同气"
+          ],
+          "source_char": "庚",
+          "source_member": "A",
+          "source_pillar": "year",
+          "target_char": "辛",
+          "target_member": "B",
+          "target_pillar": "hour"
+        },
+        {
+          "hour_involved": true,
+          "kind": "branch",
+          "relation_types": [
+            "六合"
+          ],
+          "source_char": "午",
+          "source_member": "A",
+          "source_pillar": "year",
+          "target_char": "未",
+          "target_member": "B",
+          "target_pillar": "hour"
+        },
+        {
+          "hour_involved": false,
+          "kind": "stem",
+          "relation_types": [
+            "相生"
+          ],
+          "source_char": "庚",
+          "source_member": "A",
+          "source_pillar": "month",
+          "target_char": "戊",
+          "target_member": "B",
+          "target_pillar": "year"
+        },
+        {
+          "hour_involved": false,
+          "kind": "branch",
+          "relation_types": [
+            "同支"
+          ],
+          "source_char": "辰",
+          "source_member": "A",
+          "source_pillar": "month",
+          "target_char": "辰",
+          "target_member": "B",
+          "target_pillar": "year"
+        },
+        {
+          "hour_involved": false,
+          "kind": "stem",
+          "relation_types": [
+            "相生"
+          ],
+          "source_char": "庚",
+          "source_member": "A",
+          "source_pillar": "month",
+          "target_char": "癸",
+          "target_member": "B",
+          "target_pillar": "month"
+        },
+        {
+          "hour_involved": false,
+          "kind": "stem",
+          "relation_types": [
+            "相生"
+          ],
+          "source_char": "庚",
+          "source_member": "A",
+          "source_pillar": "month",
+          "target_char": "己",
+          "target_member": "B",
+          "target_pillar": "day"
+        },
+        {
+          "hour_involved": false,
+          "kind": "branch",
+          "relation_types": [
+            "六害"
+          ],
+          "source_char": "辰",
+          "source_member": "A",
+          "source_pillar": "month",
+          "target_char": "卯",
+          "target_member": "B",
+          "target_pillar": "day"
+        },
+        {
+          "hour_involved": true,
+          "kind": "stem",
+          "relation_types": [
+            "同气"
+          ],
+          "source_char": "庚",
+          "source_member": "A",
+          "source_pillar": "month",
+          "target_char": "辛",
+          "target_member": "B",
+          "target_pillar": "hour"
+        },
+        {
+          "hour_involved": false,
+          "kind": "stem",
+          "relation_types": [
+            "相生"
+          ],
+          "source_char": "庚",
+          "source_member": "A",
+          "source_pillar": "day",
+          "target_char": "戊",
+          "target_member": "B",
+          "target_pillar": "year"
+        },
+        {
+          "hour_involved": false,
+          "kind": "stem",
+          "relation_types": [
+            "相生"
+          ],
+          "source_char": "庚",
+          "source_member": "A",
+          "source_pillar": "day",
+          "target_char": "癸",
+          "target_member": "B",
+          "target_pillar": "month"
+        },
+        {
+          "hour_involved": false,
+          "kind": "stem",
+          "relation_types": [
+            "相生"
+          ],
+          "source_char": "庚",
+          "source_member": "A",
+          "source_pillar": "day",
+          "target_char": "己",
+          "target_member": "B",
+          "target_pillar": "day"
+        },
+        {
+          "hour_involved": false,
+          "kind": "branch",
+          "relation_types": [
+            "相破"
+          ],
+          "source_char": "午",
+          "source_member": "A",
+          "source_pillar": "day",
+          "target_char": "卯",
+          "target_member": "B",
+          "target_pillar": "day"
+        },
+        {
+          "hour_involved": true,
+          "kind": "stem",
+          "relation_types": [
+            "同气"
+          ],
+          "source_char": "庚",
+          "source_member": "A",
+          "source_pillar": "day",
+          "target_char": "辛",
+          "target_member": "B",
+          "target_pillar": "hour"
+        },
+        {
+          "hour_involved": true,
+          "kind": "branch",
+          "relation_types": [
+            "六合"
+          ],
+          "source_char": "午",
+          "source_member": "A",
+          "source_pillar": "day",
+          "target_char": "未",
+          "target_member": "B",
+          "target_pillar": "hour"
+        },
+        {
+          "hour_involved": true,
+          "kind": "stem",
+          "relation_types": [
+            "同气"
+          ],
+          "source_char": "己",
+          "source_member": "A",
+          "source_pillar": "hour",
+          "target_char": "戊",
+          "target_member": "B",
+          "target_pillar": "year"
+        },
+        {
+          "hour_involved": true,
+          "kind": "branch",
+          "relation_types": [
+            "六害"
+          ],
+          "source_char": "卯",
+          "source_member": "A",
+          "source_pillar": "hour",
+          "target_char": "辰",
+          "target_member": "B",
+          "target_pillar": "year"
+        },
+        {
+          "hour_involved": true,
+          "kind": "stem",
+          "relation_types": [
+            "相克"
+          ],
+          "source_char": "己",
+          "source_member": "A",
+          "source_pillar": "hour",
+          "target_char": "癸",
+          "target_member": "B",
+          "target_pillar": "month"
+        },
+        {
+          "hour_involved": true,
+          "kind": "branch",
+          "relation_types": [
+            "半合"
+          ],
+          "source_char": "卯",
+          "source_member": "A",
+          "source_pillar": "hour",
+          "target_char": "亥",
+          "target_member": "B",
+          "target_pillar": "month"
+        },
+        {
+          "hour_involved": true,
+          "kind": "branch",
+          "relation_types": [
+            "同支"
+          ],
+          "source_char": "卯",
+          "source_member": "A",
+          "source_pillar": "hour",
+          "target_char": "卯",
+          "target_member": "B",
+          "target_pillar": "day"
+        },
+        {
+          "hour_involved": true,
+          "kind": "stem",
+          "relation_types": [
+            "相生"
+          ],
+          "source_char": "己",
+          "source_member": "A",
+          "source_pillar": "hour",
+          "target_char": "辛",
+          "target_member": "B",
+          "target_pillar": "hour"
+        },
+        {
+          "hour_involved": true,
+          "kind": "branch",
+          "relation_types": [
+            "半合"
+          ],
+          "source_char": "卯",
+          "source_member": "A",
+          "source_pillar": "hour",
+          "target_char": "未",
+          "target_member": "B",
+          "target_pillar": "hour"
+        }
+      ],
+      "relations_non_hour": [
+        {
+          "hour_involved": false,
+          "kind": "stem",
+          "relation_types": [
+            "相生"
+          ],
+          "source_char": "庚",
+          "source_member": "A",
+          "source_pillar": "year",
+          "target_char": "戊",
+          "target_member": "B",
+          "target_pillar": "year"
+        },
+        {
+          "hour_involved": false,
+          "kind": "stem",
+          "relation_types": [
+            "相生"
+          ],
+          "source_char": "庚",
+          "source_member": "A",
+          "source_pillar": "year",
+          "target_char": "癸",
+          "target_member": "B",
+          "target_pillar": "month"
+        },
+        {
+          "hour_involved": false,
+          "kind": "stem",
+          "relation_types": [
+            "相生"
+          ],
+          "source_char": "庚",
+          "source_member": "A",
+          "source_pillar": "year",
+          "target_char": "己",
+          "target_member": "B",
+          "target_pillar": "day"
+        },
+        {
+          "hour_involved": false,
+          "kind": "branch",
+          "relation_types": [
+            "相破"
+          ],
+          "source_char": "午",
+          "source_member": "A",
+          "source_pillar": "year",
+          "target_char": "卯",
+          "target_member": "B",
+          "target_pillar": "day"
+        },
+        {
+          "hour_involved": false,
+          "kind": "stem",
+          "relation_types": [
+            "相生"
+          ],
+          "source_char": "庚",
+          "source_member": "A",
+          "source_pillar": "month",
+          "target_char": "戊",
+          "target_member": "B",
+          "target_pillar": "year"
+        },
+        {
+          "hour_involved": false,
+          "kind": "branch",
+          "relation_types": [
+            "同支"
+          ],
+          "source_char": "辰",
+          "source_member": "A",
+          "source_pillar": "month",
+          "target_char": "辰",
+          "target_member": "B",
+          "target_pillar": "year"
+        },
+        {
+          "hour_involved": false,
+          "kind": "stem",
+          "relation_types": [
+            "相生"
+          ],
+          "source_char": "庚",
+          "source_member": "A",
+          "source_pillar": "month",
+          "target_char": "癸",
+          "target_member": "B",
+          "target_pillar": "month"
+        },
+        {
+          "hour_involved": false,
+          "kind": "stem",
+          "relation_types": [
+            "相生"
+          ],
+          "source_char": "庚",
+          "source_member": "A",
+          "source_pillar": "month",
+          "target_char": "己",
+          "target_member": "B",
+          "target_pillar": "day"
+        },
+        {
+          "hour_involved": false,
+          "kind": "branch",
+          "relation_types": [
+            "六害"
+          ],
+          "source_char": "辰",
+          "source_member": "A",
+          "source_pillar": "month",
+          "target_char": "卯",
+          "target_member": "B",
+          "target_pillar": "day"
+        },
+        {
+          "hour_involved": false,
+          "kind": "stem",
+          "relation_types": [
+            "相生"
+          ],
+          "source_char": "庚",
+          "source_member": "A",
+          "source_pillar": "day",
+          "target_char": "戊",
+          "target_member": "B",
+          "target_pillar": "year"
+        },
+        {
+          "hour_involved": false,
+          "kind": "stem",
+          "relation_types": [
+            "相生"
+          ],
+          "source_char": "庚",
+          "source_member": "A",
+          "source_pillar": "day",
+          "target_char": "癸",
+          "target_member": "B",
+          "target_pillar": "month"
+        },
+        {
+          "hour_involved": false,
+          "kind": "stem",
+          "relation_types": [
+            "相生"
+          ],
+          "source_char": "庚",
+          "source_member": "A",
+          "source_pillar": "day",
+          "target_char": "己",
+          "target_member": "B",
+          "target_pillar": "day"
+        },
+        {
+          "hour_involved": false,
+          "kind": "branch",
+          "relation_types": [
+            "相破"
+          ],
+          "source_char": "午",
+          "source_member": "A",
+          "source_pillar": "day",
+          "target_char": "卯",
+          "target_member": "B",
+          "target_pillar": "day"
+        }
+      ],
+      "symmetric": {
+        "d1": {
+          "detail": "相生（己→庚）",
+          "key": "D1",
+          "label": "日主",
+          "name": "日主关系",
+          "score": 75.0,
+          "subtype": "相生"
+        },
+        "d2": {
+          "detail": "原局三柱官杀占比均 ≥ 28%（0.28 / 0.34）",
+          "governance": "建议：设置清晰的最终决策人或一致同意事项清单，避免双重主导。",
+          "key": "D2",
+          "label": "双头",
+          "name": "十神权力矩阵",
+          "note": "D2 五型分值为实现自定（规格未给分值）；双头/共生按原局三柱主导十神近似",
+          "score": 35.0,
+          "subtype": "双头"
+        },
+        "d5": {
+          "detail": "A日支藏干对B日主净利 +1.00，B日支藏干对A日主净利 -1.00",
+          "key": "D5",
+          "label": "中性",
+          "name": "日支十神",
+          "note": "D5 公式（50+25×(s_AB+s_BA)）为 v0.1 自定，规格未给公式",
+          "s_AB": 1.0,
+          "s_BA": -1.0,
+          "score": 50.0,
+          "subtype": "中性"
+        },
+        "d9a": {
+          "A": {
+            "levels": {
+              "决策与管理": "中间",
+              "创意与输出": "弱",
+              "经营与获利": "弱",
+              "行动与竞争": "弱",
+              "资源与支持": "强",
+              "风险与承载": "弱"
+            },
+            "note": "六向为 v0.1 工程近似（基线/斜率未校准）",
+            "raw": {
+              "决策与管理": 0.2725,
+              "创意与输出": 0.033,
+              "经营与获利": 0.1258,
+              "行动与竞争": 0.1451,
+              "资源与支持": 0.3055,
+              "风险与承载": 0.4886
+            },
+            "scores": {
+              "决策与管理": 61.0,
+              "创意与输出": 29.0,
+              "经营与获利": 39.0,
+              "行动与竞争": 45.0,
+              "资源与支持": 65.0,
+              "风险与承载": 47.0
+            }
+          },
+          "B": {
+            "levels": {
+              "决策与管理": "弱",
+              "创意与输出": "弱",
+              "经营与获利": "中间",
+              "行动与竞争": "中间",
+              "资源与支持": "弱",
+              "风险与承载": "弱"
+            },
+            "note": "六向为 v0.1 工程近似（基线/斜率未校准）",
+            "raw": {
+              "决策与管理": 0.1851,
+              "创意与输出": 0.1064,
+              "经营与获利": 0.1963,
+              "行动与竞争": 0.234,
+              "资源与支持": 0.1532,
+              "风险与承载": 0.3758
+            },
+            "scores": {
+              "决策与管理": 43.0,
+              "创意与输出": 43.0,
+              "经营与获利": 53.0,
+              "行动与竞争": 63.0,
+              "资源与支持": 35.0,
+              "风险与承载": 34.0
+            }
+          },
+          "complement": [
+            "资源与支持"
+          ],
+          "detail": "互补 1/6（资源与支持）；缺口 2/6（创意与输出、风险与承载）；重叠 0/6（无）→ D9a=34.2",
+          "gap": [
+            "创意与输出",
+            "风险与承载"
+          ],
+          "groups": {
+            "中间": [
+              "经营与获利",
+              "决策与管理",
+              "行动与竞争"
+            ],
+            "互补": [
+              "资源与支持"
+            ],
+            "缺口": [
+              "创意与输出",
+              "风险与承载"
+            ],
+            "重叠": []
+          },
+          "key": "D9a",
+          "label": "六向互补",
+          "middle": [
+            "经营与获利",
+            "决策与管理",
+            "行动与竞争"
+          ],
+          "name": "六向互补",
+          "note": "D9a 按六向全量 n_req=6 计算（待决 #15：req 六向映射表未定）",
+          "overlap": [],
+          "score": 34.2,
+          "subtype": "互补1/缺口2/重叠0"
+        },
+        "mapping_note": "本对中旧接口 A 对应 A，B 对应 B；D5 的 s_AB 为 A→B 日支净利，s_BA 为 B→A 日支净利；日支仅为传统关系象义观察，不是商业核心利益宫"
+      },
+      "vectors": {
+        "complement_counts": {
+          "六合": 2,
+          "半合": 2,
+          "相生": 10
+        },
+        "complement_total": 14,
+        "neutral_counts": {
+          "同支": 2,
+          "同气": 4
+        },
+        "note": "原始关系条数计数，不按权重相加、未校准；不得解释为现实冲突概率",
+        "tension_counts": {
+          "六害": 2,
+          "相克": 1,
+          "相破": 2
+        },
+        "tension_total": 5
+      },
+      "vectors_non_hour": {
+        "complement_counts": {
+          "相生": 9
+        },
+        "complement_total": 9,
+        "neutral_counts": {
+          "同支": 1
+        },
+        "note": "原始关系条数计数，不按权重相加、未校准；不得解释为现实冲突概率",
+        "tension_counts": {
+          "六害": 1,
+          "相破": 2
+        },
+        "tension_total": 3
+      }
+    },
+    {
+      "directed": {
+        "i_to_j": {
+          "day_branch_net_note": "source 日支藏干相对 target 日主净利（沿用旧 D5 符号口径，仅作关系象义）",
+          "day_branch_net_to_target": 0.3333,
+          "element_support": [
+            {
+              "element": "木",
+              "source_share": 0.1315,
+              "target_stance": "喜用"
+            },
+            {
+              "element": "火",
+              "source_share": 0.1673,
+              "target_stance": "喜用"
+            },
+            {
+              "element": "土",
+              "source_share": 0.3028,
+              "target_stance": "忌神"
+            },
+            {
+              "element": "金",
+              "source_share": 0.3785,
+              "target_stance": "忌神"
+            },
+            {
+              "element": "水",
+              "source_share": 0.0199,
+              "target_stance": "喜用"
+            }
+          ],
+          "source": "A",
+          "target": "C",
+          "ten_god_view_of_target": {
+            "day_master_category": "比劫",
+            "day_master_ten_god": "劫财",
+            "note": "仅按天干层面计算；十神是相对日主定义的关系，不是固定人格或能力标签",
+            "source_day_master": "庚",
+            "target_day_master": "辛",
+            "target_visible_stems": [
+              {
+                "category": "印",
+                "gan": "戊",
+                "pillar": "year",
+                "pillar_cn": "年",
+                "ten_god": "偏印"
+              },
+              {
+                "category": "印",
+                "gan": "戊",
+                "pillar": "month",
+                "pillar_cn": "月",
+                "ten_god": "偏印"
+              },
+              {
+                "category": "比劫",
+                "gan": "辛",
+                "pillar": "day",
+                "pillar_cn": "日",
+                "ten_god": "劫财"
+              },
+              {
+                "category": "食伤",
+                "gan": "壬",
+                "pillar": "hour",
+                "pillar_cn": "时",
+                "ten_god": "食神"
+              }
+            ]
+          }
+        },
+        "j_to_i": {
+          "day_branch_net_note": "source 日支藏干相对 target 日主净利（沿用旧 D5 符号口径，仅作关系象义）",
+          "day_branch_net_to_target": 0.4,
+          "element_support": [
+            {
+              "element": "木",
+              "source_share": 0.0679,
+              "target_stance": "中性"
+            },
+            {
+              "element": "火",
+              "source_share": 0.1132,
+              "target_stance": "中性"
+            },
+            {
+              "element": "土",
+              "source_share": 0.5094,
+              "target_stance": "喜用"
+            },
+            {
+              "element": "金",
+              "source_share": 0.1472,
+              "target_stance": "喜用"
+            },
+            {
+              "element": "水",
+              "source_share": 0.1623,
+              "target_stance": "中性"
+            }
+          ],
+          "source": "C",
+          "target": "A",
+          "ten_god_view_of_target": {
+            "day_master_category": "比劫",
+            "day_master_ten_god": "劫财",
+            "note": "仅按天干层面计算；十神是相对日主定义的关系，不是固定人格或能力标签",
+            "source_day_master": "辛",
+            "target_day_master": "庚",
+            "target_visible_stems": [
+              {
+                "category": "比劫",
+                "gan": "庚",
+                "pillar": "year",
+                "pillar_cn": "年",
+                "ten_god": "劫财"
+              },
+              {
+                "category": "比劫",
+                "gan": "庚",
+                "pillar": "month",
+                "pillar_cn": "月",
+                "ten_god": "劫财"
+              },
+              {
+                "category": "比劫",
+                "gan": "庚",
+                "pillar": "day",
+                "pillar_cn": "日",
+                "ten_god": "劫财"
+              },
+              {
+                "category": "印",
+                "gan": "己",
+                "pillar": "hour",
+                "pillar_cn": "时",
+                "ten_god": "偏印"
+              }
+            ]
+          }
+        }
+      },
+      "legacy_d3_reference": {
+        "c_AB": -0.3625,
+        "c_BA": 0.3132,
+        "note": "旧 D3 单一参考值（含 neutral 并入忌神的历史口径）；群组主结论使用 directed.element_support 逐元素明细",
+        "score": 48.8,
+        "subtype": "单方得利（B 旺 A）"
+      },
+      "members": {
+        "i": "A",
+        "j": "C"
+      },
+      "meta": {
+        "d4_legacy_score_exposed": false,
+        "include_hour": true,
+        "notes": [
+          "D1 相克评分在本群组采用中性单列（不并入忌神），沿用旧 D1 分值档位",
+          "D2 为十神权力象义五型，不可当作现实治理权力",
+          "D5 日支仅为传统关系象义观察，不可等同商业核心利益宫",
+          "跨成员同支不算自刑；三合/三会/三刑完整结构在 L3 候选层处理"
+        ],
+        "rule_version": "group-0.1.0"
+      },
+      "pair": [
+        "A",
+        "C"
+      ],
+      "pair_key": "A~C",
+      "relations": [
+        {
+          "hour_involved": false,
+          "kind": "stem",
+          "relation_types": [
+            "相生"
+          ],
+          "source_char": "庚",
+          "source_member": "A",
+          "source_pillar": "year",
+          "target_char": "戊",
+          "target_member": "C",
+          "target_pillar": "year"
+        },
+        {
+          "hour_involved": false,
+          "kind": "stem",
+          "relation_types": [
+            "相生"
+          ],
+          "source_char": "庚",
+          "source_member": "A",
+          "source_pillar": "year",
+          "target_char": "戊",
+          "target_member": "C",
+          "target_pillar": "month"
+        },
+        {
+          "hour_involved": false,
+          "kind": "branch",
+          "relation_types": [
+            "同支"
+          ],
+          "source_char": "午",
+          "source_member": "A",
+          "source_pillar": "year",
+          "target_char": "午",
+          "target_member": "C",
+          "target_pillar": "month"
+        },
+        {
+          "hour_involved": false,
+          "kind": "stem",
+          "relation_types": [
+            "同气"
+          ],
+          "source_char": "庚",
+          "source_member": "A",
+          "source_pillar": "year",
+          "target_char": "辛",
+          "target_member": "C",
+          "target_pillar": "day"
+        },
+        {
+          "hour_involved": false,
+          "kind": "branch",
+          "relation_types": [
+            "六害"
+          ],
+          "source_char": "午",
+          "source_member": "A",
+          "source_pillar": "year",
+          "target_char": "丑",
+          "target_member": "C",
+          "target_pillar": "day"
+        },
+        {
+          "hour_involved": true,
+          "kind": "stem",
+          "relation_types": [
+            "相生"
+          ],
+          "source_char": "庚",
+          "source_member": "A",
+          "source_pillar": "year",
+          "target_char": "壬",
+          "target_member": "C",
+          "target_pillar": "hour"
+        },
+        {
+          "hour_involved": false,
+          "kind": "stem",
+          "relation_types": [
+            "相生"
+          ],
+          "source_char": "庚",
+          "source_member": "A",
+          "source_pillar": "month",
+          "target_char": "戊",
+          "target_member": "C",
+          "target_pillar": "year"
+        },
+        {
+          "hour_involved": false,
+          "kind": "branch",
+          "relation_types": [
+            "同支"
+          ],
+          "source_char": "辰",
+          "source_member": "A",
+          "source_pillar": "month",
+          "target_char": "辰",
+          "target_member": "C",
+          "target_pillar": "year"
+        },
+        {
+          "hour_involved": false,
+          "kind": "stem",
+          "relation_types": [
+            "相生"
+          ],
+          "source_char": "庚",
+          "source_member": "A",
+          "source_pillar": "month",
+          "target_char": "戊",
+          "target_member": "C",
+          "target_pillar": "month"
+        },
+        {
+          "hour_involved": false,
+          "kind": "stem",
+          "relation_types": [
+            "同气"
+          ],
+          "source_char": "庚",
+          "source_member": "A",
+          "source_pillar": "month",
+          "target_char": "辛",
+          "target_member": "C",
+          "target_pillar": "day"
+        },
+        {
+          "hour_involved": false,
+          "kind": "branch",
+          "relation_types": [
+            "相破"
+          ],
+          "source_char": "辰",
+          "source_member": "A",
+          "source_pillar": "month",
+          "target_char": "丑",
+          "target_member": "C",
+          "target_pillar": "day"
+        },
+        {
+          "hour_involved": true,
+          "kind": "stem",
+          "relation_types": [
+            "相生"
+          ],
+          "source_char": "庚",
+          "source_member": "A",
+          "source_pillar": "month",
+          "target_char": "壬",
+          "target_member": "C",
+          "target_pillar": "hour"
+        },
+        {
+          "hour_involved": true,
+          "kind": "branch",
+          "relation_types": [
+            "同支"
+          ],
+          "source_char": "辰",
+          "source_member": "A",
+          "source_pillar": "month",
+          "target_char": "辰",
+          "target_member": "C",
+          "target_pillar": "hour"
+        },
+        {
+          "hour_involved": false,
+          "kind": "stem",
+          "relation_types": [
+            "相生"
+          ],
+          "source_char": "庚",
+          "source_member": "A",
+          "source_pillar": "day",
+          "target_char": "戊",
+          "target_member": "C",
+          "target_pillar": "year"
+        },
+        {
+          "hour_involved": false,
+          "kind": "stem",
+          "relation_types": [
+            "相生"
+          ],
+          "source_char": "庚",
+          "source_member": "A",
+          "source_pillar": "day",
+          "target_char": "戊",
+          "target_member": "C",
+          "target_pillar": "month"
+        },
+        {
+          "hour_involved": false,
+          "kind": "branch",
+          "relation_types": [
+            "同支"
+          ],
+          "source_char": "午",
+          "source_member": "A",
+          "source_pillar": "day",
+          "target_char": "午",
+          "target_member": "C",
+          "target_pillar": "month"
+        },
+        {
+          "hour_involved": false,
+          "kind": "stem",
+          "relation_types": [
+            "同气"
+          ],
+          "source_char": "庚",
+          "source_member": "A",
+          "source_pillar": "day",
+          "target_char": "辛",
+          "target_member": "C",
+          "target_pillar": "day"
+        },
+        {
+          "hour_involved": false,
+          "kind": "branch",
+          "relation_types": [
+            "六害"
+          ],
+          "source_char": "午",
+          "source_member": "A",
+          "source_pillar": "day",
+          "target_char": "丑",
+          "target_member": "C",
+          "target_pillar": "day"
+        },
+        {
+          "hour_involved": true,
+          "kind": "stem",
+          "relation_types": [
+            "相生"
+          ],
+          "source_char": "庚",
+          "source_member": "A",
+          "source_pillar": "day",
+          "target_char": "壬",
+          "target_member": "C",
+          "target_pillar": "hour"
+        },
+        {
+          "hour_involved": true,
+          "kind": "stem",
+          "relation_types": [
+            "同气"
+          ],
+          "source_char": "己",
+          "source_member": "A",
+          "source_pillar": "hour",
+          "target_char": "戊",
+          "target_member": "C",
+          "target_pillar": "year"
+        },
+        {
+          "hour_involved": true,
+          "kind": "branch",
+          "relation_types": [
+            "六害"
+          ],
+          "source_char": "卯",
+          "source_member": "A",
+          "source_pillar": "hour",
+          "target_char": "辰",
+          "target_member": "C",
+          "target_pillar": "year"
+        },
+        {
+          "hour_involved": true,
+          "kind": "stem",
+          "relation_types": [
+            "同气"
+          ],
+          "source_char": "己",
+          "source_member": "A",
+          "source_pillar": "hour",
+          "target_char": "戊",
+          "target_member": "C",
+          "target_pillar": "month"
+        },
+        {
+          "hour_involved": true,
+          "kind": "branch",
+          "relation_types": [
+            "相破"
+          ],
+          "source_char": "卯",
+          "source_member": "A",
+          "source_pillar": "hour",
+          "target_char": "午",
+          "target_member": "C",
+          "target_pillar": "month"
+        },
+        {
+          "hour_involved": true,
+          "kind": "stem",
+          "relation_types": [
+            "相生"
+          ],
+          "source_char": "己",
+          "source_member": "A",
+          "source_pillar": "hour",
+          "target_char": "辛",
+          "target_member": "C",
+          "target_pillar": "day"
+        },
+        {
+          "hour_involved": true,
+          "kind": "stem",
+          "relation_types": [
+            "相克"
+          ],
+          "source_char": "己",
+          "source_member": "A",
+          "source_pillar": "hour",
+          "target_char": "壬",
+          "target_member": "C",
+          "target_pillar": "hour"
+        },
+        {
+          "hour_involved": true,
+          "kind": "branch",
+          "relation_types": [
+            "六害"
+          ],
+          "source_char": "卯",
+          "source_member": "A",
+          "source_pillar": "hour",
+          "target_char": "辰",
+          "target_member": "C",
+          "target_pillar": "hour"
+        }
+      ],
+      "relations_non_hour": [
+        {
+          "hour_involved": false,
+          "kind": "stem",
+          "relation_types": [
+            "相生"
+          ],
+          "source_char": "庚",
+          "source_member": "A",
+          "source_pillar": "year",
+          "target_char": "戊",
+          "target_member": "C",
+          "target_pillar": "year"
+        },
+        {
+          "hour_involved": false,
+          "kind": "stem",
+          "relation_types": [
+            "相生"
+          ],
+          "source_char": "庚",
+          "source_member": "A",
+          "source_pillar": "year",
+          "target_char": "戊",
+          "target_member": "C",
+          "target_pillar": "month"
+        },
+        {
+          "hour_involved": false,
+          "kind": "branch",
+          "relation_types": [
+            "同支"
+          ],
+          "source_char": "午",
+          "source_member": "A",
+          "source_pillar": "year",
+          "target_char": "午",
+          "target_member": "C",
+          "target_pillar": "month"
+        },
+        {
+          "hour_involved": false,
+          "kind": "stem",
+          "relation_types": [
+            "同气"
+          ],
+          "source_char": "庚",
+          "source_member": "A",
+          "source_pillar": "year",
+          "target_char": "辛",
+          "target_member": "C",
+          "target_pillar": "day"
+        },
+        {
+          "hour_involved": false,
+          "kind": "branch",
+          "relation_types": [
+            "六害"
+          ],
+          "source_char": "午",
+          "source_member": "A",
+          "source_pillar": "year",
+          "target_char": "丑",
+          "target_member": "C",
+          "target_pillar": "day"
+        },
+        {
+          "hour_involved": false,
+          "kind": "stem",
+          "relation_types": [
+            "相生"
+          ],
+          "source_char": "庚",
+          "source_member": "A",
+          "source_pillar": "month",
+          "target_char": "戊",
+          "target_member": "C",
+          "target_pillar": "year"
+        },
+        {
+          "hour_involved": false,
+          "kind": "branch",
+          "relation_types": [
+            "同支"
+          ],
+          "source_char": "辰",
+          "source_member": "A",
+          "source_pillar": "month",
+          "target_char": "辰",
+          "target_member": "C",
+          "target_pillar": "year"
+        },
+        {
+          "hour_involved": false,
+          "kind": "stem",
+          "relation_types": [
+            "相生"
+          ],
+          "source_char": "庚",
+          "source_member": "A",
+          "source_pillar": "month",
+          "target_char": "戊",
+          "target_member": "C",
+          "target_pillar": "month"
+        },
+        {
+          "hour_involved": false,
+          "kind": "stem",
+          "relation_types": [
+            "同气"
+          ],
+          "source_char": "庚",
+          "source_member": "A",
+          "source_pillar": "month",
+          "target_char": "辛",
+          "target_member": "C",
+          "target_pillar": "day"
+        },
+        {
+          "hour_involved": false,
+          "kind": "branch",
+          "relation_types": [
+            "相破"
+          ],
+          "source_char": "辰",
+          "source_member": "A",
+          "source_pillar": "month",
+          "target_char": "丑",
+          "target_member": "C",
+          "target_pillar": "day"
+        },
+        {
+          "hour_involved": false,
+          "kind": "stem",
+          "relation_types": [
+            "相生"
+          ],
+          "source_char": "庚",
+          "source_member": "A",
+          "source_pillar": "day",
+          "target_char": "戊",
+          "target_member": "C",
+          "target_pillar": "year"
+        },
+        {
+          "hour_involved": false,
+          "kind": "stem",
+          "relation_types": [
+            "相生"
+          ],
+          "source_char": "庚",
+          "source_member": "A",
+          "source_pillar": "day",
+          "target_char": "戊",
+          "target_member": "C",
+          "target_pillar": "month"
+        },
+        {
+          "hour_involved": false,
+          "kind": "branch",
+          "relation_types": [
+            "同支"
+          ],
+          "source_char": "午",
+          "source_member": "A",
+          "source_pillar": "day",
+          "target_char": "午",
+          "target_member": "C",
+          "target_pillar": "month"
+        },
+        {
+          "hour_involved": false,
+          "kind": "stem",
+          "relation_types": [
+            "同气"
+          ],
+          "source_char": "庚",
+          "source_member": "A",
+          "source_pillar": "day",
+          "target_char": "辛",
+          "target_member": "C",
+          "target_pillar": "day"
+        },
+        {
+          "hour_involved": false,
+          "kind": "branch",
+          "relation_types": [
+            "六害"
+          ],
+          "source_char": "午",
+          "source_member": "A",
+          "source_pillar": "day",
+          "target_char": "丑",
+          "target_member": "C",
+          "target_pillar": "day"
+        }
+      ],
+      "symmetric": {
+        "d1": {
+          "detail": "同气（劫财）",
+          "key": "D1",
+          "label": "日主",
+          "name": "日主关系",
+          "score": 65.0,
+          "subtype": "同气_劫财"
+        },
+        "d2": {
+          "detail": "日主同气（庚—辛）→ 散沙",
+          "governance": "建议：先补共同目标与分工机制，再谈合伙；可先以短周期小范围试合作。",
+          "key": "D2",
+          "label": "散沙",
+          "name": "十神权力矩阵",
+          "note": "D2 五型分值为实现自定（规格未给分值）；双头/共生按原局三柱主导十神近似",
+          "score": 45.0,
+          "subtype": "散沙"
+        },
+        "d5": {
+          "detail": "A日支藏干对B日主净利 +0.33，B日支藏干对A日主净利 +0.40",
+          "key": "D5",
+          "label": "日支相济",
+          "name": "日支十神",
+          "note": "D5 公式（50+25×(s_AB+s_BA)）为 v0.1 自定，规格未给公式",
+          "s_AB": 0.3333,
+          "s_BA": 0.4,
+          "score": 68.3,
+          "subtype": "日支相济"
+        },
+        "d9a": {
+          "A": {
+            "levels": {
+              "决策与管理": "中间",
+              "创意与输出": "弱",
+              "经营与获利": "弱",
+              "行动与竞争": "弱",
+              "资源与支持": "强",
+              "风险与承载": "弱"
+            },
+            "note": "六向为 v0.1 工程近似（基线/斜率未校准）",
+            "raw": {
+              "决策与管理": 0.2725,
+              "创意与输出": 0.033,
+              "经营与获利": 0.1258,
+              "行动与竞争": 0.1451,
+              "资源与支持": 0.3055,
+              "风险与承载": 0.4886
+            },
+            "scores": {
+              "决策与管理": 61.0,
+              "创意与输出": 29.0,
+              "经营与获利": 39.0,
+              "行动与竞争": 45.0,
+              "资源与支持": 65.0,
+              "风险与承载": 47.0
+            }
+          },
+          "B": {
+            "levels": {
+              "决策与管理": "中间",
+              "创意与输出": "强",
+              "经营与获利": "弱",
+              "行动与竞争": "弱",
+              "资源与支持": "强",
+              "风险与承载": "强"
+            },
+            "note": "六向为 v0.1 工程近似（基线/斜率未校准）",
+            "raw": {
+              "决策与管理": 0.2757,
+              "创意与输出": 0.2136,
+              "经营与获利": 0.1505,
+              "行动与竞争": 0.1029,
+              "资源与支持": 0.3636,
+              "风险与承载": 0.6969
+            },
+            "scores": {
+              "决策与管理": 61.0,
+              "创意与输出": 65.0,
+              "经营与获利": 44.0,
+              "行动与竞争": 37.0,
+              "资源与支持": 77.0,
+              "风险与承载": 72.0
+            }
+          },
+          "complement": [
+            "创意与输出",
+            "风险与承载"
+          ],
+          "detail": "互补 2/6（创意与输出、风险与承载）；缺口 2/6（经营与获利、行动与竞争）；重叠 1/6（资源与支持）→ D9a=45.0",
+          "gap": [
+            "经营与获利",
+            "行动与竞争"
+          ],
+          "groups": {
+            "中间": [
+              "决策与管理"
+            ],
+            "互补": [
+              "创意与输出",
+              "风险与承载"
+            ],
+            "缺口": [
+              "经营与获利",
+              "行动与竞争"
+            ],
+            "重叠": [
+              "资源与支持"
+            ]
+          },
+          "key": "D9a",
+          "label": "六向互补",
+          "middle": [
+            "决策与管理"
+          ],
+          "name": "六向互补",
+          "note": "D9a 按六向全量 n_req=6 计算（待决 #15：req 六向映射表未定）",
+          "overlap": [
+            "资源与支持"
+          ],
+          "score": 45.0,
+          "subtype": "互补2/缺口2/重叠1"
+        },
+        "mapping_note": "本对中旧接口 A 对应 A，B 对应 C；D5 的 s_AB 为 A→C 日支净利，s_BA 为 C→A 日支净利；日支仅为传统关系象义观察，不是商业核心利益宫"
+      },
+      "vectors": {
+        "complement_counts": {
+          "相生": 10
+        },
+        "complement_total": 10,
+        "neutral_counts": {
+          "同支": 4,
+          "同气": 5
+        },
+        "note": "原始关系条数计数，不按权重相加、未校准；不得解释为现实冲突概率",
+        "tension_counts": {
+          "六害": 4,
+          "相克": 1,
+          "相破": 2
+        },
+        "tension_total": 7
+      },
+      "vectors_non_hour": {
+        "complement_counts": {
+          "相生": 6
+        },
+        "complement_total": 6,
+        "neutral_counts": {
+          "同支": 3,
+          "同气": 3
+        },
+        "note": "原始关系条数计数，不按权重相加、未校准；不得解释为现实冲突概率",
+        "tension_counts": {
+          "六害": 2,
+          "相破": 1
+        },
+        "tension_total": 3
+      }
+    },
+    {
+      "directed": {
+        "i_to_j": {
+          "day_branch_net_note": "source 日支藏干相对 target 日主净利（沿用旧 D5 符号口径，仅作关系象义）",
+          "day_branch_net_to_target": 1.0,
+          "element_support": [
+            {
+              "element": "木",
+              "source_share": 0.2048,
+              "target_stance": "喜用"
+            },
+            {
+              "element": "火",
+              "source_share": 0.0361,
+              "target_stance": "喜用"
+            },
+            {
+              "element": "土",
+              "source_share": 0.3855,
+              "target_stance": "忌神"
+            },
+            {
+              "element": "金",
+              "source_share": 0.1004,
+              "target_stance": "忌神"
+            },
+            {
+              "element": "水",
+              "source_share": 0.2731,
+              "target_stance": "喜用"
+            }
+          ],
+          "source": "B",
+          "target": "C",
+          "ten_god_view_of_target": {
+            "day_master_category": "食伤",
+            "day_master_ten_god": "食神",
+            "note": "仅按天干层面计算；十神是相对日主定义的关系，不是固定人格或能力标签",
+            "source_day_master": "己",
+            "target_day_master": "辛",
+            "target_visible_stems": [
+              {
+                "category": "比劫",
+                "gan": "戊",
+                "pillar": "year",
+                "pillar_cn": "年",
+                "ten_god": "劫财"
+              },
+              {
+                "category": "比劫",
+                "gan": "戊",
+                "pillar": "month",
+                "pillar_cn": "月",
+                "ten_god": "劫财"
+              },
+              {
+                "category": "食伤",
+                "gan": "辛",
+                "pillar": "day",
+                "pillar_cn": "日",
+                "ten_god": "食神"
+              },
+              {
+                "category": "财",
+                "gan": "壬",
+                "pillar": "hour",
+                "pillar_cn": "时",
+                "ten_god": "正财"
+              }
+            ]
+          }
+        },
+        "j_to_i": {
+          "day_branch_net_note": "source 日支藏干相对 target 日主净利（沿用旧 D5 符号口径，仅作关系象义）",
+          "day_branch_net_to_target": 0.2,
+          "element_support": [
+            {
+              "element": "木",
+              "source_share": 0.0679,
+              "target_stance": "中性"
+            },
+            {
+              "element": "火",
+              "source_share": 0.1132,
+              "target_stance": "喜用"
+            },
+            {
+              "element": "土",
+              "source_share": 0.5094,
+              "target_stance": "喜用"
+            },
+            {
+              "element": "金",
+              "source_share": 0.1472,
+              "target_stance": "中性"
+            },
+            {
+              "element": "水",
+              "source_share": 0.1623,
+              "target_stance": "中性"
+            }
+          ],
+          "source": "C",
+          "target": "B",
+          "ten_god_view_of_target": {
+            "day_master_category": "印",
+            "day_master_ten_god": "偏印",
+            "note": "仅按天干层面计算；十神是相对日主定义的关系，不是固定人格或能力标签",
+            "source_day_master": "辛",
+            "target_day_master": "己",
+            "target_visible_stems": [
+              {
+                "category": "印",
+                "gan": "戊",
+                "pillar": "year",
+                "pillar_cn": "年",
+                "ten_god": "正印"
+              },
+              {
+                "category": "食伤",
+                "gan": "癸",
+                "pillar": "month",
+                "pillar_cn": "月",
+                "ten_god": "食神"
+              },
+              {
+                "category": "印",
+                "gan": "己",
+                "pillar": "day",
+                "pillar_cn": "日",
+                "ten_god": "偏印"
+              },
+              {
+                "category": "比劫",
+                "gan": "辛",
+                "pillar": "hour",
+                "pillar_cn": "时",
+                "ten_god": "比肩"
+              }
+            ]
+          }
+        }
+      },
+      "legacy_d3_reference": {
+        "c_AB": 0.0281,
+        "c_BA": 0.2453,
+        "note": "旧 D3 单一参考值（含 neutral 并入忌神的历史口径）；群组主结论使用 directed.element_support 逐元素明细",
+        "score": 56.8,
+        "subtype": "单方得利（B 旺 A）"
+      },
+      "members": {
+        "i": "B",
+        "j": "C"
+      },
+      "meta": {
+        "d4_legacy_score_exposed": false,
+        "include_hour": true,
+        "notes": [
+          "D1 相克评分在本群组采用中性单列（不并入忌神），沿用旧 D1 分值档位",
+          "D2 为十神权力象义五型，不可当作现实治理权力",
+          "D5 日支仅为传统关系象义观察，不可等同商业核心利益宫",
+          "跨成员同支不算自刑；三合/三会/三刑完整结构在 L3 候选层处理"
+        ],
+        "rule_version": "group-0.1.0"
+      },
+      "pair": [
+        "B",
+        "C"
+      ],
+      "pair_key": "B~C",
+      "relations": [
+        {
+          "hour_involved": false,
+          "kind": "branch",
+          "relation_types": [
+            "同支"
+          ],
+          "source_char": "辰",
+          "source_member": "B",
+          "source_pillar": "year",
+          "target_char": "辰",
+          "target_member": "C",
+          "target_pillar": "year"
+        },
+        {
+          "hour_involved": false,
+          "kind": "stem",
+          "relation_types": [
+            "相生"
+          ],
+          "source_char": "戊",
+          "source_member": "B",
+          "source_pillar": "year",
+          "target_char": "辛",
+          "target_member": "C",
+          "target_pillar": "day"
+        },
+        {
+          "hour_involved": false,
+          "kind": "branch",
+          "relation_types": [
+            "相破"
+          ],
+          "source_char": "辰",
+          "source_member": "B",
+          "source_pillar": "year",
+          "target_char": "丑",
+          "target_member": "C",
+          "target_pillar": "day"
+        },
+        {
+          "hour_involved": true,
+          "kind": "stem",
+          "relation_types": [
+            "相克"
+          ],
+          "source_char": "戊",
+          "source_member": "B",
+          "source_pillar": "year",
+          "target_char": "壬",
+          "target_member": "C",
+          "target_pillar": "hour"
+        },
+        {
+          "hour_involved": true,
+          "kind": "branch",
+          "relation_types": [
+            "同支"
+          ],
+          "source_char": "辰",
+          "source_member": "B",
+          "source_pillar": "year",
+          "target_char": "辰",
+          "target_member": "C",
+          "target_pillar": "hour"
+        },
+        {
+          "hour_involved": false,
+          "kind": "stem",
+          "relation_types": [
+            "五合",
+            "相克"
+          ],
+          "source_char": "癸",
+          "source_member": "B",
+          "source_pillar": "month",
+          "target_char": "戊",
+          "target_member": "C",
+          "target_pillar": "year"
+        },
+        {
+          "hour_involved": false,
+          "kind": "stem",
+          "relation_types": [
+            "五合",
+            "相克"
+          ],
+          "source_char": "癸",
+          "source_member": "B",
+          "source_pillar": "month",
+          "target_char": "戊",
+          "target_member": "C",
+          "target_pillar": "month"
+        },
+        {
+          "hour_involved": false,
+          "kind": "stem",
+          "relation_types": [
+            "相生"
+          ],
+          "source_char": "癸",
+          "source_member": "B",
+          "source_pillar": "month",
+          "target_char": "辛",
+          "target_member": "C",
+          "target_pillar": "day"
+        },
+        {
+          "hour_involved": true,
+          "kind": "stem",
+          "relation_types": [
+            "同气"
+          ],
+          "source_char": "癸",
+          "source_member": "B",
+          "source_pillar": "month",
+          "target_char": "壬",
+          "target_member": "C",
+          "target_pillar": "hour"
+        },
+        {
+          "hour_involved": false,
+          "kind": "stem",
+          "relation_types": [
+            "同气"
+          ],
+          "source_char": "己",
+          "source_member": "B",
+          "source_pillar": "day",
+          "target_char": "戊",
+          "target_member": "C",
+          "target_pillar": "year"
+        },
+        {
+          "hour_involved": false,
+          "kind": "branch",
+          "relation_types": [
+            "六害"
+          ],
+          "source_char": "卯",
+          "source_member": "B",
+          "source_pillar": "day",
+          "target_char": "辰",
+          "target_member": "C",
+          "target_pillar": "year"
+        },
+        {
+          "hour_involved": false,
+          "kind": "stem",
+          "relation_types": [
+            "同气"
+          ],
+          "source_char": "己",
+          "source_member": "B",
+          "source_pillar": "day",
+          "target_char": "戊",
+          "target_member": "C",
+          "target_pillar": "month"
+        },
+        {
+          "hour_involved": false,
+          "kind": "branch",
+          "relation_types": [
+            "相破"
+          ],
+          "source_char": "卯",
+          "source_member": "B",
+          "source_pillar": "day",
+          "target_char": "午",
+          "target_member": "C",
+          "target_pillar": "month"
+        },
+        {
+          "hour_involved": false,
+          "kind": "stem",
+          "relation_types": [
+            "相生"
+          ],
+          "source_char": "己",
+          "source_member": "B",
+          "source_pillar": "day",
+          "target_char": "辛",
+          "target_member": "C",
+          "target_pillar": "day"
+        },
+        {
+          "hour_involved": true,
+          "kind": "stem",
+          "relation_types": [
+            "相克"
+          ],
+          "source_char": "己",
+          "source_member": "B",
+          "source_pillar": "day",
+          "target_char": "壬",
+          "target_member": "C",
+          "target_pillar": "hour"
+        },
+        {
+          "hour_involved": true,
+          "kind": "branch",
+          "relation_types": [
+            "六害"
+          ],
+          "source_char": "卯",
+          "source_member": "B",
+          "source_pillar": "day",
+          "target_char": "辰",
+          "target_member": "C",
+          "target_pillar": "hour"
+        },
+        {
+          "hour_involved": true,
+          "kind": "stem",
+          "relation_types": [
+            "相生"
+          ],
+          "source_char": "辛",
+          "source_member": "B",
+          "source_pillar": "hour",
+          "target_char": "戊",
+          "target_member": "C",
+          "target_pillar": "year"
+        },
+        {
+          "hour_involved": true,
+          "kind": "stem",
+          "relation_types": [
+            "相生"
+          ],
+          "source_char": "辛",
+          "source_member": "B",
+          "source_pillar": "hour",
+          "target_char": "戊",
+          "target_member": "C",
+          "target_pillar": "month"
+        },
+        {
+          "hour_involved": true,
+          "kind": "branch",
+          "relation_types": [
+            "六合"
+          ],
+          "source_char": "未",
+          "source_member": "B",
+          "source_pillar": "hour",
+          "target_char": "午",
+          "target_member": "C",
+          "target_pillar": "month"
+        },
+        {
+          "hour_involved": true,
+          "kind": "branch",
+          "relation_types": [
+            "六冲",
+            "局部刑"
+          ],
+          "source_char": "未",
+          "source_member": "B",
+          "source_pillar": "hour",
+          "target_char": "丑",
+          "target_member": "C",
+          "target_pillar": "day"
+        },
+        {
+          "hour_involved": true,
+          "kind": "stem",
+          "relation_types": [
+            "相生"
+          ],
+          "source_char": "辛",
+          "source_member": "B",
+          "source_pillar": "hour",
+          "target_char": "壬",
+          "target_member": "C",
+          "target_pillar": "hour"
+        }
+      ],
+      "relations_non_hour": [
+        {
+          "hour_involved": false,
+          "kind": "branch",
+          "relation_types": [
+            "同支"
+          ],
+          "source_char": "辰",
+          "source_member": "B",
+          "source_pillar": "year",
+          "target_char": "辰",
+          "target_member": "C",
+          "target_pillar": "year"
+        },
+        {
+          "hour_involved": false,
+          "kind": "stem",
+          "relation_types": [
+            "相生"
+          ],
+          "source_char": "戊",
+          "source_member": "B",
+          "source_pillar": "year",
+          "target_char": "辛",
+          "target_member": "C",
+          "target_pillar": "day"
+        },
+        {
+          "hour_involved": false,
+          "kind": "branch",
+          "relation_types": [
+            "相破"
+          ],
+          "source_char": "辰",
+          "source_member": "B",
+          "source_pillar": "year",
+          "target_char": "丑",
+          "target_member": "C",
+          "target_pillar": "day"
+        },
+        {
+          "hour_involved": false,
+          "kind": "stem",
+          "relation_types": [
+            "五合",
+            "相克"
+          ],
+          "source_char": "癸",
+          "source_member": "B",
+          "source_pillar": "month",
+          "target_char": "戊",
+          "target_member": "C",
+          "target_pillar": "year"
+        },
+        {
+          "hour_involved": false,
+          "kind": "stem",
+          "relation_types": [
+            "五合",
+            "相克"
+          ],
+          "source_char": "癸",
+          "source_member": "B",
+          "source_pillar": "month",
+          "target_char": "戊",
+          "target_member": "C",
+          "target_pillar": "month"
+        },
+        {
+          "hour_involved": false,
+          "kind": "stem",
+          "relation_types": [
+            "相生"
+          ],
+          "source_char": "癸",
+          "source_member": "B",
+          "source_pillar": "month",
+          "target_char": "辛",
+          "target_member": "C",
+          "target_pillar": "day"
+        },
+        {
+          "hour_involved": false,
+          "kind": "stem",
+          "relation_types": [
+            "同气"
+          ],
+          "source_char": "己",
+          "source_member": "B",
+          "source_pillar": "day",
+          "target_char": "戊",
+          "target_member": "C",
+          "target_pillar": "year"
+        },
+        {
+          "hour_involved": false,
+          "kind": "branch",
+          "relation_types": [
+            "六害"
+          ],
+          "source_char": "卯",
+          "source_member": "B",
+          "source_pillar": "day",
+          "target_char": "辰",
+          "target_member": "C",
+          "target_pillar": "year"
+        },
+        {
+          "hour_involved": false,
+          "kind": "stem",
+          "relation_types": [
+            "同气"
+          ],
+          "source_char": "己",
+          "source_member": "B",
+          "source_pillar": "day",
+          "target_char": "戊",
+          "target_member": "C",
+          "target_pillar": "month"
+        },
+        {
+          "hour_involved": false,
+          "kind": "branch",
+          "relation_types": [
+            "相破"
+          ],
+          "source_char": "卯",
+          "source_member": "B",
+          "source_pillar": "day",
+          "target_char": "午",
+          "target_member": "C",
+          "target_pillar": "month"
+        },
+        {
+          "hour_involved": false,
+          "kind": "stem",
+          "relation_types": [
+            "相生"
+          ],
+          "source_char": "己",
+          "source_member": "B",
+          "source_pillar": "day",
+          "target_char": "辛",
+          "target_member": "C",
+          "target_pillar": "day"
+        }
+      ],
+      "symmetric": {
+        "d1": {
+          "detail": "相生（己→辛）",
+          "key": "D1",
+          "label": "日主",
+          "name": "日主关系",
+          "score": 75.0,
+          "subtype": "相生"
+        },
+        "d2": {
+          "detail": "日主相生（己—辛）→ 依附",
+          "governance": "建议：明确依附方的基本权益与退出保障，避免依附关系被任意变更。",
+          "key": "D2",
+          "label": "依附",
+          "name": "十神权力矩阵",
+          "note": "D2 五型分值为实现自定（规格未给分值）；双头/共生按原局三柱主导十神近似",
+          "score": 60.0,
+          "subtype": "依附"
+        },
+        "d5": {
+          "detail": "A日支藏干对B日主净利 +1.00，B日支藏干对A日主净利 +0.20",
+          "key": "D5",
+          "label": "日支相济",
+          "name": "日支十神",
+          "note": "D5 公式（50+25×(s_AB+s_BA)）为 v0.1 自定，规格未给公式",
+          "s_AB": 1.0,
+          "s_BA": 0.2,
+          "score": 80.0,
+          "subtype": "日支相济"
+        },
+        "d9a": {
+          "A": {
+            "levels": {
+              "决策与管理": "弱",
+              "创意与输出": "弱",
+              "经营与获利": "中间",
+              "行动与竞争": "中间",
+              "资源与支持": "弱",
+              "风险与承载": "弱"
+            },
+            "note": "六向为 v0.1 工程近似（基线/斜率未校准）",
+            "raw": {
+              "决策与管理": 0.1851,
+              "创意与输出": 0.1064,
+              "经营与获利": 0.1963,
+              "行动与竞争": 0.234,
+              "资源与支持": 0.1532,
+              "风险与承载": 0.3758
+            },
+            "scores": {
+              "决策与管理": 43.0,
+              "创意与输出": 43.0,
+              "经营与获利": 53.0,
+              "行动与竞争": 63.0,
+              "资源与支持": 35.0,
+              "风险与承载": 34.0
+            }
+          },
+          "B": {
+            "levels": {
+              "决策与管理": "中间",
+              "创意与输出": "强",
+              "经营与获利": "弱",
+              "行动与竞争": "弱",
+              "资源与支持": "强",
+              "风险与承载": "强"
+            },
+            "note": "六向为 v0.1 工程近似（基线/斜率未校准）",
+            "raw": {
+              "决策与管理": 0.2757,
+              "创意与输出": 0.2136,
+              "经营与获利": 0.1505,
+              "行动与竞争": 0.1029,
+              "资源与支持": 0.3636,
+              "风险与承载": 0.6969
+            },
+            "scores": {
+              "决策与管理": 61.0,
+              "创意与输出": 65.0,
+              "经营与获利": 44.0,
+              "行动与竞争": 37.0,
+              "资源与支持": 77.0,
+              "风险与承载": 72.0
+            }
+          },
+          "complement": [
+            "创意与输出",
+            "资源与支持",
+            "风险与承载"
+          ],
+          "detail": "互补 3/6（创意与输出、资源与支持、风险与承载）；缺口 0/6（无）；重叠 0/6（无）→ D9a=67.5",
+          "gap": [],
+          "groups": {
+            "中间": [
+              "经营与获利",
+              "决策与管理",
+              "行动与竞争"
+            ],
+            "互补": [
+              "创意与输出",
+              "资源与支持",
+              "风险与承载"
+            ],
+            "缺口": [],
+            "重叠": []
+          },
+          "key": "D9a",
+          "label": "六向互补",
+          "middle": [
+            "经营与获利",
+            "决策与管理",
+            "行动与竞争"
+          ],
+          "name": "六向互补",
+          "note": "D9a 按六向全量 n_req=6 计算（待决 #15：req 六向映射表未定）",
+          "overlap": [],
+          "score": 67.5,
+          "subtype": "互补3/缺口0/重叠0"
+        },
+        "mapping_note": "本对中旧接口 A 对应 B，B 对应 C；D5 的 s_AB 为 B→C 日支净利，s_BA 为 C→B 日支净利；日支仅为传统关系象义观察，不是商业核心利益宫"
+      },
+      "vectors": {
+        "complement_counts": {
+          "五合": 2,
+          "六合": 1,
+          "相生": 6
+        },
+        "complement_total": 9,
+        "neutral_counts": {
+          "同支": 2,
+          "同气": 3
+        },
+        "note": "原始关系条数计数，不按权重相加、未校准；不得解释为现实冲突概率",
+        "tension_counts": {
+          "六冲": 1,
+          "六害": 2,
+          "局部刑": 1,
+          "相克": 4,
+          "相破": 2
+        },
+        "tension_total": 10
+      },
+      "vectors_non_hour": {
+        "complement_counts": {
+          "五合": 2,
+          "相生": 3
+        },
+        "complement_total": 5,
+        "neutral_counts": {
+          "同支": 1,
+          "同气": 2
+        },
+        "note": "原始关系条数计数，不按权重相加、未校准；不得解释为现实冲突概率",
+        "tension_counts": {
+          "六害": 1,
+          "相克": 2,
+          "相破": 2
+        },
+        "tension_total": 5
+      }
+    }
+  ],
+  "sensitivity": {
+    "by_member": {
+      "A": {
+        "friction_after": {
+          "basis": "full",
+          "edges": [
+            {
+              "complement_counts": {
+                "五合": 2,
+                "六合": 1,
+                "相生": 6
+              },
+              "complement_total": 9,
+              "pair": [
+                "B",
+                "C"
+              ],
+              "tension_counts": {
+                "六冲": 1,
+                "六害": 2,
+                "局部刑": 1,
+                "相克": 4,
+                "相破": 2
+              },
+              "tension_total": 10
+            }
+          ],
+          "friction_cut": {
+            "cross_minus_within": 10,
+            "cross_tension": 10,
+            "has_singleton": true,
+            "method": "exhaustive_canonical_bipartition_N_le_8",
+            "metric": "exploratory_friction_cut",
+            "normalized_score": 1.0,
+            "note": "跨组摩擦计数高、组内低的探索性二分；不是成熟断层线指标，不做高/中/低确定性判断。",
+            "partition": [
+              [
+                "B"
+              ],
+              [
+                "C"
+              ]
+            ],
+            "status": "ok",
+            "threshold_status": "uncalibrated_exploratory",
+            "within_tension": 0
+          },
+          "incident_tension": {
+            "B": 10,
+            "C": 10
+          },
+          "member_ids": [
+            "B",
+            "C"
+          ],
+          "notes": [
+            "张力边 = 原始负性关系条数（六冲/局部刑/子卯刑/六害/相破/天干相冲相克等），不按权重相加、未校准。",
+            "不生成「高/中/低冲突」确定性结论；张力求数仅作探索性可视化。",
+            "friction_cut 为工程探索指标，不是经验证的组织学断层线（faultline）指标。"
+          ],
+          "pair_count": 1,
+          "rule_version": "group-0.1.0",
+          "tension_density": 10.0,
+          "total_tension": 10
+        },
+        "governance_after": [
+          {
+            "after_deadlock": false,
+            "decision_becomes_deadlock": false,
+            "minimal_winning_coalitions_after": [
+              [
+                "B",
+                "C"
+              ]
+            ],
+            "model_note": "不重分配权重、不调整门槛或章程；移除者不再参与表决且其显性否决权同时移除",
+            "removed_member_was_veto_player": false,
+            "rule_id": "R1",
+            "topic": "普通经营",
+            "veto_players_after": [
+              "B",
+              "C"
+            ],
+            "was_deadlock": false,
+            "winning_coalitions_after_count": 1
+          },
+          {
+            "after_deadlock": true,
+            "decision_becomes_deadlock": true,
+            "minimal_winning_coalitions_after": [],
+            "model_note": "不重分配权重、不调整门槛或章程；移除者不再参与表决且其显性否决权同时移除",
+            "removed_member_was_veto_player": true,
+            "rule_id": "R2",
+            "topic": "重大事项",
+            "veto_players_after": [
+              "B",
+              "C"
+            ],
+            "was_deadlock": false,
+            "winning_coalitions_after_count": 0
+          }
+        ],
+        "newly_gap_directions": [],
+        "newly_single_source_directions": [
+          "资源与支持"
+        ],
+        "note": "留一模拟仅提示单点/备份缺口；不表示成员可裁掉、可替代或价值排序。",
+        "patterns_lost": [
+          {
+            "label": "跨盘三支共现（三合候选；未判成化）",
+            "members": [
+              "A",
+              "B"
+            ],
+            "pattern_id": "PAT-SANHE-木"
+          }
+        ],
+        "patterns_lost_count": 1,
+        "remaining_members": [
+          "B",
+          "C"
+        ],
+        "remaining_pair_count": 1,
+        "removed_member": "A",
+        "role_coverage_after": {
+          "directions": [
+            {
+              "backup": null,
+              "current_owner": null,
+              "current_owner_note": "M0 不将现实职位/命理信号自动映射为六向能力；请结合 group_capability 人工核验",
+              "direction": "经营与获利",
+              "levels": {
+                "B": "中间",
+                "C": "弱"
+              },
+              "middle_members": [
+                "B"
+              ],
+              "reality_evidence_status": "未核验",
+              "state": "mixed_or_unverified",
+              "strong_members": [],
+              "unknown_members": [],
+              "weak_members": [
+                "C"
+              ]
+            },
+            {
+              "backup": null,
+              "current_owner": null,
+              "current_owner_note": "M0 不将现实职位/命理信号自动映射为六向能力；请结合 group_capability 人工核验",
+              "direction": "创意与输出",
+              "levels": {
+                "B": "弱",
+                "C": "强"
+              },
+              "middle_members": [],
+              "reality_evidence_status": "未核验",
+              "state": "single_source",
+              "strong_members": [
+                "C"
+              ],
+              "unknown_members": [],
+              "weak_members": [
+                "B"
+              ]
+            },
+            {
+              "backup": null,
+              "current_owner": null,
+              "current_owner_note": "M0 不将现实职位/命理信号自动映射为六向能力；请结合 group_capability 人工核验",
+              "direction": "决策与管理",
+              "levels": {
+                "B": "弱",
+                "C": "中间"
+              },
+              "middle_members": [
+                "C"
+              ],
+              "reality_evidence_status": "未核验",
+              "state": "mixed_or_unverified",
+              "strong_members": [],
+              "unknown_members": [],
+              "weak_members": [
+                "B"
+              ]
+            },
+            {
+              "backup": null,
+              "current_owner": null,
+              "current_owner_note": "M0 不将现实职位/命理信号自动映射为六向能力；请结合 group_capability 人工核验",
+              "direction": "资源与支持",
+              "levels": {
+                "B": "弱",
+                "C": "强"
+              },
+              "middle_members": [],
+              "reality_evidence_status": "未核验",
+              "state": "single_source",
+              "strong_members": [
+                "C"
+              ],
+              "unknown_members": [],
+              "weak_members": [
+                "B"
+              ]
+            },
+            {
+              "backup": null,
+              "current_owner": null,
+              "current_owner_note": "M0 不将现实职位/命理信号自动映射为六向能力；请结合 group_capability 人工核验",
+              "direction": "行动与竞争",
+              "levels": {
+                "B": "中间",
+                "C": "弱"
+              },
+              "middle_members": [
+                "B"
+              ],
+              "reality_evidence_status": "未核验",
+              "state": "mixed_or_unverified",
+              "strong_members": [],
+              "unknown_members": [],
+              "weak_members": [
+                "C"
+              ]
+            },
+            {
+              "backup": null,
+              "current_owner": null,
+              "current_owner_note": "M0 不将现实职位/命理信号自动映射为六向能力；请结合 group_capability 人工核验",
+              "direction": "风险与承载",
+              "levels": {
+                "B": "弱",
+                "C": "强"
+              },
+              "middle_members": [],
+              "reality_evidence_status": "未核验",
+              "state": "single_source",
+              "strong_members": [
+                "C"
+              ],
+              "unknown_members": [],
+              "weak_members": [
+                "B"
+              ]
+            }
+          ],
+          "member_ids": [
+            "B",
+            "C"
+          ],
+          "notes": [
+            "六向为既有六向口径（强/中间/弱），本模块只做盘面候选信号覆盖，不代表现实能力。",
+            "state：single_source 单人强信号 / multi_source 多人强信号 / gap 全员弱信号 / mixed_or_unverified 无强信号但非全弱。",
+            "现实能力证据状态、主责与备份人需结合 L5 履历、试岗与绩效另行确认。"
+          ],
+          "state_counts": {
+            "gap": 0,
+            "mixed_or_unverified": 3,
+            "multi_source": 0,
+            "single_source": 3
+          }
+        },
+        "single_source_directions_after": [
+          {
+            "direction": "创意与输出",
+            "strong_member": "C"
+          },
+          {
+            "direction": "资源与支持",
+            "strong_member": "C"
+          },
+          {
+            "direction": "风险与承载",
+            "strong_member": "C"
+          }
+        ],
+        "sole_source_dependencies": []
+      },
+      "B": {
+        "friction_after": {
+          "basis": "full",
+          "edges": [
+            {
+              "complement_counts": {
+                "相生": 10
+              },
+              "complement_total": 10,
+              "pair": [
+                "A",
+                "C"
+              ],
+              "tension_counts": {
+                "六害": 4,
+                "相克": 1,
+                "相破": 2
+              },
+              "tension_total": 7
+            }
+          ],
+          "friction_cut": {
+            "cross_minus_within": 7,
+            "cross_tension": 7,
+            "has_singleton": true,
+            "method": "exhaustive_canonical_bipartition_N_le_8",
+            "metric": "exploratory_friction_cut",
+            "normalized_score": 1.0,
+            "note": "跨组摩擦计数高、组内低的探索性二分；不是成熟断层线指标，不做高/中/低确定性判断。",
+            "partition": [
+              [
+                "A"
+              ],
+              [
+                "C"
+              ]
+            ],
+            "status": "ok",
+            "threshold_status": "uncalibrated_exploratory",
+            "within_tension": 0
+          },
+          "incident_tension": {
+            "A": 7,
+            "C": 7
+          },
+          "member_ids": [
+            "A",
+            "C"
+          ],
+          "notes": [
+            "张力边 = 原始负性关系条数（六冲/局部刑/子卯刑/六害/相破/天干相冲相克等），不按权重相加、未校准。",
+            "不生成「高/中/低冲突」确定性结论；张力求数仅作探索性可视化。",
+            "friction_cut 为工程探索指标，不是经验证的组织学断层线（faultline）指标。"
+          ],
+          "pair_count": 1,
+          "rule_version": "group-0.1.0",
+          "tension_density": 7.0,
+          "total_tension": 7
+        },
+        "governance_after": [
+          {
+            "after_deadlock": false,
+            "decision_becomes_deadlock": false,
+            "minimal_winning_coalitions_after": [
+              [
+                "A",
+                "C"
+              ]
+            ],
+            "model_note": "不重分配权重、不调整门槛或章程；移除者不再参与表决且其显性否决权同时移除",
+            "removed_member_was_veto_player": false,
+            "rule_id": "R1",
+            "topic": "普通经营",
+            "veto_players_after": [
+              "A",
+              "C"
+            ],
+            "was_deadlock": false,
+            "winning_coalitions_after_count": 1
+          },
+          {
+            "after_deadlock": false,
+            "decision_becomes_deadlock": false,
+            "minimal_winning_coalitions_after": [
+              [
+                "A",
+                "C"
+              ]
+            ],
+            "model_note": "不重分配权重、不调整门槛或章程；移除者不再参与表决且其显性否决权同时移除",
+            "removed_member_was_veto_player": false,
+            "rule_id": "R2",
+            "topic": "重大事项",
+            "veto_players_after": [
+              "A",
+              "C"
+            ],
+            "was_deadlock": false,
+            "winning_coalitions_after_count": 1
+          }
+        ],
+        "newly_gap_directions": [
+          "经营与获利",
+          "行动与竞争"
+        ],
+        "newly_single_source_directions": [],
+        "note": "留一模拟仅提示单点/备份缺口；不表示成员可裁掉、可替代或价值排序。",
+        "patterns_lost": [
+          {
+            "label": "跨盘三支共现（三合候选；未判成化）",
+            "members": [
+              "A",
+              "B"
+            ],
+            "pattern_id": "PAT-SANHE-木"
+          }
+        ],
+        "patterns_lost_count": 1,
+        "remaining_members": [
+          "A",
+          "C"
+        ],
+        "remaining_pair_count": 1,
+        "removed_member": "B",
+        "role_coverage_after": {
+          "directions": [
+            {
+              "backup": null,
+              "current_owner": null,
+              "current_owner_note": "M0 不将现实职位/命理信号自动映射为六向能力；请结合 group_capability 人工核验",
+              "direction": "经营与获利",
+              "levels": {
+                "A": "弱",
+                "C": "弱"
+              },
+              "middle_members": [],
+              "reality_evidence_status": "未核验",
+              "state": "gap",
+              "strong_members": [],
+              "unknown_members": [],
+              "weak_members": [
+                "A",
+                "C"
+              ]
+            },
+            {
+              "backup": null,
+              "current_owner": null,
+              "current_owner_note": "M0 不将现实职位/命理信号自动映射为六向能力；请结合 group_capability 人工核验",
+              "direction": "创意与输出",
+              "levels": {
+                "A": "弱",
+                "C": "强"
+              },
+              "middle_members": [],
+              "reality_evidence_status": "未核验",
+              "state": "single_source",
+              "strong_members": [
+                "C"
+              ],
+              "unknown_members": [],
+              "weak_members": [
+                "A"
+              ]
+            },
+            {
+              "backup": null,
+              "current_owner": null,
+              "current_owner_note": "M0 不将现实职位/命理信号自动映射为六向能力；请结合 group_capability 人工核验",
+              "direction": "决策与管理",
+              "levels": {
+                "A": "中间",
+                "C": "中间"
+              },
+              "middle_members": [
+                "A",
+                "C"
+              ],
+              "reality_evidence_status": "未核验",
+              "state": "mixed_or_unverified",
+              "strong_members": [],
+              "unknown_members": [],
+              "weak_members": []
+            },
+            {
+              "backup": null,
+              "current_owner": null,
+              "current_owner_note": "M0 不将现实职位/命理信号自动映射为六向能力；请结合 group_capability 人工核验",
+              "direction": "资源与支持",
+              "levels": {
+                "A": "强",
+                "C": "强"
+              },
+              "middle_members": [],
+              "reality_evidence_status": "未核验",
+              "state": "multi_source",
+              "strong_members": [
+                "A",
+                "C"
+              ],
+              "unknown_members": [],
+              "weak_members": []
+            },
+            {
+              "backup": null,
+              "current_owner": null,
+              "current_owner_note": "M0 不将现实职位/命理信号自动映射为六向能力；请结合 group_capability 人工核验",
+              "direction": "行动与竞争",
+              "levels": {
+                "A": "弱",
+                "C": "弱"
+              },
+              "middle_members": [],
+              "reality_evidence_status": "未核验",
+              "state": "gap",
+              "strong_members": [],
+              "unknown_members": [],
+              "weak_members": [
+                "A",
+                "C"
+              ]
+            },
+            {
+              "backup": null,
+              "current_owner": null,
+              "current_owner_note": "M0 不将现实职位/命理信号自动映射为六向能力；请结合 group_capability 人工核验",
+              "direction": "风险与承载",
+              "levels": {
+                "A": "弱",
+                "C": "强"
+              },
+              "middle_members": [],
+              "reality_evidence_status": "未核验",
+              "state": "single_source",
+              "strong_members": [
+                "C"
+              ],
+              "unknown_members": [],
+              "weak_members": [
+                "A"
+              ]
+            }
+          ],
+          "member_ids": [
+            "A",
+            "C"
+          ],
+          "notes": [
+            "六向为既有六向口径（强/中间/弱），本模块只做盘面候选信号覆盖，不代表现实能力。",
+            "state：single_source 单人强信号 / multi_source 多人强信号 / gap 全员弱信号 / mixed_or_unverified 无强信号但非全弱。",
+            "现实能力证据状态、主责与备份人需结合 L5 履历、试岗与绩效另行确认。"
+          ],
+          "state_counts": {
+            "gap": 2,
+            "mixed_or_unverified": 1,
+            "multi_source": 1,
+            "single_source": 2
+          }
+        },
+        "single_source_directions_after": [
+          {
+            "direction": "创意与输出",
+            "strong_member": "C"
+          },
+          {
+            "direction": "风险与承载",
+            "strong_member": "C"
+          }
+        ],
+        "sole_source_dependencies": []
+      },
+      "C": {
+        "friction_after": {
+          "basis": "full",
+          "edges": [
+            {
+              "complement_counts": {
+                "六合": 2,
+                "半合": 2,
+                "相生": 10
+              },
+              "complement_total": 14,
+              "pair": [
+                "A",
+                "B"
+              ],
+              "tension_counts": {
+                "六害": 2,
+                "相克": 1,
+                "相破": 2
+              },
+              "tension_total": 5
+            }
+          ],
+          "friction_cut": {
+            "cross_minus_within": 5,
+            "cross_tension": 5,
+            "has_singleton": true,
+            "method": "exhaustive_canonical_bipartition_N_le_8",
+            "metric": "exploratory_friction_cut",
+            "normalized_score": 1.0,
+            "note": "跨组摩擦计数高、组内低的探索性二分；不是成熟断层线指标，不做高/中/低确定性判断。",
+            "partition": [
+              [
+                "A"
+              ],
+              [
+                "B"
+              ]
+            ],
+            "status": "ok",
+            "threshold_status": "uncalibrated_exploratory",
+            "within_tension": 0
+          },
+          "incident_tension": {
+            "A": 5,
+            "B": 5
+          },
+          "member_ids": [
+            "A",
+            "B"
+          ],
+          "notes": [
+            "张力边 = 原始负性关系条数（六冲/局部刑/子卯刑/六害/相破/天干相冲相克等），不按权重相加、未校准。",
+            "不生成「高/中/低冲突」确定性结论；张力求数仅作探索性可视化。",
+            "friction_cut 为工程探索指标，不是经验证的组织学断层线（faultline）指标。"
+          ],
+          "pair_count": 1,
+          "rule_version": "group-0.1.0",
+          "tension_density": 5.0,
+          "total_tension": 5
+        },
+        "governance_after": [
+          {
+            "after_deadlock": false,
+            "decision_becomes_deadlock": false,
+            "minimal_winning_coalitions_after": [
+              [
+                "A",
+                "B"
+              ]
+            ],
+            "model_note": "不重分配权重、不调整门槛或章程；移除者不再参与表决且其显性否决权同时移除",
+            "removed_member_was_veto_player": false,
+            "rule_id": "R1",
+            "topic": "普通经营",
+            "veto_players_after": [
+              "A",
+              "B"
+            ],
+            "was_deadlock": false,
+            "winning_coalitions_after_count": 1
+          },
+          {
+            "after_deadlock": false,
+            "decision_becomes_deadlock": false,
+            "minimal_winning_coalitions_after": [
+              [
+                "A",
+                "B"
+              ]
+            ],
+            "model_note": "不重分配权重、不调整门槛或章程；移除者不再参与表决且其显性否决权同时移除",
+            "removed_member_was_veto_player": true,
+            "rule_id": "R2",
+            "topic": "重大事项",
+            "veto_players_after": [
+              "A",
+              "B"
+            ],
+            "was_deadlock": false,
+            "winning_coalitions_after_count": 1
+          }
+        ],
+        "newly_gap_directions": [
+          "创意与输出",
+          "风险与承载"
+        ],
+        "newly_single_source_directions": [
+          "资源与支持"
+        ],
+        "note": "留一模拟仅提示单点/备份缺口；不表示成员可裁掉、可替代或价值排序。",
+        "patterns_lost": [],
+        "patterns_lost_count": 0,
+        "remaining_members": [
+          "A",
+          "B"
+        ],
+        "remaining_pair_count": 1,
+        "removed_member": "C",
+        "role_coverage_after": {
+          "directions": [
+            {
+              "backup": null,
+              "current_owner": null,
+              "current_owner_note": "M0 不将现实职位/命理信号自动映射为六向能力；请结合 group_capability 人工核验",
+              "direction": "经营与获利",
+              "levels": {
+                "A": "弱",
+                "B": "中间"
+              },
+              "middle_members": [
+                "B"
+              ],
+              "reality_evidence_status": "未核验",
+              "state": "mixed_or_unverified",
+              "strong_members": [],
+              "unknown_members": [],
+              "weak_members": [
+                "A"
+              ]
+            },
+            {
+              "backup": null,
+              "current_owner": null,
+              "current_owner_note": "M0 不将现实职位/命理信号自动映射为六向能力；请结合 group_capability 人工核验",
+              "direction": "创意与输出",
+              "levels": {
+                "A": "弱",
+                "B": "弱"
+              },
+              "middle_members": [],
+              "reality_evidence_status": "未核验",
+              "state": "gap",
+              "strong_members": [],
+              "unknown_members": [],
+              "weak_members": [
+                "A",
+                "B"
+              ]
+            },
+            {
+              "backup": null,
+              "current_owner": null,
+              "current_owner_note": "M0 不将现实职位/命理信号自动映射为六向能力；请结合 group_capability 人工核验",
+              "direction": "决策与管理",
+              "levels": {
+                "A": "中间",
+                "B": "弱"
+              },
+              "middle_members": [
+                "A"
+              ],
+              "reality_evidence_status": "未核验",
+              "state": "mixed_or_unverified",
+              "strong_members": [],
+              "unknown_members": [],
+              "weak_members": [
+                "B"
+              ]
+            },
+            {
+              "backup": null,
+              "current_owner": null,
+              "current_owner_note": "M0 不将现实职位/命理信号自动映射为六向能力；请结合 group_capability 人工核验",
+              "direction": "资源与支持",
+              "levels": {
+                "A": "强",
+                "B": "弱"
+              },
+              "middle_members": [],
+              "reality_evidence_status": "未核验",
+              "state": "single_source",
+              "strong_members": [
+                "A"
+              ],
+              "unknown_members": [],
+              "weak_members": [
+                "B"
+              ]
+            },
+            {
+              "backup": null,
+              "current_owner": null,
+              "current_owner_note": "M0 不将现实职位/命理信号自动映射为六向能力；请结合 group_capability 人工核验",
+              "direction": "行动与竞争",
+              "levels": {
+                "A": "弱",
+                "B": "中间"
+              },
+              "middle_members": [
+                "B"
+              ],
+              "reality_evidence_status": "未核验",
+              "state": "mixed_or_unverified",
+              "strong_members": [],
+              "unknown_members": [],
+              "weak_members": [
+                "A"
+              ]
+            },
+            {
+              "backup": null,
+              "current_owner": null,
+              "current_owner_note": "M0 不将现实职位/命理信号自动映射为六向能力；请结合 group_capability 人工核验",
+              "direction": "风险与承载",
+              "levels": {
+                "A": "弱",
+                "B": "弱"
+              },
+              "middle_members": [],
+              "reality_evidence_status": "未核验",
+              "state": "gap",
+              "strong_members": [],
+              "unknown_members": [],
+              "weak_members": [
+                "A",
+                "B"
+              ]
+            }
+          ],
+          "member_ids": [
+            "A",
+            "B"
+          ],
+          "notes": [
+            "六向为既有六向口径（强/中间/弱），本模块只做盘面候选信号覆盖，不代表现实能力。",
+            "state：single_source 单人强信号 / multi_source 多人强信号 / gap 全员弱信号 / mixed_or_unverified 无强信号但非全弱。",
+            "现实能力证据状态、主责与备份人需结合 L5 履历、试岗与绩效另行确认。"
+          ],
+          "state_counts": {
+            "gap": 2,
+            "mixed_or_unverified": 3,
+            "multi_source": 0,
+            "single_source": 1
+          }
+        },
+        "single_source_directions_after": [
+          {
+            "direction": "资源与支持",
+            "strong_member": "A"
+          }
+        ],
+        "sole_source_dependencies": [
+          "创意与输出",
+          "风险与承载"
+        ]
+      }
+    },
+    "governance_deadlock_on_exit": [
+      {
+        "member": "A",
+        "rule_id": "R2",
+        "topic": "重大事项"
+      }
+    ],
+    "member_ids": [
+      "A",
+      "B",
+      "C"
+    ],
+    "notes": [
+      "留一重算六向覆盖、跨盘三支候选、摩擦切分与治理联盟；结果只用于识别单点依赖与备份缺口。",
+      "治理退出模拟保持原权重与门槛不变，不模拟股权回购、转让、重新分配或章程修订。",
+      "不把成员描述为唯一不可缺少；人员决策需结合现实能力、合同与治理程序。"
+    ],
+    "rule_version": "group-0.1.0",
+    "sole_source_dependencies": [
+      {
+        "direction": "创意与输出",
+        "member": "C"
+      },
+      {
+        "direction": "风险与承载",
+        "member": "C"
+      }
+    ],
+    "threshold_margins": [
+      {
+        "losing_nonempty_subset_count": 3,
+        "max_losing_ratio": {
+          "den": 5,
+          "num": 2,
+          "value": 0.4
+        },
+        "min_winning_ratio": {
+          "den": 5,
+          "num": 3,
+          "value": 0.6
+        },
+        "note": "门槛边界只展示该规则下的最小获胜比例与最大未获胜比例；不改变规则本身。",
+        "rule_id": "R1",
+        "threshold": {
+          "den": 2,
+          "num": 1,
+          "operator": "gt"
+        },
+        "topic": "普通经营",
+        "winning_coalition_count": 4
+      },
+      {
+        "losing_nonempty_subset_count": 5,
+        "max_losing_ratio": {
+          "den": 10,
+          "num": 7,
+          "value": 0.7
+        },
+        "min_winning_ratio": {
+          "den": 10,
+          "num": 7,
+          "value": 0.7
+        },
+        "note": "门槛边界只展示该规则下的最小获胜比例与最大未获胜比例；不改变规则本身。",
+        "rule_id": "R2",
+        "threshold": {
+          "den": 3,
+          "num": 2,
+          "operator": "gte"
+        },
+        "topic": "重大事项",
+        "winning_coalition_count": 2
+      }
+    ]
+  },
+  "status": "ok"
+}

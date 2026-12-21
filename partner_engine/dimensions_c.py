@@ -5,7 +5,7 @@ from __future__ import annotations
 from . import constants as K
 from .bazi_adapter import Chart, compute_shares
 from .ten_gods import (
-    HIDDEN_STEMS, STEM_ELEMENT, BRANCH_ELEMENT, SHENG, KE, KE_BY,
+    HIDDEN_STEMS, STEM_ELEMENT, BRANCH_ELEMENT, SHENG, KE, KE_BY, ELEMENTS,
     dm_relation, branch_relation, stem_relation, tg_cat,
 )
 from .six_directions import six_direction_scores, DIRECTIONS
@@ -18,7 +18,7 @@ def _r1(x: float) -> float:
 # ---------------------------------------------------------------------------
 # D1 日主关系
 # ---------------------------------------------------------------------------
-def d1_pair(a: Chart, b: Chart) -> dict:
+def d1_pair(a: Chart, b: Chart, *, neutral_separate: bool = False) -> dict:
     ga, gb = a.day_gan, b.day_gan
     ea, eb = a.day_element, b.day_element
     rel = dm_relation(ga, gb)
@@ -42,6 +42,10 @@ def d1_pair(a: Chart, b: Chart) -> dict:
         if ce in victim.yongshen:
             s = K.D1_KE_YONGSHEN_SCORE
             desc += f"；被克方以克方{ce}为用神"
+        elif neutral_separate and ce in victim.neutral:
+            # 群组口径：中性单列，不并入忌神；旧双人调用保持 default False 兼容
+            s = K.D1_SCORES["相克"]
+            desc += f"；被克方以克方{ce}为中性（单列，不并入忌神）"
         elif ce in victim.jishen:
             s = K.D1_KE_JISHEN_SCORE
             desc += f"；被克方以克方{ce}为忌神"
@@ -111,6 +115,43 @@ def _chart_char_weights(chart: Chart) -> list[tuple[str, str, float]]:
             for k, hgan in enumerate(hs):
                 out.append((pos, STEM_ELEMENT[hgan], pw * K.D3_HIDDEN_WEIGHTS[k]))
     return out
+
+
+def chart_char_weights(chart: Chart) -> list[tuple[str, str, float]]:
+    """公开位置权重明细：[(位置, 五行, 权重)]，供群组逐元素明细复用。"""
+    return _chart_char_weights(chart)
+
+
+def chart_element_stance(chart: Chart, element: str) -> str:
+    """逐元素喜忌立场（中性单列，不被并入忌神）。
+
+    旧 D3/D5 仍沿用 Chart.jishen（含 neutral）的历史口径；群组新规则用本函数。
+    """
+    if element in chart.yongshen:
+        return "喜用"
+    if element in chart.neutral:
+        return "中性"
+    if element in chart.jishen:
+        return "忌神"
+    return "未列"
+
+
+def element_contributions(src: Chart, dst: Chart) -> list[dict]:
+    """src 五行相对 dst 的逐元素供给明细（不压成单值）。"""
+    chars = _chart_char_weights(src)
+    total = sum(w for _, _, w in chars) or 1.0
+    by_el = {el: 0.0 for el in ELEMENTS}
+    for _, el, w in chars:
+        if el in by_el:
+            by_el[el] += w
+    return [
+        {
+            "element": el,
+            "source_share": round(by_el[el] / total, 4),
+            "target_stance": chart_element_stance(dst, el),
+        }
+        for el in ELEMENTS
+    ]
 
 
 def d3_supply_demand(a: Chart, b: Chart) -> dict:

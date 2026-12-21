@@ -130,11 +130,12 @@ ELEMENT_STEMS = {
 }
 
 
-def branch_relation(a: str, b: str) -> tuple[str, float]:
-    """两支关系（跨盘/同盘通用）。返回 (关系名, 原始分)。
+def branch_relation(a: str, b: str, *, same_chart: bool = True) -> tuple[str, float]:
+    """两支关系（默认同盘/旧双人兼容）。返回 (关系名, 原始分)。
 
     一支可同时满足多种关系（如寅亥既六合又相破、寅巳既刑又害），
     取 |分| 最大者；同分按 冲 > 刑 > 自刑 > 害 > 破 > 六合 > 半合 > 拱合 优先。
+    same_chart=False 时，相同地支不判自刑（跨不同成员命盘）。
     """
     cands: list[tuple[str, float]] = []
     s = frozenset((a, b))
@@ -142,7 +143,7 @@ def branch_relation(a: str, b: str) -> tuple[str, float]:
         cands.append(("六冲", -3.0))
     if a != b and s in SANXING_PAIRS:
         cands.append(("三刑", -2.5))
-    if a == b and a in ZIXING:
+    if same_chart and a == b and a in ZIXING:
         cands.append(("自刑", -1.5))
     if a != b and s in LIUHAI:
         cands.append(("六害", -1.5))
@@ -179,6 +180,57 @@ def stem_relation(a: str, b: str) -> tuple[str, float]:
     if KE[ae] == be or KE[be] == ae:
         return ("相克", -1.0)
     return ("无", 0.0)
+
+
+def branch_relation_types(a: str, b: str, *, same_chart: bool = True) -> list[str]:
+    """全量地支关系枚举（不按优先级删除叠加关系）。
+
+    same_chart=False 用于不同成员的跨盘关系：相同地支返回 ["同支"]，不判自刑。
+    同盘相同时支仅对辰/午/酉/亥返回 ["自刑"]。
+    """
+    out: list[str] = []
+    if a == b:
+        if same_chart and a in ZIXING:
+            return ["自刑"]
+        return ["同支"]
+    pair = frozenset((a, b))
+    if pair in LIUCHONG:
+        out.append("六冲")
+    if pair in LIUHE:
+        out.append("六合")
+    if pair in LIUHAI:
+        out.append("六害")
+    if pair in LIUPO:
+        out.append("相破")
+    if pair == frozenset(("子", "卯")):
+        out.append("子卯刑")
+    elif pair in SANXING_PAIRS:
+        out.append("局部刑")
+    for _ju, (members, wang) in SANHE_GROUPS.items():
+        if a in members and b in members:
+            out.append("半合" if (a == wang or b == wang) else "拱合")
+            break
+    return out or ["无"]
+
+
+def stem_relation_types(a: str, b: str) -> list[str]:
+    """全量天干关系枚举（保留五行关系与合/冲叠加）。"""
+    out: list[str] = []
+    if a == b:
+        return ["同干"]
+    pair = frozenset((a, b))
+    if pair in GAN_WUHE:
+        out.append("五合")
+    if pair in GAN_CHONG:
+        out.append("相冲")
+    ae, be = STEM_ELEMENT[a], STEM_ELEMENT[b]
+    if ae == be:
+        out.append("同气")
+    elif KE[ae] == be or KE[be] == ae:
+        out.append("相克")
+    elif SHENG[ae] == be or SHENG[be] == ae:
+        out.append("相生")
+    return out or ["无"]
 
 
 def branch_wuxing(zhi: str) -> str:

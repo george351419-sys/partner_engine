@@ -6,6 +6,9 @@
 
     python -m partner_engine.cli intro --input examples/sample_intro_input.json \
         --out-json examples/sample_intro_output.json --out-md examples/sample_intro_report.md
+
+    python -m partner_engine.cli group --input examples/sample_group_input.json \
+        --out-json examples/sample_group_output.json --out-md examples/sample_group_report.md
 """
 from __future__ import annotations
 
@@ -15,6 +18,8 @@ import sys
 from pathlib import Path
 
 from .engine import analyze_partnership
+from .group_engine import analyze_group_partnership
+from .group_report import render_group_markdown
 from .intro import analyze_intro
 from .marriage_engine import analyze_marriage
 from .role_engine import analyze_role
@@ -57,13 +62,29 @@ def main(argv: list[str] | None = None) -> int:
     mp.add_argument("--out-json", "-j", default=None)
     mp.add_argument("--out-md", "-m", default=None)
     mp.add_argument("--indent", type=int, default=2)
+    gp = sub.add_parser("group", help="多人合伙群组模式 M0（3—8 人）：五层输出 JSON 与 Markdown 报告")
+    gp.add_argument("--input", "-i", required=True)
+    gp.add_argument("--out-json", "-j", default=None)
+    gp.add_argument("--out-md", "-m", default=None)
+    gp.add_argument("--indent", type=int, default=2)
     args = parser.parse_args(argv)
 
-    if args.cmd not in ("analyze", "intro", "role", "marriage"):
+    if args.cmd not in ("analyze", "intro", "role", "marriage", "group"):
         parser.print_help()
         return 2
 
     data = _load(args.input)
+    if args.cmd == "group":
+        result = analyze_group_partnership(data)
+        out_json = args.out_json or str(Path(args.input).with_name("sample_group_output.json"))
+        out_md = args.out_md or str(Path(args.input).with_name("sample_group_report.md"))
+        Path(out_json).write_text(json.dumps(result, ensure_ascii=False, sort_keys=True, indent=args.indent) + "\n", encoding="utf-8")
+        Path(out_md).write_text(render_group_markdown(result), encoding="utf-8")
+        if result.get("ok"):
+            print(f"[ok] group={result.get('mode')} status={result.get('status')} cl={result.get('cl')} members={result.get('meta', {}).get('member_count')} → {out_json} / {out_md}")
+            return 0
+        print(f"[拒出] {result.get('reason')}")
+        return 1
     if args.cmd == "marriage":
         result = analyze_marriage(data)
         default_stem = "sample_marriage_self" if result.get("entry") == "self" else "sample_marriage_couple"

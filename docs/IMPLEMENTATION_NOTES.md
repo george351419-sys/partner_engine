@@ -733,3 +733,46 @@
 - **构建**：`web/partner_engine.html` 重建为 832,470 bytes，sha256 `cf7506ad8f235e3fd42db844e799bca1e6b5879951fb2d69e68cbf5a882b8297`；页面快检 STATUS OK、scriptSyntax / markupIntegrity PASS、consoleErrors 0、brokenImages 0，默认示例勾选未来观察且 `collectMarriageInput().rules = {"include_future": true}`；`build_manifest.json` 同步更新。
 - **正式推广阻断项（未变）**：Pyodide 仍走白名单 CDN，尚未全量自托管；WP-E2 用户安全验证、独立工程师复算与法务 / 隐私数据流评审尚未完成。
 - **发布（v0.7.8，marriage-2.0）**：覆盖发布到既有 app `app_17mb35mw4g3`，release_id `7721612902323408157`，status `finished`（`zip_size_bytes=533503`）；线上地址沿用原 app。
+
+### A-92 多合伙人群组模式 M0（群组规则 group-0.1.0，引擎版本仍为 0.7.8）
+
+按《多合伙人八字分析 v1.0》与 `docs/multi_partner_interface_review_v1.md` 新增独立群组入口 `analyze_group_partnership(raw)`，不修改旧 `analyze_partnership` 契约与输出。实现说明见 `docs/group_mode_design.md`。
+
+- **独立版本与边界**：`GROUP_SCHEMA_VERSION=group-0.1`、`GROUP_RULE_VERSION=group-0.1.0`，成员数 3—8（引擎穷举上限；产品 M0 建议 3—5）；不输出团队总分、成员排名、淘汰建议、自动 CEO、成败概率或合化成功；不做大运；现实职级 / 股权输入不进入命理算法。
+- **公共原语兼容改造**：`ten_gods.branch_relation / branch_relation_types` 增加 `same_chart`（默认 `True` 保持旧行为；跨成员路径 `False`，同支返回 `同支` 不判自刑）；新增 `stem_relation_types` 全量枚举；`dimensions_c.chart_element_stance` 中性单列（喜用 > 中性 > 忌神 > 未列），并公开 `chart_char_weights / element_contributions`；`bazi_adapter.build_chart / chart_for_hour` 增加 `require_sex`（群组 `False`）与 `candidate_hours_for` provider；`capability` 公开解析函数并保留旧别名。
+- **输入契约（group_models）**：兼容 v1.0 `date/time/timezone` 与旧 `y/m/d/h/minute`；仅中国标准时区；日期 / 时辰 / 分钟严格解析；`consent.birth_data_authorized=false` 拒出；`equity_bp/voting_bp` 0—10000、若填须全员且总和 10000；`decision_rules` 仅 `body=shareholders`、`weight_source=voting_bp|equity_bp`、`0<num<=den`、`gt|gte`、`quorum_bp=0`、`abstention_policy=exclude`；`decision_rules[].veto_topics` 非空拒绝，改用 `veto_members` 或成员 `reality.veto_topics`；`board_seats` 只登记展示并告警。
+- **L1 个体**：独立排盘 `skip_dayun=True, require_sex=False`；输出四柱、日主、旺衰、喜用 / 中性 / `jishen_excluding_neutral`、逐元素立场与供给、十神占比、六向、CL；不输出旧 `l1_labels`。
+- **L2 双人**：A→B / B→A 分别输出十神视角、逐元素供给、日支净利；D2 仅象义；D5 明确“日支关系象义观察，不是商业核心利益宫”；关系明细全量枚举（不折叠、保留叠加、跨成员同支不自刑、子卯刑留在 pair）；向量只作原始条数；不输出 D4 折叠分、D6—D8 或单一 D3 主结论。
+- **L3 群体**：五行逐人供给 + 极差 / 辅助均值 + 喜用/中性/忌神/未列名单；十神功能画像只作访谈假设；六向候选覆盖四态（`single_source/multi_source/gap/mixed_or_unverified`）；跨盘三合/三会/三刑只作三支共现候选（`cross_person=True`、`transformation=未判`、`evidence_grade=low`、不进分数、排除单人原局、排除未知时辰成员时柱）；摩擦网络与 `friction_cut` 仅探索性原始计数（未校准，不称组织学断层线）。
+- **L4 治理**：N≤8 全子集枚举 + `Fraction` 精确门槛（整数基点），支持显式 `veto_members` 与成员议题否决；输出全部获胜/阻断联盟、MWC、最小阻断、结构性否决玩家、`deadlock`、`effective_unanimity`、门槛边界；M0 不实现 Banzhaf / Shapley–Shubik、董事会、弃权与法定人数。数学修正：40/30/30 + ≥2/3 最小阻断为 `{A}` 与 `{B,C}`；50/50 + >1/2 是需全员一致（非 deadlock）；3334/3333/3333 + ≥2/3 任意含 A 两人可过（若要全员一致用 67/100）。
+- **L5 能力与敏感性**：`group_capability` 复用 `K_ITEMS/K_WEIGHTS`，逐项逐人状态（已核验 / 证据不足 / 中间 / 较弱 / 未填），无 K 等级 / 总分；`leave_one_out` 重算六向覆盖、跨盘候选丢失、摩擦切分、治理退出与僵局、门槛边界；仅提示单点 / 备份缺口，不写“不可替代 / 可裁掉”。
+- **CL3 门控**：候选来自 `candidate_hours_for`，笛卡尔积上限 `GROUP_CL3_COMBO_LIMIT=500`；未超限时全候选一致才保留字段，否则置 `null` 并记录 `unstable_sections/fields`，不取平均；超限返回 `evaluation_status="CL3_over_limit_partial"`，仅运行治理 / 能力 / 基础成员信息，其余标 `not_evaluated`。
+- **证据与隐私**：`group_evidence.py` 账本行含 `id/claim_id/kind/rule_id/rule_version/input_snapshot/four/evidence/impact/calc_version`；`input_snapshot` 与 `meta.input_snapshot` 仅存摘要 / 成员 ID / CL，不重复存出生原文。
+- **报告与 CLI**：`render_group_markdown` 确定性 9 章报告（无时间戳）；CLI 新增 `group` 子命令；示例 `examples/sample_group_input.json` / `sample_group_output.json` / `sample_group_report.md`。
+- **验证**：`tests/test_group.py` 37 条；全量 **262 passed**（旧 225 条全部通过）；旧双人样例 digest 保持 `4289c39817d88daf4fb6a591eadb358c55969ee9a22c0f0d74b90b121b25e077` 且输出与改前逐字节一致；群组示例 CL2 / 2 条治理规则 / 17 条证据，digest `7a23af7edd025c27fa5f3fe87a204102de0ae65ff4ddd7a6a70ef1a6e3e6a52e`。
+- **未纳入 M0**：前端群组入口、群组时间轴、董事会 / 类别股 / 关联回避 / 三态投票 / 法定人数、权力指数、三人以上超边 / 子群聚类、参数样本校准。
+
+
+### A-93 群组 M0 一轮自查优化
+
+- **输入/能力校验**：`project_type` 缺省 P1 并纳入归一化、digest、L5 能力矩阵透传，非法值拒出，输出补充 `project_name`；`as_of_year` 限 1900—2200 整数；`consent.birth_data_authorized` 对 false-like（0/off/否等）与不可解析值拒出，缺省才提醒；缺省时区写入输入提醒；能力 score 限 1—5 整数，拒绝布尔/NaN/Infinity/越界/小数/超长数字；`parse_capability_score` 不再因非有限值崩溃。
+- **CL3 门控**：实际可排盘候选数重算 combo_count；pair 稳定性快照比较完整 D9a（含内部逐人六向）与 `legacy_d3_reference`，避免嵌套不稳定值残留；CL3 超限成员补齐规范化 birth 字段，报告显示已知三柱与出生日期，不再出现 `None-None-None`。
+- **敏感性**：`leave_one_out` 的 `patterns_lost` 改为检查剩余成员能否覆盖全部三支且仍跨至少两人，修复冗余成员存在时误报全部丢失。
+- **L2 D1**：新增 `d1_pair(..., neutral_separate=False)`；群组调用 `True`，相克时中性单列、不并入忌神；旧双人默认 False，输出与 digest 不变。
+- **报告与隐私**：L2 双人小节顺序编号 3.1/3.2/3.3；L1 日期补零并展示时区缺省；能力矩阵展示中文项目名；嵌套 dict 采用排序键稳定文本，确保内存结果与 JSON 回读后渲染逐字一致；`meta.input_snapshot.consent` 仅保留授权布尔。
+- **回归**：`tests/test_group.py` 增至 37 条；全量 **262 passed**（旧 225 条全部通过）；旧双人 digest 仍为 `4289c39817d88daf4fb6a591eadb358c55969ee9a22c0f0d74b90b121b25e077`；群组示例重生成后 digest `7a23af7edd025c27fa5f3fe87a204102de0ae65ff4ddd7a6a70ef1a6e3e6a52e`（CL2 / 3 对 / 2 条治理规则 / 17 条证据）。
+
+### A-94 群组 M0 二轮自查优化
+
+- **治理备注留档**：`governance_notes` 归一化后进入 `meta.governance_notes`，L4 报告展示；不参与命理计算或治理权重分配；非字符串输入直接拒出。
+- **CL3 直接字段门控**：`profile_stability_fields` 补入 `pillars`、`jishen`；CL3 详细四柱与旧忌神列表不再由文本字段或派生喜忌字段间接放行，候选间不稳定即置空。
+- **现实字段类型加固**：`actual_role` / `capability_note` / `notes` 限字符串，`verified_skills` 限字符串数组，`full_time` 限可解析布尔；非法对象不再被静默 `str()` 改写。
+- **回归**：`tests/test_group.py` 增至 40 条；全量 **265 passed**（旧 225 条全部通过）；旧双人 digest 仍为 `4289c39817d8…`；群组示例重生成后 digest `a4885a543cccbdb5c9804802367cf3cc85776c04034facec193da49fb8fdfb75`（CL2 / 3 对 / 2 条治理规则 / 17 条证据）。
+
+### A-95 群组 M0 三轮自查优化
+
+- **能力输入收紧**：`evidence` 只接受字符串，空字符串/空白按未提供处理；不在 `K_ITEMS` 列表内的能力项直接拒出，避免隐藏或拼写错误项被 `group_capability` 静默忽略。
+- **现实字段归一**：`actual_role` / `capability_note` / `notes` 空白值归一为 `None`，不再保留空字符串；类型校验口径与二轮一致。
+- **董事会席位边界提示**：`board_seats` 仅记录展示；M0 不计算董事会席位分配或董事会表决，输入提醒中明确说明，避免被误解为已支持董事会沙盘。
+- **CL3 超限防泄漏**：超限未知时辰成员不再输出单一候选盘的 `day_master` / `day_element`；仅保留已知三柱与候选时辰集合，不取任一候选的日主结论。
+- **回归**：`tests/test_group.py` 保持 40 条；全量 **265 passed**（旧 225 条全部通过）；旧双人 digest 仍为 `4289c39817d8…`；群组示例重生成后 digest `05425052529cf6fed7d3b05e22f06dad15c141bf8b8e6df95355ba31236d14e5`（CL2 / 3 对 / 2 条治理规则 / 17 条证据）。

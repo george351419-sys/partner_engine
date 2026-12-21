@@ -3,9 +3,10 @@
 **把关系里“说不清的感觉”，拆成可解释、可追溯、可复算、可核验的结构信号。**
 
 ![version](https://img.shields.io/badge/version-0.7.8-2563eb)
+![group](https://img.shields.io/badge/group--M0-3%E2%80%948%20partners-0ea5e9)
 ![marriage](https://img.shields.io/badge/marriage--2.0-spec%20v1.4-7c3aed)
 ![python](https://img.shields.io/badge/Python-3.10%2B-0f766e)
-![tests](https://img.shields.io/badge/tests-225%20passed-16a34a)
+![tests](https://img.shields.io/badge/tests-265%20passed-16a34a)
 ![local-first](https://img.shields.io/badge/privacy-local--first-475569)
 
 `partner_engine` 是一套**确定性规则引擎**：以中国传统命理中的干支、十神、旺衰、喜用、大运流年作为结构化语言，叠加现代产品化的治理条款、能力证据、双向视角与不确定性分级，用于观察合伙关系、初识期搭档、职场角色互动与亲密关系。
@@ -21,10 +22,11 @@
 
 - [一、我们为什么做这件事](#一我们为什么做这件事)
 - [二、六条设计原则](#二六条设计原则)
-- [三、四种模式：从合伙到亲密关系](#三四种模式从合伙到亲密关系)
+- [三、五种模式：从合伙到亲密关系](#三五种模式从合伙到亲密关系)
 - [四、算法总览：从出生时间到可追溯结论](#四算法总览从出生时间到可追溯结论)
 - [五、完整合伙诊断：结构、治理与风险封顶](#五完整合伙诊断结构治理与风险封顶)
 - [六、婚恋合盘 marriage-2.0：五维结构观察](#六婚恋合盘-marriage-20五维结构观察)
+- [六·补、多人合伙群组模式 M0：五层计算体系](#六补多人合伙群组模式-m0五层计算体系)
 - [七、不确定性、隐私与工程可信度](#七不确定性隐私与工程可信度)
 - [八、快速开始](#八快速开始)
 - [九、目录结构](#九目录结构)
@@ -126,7 +128,7 @@
 
 ---
 
-## 三、四种模式：从合伙到亲密关系
+## 三、五种模式：从合伙到亲密关系
 
 | 模式 | 面向场景 | 核心输出 | 评分与档位 | CLI / 入口 |
 |---|---|---|---|---|
@@ -134,8 +136,9 @@
 | **初识期八字初筛** | 刚认识潜在搭档、同时比较多个备选，只需要轻量盘面预览 | 月令协作底盘、单人盘画像、未来 3 年大运流年窗口、六类双视角、10 章轻量报告 | 输出双人盘面倾向分（0—100）与 A/B/C 行动提示；不输出个人分、不排名 | `intro` / `intro.analyze_intro` |
 | **角色化关系观察** | 平级 / 领导 / 导师 / 下属 / 保姆育儿嫂等具体角色互动 | 双向线索、关系假设、证据状态、现实核验清单；B 类只做互动假设与核验，不评价候选人 | 不输出 0—100 关系指数、档位、名次或人员选择结论 | `role` / `role_engine.analyze_role` |
 | **婚恋合盘 / 我的婚姻底色** | 双人合盘（`couple`）或单人自我观察（`self`） | 五维结构观察、关系观察卡、未来 5 年关系议题观察、证据账本；`self` 看夫妻宫十神、十神结构、伴侣星线索与个人议题 | **主报告不出总分与 A/B/C 档**；仅内部调试字段保留 `internal_index`；`self` 无总分、不排名 | `marriage` / `marriage_engine.analyze_marriage` |
+| **多人合伙（群组 M0）** | 3 人及以上商业合伙人，需要看有向关系、群体结构、角色覆盖与股东会治理 | L1 个体 / L2 双人有向 / L3 群体涌现 / L4 股东会联盟沙盘 / L5 现实能力与留一敏感性；CL3 候选门控；证据账本与 Markdown 报告 | **不输出团队总分、成员排名、淘汰建议、自动 CEO 推荐或成败概率**；引擎支持 3—8 人，产品 M0 建议 3—5 人 | `group` / `group_engine.analyze_group_partnership` |
 
-> 所有模式共享同一套排盘、旺衰、喜用与置信度底座：`bazi_core`（vendored，固定 upstream commit）+ `lunar_python` 大运推算。
+> 所有模式共享同一套排盘、旺衰、喜用与置信度底座：`bazi_core`（vendored，固定 upstream commit）+ `lunar_python` 大运推算。群组 M0 使用独立入口与独立规则版本 `group-0.1.0`，旧双人引擎 `0.7.8` 输出与 digest 保持不变。
 
 ---
 
@@ -435,6 +438,76 @@ $$
 
 ---
 
+## 六·补、多人合伙群组模式 M0：五层计算体系
+
+对应设计依据：[`docs/multi_partner_research.md`](docs/multi_partner_research.md)、[`docs/multi_partner_interface_review_v1.md`](docs/multi_partner_interface_review_v1.md) 与 [`docs/group_mode_design.md`](docs/group_mode_design.md)。入口为 `partner_engine.group_engine.analyze_group_partnership(raw)`，**不修改旧 `analyze_partnership`**。
+
+### 1. 为什么要独立入口
+
+双人引擎的核心契约是 A/B 对称比较、D6—D8 双人治理耦合、G1—G4 档位与封顶、以及 K/V 体系；这些不能直接推广成 N 人。群组模式采用“**命理层提出可核验假设，治理层计算结构性权力，现实层负责确认**”的分层，不把八字直接说成“谁适合当老板”“谁会拖累团队”。
+
+### 2. 五层计算
+
+| 层级 | 计算内容 | 边界与关键口径 |
+|---|---|---|
+| **L1 个体命盘** | 每人独立排盘、日主、旺衰、喜用/中性/忌神、十神占比、六向信号、CL | 中性单列（`chart_element_stance`）；不输出双人门槛标签“不宜作股权合伙人/法人”；不计算大运；不将现实职位/股权输入命盘算法 |
+| **L2 双人有向网络** | 对每对成员分别计算 `i→j` 与 `j→i`：日主十神、可见干十神、逐元素供给与喜忌立场、日支净利（旧 D5 符号）；复用 D1/D2/D5/D9a 与全量柱对关系枚举（`branch_relation_types` + `stem_relation_types`） | A 看 B 与 B 看 A 不合并成一个对称结论；D1 相克评分在群组采用中性单列（不并入忌神）；D2 仅十神结构象义，不代表现实治理权力；D5 日支只作关系象义观察，不称“商业核心利益宫”；跨成员同支不判自刑；三合/三会进 L3 候选层，不压成单一边权/总分 |
+| **L3 群体涌现** | 群体五行分布（成员供给 + 喜用/中性/忌神名单、辅助均值与极差）、十神大类画像、六向盘面候选覆盖（`single_source` / `multi_source` / `gap` / `mixed_or_unverified`）、跨盘三支共现候选、摩擦计数与探索性 `friction_cut` | 五行不是可转移资源；十神仅作访谈假设；跨盘三合/三会只称“三支共现候选”，`transformation="未判"`，不进分数、不判合化成功；三刑只作三支候选；子卯刑留在双人 pair；摩擦是原始关系条数计数，未加权未校准；`friction_cut` 是探索性工程指标，不是经验证的组织学断层线 |
+| **L4 股东会治理沙盘** | 按 `decision_rules` 精确枚举：获胜联盟、最小获胜联盟（MWC）、阻断联盟与最小阻断、结构性否决玩家、僵局、需全员一致；权重用整数基点，门槛用 `fractions.Fraction` 精确比较 | M0 只支持股东会 `body="shareholders"`；不计算董事会/类别股/关联回避；不实现 Banzhaf / Shapley–Shubik；二元赞成/反对模型，不建模弃权与法定人数；结构性权力 ≠ 个人能力或价值；不替代法律意见 |
+| **L5 现实验证与决策支持** | 现实能力矩阵（按 `project_type` 选用 K_ITEMS/K_WEIGHTS，逐项逐人证据状态）、留一敏感性（六向覆盖/跨盘候选/摩擦切分/治理退出与僵局/门槛边界） | 能力分限 1—5 整数（允许字符串整数/整值浮点）；不输出 K 等级或群体能力总分；留一只提示单点依赖与备份缺口，不表示成员可裁掉或价值排序；商业决策以现实能力、合同与治理机制为依据 |
+
+### 3. 贯穿五层的约束
+
+- **规则版本**：群组规则 `group-0.1.0`，Schema `group-0.1`，与双人引擎 v0.7.8 / 规则 1.7.0 分开登记；
+- **输入约束**：`project_type` 缺省 P1（非法值拒出）；`as_of_year` 须为 1900—2200 的整数；`capability` 每项 score 须为 1—5 的整数（允许字符串整数/整值浮点），非法/NaN/Infinity/越界直接拒出；成员缺 `timezone` 时按 Asia/Shanghai 处理并写入输入提醒；
+- **可信度 CL**：出生日期非法、时区不支持（M0 仅中国标准时 UTC+8）、时区/日期格式错误 → CL4 拒出；未知时辰走 CL3 候选网格（来自 `candidate_hours_for`，不硬编码 `3^m`；组合数按实际可排盘候选重算），全候选一致才保留稳定结论，不做候选平均；候选数超过 `GROUP_CL3_COMBO_LIMIT=500` 时只运行非时辰依赖规则（治理/能力/基础成员信息），其余标记 `not_evaluated`；CL3 比较覆盖 D9a 内部逐人六向与 legacy D3 参考，防止嵌套不稳定值残留；
+- **现实字段类型**：`actual_role` / `capability_note` / `notes` 限字符串，`verified_skills` 限字符串数组，`full_time` 限可解析布尔；`governance_notes` 为可选字符串，保留至 `meta` 与 L4 报告，不参与命盘或治理计算；`board_seats` 仅记录展示，M0 不计算董事会表决；
+- **证据账本**：每条结论带 `rule_id / rule_version / input_snapshot / four{盘面,规则,解释,建议}`；输入快照只存摘要与成员 ID，不重复存出生原文；`meta.input_snapshot.consent` 仅保留授权布尔；
+- **隐私**：需 `consent.birth_data_authorized=true`；显式 false-like（false/0/no/off/否）或非法值拒出；缺省给出输入提示；
+- **确定性**：同输入同版本逐字节同输出，排序成员/规则/关系，`digest_sha256` 可复算。
+
+### 4. 群组输入示例（`examples/sample_group_input.json`，下方为字段节选）
+
+```json
+{
+  "mode": "business_group",
+  "project_type": "P1",
+  "members": [
+    {
+      "id": "A",
+      "name": "林川",
+      "birth": {"date": "1990-05-05", "time": "08:00", "timezone": "Asia/Shanghai", "city": "徐州"},
+      "reality": {"actual_role": "CEO", "equity_bp": 4000, "voting_bp": 4000, "board_seats": 1, "veto_topics": []}
+    }
+  ],
+  "decision_rules": [
+    {
+      "id": "R2", "topic": "重大事项", "body": "shareholders", "weight_source": "voting_bp",
+      "threshold_num": 2, "threshold_den": 3, "threshold_operator": "gte",
+      "quorum_bp": 0, "abstention_policy": "exclude"
+    }
+  ],
+  "capability": {"A": {"产品研发": {"score": 4, "evidence": "主导两款企业服务产品 0→1"}}},
+  "consent": {"birth_data_authorized": true}
+}
+```
+
+说明：同时兼容 v1.0 的 `date/time/timezone/city` 与既有 `y/m/d/h/minute/city`；`equity_bp` / `voting_bp` 若填写则全员必填且各总和为 10000；`project_type` 缺省 P1，`as_of_year` 默认 2026；`threshold_operator` 支持 `gt`（严格大于）与 `gte`（大于等于）；`decision_rules[].veto_topics` 因语义不明确在 M0 返回明确报错，请用 `veto_members`（成员 ID）或成员 `reality.veto_topics`（议题名）；`body` 非 `shareholders`、`quorum_bp>0` 或非 `exclude` 弃权模型在 M0 明确拒出/报错，不做错误近似。
+
+### 5. 治理示例（40/30/30 股东会）
+
+- `≥ 2/3`：MWC = `{A,B}`, `{A,C}`；最小阻断联盟 = `{A}`, `{B,C}`；否决玩家 = `A`；
+- `> 1/2`：任意两人可过（MWC 三组），无单个否决玩家；
+- `60/20/20` 且 `> 50%`：`A` 单人即可通过；
+- `50/50` 且 `> 1/2`：唯一获胜联盟为全体，需全员一致（`effective_unanimity=true`），任何一人单独即可阻断；注意这不是“无获胜联盟”的 `deadlock`；
+- 精确门槛用 `Fraction` 比较，因此 `3334/3333/3333` 基点 + `≥2/3` 时 `3334+3333=6667/10000 > 2/3`，任意含 `A` 的两人联盟可过；若要严格需全员，应使用更高门槛（如 `67/100`）而不是粗略小数。
+
+### 6. 群组输出示例
+
+`examples/sample_group_input.json` 的示例输出为 `examples/sample_group_output.json` 与 `examples/sample_group_report.md`（3 人，CL2，3 对双人组合，2 条股东会规则；17 条证据账本；含能力矩阵与留一敏感性）。报告 9 章：结构化摘要 → L1 个体 → L2 有向网络 → L3 群体结构 → L4 治理沙盘 → L5 能力矩阵 → 留一敏感性 → 证据账本 → 边界说明（CL3 门控提示置顶）；**没有团队总分、成员排名、淘汰建议、自动 CEO 推荐或成败概率**。
+
+---
+
 ## 七、不确定性、隐私与工程可信度
 
 ### 1. 确定性输出与 digest
@@ -463,9 +536,10 @@ $$
 
 当前版本 `0.7.8`：
 
-- 全量 **225 passed**，其中婚恋规格测试 102 条；
-- 分支覆盖率：`marriage_dimensions.py` 93% / `marriage_engine.py` 91% / `marriage_profiles.py` 100% / `report.py` 90%；
-- 覆盖规格硬验收向量、五维公式、CL3 门控与 12 时辰不变性、非法输入拒出、确定性 digest、报告禁用词、前端最小信息导出等；
+- 全量 **265 passed**：原有 225 条（含婚恋规格测试 102 条）+ 群组 M0 新增 `tests/test_group.py` 40 条；
+- 旧双人引擎 `0.7.8`、225 条旧测试、旧示例输出与 digest `4289c39817d8…` 逐字节保持兼容；
+- 分支覆盖率（婚恋基线）：`marriage_dimensions.py` 93% / `marriage_engine.py` 91% / `marriage_profiles.py` 100% / `report.py` 90%；
+- 覆盖规格硬验收向量、五维公式、CL3 门控与 12 时辰不变性、非法输入拒出、确定性 digest、报告禁用词、群组有向网络 / 跨盘候选边界 / 精确联盟枚举 / CL3 超限降级 / 留一敏感性等；
 - 输入边界加固：非法日期、非法闰月、布尔/浮点冒充整数、非法枚举对象等不再崩溃或静默改写盘面。
 
 > 说明：本项目仍处于规则产品化与评审阶段。正式推广前仍需完成 Pyodide 全量自托管、用户安全验证、独立工程师复算与法务/隐私数据流评审。
@@ -528,12 +602,23 @@ PYTHONPATH=vendor/bazixiyong:. python3 -m partner_engine.cli marriage \
 
 婚恋输入可通过 `{"rules": {"include_future": true}}` 开启大运 / 未来 5 年议题观察；不填默认关闭。网页版对应“开启大运 / 未来 5 年议题观察”勾选框。
 
-### 5. 作为 Python 库调用
+### 5. 多人合伙群组模式（M0）
+
+```bash
+PYTHONPATH=vendor/bazixiyong:. python3 -m partner_engine.cli group \
+  --input examples/sample_group_input.json \
+  --out-json examples/sample_group_output.json \
+  --out-md examples/sample_group_report.md
+```
+
+### 6. 作为 Python 库调用
 
 ```python
 import json
 from partner_engine.engine import analyze_partnership
 from partner_engine.marriage_engine import analyze_marriage
+from partner_engine.group_engine import analyze_group_partnership
+from partner_engine.group_report import render_group_markdown
 from partner_engine.report import render_markdown, render_marriage_markdown
 
 raw = json.load(open("examples/sample_input.json", encoding="utf-8"))
@@ -544,15 +629,20 @@ print(render_markdown(result))
 marriage_raw = json.load(open("examples/sample_marriage_couple_input.json", encoding="utf-8"))
 marriage_result = analyze_marriage(marriage_raw)
 print(render_marriage_markdown(marriage_result))
+
+group_raw = json.load(open("examples/sample_group_input.json", encoding="utf-8"))
+group_result = analyze_group_partnership(group_raw)
+print(group_result["digest_sha256"])
+print(render_group_markdown(group_result))
 ```
 
-### 6. 运行测试
+### 7. 运行测试
 
 ```bash
 PYTHONPATH=vendor/bazixiyong:. python3 -m pytest -q
 ```
 
-### 7. 构建单文件网页
+### 8. 构建单文件网页
 
 ```bash
 python3 web/build_web.py
@@ -593,20 +683,34 @@ partner_engine/
 │   ├── marriage_profiles.py      # 婚恋配置、规则/参数登记、文案库
 │   ├── marriage_dimensions.py    # 婚恋五维、观察卡素材、5 年议题观察
 │   ├── marriage_engine.py        # 婚恋 couple / self、CL3 门控、证据账本
-│   ├── report.py                 # Markdown 报告（四种模式）
-│   └── cli.py                    # analyze / intro / role / marriage
+│   ├── group_models.py           # 群组输入归一 / 校验 / 摘要
+│   ├── group_individual.py       # L1 个体画像
+│   ├── group_pairwise.py         # L2 双人有向关系网络
+│   ├── branch_patterns.py        # 跨盘三支共现候选识别
+│   ├── group_emergence.py        # L3 群体涌现 / 摩擦网络
+│   ├── coalition.py              # L4 股东会加权投票精确枚举
+│   ├── group_capability.py       # L5 能力矩阵
+│   ├── group_sensitivity.py      # 留一敏感性
+│   ├── group_evidence.py         # 群组证据账本
+│   ├── group_engine.py           # analyze_group_partnership 与 CL3 门控
+│   ├── group_report.py           # 群组 Markdown 报告
+│   ├── report.py                 # Markdown 报告（四种双人/单人模式）
+│   └── cli.py                    # analyze / intro / role / marriage / group
 ├── docs/
 │   ├── spec_v1.7.md
 │   ├── prd_v3.3.md
 │   ├── intro_mode_design.md
 │   ├── role_mode_design.md
 │   ├── marriage_mode_design.md
+│   ├── multi_partner_research.md
+│   ├── multi_partner_interface_review_v1.md
+│   ├── group_mode_design.md
 │   ├── IMPLEMENTATION_NOTES.md
 │   ├── marriage_weight_sensitivity_audit.md
 │   └── CHANGELOG.md
-├── examples/                     # 四种模式示例输入 / 输出 / 报告
+├── examples/                     # 各模式示例输入 / 输出 / 报告（含 sample_group_*）
 ├── scripts/weight_sensitivity_audit.py
-├── tests/                        # 规则单测 + 引擎集成测试（225 条）
+├── tests/                        # 规则单测 + 引擎集成测试（265 条）
 ├── vendor/bazixiyong/            # 上游 bazi_core（固定 commit）
 └── web/
     ├── app_template.html         # 前端模板
@@ -624,6 +728,7 @@ partner_engine/
 - 完整合伙诊断：规格 `v1.7` / PRD `v3.3` / 规则 `1.7.0`
 - 初筛：`intro-1.2`
 - 角色观察：`role-1.0`
+- 多人合伙群组 M0：`group-0.1.0` / Schema `group-0.1`（引擎版本仍为 `0.7.8` 以保持旧契约兼容）
 - 上游：`bazixiyong` commit `25c165490491f072d651b139e4f585db4ab09091`
 
 **示例输出摘要（v0.7.8）：**
@@ -635,6 +740,7 @@ partner_engine/
 | 角色平级观察 | CL2 / 线索较充分 | `examples/sample_role_output.json` |
 | 婚恋合盘 `couple` | CL2 / 内部指数 54.2（不展示总分） | digest `deb13d4641b0…` |
 | 我的婚姻底色 `self` | CL2 / 无总分 | digest `1884887497c3…` |
+| 多人合伙群组 `group` | 3 人 / CL2 / 2 条治理规则 / 17 条证据 | `examples/sample_group_output.json`，digest `05425052529c…` |
 
 详细演进记录见 [`docs/CHANGELOG.md`](docs/CHANGELOG.md)。
 

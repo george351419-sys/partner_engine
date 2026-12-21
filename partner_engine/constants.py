@@ -526,3 +526,20 @@ ROLE_PARAM_REGISTRY = [
      "basis": "v0.3 评审：不得把最差候选盘当成确定事实", "evidence_level": "工程近似",
      "sensitivity": "中：影响置信度与线索稳定性", "calibration_status": "工程口径（冻结）", "status": "生效（角色模式）"},
 ]
+
+# ---------------------------------------------------------------------------
+# 群组多人合伙模式（M0）——独立于 0.7.8 双人引擎
+# ---------------------------------------------------------------------------
+GROUP_SCHEMA_VERSION = "group-0.1"
+GROUP_RULE_VERSION = "group-0.1.0"
+GROUP_MIN_MEMBERS = 3
+GROUP_MAX_MEMBERS = 8          # 引擎可穷举上限；产品 M0 建议 3—5 人
+GROUP_CL3_COMBO_LIMIT = 500    # 未知时辰候选笛卡尔积超限时只保留非时辰依赖规则
+GROUP_CALC_VERSIONS = {
+    "group_individual": {"label": "L1 个体命盘画像", "source": "partner_engine", "version": GROUP_RULE_VERSION},
+    "group_pairwise": {"label": "L2 双人有向网络", "source": "partner_engine", "version": GROUP_RULE_VERSION},
+    "group_emergence": {"label": "L3 群体结构（五行/十神/六向/跨盘三支）", "source": "partner_engine", "version": GROUP_RULE_VERSION},
+    "coalition": {"label": "L4 股东会治理沙盘", "source": "partner_engine", "version": GROUP_RULE_VERSION},
+    "group_capability": {"label": "L5 现实能力矩阵", "source": "partner_engine", "version": GROUP_RULE_VERSION},
+    "group_sensitivity": {"label": "留一敏感性与稳定性", "source": "partner_engine", "version": GROUP_RULE_VERSION},
+}

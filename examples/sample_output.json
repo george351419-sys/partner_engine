@@ -1,7 +1,7 @@
 {
   "c_dimensions": {
     "D1": {
-      "calc_version": "0.6.0/1.7.0",
+      "calc_version": "0.7.8/1.7.0",
       "detail": "相生（己→庚）",
       "key": "D1",
       "label": "日主",
@@ -10,7 +10,7 @@
       "subtype": "相生"
     },
     "D2": {
-      "calc_version": "0.6.0/1.7.0",
+      "calc_version": "0.7.8/1.7.0",
       "detail": "原局三柱官杀占比均 ≥ 28%（0.28 / 0.34）",
       "governance": "建议：设置清晰的最终决策人或一致同意事项清单，避免双重主导。",
       "key": "D2",
@@ -23,7 +23,7 @@
     "D3": {
       "c_AB": -0.0598,
       "c_BA": -0.0281,
-      "calc_version": "0.6.0/1.7.0",
+      "calc_version": "0.7.8/1.7.0",
       "detail": "c(B→A)=-0.028，c(A→B)=-0.060，Index=-0.44，供需象限：中性",
       "index": -0.4394,
       "key": "D3",
@@ -33,7 +33,7 @@
       "subtype": "中性"
     },
     "D4": {
-      "calc_version": "0.6.0/1.7.0",
+      "calc_version": "0.7.8/1.7.0",
       "detail": "加权合计 -2.4（正关系 1 条 / 负关系 2 条），D4=47.6",
       "key": "D4",
       "label": "中性",
@@ -114,7 +114,7 @@
       "subtype": "中性"
     },
     "D5": {
-      "calc_version": "0.6.0/1.7.0",
+      "calc_version": "0.7.8/1.7.0",
       "detail": "A日支藏干对B日主净利 +1.00，B日支藏干对A日主净利 -1.00",
       "key": "D5",
       "label": "中性",
@@ -126,7 +126,7 @@
       "subtype": "中性"
     },
     "D9a": {
-      "calc_version": "0.6.0/1.7.0",
+      "calc_version": "0.7.8/1.7.0",
       "complement": [
         "资源与支持"
       ],
@@ -179,7 +179,7 @@
     "dimensions": {
       "label": "D1—D9a 与 D6—D8",
       "source": "partner_engine",
-      "version": "0.6.0"
+      "version": "0.7.8"
     },
     "intro": {
       "label": "初筛模式（初识期八字预览）",
@@ -189,7 +189,7 @@
     "marriage": {
       "label": "婚恋合盘（双人合盘 / 我的婚姻底色）",
       "source": "partner_engine",
-      "version": "marriage-1.0"
+      "version": "marriage-2.0"
     },
     "pillars": {
       "label": "四柱 / 藏干 / 十神",
@@ -204,17 +204,17 @@
     "six_directions": {
       "label": "六向 / D9a",
       "source": "partner_engine",
-      "version": "0.6.0"
+      "version": "0.7.8"
     },
     "symmetry": {
       "label": "对称性 / 证据账本",
       "source": "partner_engine",
-      "version": "0.6.0"
+      "version": "0.7.8"
     },
     "timeline": {
       "label": "L3 压力日历 / S1—S7",
       "source": "partner_engine",
-      "version": "0.6.0"
+      "version": "0.7.8"
     },
     "wangshuai": {
       "label": "旺衰 / 喜用 / 忌神",
@@ -230,7 +230,7 @@
     "出生地按城市「上海」中心经度 121.47°E 估算真太阳时（城市推定，CL2）"
   ],
   "consent": null,
-  "digest_sha256": "77ed0116d2a28e3c02f11edd50966a61c999ab179da269b586a22cc9dd8e9a22",
+  "digest_sha256": "4289c39817d88daf4fb6a591eadb358c55969ee9a22c0f0d74b90b121b25e077",
   "event_overlays": {
     "header": "事件-压力叠加提示：本表只描述叠加提示，不判断事件可行性（不做成败预测）。",
     "rows": [
@@ -262,7 +262,7 @@
   },
   "evidence_ledger": [
     {
-      "calc_version": "0.6.0/1.7.0",
+      "calc_version": "0.7.8/1.7.0",
       "claim": "日主关系：日主（75.0 分）",
       "claim_id": "E-C-D1",
       "claim_text": "日主关系：日主（75.0 分）",
@@ -334,7 +334,7 @@
       "rule_version": "1.7.0"
     },
     {
-      "calc_version": "0.6.0/1.7.0",
+      "calc_version": "0.7.8/1.7.0",
       "claim": "十神权力矩阵：双头（35.0 分）",
       "claim_id": "E-C-D2",
       "claim_text": "十神权力矩阵：双头（35.0 分）",
@@ -406,7 +406,7 @@
       "rule_version": "1.7.0"
     },
     {
-      "calc_version": "0.6.0/1.7.0",
+      "calc_version": "0.7.8/1.7.0",
       "claim": "五行供需：中性（47.8 分）",
       "claim_id": "E-C-D3",
       "claim_text": "五行供需：中性（47.8 分）",
@@ -478,7 +478,7 @@
       "rule_version": "1.7.0"
     },
     {
-      "calc_version": "0.6.0/1.7.0",
+      "calc_version": "0.7.8/1.7.0",
       "claim": "刑冲合害：中性（47.6 分）",
       "claim_id": "E-C-D4",
       "claim_text": "刑冲合害：中性（47.6 分）",
@@ -550,7 +550,7 @@
       "rule_version": "1.7.0"
     },
     {
-      "calc_version": "0.6.0/1.7.0",
+      "calc_version": "0.7.8/1.7.0",
       "claim": "日支十神：中性（50.0 分）",
       "claim_id": "E-C-D5",
       "claim_text": "日支十神：中性（50.0 分）",
@@ -622,7 +622,7 @@
       "rule_version": "1.7.0"
     },
     {
-      "calc_version": "0.6.0/1.7.0",
+      "calc_version": "0.7.8/1.7.0",
       "claim": "六向互补：六向互补（34.2 分）",
       "claim_id": "E-C-D9a",
       "claim_text": "六向互补：六向互补（34.2 分）",
@@ -694,7 +694,7 @@
       "rule_version": "1.7.0"
     },
     {
-      "calc_version": "0.6.0/1.7.0",
+      "calc_version": "0.7.8/1.7.0",
       "claim": "财星协同：正财×偏财（20.0 分）",
       "claim_id": "E-R-D6",
       "claim_text": "财星协同：正财×偏财（20.0 分）",
@@ -766,7 +766,7 @@
       "rule_version": "1.7.0"
     },
     {
-      "calc_version": "0.6.0/1.7.0",
+      "calc_version": "0.7.8/1.7.0",
       "claim": "官杀权力：双弱（66.0 分）",
       "claim_id": "E-R-D7",
       "claim_text": "官杀权力：双弱（66.0 分）",
@@ -838,7 +838,7 @@
       "rule_version": "1.7.0"
     },
     {
-      "calc_version": "0.6.0/1.7.0",
+      "calc_version": "0.7.8/1.7.0",
       "claim": "比劫分配：共享型（30.0 分）",
       "claim_id": "E-R-D8",
       "claim_text": "比劫分配：共享型（30.0 分）",
@@ -910,7 +910,7 @@
       "rule_version": "1.7.0"
     },
     {
-      "calc_version": "0.6.0/1.7.0",
+      "calc_version": "0.7.8/1.7.0",
       "claim": "能力覆盖：K1（缺口度 q=0.0% ≤ 20% 且 cov=80.0% ≥ 80% → K1）",
       "claim_id": "E-K",
       "claim_text": "能力覆盖：K1（缺口度 q=0.0% ≤ 20% 且 cov=80.0% ≥ 80% → K1）",
@@ -981,7 +981,7 @@
       "rule_version": "1.7.0"
     },
     {
-      "calc_version": "0.6.0/1.7.0",
+      "calc_version": "0.7.8/1.7.0",
       "claim": "G001：无重大事项清单（待定未计分）",
       "claim_id": "E-G001",
       "claim_text": "G001：无重大事项清单（待定未计分）",
@@ -1052,7 +1052,7 @@
       "rule_version": "1.7.0"
     },
     {
-      "calc_version": "0.6.0/1.7.0",
+      "calc_version": "0.7.8/1.7.0",
       "claim": "G003：无分红上限或利润分配约定（待定未计分）",
       "claim_id": "E-G003",
       "claim_text": "G003：无分红上限或利润分配约定（待定未计分）",
@@ -1123,7 +1123,7 @@
       "rule_version": "1.7.0"
     },
     {
-      "calc_version": "0.6.0/1.7.0",
+      "calc_version": "0.7.8/1.7.0",
       "claim": "G004：无退出估值方法（待定未计分）",
       "claim_id": "E-G004",
       "claim_text": "G004：无退出估值方法（待定未计分）",
@@ -1194,7 +1194,7 @@
       "rule_version": "1.7.0"
     },
     {
-      "calc_version": "0.6.0/1.7.0",
+      "calc_version": "0.7.8/1.7.0",
       "claim": "G005：单笔支出无审批权限（待定未计分）",
       "claim_id": "E-G005",
       "claim_text": "G005：单笔支出无审批权限（待定未计分）",
@@ -1265,7 +1265,7 @@
       "rule_version": "1.7.0"
     },
     {
-      "calc_version": "0.6.0/1.7.0",
+      "calc_version": "0.7.8/1.7.0",
       "claim": "合作压力日历：未来三年 2027、2028、2029；红年 5 个 / 黄年 4 个",
       "claim_id": "E-TL",
       "claim_text": "合作压力日历：未来三年 2027、2028、2029；红年 5 个 / 黄年 4 个",
@@ -1411,7 +1411,7 @@
     "R_band": "R1",
     "V_Cap": null,
     "after_k_grade": "G3",
-    "calc_version": "0.6.0/1.7.0",
+    "calc_version": "0.7.8/1.7.0",
     "capped": false,
     "caps": [],
     "downgraded_by_cap": false,
@@ -1436,7 +1436,7 @@
         "组织领导"
       ]
     },
-    "calc_version": "0.6.0/1.7.0",
+    "calc_version": "0.7.8/1.7.0",
     "cap": null,
     "comp": 0.875,
     "cov": 0.8,
@@ -1560,7 +1560,7 @@
       "dimensions": {
         "label": "D1—D9a 与 D6—D8",
         "source": "partner_engine",
-        "version": "0.6.0"
+        "version": "0.7.8"
       },
       "intro": {
         "label": "初筛模式（初识期八字预览）",
@@ -1570,7 +1570,7 @@
       "marriage": {
         "label": "婚恋合盘（双人合盘 / 我的婚姻底色）",
         "source": "partner_engine",
-        "version": "marriage-1.0"
+        "version": "marriage-2.0"
       },
       "pillars": {
         "label": "四柱 / 藏干 / 十神",
@@ -1585,17 +1585,17 @@
       "six_directions": {
         "label": "六向 / D9a",
         "source": "partner_engine",
-        "version": "0.6.0"
+        "version": "0.7.8"
       },
       "symmetry": {
         "label": "对称性 / 证据账本",
         "source": "partner_engine",
-        "version": "0.6.0"
+        "version": "0.7.8"
       },
       "timeline": {
         "label": "L3 压力日历 / S1—S7",
         "source": "partner_engine",
-        "version": "0.6.0"
+        "version": "0.7.8"
       },
       "wangshuai": {
         "label": "旺衰 / 喜用 / 忌神",
@@ -1603,7 +1603,7 @@
         "version": "bazixiyong@vendor"
       }
     },
-    "engine_version": "0.6.0",
+    "engine_version": "0.7.8",
     "input_digest_sha256": "82e97572a654906eef97889ea7ed8dc06358bc30c014e4201a6352f7e3e1014c",
     "input_snapshot": {
       "as_of_year": 2026,
@@ -1739,7 +1739,7 @@
   ],
   "ok": true,
   "p_adj": {
-    "calc_version": "0.6.0/1.7.0",
+    "calc_version": "0.7.8/1.7.0",
     "delta": 0.0,
     "enabled": true,
     "matched": [],
@@ -2290,7 +2290,7 @@
   "r_dimensions": {
     "D6": {
       "base": 20,
-      "calc_version": "0.6.0/1.7.0",
+      "calc_version": "0.7.8/1.7.0",
       "detail": "正财×偏财（财占比 A=0.18[中·正财] / B=0.24[中·偏财]）基础 20 分",
       "key": "D6",
       "label": "财星协同",
@@ -2305,7 +2305,7 @@
     },
     "D7": {
       "base": 66,
-      "calc_version": "0.6.0/1.7.0",
+      "calc_version": "0.7.8/1.7.0",
       "detail": "双弱（官杀占比 A=0.22[中] / B=0.27[中]）基础 66 分",
       "key": "D7",
       "label": "官杀权力",
@@ -2318,7 +2318,7 @@
     },
     "D8": {
       "base": 20,
-      "calc_version": "0.6.0/1.7.0",
+      "calc_version": "0.7.8/1.7.0",
       "detail": "共享型（比劫占比 A=0.22非旺；B=0.32旺）基础 20 分；修正：+10 分红无上限",
       "key": "D8",
       "label": "比劫分配",
@@ -2382,7 +2382,7 @@
     "C_b": 46.5,
     "alert": "",
     "asymmetry": 3.5,
-    "calc_version": "0.6.0/1.7.0",
+    "calc_version": "0.7.8/1.7.0",
     "dimensions": {
       "D1": {
         "a_perspective": "日主庚受己生：A 获得支持，处于受益方",
@@ -2484,7 +2484,7 @@
     ]
   },
   "timeline": {
-    "calc_version": "0.6.0/1.7.0",
+    "calc_version": "0.7.8/1.7.0",
     "caveats": [
       "年度分是同一人不同年份的相对高低，不是人与人之间的强弱排序；跨人比较只在同一套参数与同一规则版本下成立。",
       "同步承压 ≠ 不适合合作：仅为压力提示，建议降低扩张节奏、避免同时加码。",
