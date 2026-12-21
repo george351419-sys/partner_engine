@@ -1,0 +1,45 @@
+{
+  "mode": "role",
+  "role": "peer",
+  "relation_subtype": null,
+  "as_of_year": 2026,
+  "note": "示例：平级同事/搭档协作观察；只作线索与核验问题，不形成适配评分。",
+  "persons": {
+    "person_a": {
+      "name": "林川",
+      "sex": "male",
+      "birth": {
+        "calendar": "公历",
+        "y": 1990,
+        "m": 5,
+        "d": 5,
+        "h": 8,
+        "minute": 0,
+        "truesun": true,
+        "city": "徐州"
+      }
+    },
+    "person_b": {
+      "name": "苏禾",
+      "sex": "female",
+      "birth": {
+        "calendar": "公历",
+        "y": 1988,
+        "m": 11,
+        "d": 20,
+        "h": 14,
+        "minute": 30,
+        "truesun": true,
+        "city": "上海"
+      }
+    }
+  },
+  "consent": {
+    "mode": "both",
+    "notices_confirmed": true,
+    "notice_items": [true, true],
+    "party_a_authorized": true,
+    "party_b_authorized": true,
+    "all_confirmed": true
+  }
+}

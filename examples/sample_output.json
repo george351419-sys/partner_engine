@@ -1,0 +1,3042 @@
+{
+  "c_dimensions": {
+    "D1": {
+      "calc_version": "0.6.0/1.7.0",
+      "detail": "相生（己→庚）",
+      "key": "D1",
+      "label": "日主",
+      "name": "日主关系",
+      "score": 75.0,
+      "subtype": "相生"
+    },
+    "D2": {
+      "calc_version": "0.6.0/1.7.0",
+      "detail": "原局三柱官杀占比均 ≥ 28%（0.28 / 0.34）",
+      "governance": "建议：设置清晰的最终决策人或一致同意事项清单，避免双重主导。",
+      "key": "D2",
+      "label": "双头",
+      "name": "十神权力矩阵",
+      "note": "D2 五型分值为实现自定（规格未给分值）；双头/共生按原局三柱主导十神近似",
+      "score": 35.0,
+      "subtype": "双头"
+    },
+    "D3": {
+      "c_AB": -0.0598,
+      "c_BA": -0.0281,
+      "calc_version": "0.6.0/1.7.0",
+      "detail": "c(B→A)=-0.028，c(A→B)=-0.060，Index=-0.44，供需象限：中性",
+      "index": -0.4394,
+      "key": "D3",
+      "label": "中性",
+      "name": "五行供需",
+      "score": 47.8,
+      "subtype": "中性"
+    },
+    "D4": {
+      "calc_version": "0.6.0/1.7.0",
+      "detail": "加权合计 -2.4（正关系 1 条 / 负关系 2 条），D4=47.6",
+      "key": "D4",
+      "label": "中性",
+      "name": "刑冲合害",
+      "note": "D4 柱对权重和 1.15，按权重和归一；喜忌修正与单柱对上限为 v0.1 口径",
+      "pairs": [
+        {
+          "chars": "庚午×己卯",
+          "pair": "日柱×日柱",
+          "points": -8.0,
+          "relations": [
+            {
+              "adjusted": -1.0,
+              "chars": "午-卯",
+              "flag": "",
+              "points": -8.0,
+              "raw": -1.0,
+              "type": "相破"
+            }
+          ],
+          "weight": 0.4
+        },
+        {
+          "chars": "庚辰×癸亥",
+          "pair": "月柱×月柱",
+          "points": 0.0,
+          "relations": [],
+          "weight": 0.25
+        },
+        {
+          "chars": "庚午×癸亥",
+          "pair": "日柱×月柱",
+          "points": 0.0,
+          "relations": [],
+          "weight": 0.15
+        },
+        {
+          "chars": "庚辰×己卯",
+          "pair": "月柱×日柱",
+          "points": 8.0,
+          "relations": [
+            {
+              "adjusted": 1.5,
+              "chars": "辰-卯",
+              "flag": "喜忌修正：冲克忌神翻吉",
+              "points": 8.0,
+              "raw": -1.5,
+              "type": "六害"
+            }
+          ],
+          "weight": 0.15
+        },
+        {
+          "chars": "庚午×戊辰",
+          "pair": "年柱×年柱",
+          "points": 0.0,
+          "relations": [],
+          "weight": 0.1
+        },
+        {
+          "chars": "己卯×辛未",
+          "pair": "时柱×时柱",
+          "points": -8.0,
+          "relations": [
+            {
+              "adjusted": -1.5,
+              "chars": "卯-未",
+              "flag": "喜忌修正：合绊用神翻凶",
+              "points": -8.0,
+              "raw": 1.5,
+              "type": "半合"
+            }
+          ],
+          "weight": 0.1
+        }
+      ],
+      "score": 47.6,
+      "subtype": "中性"
+    },
+    "D5": {
+      "calc_version": "0.6.0/1.7.0",
+      "detail": "A日支藏干对B日主净利 +1.00，B日支藏干对A日主净利 -1.00",
+      "key": "D5",
+      "label": "中性",
+      "name": "日支十神",
+      "note": "D5 公式（50+25×(s_AB+s_BA)）为 v0.1 自定，规格未给公式",
+      "s_AB": 1.0,
+      "s_BA": -1.0,
+      "score": 50.0,
+      "subtype": "中性"
+    },
+    "D9a": {
+      "calc_version": "0.6.0/1.7.0",
+      "complement": [
+        "资源与支持"
+      ],
+      "detail": "互补 1/6（资源与支持）；缺口 2/6（创意与输出、风险与承载）；重叠 0/6（无）→ D9a=34.2",
+      "gap": [
+        "创意与输出",
+        "风险与承载"
+      ],
+      "groups": {
+        "中间": [
+          "经营与获利",
+          "决策与管理",
+          "行动与竞争"
+        ],
+        "互补": [
+          "资源与支持"
+        ],
+        "缺口": [
+          "创意与输出",
+          "风险与承载"
+        ],
+        "重叠": []
+      },
+      "key": "D9a",
+      "label": "六向互补",
+      "middle": [
+        "经营与获利",
+        "决策与管理",
+        "行动与竞争"
+      ],
+      "name": "六向互补",
+      "note": "D9a 按六向全量 n_req=6 计算（待决 #15：req 六向映射表未定）",
+      "overlap": [],
+      "score": 34.2,
+      "subtype": "互补1/缺口2/重叠0"
+    }
+  },
+  "c_weighted": 44.8,
+  "calc_versions": {
+    "constraints": {
+      "label": "V1—V6 约束与档位",
+      "source": "partner_engine",
+      "version": "1.7.0"
+    },
+    "dayun": {
+      "label": "大运 / 流年",
+      "source": "lunar_python",
+      "version": "lunar_python@vendor"
+    },
+    "dimensions": {
+      "label": "D1—D9a 与 D6—D8",
+      "source": "partner_engine",
+      "version": "0.6.0"
+    },
+    "intro": {
+      "label": "初筛模式（初识期八字预览）",
+      "source": "partner_engine",
+      "version": "intro-1.2"
+    },
+    "marriage": {
+      "label": "婚恋合盘（双人合盘 / 我的婚姻底色）",
+      "source": "partner_engine",
+      "version": "marriage-1.0"
+    },
+    "pillars": {
+      "label": "四柱 / 藏干 / 十神",
+      "source": "bazi_core + lunar_python",
+      "version": "bazixiyong@vendor"
+    },
+    "role": {
+      "label": "角色化关系观察",
+      "source": "partner_engine",
+      "version": "role-1.0"
+    },
+    "six_directions": {
+      "label": "六向 / D9a",
+      "source": "partner_engine",
+      "version": "0.6.0"
+    },
+    "symmetry": {
+      "label": "对称性 / 证据账本",
+      "source": "partner_engine",
+      "version": "0.6.0"
+    },
+    "timeline": {
+      "label": "L3 压力日历 / S1—S7",
+      "source": "partner_engine",
+      "version": "0.6.0"
+    },
+    "wangshuai": {
+      "label": "旺衰 / 喜用 / 忌神",
+      "source": "bazixiyong",
+      "version": "bazixiyong@vendor"
+    }
+  },
+  "cl": "CL2",
+  "cl_reasons": [
+    "出生地按城市「徐州」中心经度 117.28°E 估算真太阳时（城市推定，CL2）",
+    "距时辰边界 10.9 分钟（≤15）：时柱双解提示，建议核对精确出生时间",
+    "距节气边界 19.8 小时（≤24）：年柱/月柱双解提示，建议复核交节时刻",
+    "出生地按城市「上海」中心经度 121.47°E 估算真太阳时（城市推定，CL2）"
+  ],
+  "consent": null,
+  "digest_sha256": "77ed0116d2a28e3c02f11edd50966a61c999ab179da269b586a22cc9dd8e9a22",
+  "event_overlays": {
+    "header": "事件-压力叠加提示：本表只描述叠加提示，不判断事件可行性（不做成败预测）。",
+    "rows": [
+      {
+        "display_class": "错峰",
+        "event": "签协议",
+        "nine_state": "A衰 B旺",
+        "note": "按正常程序推进",
+        "risk_level": "黄",
+        "year": 2026
+      },
+      {
+        "display_class": "错峰",
+        "event": "启动",
+        "nine_state": "A平 B旺",
+        "note": "存在状态差异，关注主导方",
+        "risk_level": "红",
+        "year": 2027
+      },
+      {
+        "display_class": "错峰",
+        "event": "扩张",
+        "nine_state": "A旺 B平",
+        "note": "关注责任分配",
+        "risk_level": "红",
+        "year": 2029
+      }
+    ]
+  },
+  "evidence_ledger": [
+    {
+      "calc_version": "0.6.0/1.7.0",
+      "claim": "日主关系：日主（75.0 分）",
+      "claim_id": "E-C-D1",
+      "claim_text": "日主关系：日主（75.0 分）",
+      "evidence": {
+        "advice": {
+          "content": "建议：日主关系无绝对吉凶，重点看治理边界与角色分工。",
+          "nature": "管理方案，非必然结果",
+          "type": "治理建议"
+        },
+        "interpretation": {
+          "content": "相生（己→庚）",
+          "reviewable": true,
+          "type": "解释结论"
+        },
+        "panmian": {
+          "content": "A=林川 四柱 庚午 庚辰 庚午 己卯，喜用 土/金，忌神 水/木/火；B=苏禾 四柱 戊辰 癸亥 己卯 辛未，喜用 火/土，忌神 金/水/木",
+          "recomputable": true,
+          "type": "盘面事实"
+        },
+        "rule": {
+          "content": "日主关系：同气/相生/相克 + 喜忌修正",
+          "input_snapshot": {
+            "as_of_year": 2026,
+            "cl": "CL2",
+            "input_digest": "82e97572a654906eef97889ea7ed8dc06358bc30c014e4201a6352f7e3e1014c",
+            "project_type": "P1",
+            "structure_effective": {
+              "decision": "共同决策",
+              "division": "主内主外",
+              "equity": "50:50",
+              "funding": "双方出资",
+              "term": "长期"
+            },
+            "template": "T1"
+          },
+          "rule_id": "L2-D1",
+          "rule_version": "1.7.0",
+          "type": "规则事实"
+        }
+      },
+      "four": {
+        "advice": "建议：日主关系无绝对吉凶，重点看治理边界与角色分工。",
+        "interpretation": "相生（己→庚）",
+        "panmian": "A=林川 四柱 庚午 庚辰 庚午 己卯，喜用 土/金，忌神 水/木/火；B=苏禾 四柱 戊辰 癸亥 己卯 辛未，喜用 火/土，忌神 金/水/木",
+        "rule": "日主关系：同气/相生/相克 + 喜忌修正"
+      },
+      "id": "E-C-D1",
+      "impact": {
+        "contribution": 7.35,
+        "dimension": "D1",
+        "score": 75.0,
+        "weight_effective": 980
+      },
+      "input_snapshot": {
+        "as_of_year": 2026,
+        "cl": "CL2",
+        "input_digest": "82e97572a654906eef97889ea7ed8dc06358bc30c014e4201a6352f7e3e1014c",
+        "project_type": "P1",
+        "structure_effective": {
+          "decision": "共同决策",
+          "division": "主内主外",
+          "equity": "50:50",
+          "funding": "双方出资",
+          "term": "长期"
+        },
+        "template": "T1"
+      },
+      "rule_id": "L2-D1",
+      "rule_version": "1.7.0"
+    },
+    {
+      "calc_version": "0.6.0/1.7.0",
+      "claim": "十神权力矩阵：双头（35.0 分）",
+      "claim_id": "E-C-D2",
+      "claim_text": "十神权力矩阵：双头（35.0 分）",
+      "evidence": {
+        "advice": {
+          "content": "建议：按权力类型配套决策机制与授权边界，避免职责重叠。",
+          "nature": "管理方案，非必然结果",
+          "type": "治理建议"
+        },
+        "interpretation": {
+          "content": "原局三柱官杀占比均 ≥ 28%（0.28 / 0.34）",
+          "reviewable": true,
+          "type": "解释结论"
+        },
+        "panmian": {
+          "content": "A=林川 四柱 庚午 庚辰 庚午 己卯，喜用 土/金，忌神 水/木/火；B=苏禾 四柱 戊辰 癸亥 己卯 辛未，喜用 火/土，忌神 金/水/木",
+          "recomputable": true,
+          "type": "盘面事实"
+        },
+        "rule": {
+          "content": "十神权力矩阵：共生/金字塔/依附/散沙/双头（五型分值为实现自定）",
+          "input_snapshot": {
+            "as_of_year": 2026,
+            "cl": "CL2",
+            "input_digest": "82e97572a654906eef97889ea7ed8dc06358bc30c014e4201a6352f7e3e1014c",
+            "project_type": "P1",
+            "structure_effective": {
+              "decision": "共同决策",
+              "division": "主内主外",
+              "equity": "50:50",
+              "funding": "双方出资",
+              "term": "长期"
+            },
+            "template": "T1"
+          },
+          "rule_id": "L2-D2",
+          "rule_version": "1.7.0",
+          "type": "规则事实"
+        }
+      },
+      "four": {
+        "advice": "建议：按权力类型配套决策机制与授权边界，避免职责重叠。",
+        "interpretation": "原局三柱官杀占比均 ≥ 28%（0.28 / 0.34）",
+        "panmian": "A=林川 四柱 庚午 庚辰 庚午 己卯，喜用 土/金，忌神 水/木/火；B=苏禾 四柱 戊辰 癸亥 己卯 辛未，喜用 火/土，忌神 金/水/木",
+        "rule": "十神权力矩阵：共生/金字塔/依附/散沙/双头（五型分值为实现自定）"
+      },
+      "id": "E-C-D2",
+      "impact": {
+        "contribution": 6.17,
+        "dimension": "D2",
+        "score": 35.0,
+        "weight_effective": 1764
+      },
+      "input_snapshot": {
+        "as_of_year": 2026,
+        "cl": "CL2",
+        "input_digest": "82e97572a654906eef97889ea7ed8dc06358bc30c014e4201a6352f7e3e1014c",
+        "project_type": "P1",
+        "structure_effective": {
+          "decision": "共同决策",
+          "division": "主内主外",
+          "equity": "50:50",
+          "funding": "双方出资",
+          "term": "长期"
+        },
+        "template": "T1"
+      },
+      "rule_id": "L2-D2",
+      "rule_version": "1.7.0"
+    },
+    {
+      "calc_version": "0.6.0/1.7.0",
+      "claim": "五行供需：中性（47.8 分）",
+      "claim_id": "E-C-D3",
+      "claim_text": "五行供需：中性（47.8 分）",
+      "evidence": {
+        "advice": {
+          "content": "建议：D3<50 时以缩短现金承诺、明确资源投入边界、设置阶段复盘替代命理判断。",
+          "nature": "管理方案，非必然结果",
+          "type": "治理建议"
+        },
+        "interpretation": {
+          "content": "c(B→A)=-0.028，c(A→B)=-0.060，Index=-0.44，供需象限：中性",
+          "reviewable": true,
+          "type": "解释结论"
+        },
+        "panmian": {
+          "content": "A=林川 四柱 庚午 庚辰 庚午 己卯，喜用 土/金，忌神 水/木/火；B=苏禾 四柱 戊辰 癸亥 己卯 辛未，喜用 火/土，忌神 金/水/木",
+          "recomputable": true,
+          "type": "盘面事实"
+        },
+        "rule": {
+          "content": "五行供需：c(B→A)、c(A→B)、Index=10×均值、D3=50+5×Index",
+          "input_snapshot": {
+            "as_of_year": 2026,
+            "cl": "CL2",
+            "input_digest": "82e97572a654906eef97889ea7ed8dc06358bc30c014e4201a6352f7e3e1014c",
+            "project_type": "P1",
+            "structure_effective": {
+              "decision": "共同决策",
+              "division": "主内主外",
+              "equity": "50:50",
+              "funding": "双方出资",
+              "term": "长期"
+            },
+            "template": "T1"
+          },
+          "rule_id": "L2-D3",
+          "rule_version": "1.7.0",
+          "type": "规则事实"
+        }
+      },
+      "four": {
+        "advice": "建议：D3<50 时以缩短现金承诺、明确资源投入边界、设置阶段复盘替代命理判断。",
+        "interpretation": "c(B→A)=-0.028，c(A→B)=-0.060，Index=-0.44，供需象限：中性",
+        "panmian": "A=林川 四柱 庚午 庚辰 庚午 己卯，喜用 土/金，忌神 水/木/火；B=苏禾 四柱 戊辰 癸亥 己卯 辛未，喜用 火/土，忌神 金/水/木",
+        "rule": "五行供需：c(B→A)、c(A→B)、Index=10×均值、D3=50+5×Index"
+      },
+      "id": "E-C-D3",
+      "impact": {
+        "contribution": 14.07,
+        "dimension": "D3",
+        "score": 47.8,
+        "weight_effective": 2943
+      },
+      "input_snapshot": {
+        "as_of_year": 2026,
+        "cl": "CL2",
+        "input_digest": "82e97572a654906eef97889ea7ed8dc06358bc30c014e4201a6352f7e3e1014c",
+        "project_type": "P1",
+        "structure_effective": {
+          "decision": "共同决策",
+          "division": "主内主外",
+          "equity": "50:50",
+          "funding": "双方出资",
+          "term": "长期"
+        },
+        "template": "T1"
+      },
+      "rule_id": "L2-D3",
+      "rule_version": "1.7.0"
+    },
+    {
+      "calc_version": "0.6.0/1.7.0",
+      "claim": "刑冲合害：中性（47.6 分）",
+      "claim_id": "E-C-D4",
+      "claim_text": "刑冲合害：中性（47.6 分）",
+      "evidence": {
+        "advice": {
+          "content": "建议：负关系集中时把沟通、争议解决与退出条款前置。",
+          "nature": "管理方案，非必然结果",
+          "type": "治理建议"
+        },
+        "interpretation": {
+          "content": "加权合计 -2.4（正关系 1 条 / 负关系 2 条），D4=47.6",
+          "reviewable": true,
+          "type": "解释结论"
+        },
+        "panmian": {
+          "content": "A=林川 四柱 庚午 庚辰 庚午 己卯，喜用 土/金，忌神 水/木/火；B=苏禾 四柱 戊辰 癸亥 己卯 辛未，喜用 火/土，忌神 金/水/木",
+          "recomputable": true,
+          "type": "盘面事实"
+        },
+        "rule": {
+          "content": "刑冲合害：六合/三合/半合/六冲/三刑/自刑/六害/相破 + 喜忌修正",
+          "input_snapshot": {
+            "as_of_year": 2026,
+            "cl": "CL2",
+            "input_digest": "82e97572a654906eef97889ea7ed8dc06358bc30c014e4201a6352f7e3e1014c",
+            "project_type": "P1",
+            "structure_effective": {
+              "decision": "共同决策",
+              "division": "主内主外",
+              "equity": "50:50",
+              "funding": "双方出资",
+              "term": "长期"
+            },
+            "template": "T1"
+          },
+          "rule_id": "L2-D4",
+          "rule_version": "1.7.0",
+          "type": "规则事实"
+        }
+      },
+      "four": {
+        "advice": "建议：负关系集中时把沟通、争议解决与退出条款前置。",
+        "interpretation": "加权合计 -2.4（正关系 1 条 / 负关系 2 条），D4=47.6",
+        "panmian": "A=林川 四柱 庚午 庚辰 庚午 己卯，喜用 土/金，忌神 水/木/火；B=苏禾 四柱 戊辰 癸亥 己卯 辛未，喜用 火/土，忌神 金/水/木",
+        "rule": "刑冲合害：六合/三合/半合/六冲/三刑/自刑/六害/相破 + 喜忌修正"
+      },
+      "id": "E-C-D4",
+      "impact": {
+        "contribution": 6.53,
+        "dimension": "D4",
+        "score": 47.6,
+        "weight_effective": 1372
+      },
+      "input_snapshot": {
+        "as_of_year": 2026,
+        "cl": "CL2",
+        "input_digest": "82e97572a654906eef97889ea7ed8dc06358bc30c014e4201a6352f7e3e1014c",
+        "project_type": "P1",
+        "structure_effective": {
+          "decision": "共同决策",
+          "division": "主内主外",
+          "equity": "50:50",
+          "funding": "双方出资",
+          "term": "长期"
+        },
+        "template": "T1"
+      },
+      "rule_id": "L2-D4",
+      "rule_version": "1.7.0"
+    },
+    {
+      "calc_version": "0.6.0/1.7.0",
+      "claim": "日支十神：中性（50.0 分）",
+      "claim_id": "E-C-D5",
+      "claim_text": "日支十神：中性（50.0 分）",
+      "evidence": {
+        "advice": {
+          "content": "建议：日支关系用于观察日常协作体感，不替代现实履约记录。",
+          "nature": "管理方案，非必然结果",
+          "type": "治理建议"
+        },
+        "interpretation": {
+          "content": "A日支藏干对B日主净利 +1.00，B日支藏干对A日主净利 -1.00",
+          "reviewable": true,
+          "type": "解释结论"
+        },
+        "panmian": {
+          "content": "A=林川 四柱 庚午 庚辰 庚午 己卯，喜用 土/金，忌神 水/木/火；B=苏禾 四柱 戊辰 癸亥 己卯 辛未，喜用 火/土，忌神 金/水/木",
+          "recomputable": true,
+          "type": "盘面事实"
+        },
+        "rule": {
+          "content": "日支十神：50+25×(s_AB+s_BA)（实现自定公式）",
+          "input_snapshot": {
+            "as_of_year": 2026,
+            "cl": "CL2",
+            "input_digest": "82e97572a654906eef97889ea7ed8dc06358bc30c014e4201a6352f7e3e1014c",
+            "project_type": "P1",
+            "structure_effective": {
+              "decision": "共同决策",
+              "division": "主内主外",
+              "equity": "50:50",
+              "funding": "双方出资",
+              "term": "长期"
+            },
+            "template": "T1"
+          },
+          "rule_id": "L2-D5",
+          "rule_version": "1.7.0",
+          "type": "规则事实"
+        }
+      },
+      "four": {
+        "advice": "建议：日支关系用于观察日常协作体感，不替代现实履约记录。",
+        "interpretation": "A日支藏干对B日主净利 +1.00，B日支藏干对A日主净利 -1.00",
+        "panmian": "A=林川 四柱 庚午 庚辰 庚午 己卯，喜用 土/金，忌神 水/木/火；B=苏禾 四柱 戊辰 癸亥 己卯 辛未，喜用 火/土，忌神 金/水/木",
+        "rule": "日支十神：50+25×(s_AB+s_BA)（实现自定公式）"
+      },
+      "id": "E-C-D5",
+      "impact": {
+        "contribution": 1.96,
+        "dimension": "D5",
+        "score": 50.0,
+        "weight_effective": 392
+      },
+      "input_snapshot": {
+        "as_of_year": 2026,
+        "cl": "CL2",
+        "input_digest": "82e97572a654906eef97889ea7ed8dc06358bc30c014e4201a6352f7e3e1014c",
+        "project_type": "P1",
+        "structure_effective": {
+          "decision": "共同决策",
+          "division": "主内主外",
+          "equity": "50:50",
+          "funding": "双方出资",
+          "term": "长期"
+        },
+        "template": "T1"
+      },
+      "rule_id": "L2-D5",
+      "rule_version": "1.7.0"
+    },
+    {
+      "calc_version": "0.6.0/1.7.0",
+      "claim": "六向互补：六向互补（34.2 分）",
+      "claim_id": "E-C-D9a",
+      "claim_text": "六向互补：六向互补（34.2 分）",
+      "evidence": {
+        "advice": {
+          "content": "建议：互补项写入分工，共同缺口用外部招聘/顾问补位或降低业务权重。",
+          "nature": "管理方案，非必然结果",
+          "type": "治理建议"
+        },
+        "interpretation": {
+          "content": "互补 1/6（资源与支持）；缺口 2/6（创意与输出、风险与承载）；重叠 0/6（无）→ D9a=34.2",
+          "reviewable": true,
+          "type": "解释结论"
+        },
+        "panmian": {
+          "content": "A=林川 四柱 庚午 庚辰 庚午 己卯，喜用 土/金，忌神 水/木/火；B=苏禾 四柱 戊辰 癸亥 己卯 辛未，喜用 火/土，忌神 金/水/木",
+          "recomputable": true,
+          "type": "盘面事实"
+        },
+        "rule": {
+          "content": "六向互补：65%×互补度 + 35%×(100−缺口度)",
+          "input_snapshot": {
+            "as_of_year": 2026,
+            "cl": "CL2",
+            "input_digest": "82e97572a654906eef97889ea7ed8dc06358bc30c014e4201a6352f7e3e1014c",
+            "project_type": "P1",
+            "structure_effective": {
+              "decision": "共同决策",
+              "division": "主内主外",
+              "equity": "50:50",
+              "funding": "双方出资",
+              "term": "长期"
+            },
+            "template": "T1"
+          },
+          "rule_id": "L2-D9a",
+          "rule_version": "1.7.0",
+          "type": "规则事实"
+        }
+      },
+      "four": {
+        "advice": "建议：互补项写入分工，共同缺口用外部招聘/顾问补位或降低业务权重。",
+        "interpretation": "互补 1/6（资源与支持）；缺口 2/6（创意与输出、风险与承载）；重叠 0/6（无）→ D9a=34.2",
+        "panmian": "A=林川 四柱 庚午 庚辰 庚午 己卯，喜用 土/金，忌神 水/木/火；B=苏禾 四柱 戊辰 癸亥 己卯 辛未，喜用 火/土，忌神 金/水/木",
+        "rule": "六向互补：65%×互补度 + 35%×(100−缺口度)"
+      },
+      "id": "E-C-D9a",
+      "impact": {
+        "contribution": 8.72,
+        "dimension": "D9a",
+        "score": 34.2,
+        "weight_effective": 2549
+      },
+      "input_snapshot": {
+        "as_of_year": 2026,
+        "cl": "CL2",
+        "input_digest": "82e97572a654906eef97889ea7ed8dc06358bc30c014e4201a6352f7e3e1014c",
+        "project_type": "P1",
+        "structure_effective": {
+          "decision": "共同决策",
+          "division": "主内主外",
+          "equity": "50:50",
+          "funding": "双方出资",
+          "term": "长期"
+        },
+        "template": "T1"
+      },
+      "rule_id": "L2-D9a",
+      "rule_version": "1.7.0"
+    },
+    {
+      "calc_version": "0.6.0/1.7.0",
+      "claim": "财星协同：正财×偏财（20.0 分）",
+      "claim_id": "E-R-D6",
+      "claim_text": "财星协同：正财×偏财（20.0 分）",
+      "evidence": {
+        "advice": {
+          "content": "建议：明确资金审批权、收益分配与分红上限，避免财星为忌旺者单方掌钱。",
+          "nature": "管理方案，非必然结果",
+          "type": "治理建议"
+        },
+        "interpretation": {
+          "content": "正财×偏财（财占比 A=0.18[中·正财] / B=0.24[中·偏财]）基础 20 分",
+          "reviewable": true,
+          "type": "解释结论"
+        },
+        "panmian": {
+          "content": "A=林川 四柱 庚午 庚辰 庚午 己卯，喜用 土/金，忌神 水/木/火；B=苏禾 四柱 戊辰 癸亥 己卯 辛未，喜用 火/土，忌神 金/水/木",
+          "recomputable": true,
+          "type": "盘面事实"
+        },
+        "rule": {
+          "content": "财星协同：正财×正财35 / 偏财×偏财65 / 正财×偏财20 / 双弱80 / 一强一弱55 + 修正组取大、跨组累加封顶+30",
+          "input_snapshot": {
+            "as_of_year": 2026,
+            "cl": "CL2",
+            "input_digest": "82e97572a654906eef97889ea7ed8dc06358bc30c014e4201a6352f7e3e1014c",
+            "project_type": "P1",
+            "structure_effective": {
+              "decision": "共同决策",
+              "division": "主内主外",
+              "equity": "50:50",
+              "funding": "双方出资",
+              "term": "长期"
+            },
+            "template": "T1"
+          },
+          "rule_id": "L2-D6",
+          "rule_version": "1.7.0",
+          "type": "规则事实"
+        }
+      },
+      "four": {
+        "advice": "建议：明确资金审批权、收益分配与分红上限，避免财星为忌旺者单方掌钱。",
+        "interpretation": "正财×偏财（财占比 A=0.18[中·正财] / B=0.24[中·偏财]）基础 20 分",
+        "panmian": "A=林川 四柱 庚午 庚辰 庚午 己卯，喜用 土/金，忌神 水/木/火；B=苏禾 四柱 戊辰 癸亥 己卯 辛未，喜用 火/土，忌神 金/水/木",
+        "rule": "财星协同：正财×正财35 / 偏财×偏财65 / 正财×偏财20 / 双弱80 / 一强一弱55 + 修正组取大、跨组累加封顶+30"
+      },
+      "id": "E-R-D6",
+      "impact": {
+        "contribution": 7.62,
+        "dimension": "D6",
+        "score": 20.0,
+        "weight_effective": 3809
+      },
+      "input_snapshot": {
+        "as_of_year": 2026,
+        "cl": "CL2",
+        "input_digest": "82e97572a654906eef97889ea7ed8dc06358bc30c014e4201a6352f7e3e1014c",
+        "project_type": "P1",
+        "structure_effective": {
+          "decision": "共同决策",
+          "division": "主内主外",
+          "equity": "50:50",
+          "funding": "双方出资",
+          "term": "长期"
+        },
+        "template": "T1"
+      },
+      "rule_id": "L2-D6",
+      "rule_version": "1.7.0"
+    },
+    {
+      "calc_version": "0.6.0/1.7.0",
+      "claim": "官杀权力：双弱（66.0 分）",
+      "claim_id": "E-R-D7",
+      "claim_text": "官杀权力：双弱（66.0 分）",
+      "evidence": {
+        "advice": {
+          "content": "建议：把最终决策人、否决范围、单方授权边界与重大事项清单写进协议。",
+          "nature": "管理方案，非必然结果",
+          "type": "治理建议"
+        },
+        "interpretation": {
+          "content": "双弱（官杀占比 A=0.22[中] / B=0.27[中]）基础 66 分",
+          "reviewable": true,
+          "type": "解释结论"
+        },
+        "panmian": {
+          "content": "A=林川 四柱 庚午 庚辰 庚午 己卯，喜用 土/金，忌神 水/木/火；B=苏禾 四柱 戊辰 癸亥 己卯 辛未，喜用 火/土，忌神 金/水/木",
+          "recomputable": true,
+          "type": "盘面事实"
+        },
+        "rule": {
+          "content": "官杀权力：双旺80 / 双弱66 / 一旺一弱28 / 承压型62 + 修正组取大、跨组累加封顶+30",
+          "input_snapshot": {
+            "as_of_year": 2026,
+            "cl": "CL2",
+            "input_digest": "82e97572a654906eef97889ea7ed8dc06358bc30c014e4201a6352f7e3e1014c",
+            "project_type": "P1",
+            "structure_effective": {
+              "decision": "共同决策",
+              "division": "主内主外",
+              "equity": "50:50",
+              "funding": "双方出资",
+              "term": "长期"
+            },
+            "template": "T1"
+          },
+          "rule_id": "L2-D7",
+          "rule_version": "1.7.0",
+          "type": "规则事实"
+        }
+      },
+      "four": {
+        "advice": "建议：把最终决策人、否决范围、单方授权边界与重大事项清单写进协议。",
+        "interpretation": "双弱（官杀占比 A=0.22[中] / B=0.27[中]）基础 66 分",
+        "panmian": "A=林川 四柱 庚午 庚辰 庚午 己卯，喜用 土/金，忌神 水/木/火；B=苏禾 四柱 戊辰 癸亥 己卯 辛未，喜用 火/土，忌神 金/水/木",
+        "rule": "官杀权力：双旺80 / 双弱66 / 一旺一弱28 / 承压型62 + 修正组取大、跨组累加封顶+30"
+      },
+      "id": "E-R-D7",
+      "impact": {
+        "contribution": 25.15,
+        "dimension": "D7",
+        "score": 66.0,
+        "weight_effective": 3811
+      },
+      "input_snapshot": {
+        "as_of_year": 2026,
+        "cl": "CL2",
+        "input_digest": "82e97572a654906eef97889ea7ed8dc06358bc30c014e4201a6352f7e3e1014c",
+        "project_type": "P1",
+        "structure_effective": {
+          "decision": "共同决策",
+          "division": "主内主外",
+          "equity": "50:50",
+          "funding": "双方出资",
+          "term": "长期"
+        },
+        "template": "T1"
+      },
+      "rule_id": "L2-D7",
+      "rule_version": "1.7.0"
+    },
+    {
+      "calc_version": "0.6.0/1.7.0",
+      "claim": "比劫分配：共享型（30.0 分）",
+      "claim_id": "E-R-D8",
+      "claim_text": "比劫分配：共享型（30.0 分）",
+      "evidence": {
+        "advice": {
+          "content": "建议：约定 vesting、分红上限与退出估值方法，减少争夺与搭便车。",
+          "nature": "管理方案，非必然结果",
+          "type": "治理建议"
+        },
+        "interpretation": {
+          "content": "共享型（比劫占比 A=0.22非旺；B=0.32旺）基础 20 分；修正：+10 分红无上限",
+          "reviewable": true,
+          "type": "解释结论"
+        },
+        "panmian": {
+          "content": "A=林川 四柱 庚午 庚辰 庚午 己卯，喜用 土/金，忌神 水/木/火；B=苏禾 四柱 戊辰 癸亥 己卯 辛未，喜用 火/土，忌神 金/水/木",
+          "recomputable": true,
+          "type": "盘面事实"
+        },
+        "rule": {
+          "content": "比劫分配：共享型20 / 单损型50 / 争利型80 / 劫夺型85 + 修正封顶+30",
+          "input_snapshot": {
+            "as_of_year": 2026,
+            "cl": "CL2",
+            "input_digest": "82e97572a654906eef97889ea7ed8dc06358bc30c014e4201a6352f7e3e1014c",
+            "project_type": "P1",
+            "structure_effective": {
+              "decision": "共同决策",
+              "division": "主内主外",
+              "equity": "50:50",
+              "funding": "双方出资",
+              "term": "长期"
+            },
+            "template": "T1"
+          },
+          "rule_id": "L2-D8",
+          "rule_version": "1.7.0",
+          "type": "规则事实"
+        }
+      },
+      "four": {
+        "advice": "建议：约定 vesting、分红上限与退出估值方法，减少争夺与搭便车。",
+        "interpretation": "共享型（比劫占比 A=0.22非旺；B=0.32旺）基础 20 分；修正：+10 分红无上限",
+        "panmian": "A=林川 四柱 庚午 庚辰 庚午 己卯，喜用 土/金，忌神 水/木/火；B=苏禾 四柱 戊辰 癸亥 己卯 辛未，喜用 火/土，忌神 金/水/木",
+        "rule": "比劫分配：共享型20 / 单损型50 / 争利型80 / 劫夺型85 + 修正封顶+30"
+      },
+      "id": "E-R-D8",
+      "impact": {
+        "contribution": 7.14,
+        "dimension": "D8",
+        "score": 30.0,
+        "weight_effective": 2380
+      },
+      "input_snapshot": {
+        "as_of_year": 2026,
+        "cl": "CL2",
+        "input_digest": "82e97572a654906eef97889ea7ed8dc06358bc30c014e4201a6352f7e3e1014c",
+        "project_type": "P1",
+        "structure_effective": {
+          "decision": "共同决策",
+          "division": "主内主外",
+          "equity": "50:50",
+          "funding": "双方出资",
+          "term": "长期"
+        },
+        "template": "T1"
+      },
+      "rule_id": "L2-D8",
+      "rule_version": "1.7.0"
+    },
+    {
+      "calc_version": "0.6.0/1.7.0",
+      "claim": "能力覆盖：K1（缺口度 q=0.0% ≤ 20% 且 cov=80.0% ≥ 80% → K1）",
+      "claim_id": "E-K",
+      "claim_text": "能力覆盖：K1（缺口度 q=0.0% ≤ 20% 且 cov=80.0% ≥ 80% → K1）",
+      "evidence": {
+        "advice": {
+          "content": "建议：当前 K1 能力覆盖达标，无需因能力项触发外部补位；未计入项（财务管理）暂不参与覆盖率与缺口度计算，如需纳入请补齐评分与举证；双方同强项标注重叠，仅在职责/授权重叠时提示角色争夺。",
+          "nature": "管理方案，非必然结果",
+          "type": "治理建议"
+        },
+        "interpretation": {
+          "content": "覆盖率 cov=80.0%，缺口度 q=0.0%，互补度 comp=87.5%，K_Cap=无",
+          "reviewable": true,
+          "type": "解释结论"
+        },
+        "panmian": {
+          "content": "产品研发：A=5/B=2（有效·互补）；市场销售：A=2/B=5（有效·互补）；财务管理：A=3/B=4（中间·中间）；运营管理：A=2/B=4（有效·互补）；组织领导：A=4/B=4（有效·重叠）",
+          "recomputable": true,
+          "type": "盘面事实"
+        },
+        "rule": {
+          "content": "7.7.3：有效项（≥4需举证，≤2为弱，3为中间不可计）；cov / q 阈值判定 K1/K2/K3/待核验",
+          "input_snapshot": {
+            "as_of_year": 2026,
+            "cl": "CL2",
+            "input_digest": "82e97572a654906eef97889ea7ed8dc06358bc30c014e4201a6352f7e3e1014c",
+            "project_type": "P1",
+            "structure_effective": {
+              "decision": "共同决策",
+              "division": "主内主外",
+              "equity": "50:50",
+              "funding": "双方出资",
+              "term": "长期"
+            },
+            "template": "T1"
+          },
+          "rule_id": "L2-K",
+          "rule_version": "1.7.0",
+          "type": "规则事实"
+        }
+      },
+      "four": {
+        "advice": "建议：当前 K1 能力覆盖达标，无需因能力项触发外部补位；未计入项（财务管理）暂不参与覆盖率与缺口度计算，如需纳入请补齐评分与举证；双方同强项标注重叠，仅在职责/授权重叠时提示角色争夺。",
+        "interpretation": "覆盖率 cov=80.0%，缺口度 q=0.0%，互补度 comp=87.5%，K_Cap=无",
+        "panmian": "产品研发：A=5/B=2（有效·互补）；市场销售：A=2/B=5（有效·互补）；财务管理：A=3/B=4（中间·中间）；运营管理：A=2/B=4（有效·互补）；组织领导：A=4/B=4（有效·重叠）",
+        "rule": "7.7.3：有效项（≥4需举证，≤2为弱，3为中间不可计）；cov / q 阈值判定 K1/K2/K3/待核验"
+      },
+      "id": "E-K",
+      "impact": {
+        "cap": null,
+        "dimension": "K",
+        "level": "K1"
+      },
+      "input_snapshot": {
+        "as_of_year": 2026,
+        "cl": "CL2",
+        "input_digest": "82e97572a654906eef97889ea7ed8dc06358bc30c014e4201a6352f7e3e1014c",
+        "project_type": "P1",
+        "structure_effective": {
+          "decision": "共同决策",
+          "division": "主内主外",
+          "equity": "50:50",
+          "funding": "双方出资",
+          "term": "长期"
+        },
+        "template": "T1"
+      },
+      "rule_id": "L2-K",
+      "rule_version": "1.7.0"
+    },
+    {
+      "calc_version": "0.6.0/1.7.0",
+      "claim": "G001：无重大事项清单（待定未计分）",
+      "claim_id": "E-G001",
+      "claim_text": "G001：无重大事项清单（待定未计分）",
+      "evidence": {
+        "advice": {
+          "content": "建议：在协议中补齐该项治理约定；当前修正值待定未计分，仅记账并在条款清单中列为必写项。",
+          "nature": "管理方案，非必然结果",
+          "type": "治理建议"
+        },
+        "interpretation": {
+          "content": "无重大事项清单",
+          "reviewable": true,
+          "type": "解释结论"
+        },
+        "panmian": {
+          "content": "A=林川 四柱 庚午 庚辰 庚午 己卯，喜用 土/金，忌神 水/木/火；B=苏禾 四柱 戊辰 癸亥 己卯 辛未，喜用 火/土，忌神 金/水/木",
+          "recomputable": true,
+          "type": "盘面事实"
+        },
+        "rule": {
+          "content": "L3-7.13 G001（决策机制缺失，影响维度 D7）",
+          "input_snapshot": {
+            "as_of_year": 2026,
+            "cl": "CL2",
+            "input_digest": "82e97572a654906eef97889ea7ed8dc06358bc30c014e4201a6352f7e3e1014c",
+            "project_type": "P1",
+            "structure_effective": {
+              "decision": "共同决策",
+              "division": "主内主外",
+              "equity": "50:50",
+              "funding": "双方出资",
+              "term": "长期"
+            },
+            "template": "T1"
+          },
+          "rule_id": "L3-G001",
+          "rule_version": "1.7.0",
+          "type": "规则事实"
+        }
+      },
+      "four": {
+        "advice": "建议：在协议中补齐该项治理约定；当前修正值待定未计分，仅记账并在条款清单中列为必写项。",
+        "interpretation": "无重大事项清单",
+        "panmian": "A=林川 四柱 庚午 庚辰 庚午 己卯，喜用 土/金，忌神 水/木/火；B=苏禾 四柱 戊辰 癸亥 己卯 辛未，喜用 火/土，忌神 金/水/木",
+        "rule": "L3-7.13 G001（决策机制缺失，影响维度 D7）"
+      },
+      "id": "E-G001",
+      "impact": {
+        "delta": null,
+        "dimension": "G",
+        "status": "待定未计分"
+      },
+      "input_snapshot": {
+        "as_of_year": 2026,
+        "cl": "CL2",
+        "input_digest": "82e97572a654906eef97889ea7ed8dc06358bc30c014e4201a6352f7e3e1014c",
+        "project_type": "P1",
+        "structure_effective": {
+          "decision": "共同决策",
+          "division": "主内主外",
+          "equity": "50:50",
+          "funding": "双方出资",
+          "term": "长期"
+        },
+        "template": "T1"
+      },
+      "rule_id": "L3-G001",
+      "rule_version": "1.7.0"
+    },
+    {
+      "calc_version": "0.6.0/1.7.0",
+      "claim": "G003：无分红上限或利润分配约定（待定未计分）",
+      "claim_id": "E-G003",
+      "claim_text": "G003：无分红上限或利润分配约定（待定未计分）",
+      "evidence": {
+        "advice": {
+          "content": "建议：在协议中补齐该项治理约定；当前修正值待定未计分，仅记账并在条款清单中列为必写项。",
+          "nature": "管理方案，非必然结果",
+          "type": "治理建议"
+        },
+        "interpretation": {
+          "content": "无分红上限或利润分配约定",
+          "reviewable": true,
+          "type": "解释结论"
+        },
+        "panmian": {
+          "content": "A=林川 四柱 庚午 庚辰 庚午 己卯，喜用 土/金，忌神 水/木/火；B=苏禾 四柱 戊辰 癸亥 己卯 辛未，喜用 火/土，忌神 金/水/木",
+          "recomputable": true,
+          "type": "盘面事实"
+        },
+        "rule": {
+          "content": "L3-7.13 G003（分配规则缺失，影响维度 D6/D8）",
+          "input_snapshot": {
+            "as_of_year": 2026,
+            "cl": "CL2",
+            "input_digest": "82e97572a654906eef97889ea7ed8dc06358bc30c014e4201a6352f7e3e1014c",
+            "project_type": "P1",
+            "structure_effective": {
+              "decision": "共同决策",
+              "division": "主内主外",
+              "equity": "50:50",
+              "funding": "双方出资",
+              "term": "长期"
+            },
+            "template": "T1"
+          },
+          "rule_id": "L3-G003",
+          "rule_version": "1.7.0",
+          "type": "规则事实"
+        }
+      },
+      "four": {
+        "advice": "建议：在协议中补齐该项治理约定；当前修正值待定未计分，仅记账并在条款清单中列为必写项。",
+        "interpretation": "无分红上限或利润分配约定",
+        "panmian": "A=林川 四柱 庚午 庚辰 庚午 己卯，喜用 土/金，忌神 水/木/火；B=苏禾 四柱 戊辰 癸亥 己卯 辛未，喜用 火/土，忌神 金/水/木",
+        "rule": "L3-7.13 G003（分配规则缺失，影响维度 D6/D8）"
+      },
+      "id": "E-G003",
+      "impact": {
+        "delta": null,
+        "dimension": "G",
+        "status": "待定未计分"
+      },
+      "input_snapshot": {
+        "as_of_year": 2026,
+        "cl": "CL2",
+        "input_digest": "82e97572a654906eef97889ea7ed8dc06358bc30c014e4201a6352f7e3e1014c",
+        "project_type": "P1",
+        "structure_effective": {
+          "decision": "共同决策",
+          "division": "主内主外",
+          "equity": "50:50",
+          "funding": "双方出资",
+          "term": "长期"
+        },
+        "template": "T1"
+      },
+      "rule_id": "L3-G003",
+      "rule_version": "1.7.0"
+    },
+    {
+      "calc_version": "0.6.0/1.7.0",
+      "claim": "G004：无退出估值方法（待定未计分）",
+      "claim_id": "E-G004",
+      "claim_text": "G004：无退出估值方法（待定未计分）",
+      "evidence": {
+        "advice": {
+          "content": "建议：在协议中补齐该项治理约定；当前修正值待定未计分，仅记账并在条款清单中列为必写项。",
+          "nature": "管理方案，非必然结果",
+          "type": "治理建议"
+        },
+        "interpretation": {
+          "content": "股权关系成立但无退出估值方法",
+          "reviewable": true,
+          "type": "解释结论"
+        },
+        "panmian": {
+          "content": "A=林川 四柱 庚午 庚辰 庚午 己卯，喜用 土/金，忌神 水/木/火；B=苏禾 四柱 戊辰 癸亥 己卯 辛未，喜用 火/土，忌神 金/水/木",
+          "recomputable": true,
+          "type": "盘面事实"
+        },
+        "rule": {
+          "content": "L3-7.13 G004（退出机制缺失，影响维度 D6）",
+          "input_snapshot": {
+            "as_of_year": 2026,
+            "cl": "CL2",
+            "input_digest": "82e97572a654906eef97889ea7ed8dc06358bc30c014e4201a6352f7e3e1014c",
+            "project_type": "P1",
+            "structure_effective": {
+              "decision": "共同决策",
+              "division": "主内主外",
+              "equity": "50:50",
+              "funding": "双方出资",
+              "term": "长期"
+            },
+            "template": "T1"
+          },
+          "rule_id": "L3-G004",
+          "rule_version": "1.7.0",
+          "type": "规则事实"
+        }
+      },
+      "four": {
+        "advice": "建议：在协议中补齐该项治理约定；当前修正值待定未计分，仅记账并在条款清单中列为必写项。",
+        "interpretation": "股权关系成立但无退出估值方法",
+        "panmian": "A=林川 四柱 庚午 庚辰 庚午 己卯，喜用 土/金，忌神 水/木/火；B=苏禾 四柱 戊辰 癸亥 己卯 辛未，喜用 火/土，忌神 金/水/木",
+        "rule": "L3-7.13 G004（退出机制缺失，影响维度 D6）"
+      },
+      "id": "E-G004",
+      "impact": {
+        "delta": null,
+        "dimension": "G",
+        "status": "待定未计分"
+      },
+      "input_snapshot": {
+        "as_of_year": 2026,
+        "cl": "CL2",
+        "input_digest": "82e97572a654906eef97889ea7ed8dc06358bc30c014e4201a6352f7e3e1014c",
+        "project_type": "P1",
+        "structure_effective": {
+          "decision": "共同决策",
+          "division": "主内主外",
+          "equity": "50:50",
+          "funding": "双方出资",
+          "term": "长期"
+        },
+        "template": "T1"
+      },
+      "rule_id": "L3-G004",
+      "rule_version": "1.7.0"
+    },
+    {
+      "calc_version": "0.6.0/1.7.0",
+      "claim": "G005：单笔支出无审批权限（待定未计分）",
+      "claim_id": "E-G005",
+      "claim_text": "G005：单笔支出无审批权限（待定未计分）",
+      "evidence": {
+        "advice": {
+          "content": "建议：在协议中补齐该项治理约定；当前修正值待定未计分，仅记账并在条款清单中列为必写项。",
+          "nature": "管理方案，非必然结果",
+          "type": "治理建议"
+        },
+        "interpretation": {
+          "content": "有现金出资但单笔支出无审批权限",
+          "reviewable": true,
+          "type": "解释结论"
+        },
+        "panmian": {
+          "content": "A=林川 四柱 庚午 庚辰 庚午 己卯，喜用 土/金，忌神 水/木/火；B=苏禾 四柱 戊辰 癸亥 己卯 辛未，喜用 火/土，忌神 金/水/木",
+          "recomputable": true,
+          "type": "盘面事实"
+        },
+        "rule": {
+          "content": "L3-7.13 G005（财务控制缺失，影响维度 D6）",
+          "input_snapshot": {
+            "as_of_year": 2026,
+            "cl": "CL2",
+            "input_digest": "82e97572a654906eef97889ea7ed8dc06358bc30c014e4201a6352f7e3e1014c",
+            "project_type": "P1",
+            "structure_effective": {
+              "decision": "共同决策",
+              "division": "主内主外",
+              "equity": "50:50",
+              "funding": "双方出资",
+              "term": "长期"
+            },
+            "template": "T1"
+          },
+          "rule_id": "L3-G005",
+          "rule_version": "1.7.0",
+          "type": "规则事实"
+        }
+      },
+      "four": {
+        "advice": "建议：在协议中补齐该项治理约定；当前修正值待定未计分，仅记账并在条款清单中列为必写项。",
+        "interpretation": "有现金出资但单笔支出无审批权限",
+        "panmian": "A=林川 四柱 庚午 庚辰 庚午 己卯，喜用 土/金，忌神 水/木/火；B=苏禾 四柱 戊辰 癸亥 己卯 辛未，喜用 火/土，忌神 金/水/木",
+        "rule": "L3-7.13 G005（财务控制缺失，影响维度 D6）"
+      },
+      "id": "E-G005",
+      "impact": {
+        "delta": null,
+        "dimension": "G",
+        "status": "待定未计分"
+      },
+      "input_snapshot": {
+        "as_of_year": 2026,
+        "cl": "CL2",
+        "input_digest": "82e97572a654906eef97889ea7ed8dc06358bc30c014e4201a6352f7e3e1014c",
+        "project_type": "P1",
+        "structure_effective": {
+          "decision": "共同决策",
+          "division": "主内主外",
+          "equity": "50:50",
+          "funding": "双方出资",
+          "term": "长期"
+        },
+        "template": "T1"
+      },
+      "rule_id": "L3-G005",
+      "rule_version": "1.7.0"
+    },
+    {
+      "calc_version": "0.6.0/1.7.0",
+      "claim": "合作压力日历：未来三年 2027、2028、2029；红年 5 个 / 黄年 4 个",
+      "claim_id": "E-TL",
+      "claim_text": "合作压力日历：未来三年 2027、2028、2029；红年 5 个 / 黄年 4 个",
+      "evidence": {
+        "advice": {
+          "content": "建议：红年避免不可逆重投入与长期绑定，把复盘节点排在黄年之前；V3 时间提示不改变档位。",
+          "nature": "管理方案，非必然结果",
+          "type": "治理建议"
+        },
+        "interpretation": {
+          "content": "仅观察流年状态与互动关系，历史回溯仅作校验，不作预测",
+          "reviewable": true,
+          "type": "解释结论"
+        },
+        "panmian": {
+          "content": "A 大运 辛巳/壬午/癸未/甲申；B 大运 壬戌/辛酉/庚申/己未",
+          "recomputable": true,
+          "type": "盘面事实"
+        },
+        "rule": {
+          "content": "9.1—9.7：四态 + S1—S7 信号加权（S1/S7 同组取大），红>4、黄≥2；10 年窗口 + 最长回溯 3 年",
+          "input_snapshot": {
+            "as_of_year": 2026,
+            "cl": "CL2",
+            "input_digest": "82e97572a654906eef97889ea7ed8dc06358bc30c014e4201a6352f7e3e1014c",
+            "project_type": "P1",
+            "structure_effective": {
+              "decision": "共同决策",
+              "division": "主内主外",
+              "equity": "50:50",
+              "funding": "双方出资",
+              "term": "长期"
+            },
+            "template": "T1"
+          },
+          "rule_id": "L3-9",
+          "rule_version": "1.7.0",
+          "type": "规则事实"
+        }
+      },
+      "four": {
+        "advice": "建议：红年避免不可逆重投入与长期绑定，把复盘节点排在黄年之前；V3 时间提示不改变档位。",
+        "interpretation": "仅观察流年状态与互动关系，历史回溯仅作校验，不作预测",
+        "panmian": "A 大运 辛巳/壬午/癸未/甲申；B 大运 壬戌/辛酉/庚申/己未",
+        "rule": "9.1—9.7：四态 + S1—S7 信号加权（S1/S7 同组取大），红>4、黄≥2；10 年窗口 + 最长回溯 3 年"
+      },
+      "id": "E-TL",
+      "impact": {
+        "delta": null,
+        "dimension": "L3 时间轴",
+        "weight_effective": null
+      },
+      "input_snapshot": {
+        "as_of_year": 2026,
+        "cl": "CL2",
+        "input_digest": "82e97572a654906eef97889ea7ed8dc06358bc30c014e4201a6352f7e3e1014c",
+        "project_type": "P1",
+        "structure_effective": {
+          "decision": "共同决策",
+          "division": "主内主外",
+          "equity": "50:50",
+          "funding": "双方出资",
+          "term": "长期"
+        },
+        "template": "T1"
+      },
+      "rule_id": "L3-9",
+      "rule_version": "1.7.0"
+    }
+  ],
+  "g_flags": [
+    {
+      "delta": null,
+      "detail": "无重大事项清单",
+      "dims": [
+        "D7"
+      ],
+      "group": "决策机制缺失",
+      "id": "G001",
+      "note": "修正值待产品确认：触发即记账，不进 R 维总分",
+      "sources": [
+        "治理约定缺失"
+      ],
+      "status": "待定未计分",
+      "trigger": "无重大事项清单"
+    },
+    {
+      "delta": null,
+      "detail": "无分红上限或利润分配约定",
+      "dims": [
+        "D6",
+        "D8"
+      ],
+      "group": "分配规则缺失",
+      "id": "G003",
+      "note": "修正值待产品确认：触发即记账，不进 R 维总分",
+      "sources": [
+        "治理约定缺失"
+      ],
+      "status": "待定未计分",
+      "trigger": "无分红上限或利润分配约定"
+    },
+    {
+      "delta": null,
+      "detail": "股权关系成立但无退出估值方法",
+      "dims": [
+        "D6"
+      ],
+      "group": "退出机制缺失",
+      "id": "G004",
+      "note": "修正值待产品确认：触发即记账，不进 R 维总分",
+      "sources": [
+        "治理约定缺失"
+      ],
+      "status": "待定未计分",
+      "trigger": "无退出估值方法"
+    },
+    {
+      "delta": null,
+      "detail": "有现金出资但单笔支出无审批权限",
+      "dims": [
+        "D6"
+      ],
+      "group": "财务控制缺失",
+      "id": "G005",
+      "note": "修正值待产品确认：触发即记账，不进 R 维总分",
+      "sources": [
+        "治理约定缺失"
+      ],
+      "status": "待定未计分",
+      "trigger": "单笔支出无审批权限"
+    }
+  ],
+  "grading": {
+    "C_adj": 43.0398,
+    "C_band": "C4",
+    "C_pen": 43.0398,
+    "C_weighted": 44.7998,
+    "D3_penalty": 1.76,
+    "K_Cap": null,
+    "P_adj": 0.0,
+    "R": 39.9106,
+    "R_band": "R1",
+    "V_Cap": null,
+    "after_k_grade": "G3",
+    "calc_version": "0.6.0/1.7.0",
+    "capped": false,
+    "caps": [],
+    "downgraded_by_cap": false,
+    "final_grade": "G3",
+    "final_name": "建议调整结构",
+    "k": 0.8,
+    "matrix_grade": "G3",
+    "note": "档位按未舍入值判定，展示保留一位小数"
+  },
+  "k_capability": {
+    "buckets": {
+      "互补": [
+        "产品研发",
+        "市场销售",
+        "运营管理"
+      ],
+      "无效或未填": [
+        "财务管理"
+      ],
+      "缺口": [],
+      "重叠": [
+        "组织领导"
+      ]
+    },
+    "calc_version": "0.6.0/1.7.0",
+    "cap": null,
+    "comp": 0.875,
+    "cov": 0.8,
+    "items": [
+      {
+        "A": 5,
+        "B": 2,
+        "class": "互补",
+        "counted": true,
+        "evidenceA": true,
+        "evidenceB": false,
+        "item": "产品研发",
+        "status": "有效",
+        "weight": 0.25
+      },
+      {
+        "A": 2,
+        "B": 5,
+        "class": "互补",
+        "counted": true,
+        "evidenceA": false,
+        "evidenceB": true,
+        "item": "市场销售",
+        "status": "有效",
+        "weight": 0.3
+      },
+      {
+        "A": 3,
+        "B": 4,
+        "class": "中间",
+        "counted": false,
+        "evidenceA": false,
+        "evidenceB": true,
+        "item": "财务管理",
+        "status": "中间",
+        "weight": 0.2
+      },
+      {
+        "A": 2,
+        "B": 4,
+        "class": "互补",
+        "counted": true,
+        "evidenceA": false,
+        "evidenceB": true,
+        "item": "运营管理",
+        "status": "有效",
+        "weight": 0.15
+      },
+      {
+        "A": 4,
+        "B": 4,
+        "class": "重叠",
+        "counted": true,
+        "evidenceA": true,
+        "evidenceB": true,
+        "item": "组织领导",
+        "status": "有效",
+        "weight": 0.1
+      }
+    ],
+    "level": "K1",
+    "missing_items": [
+      "财务管理"
+    ],
+    "one_sided_incomplete": false,
+    "one_sided_note": "",
+    "pending_items": 1,
+    "project_name": "创业经营（产品＋销售）",
+    "project_type": "P1",
+    "q": 0.0,
+    "reason": "缺口度 q=0.0% ≤ 20% 且 cov=80.0% ≥ 80% → K1",
+    "req": [
+      "产品研发",
+      "市场销售",
+      "财务管理",
+      "运营管理",
+      "组织领导"
+    ],
+    "w_complement": 0.7,
+    "w_gap": 0.0,
+    "w_req": 1.0,
+    "w_verified": 0.8
+  },
+  "l1_labels": {
+    "A": [
+      {
+        "basis": "比劫为用（0.22）",
+        "id": "L1-01",
+        "kind": "标签",
+        "tag": "合伙基因强"
+      },
+      {
+        "basis": "印星为用（0.35）",
+        "id": "L1-09",
+        "kind": "角色画像",
+        "tag": "资质与技术型"
+      }
+    ],
+    "B": [
+      {
+        "basis": "比劫为用（0.32）",
+        "id": "L1-01",
+        "kind": "标签",
+        "tag": "合伙基因强"
+      }
+    ]
+  },
+  "meta": {
+    "as_of_year": 2026,
+    "calc_versions": {
+      "constraints": {
+        "label": "V1—V6 约束与档位",
+        "source": "partner_engine",
+        "version": "1.7.0"
+      },
+      "dayun": {
+        "label": "大运 / 流年",
+        "source": "lunar_python",
+        "version": "lunar_python@vendor"
+      },
+      "dimensions": {
+        "label": "D1—D9a 与 D6—D8",
+        "source": "partner_engine",
+        "version": "0.6.0"
+      },
+      "intro": {
+        "label": "初筛模式（初识期八字预览）",
+        "source": "partner_engine",
+        "version": "intro-1.2"
+      },
+      "marriage": {
+        "label": "婚恋合盘（双人合盘 / 我的婚姻底色）",
+        "source": "partner_engine",
+        "version": "marriage-1.0"
+      },
+      "pillars": {
+        "label": "四柱 / 藏干 / 十神",
+        "source": "bazi_core + lunar_python",
+        "version": "bazixiyong@vendor"
+      },
+      "role": {
+        "label": "角色化关系观察",
+        "source": "partner_engine",
+        "version": "role-1.0"
+      },
+      "six_directions": {
+        "label": "六向 / D9a",
+        "source": "partner_engine",
+        "version": "0.6.0"
+      },
+      "symmetry": {
+        "label": "对称性 / 证据账本",
+        "source": "partner_engine",
+        "version": "0.6.0"
+      },
+      "timeline": {
+        "label": "L3 压力日历 / S1—S7",
+        "source": "partner_engine",
+        "version": "0.6.0"
+      },
+      "wangshuai": {
+        "label": "旺衰 / 喜用 / 忌神",
+        "source": "bazixiyong",
+        "version": "bazixiyong@vendor"
+      }
+    },
+    "engine_version": "0.6.0",
+    "input_digest_sha256": "82e97572a654906eef97889ea7ed8dc06358bc30c014e4201a6352f7e3e1014c",
+    "input_snapshot": {
+      "as_of_year": 2026,
+      "capability": {
+        "A": {
+          "产品研发": {
+            "evidence": "主导过两款 SaaS 产品从 0 到 1",
+            "score": 5
+          },
+          "市场销售": {
+            "evidence": "",
+            "score": 2
+          },
+          "组织领导": {
+            "evidence": "带过 12 人团队",
+            "score": 4
+          },
+          "财务管理": {
+            "evidence": "",
+            "score": 3
+          },
+          "运营管理": {
+            "evidence": "",
+            "score": 2
+          }
+        },
+        "B": {
+          "产品研发": {
+            "evidence": "",
+            "score": 2
+          },
+          "市场销售": {
+            "evidence": "近三年个人签单 1200 万",
+            "score": 5
+          },
+          "组织领导": {
+            "evidence": "管理 20 人运营团队",
+            "score": 4
+          },
+          "财务管理": {
+            "evidence": "负责过公司财务预算与审计对接",
+            "score": 4
+          },
+          "运营管理": {
+            "evidence": "搭建过客服与交付 SOP",
+            "score": 4
+          }
+        }
+      },
+      "governance": {
+        "approval_limit": false,
+        "dividend_cap": false,
+        "exit_valuation": false,
+        "major_matters_list": false,
+        "non_compete": true,
+        "single_authority_scope": null,
+        "vesting": false,
+        "veto_person_is_funder": false
+      },
+      "historical_lookback": 1,
+      "income_mode": "分红",
+      "investment_mode": "现金为主",
+      "mitigations": {
+        "V2": true,
+        "V5": false,
+        "V6": false
+      },
+      "persons": {
+        "person_a": {
+          "birth": {
+            "calendar": "公历",
+            "city": "徐州",
+            "d": 5,
+            "h": 8,
+            "m": 5,
+            "minute": 0,
+            "truesun": true,
+            "y": 1990
+          },
+          "name": "林川",
+          "sex": "male"
+        },
+        "person_b": {
+          "birth": {
+            "calendar": "公历",
+            "city": "上海",
+            "d": 20,
+            "h": 14,
+            "m": 11,
+            "minute": 30,
+            "truesun": true,
+            "y": 1988
+          },
+          "name": "苏禾",
+          "sex": "female"
+        }
+      },
+      "planned_events": [
+        {
+          "type": "签协议",
+          "year": 2026
+        },
+        {
+          "type": "启动",
+          "year": 2027
+        },
+        {
+          "type": "扩张",
+          "year": 2029
+        }
+      ],
+      "planned_start_year": 2027,
+      "project_type": "P1",
+      "structure": {
+        "decision": "共同决策",
+        "division": "主内主外",
+        "equity": "50:50",
+        "funding": "双方出资",
+        "term": "长期",
+        "uncertainty": {}
+      },
+      "v4": {
+        "clauses": {},
+        "status": "未补充"
+      }
+    },
+    "prd_version": "v3.3",
+    "rule_version": "1.7.0",
+    "spec_version": "v1.7"
+  },
+  "notes": [
+    "未提供生成前告知/授权确认记录（程序化调用；网页版须逐条确认后方可生成）"
+  ],
+  "ok": true,
+  "p_adj": {
+    "calc_version": "0.6.0/1.7.0",
+    "delta": 0.0,
+    "enabled": true,
+    "matched": [],
+    "note": "P_adj 规则表为 v0.1 候选（规格未给规则表），封顶 ±8"
+  },
+  "param_registry": [
+    {
+      "basis": "扶抑 / 通根 / 天干帮扶三因子加权（规格 6.1；由 bazixiyong 旺衰引擎承接）",
+      "calibration_status": "未校准（由上游 bazixiyong 维护）",
+      "evidence_level": "经验假设（上游未校准）",
+      "id": "P-WS-1/2/3",
+      "name": "旺衰三权重（规格 6.1）",
+      "sensitivity": "高：影响旺衰、喜用、D3/D5/D6/D7 及档位",
+      "status": "由 bazixiyong 旺衰引擎替代（A-01）",
+      "value": "4500/3000/2500"
+    },
+    {
+      "basis": "专家经验：D3 喜用互济为主轴，D9a 资源互补次之，D5 日常体感权重最低（规格 7.12）",
+      "calibration_status": "规格定值（v1.7，冻结）",
+      "evidence_level": "经验假设（无定量文献）",
+      "id": "P-C-W",
+      "name": "C 六维权重",
+      "sensitivity": "高：权重直接进入 C_weighted 与档位",
+      "status": "规格定值",
+      "value": "D1 1000 / D2 1600 / D3 3000 / D4 1400 / D5 400 / D9a 2600"
+    },
+    {
+      "basis": "专家经验：分钱（D6）> 权责（D7）> 分配治理（D8）（规格 7.12）",
+      "calibration_status": "规格定值（v1.7，冻结）",
+      "evidence_level": "经验假设（无定量文献）",
+      "id": "P-R-W",
+      "name": "R 三维权重",
+      "sensitivity": "高：权重直接进入 R 与档位",
+      "status": "规格定值",
+      "value": "D6 4000 / D7 3500 / D8 2500"
+    },
+    {
+      "basis": "D3 低于 50 时的分段线性惩罚斜率，v1.5/v1.6 工程默认 0.8",
+      "calibration_status": "未校准（备选 0.6/1.0）",
+      "evidence_level": "经验假设（未校准）",
+      "id": "P-D3-K",
+      "name": "D3 斜率 k",
+      "sensitivity": "中：0.6/0.8/1.0 对照观察档位翻转率（14.5）",
+      "status": "生效，待 14.5 敏感性对照",
+      "value": 0.8
+    },
+    {
+      "basis": "规格 7.6 位置权重与藏干权重；月柱得令权重最高",
+      "calibration_status": "规格定值（冻结）",
+      "evidence_level": "规格定值",
+      "id": "P-D3-W",
+      "name": "D3 供需权重与位置权重",
+      "sensitivity": "中：改变位置权重会改变 D3 供需差",
+      "status": "规格定值",
+      "value": "年/月/日/时 1.0/1.2/1.5/0.8；藏干 0.6/0.3/0.1"
+    },
+    {
+      "basis": "规格 7.7.2 指定 65/35 分法；六向打分基线/斜率为本实现另设",
+      "calibration_status": "分法冻结；六向基线未校准",
+      "evidence_level": "65/35 为规格定值；六向基线弱（24 例粗估）",
+      "id": "P-D9A",
+      "name": "D9a 互补分权重",
+      "sensitivity": "中：D9a 权重 2600，缺口/互补分类边界敏感",
+      "status": "生效",
+      "value": "0.65×互补度 + 0.35×(100−缺口度)；强≥65 弱≤49"
+    },
+    {
+      "basis": "基础分与修正骨架来自规格 7.8—7.10；十神占比强弱阈值 0.28/0.12 为工程经验值",
+      "calibration_status": "基础分规格定值；阈值未校准",
+      "evidence_level": "基础分规格定值；强弱阈值经验假设",
+      "id": "P-D6-D8",
+      "name": "D6—D8 基础分与修正项",
+      "sensitivity": "高：直接改 R 与档位；边界样本易翻转",
+      "status": "规格定值 + 经验阈值",
+      "value": "D6 35/65/20/80/55；D7 80/66/28/62；D8 20/50/80/85；阈值 STRONG≥0.28 / WEAK<0.12"
+    },
+    {
+      "basis": "规格 9.2 显式锁死的年度分粒度",
+      "calibration_status": "规格定值（冻结）",
+      "evidence_level": "规格定值",
+      "id": "P-TL-GRAN",
+      "name": "年度分干支粒度",
+      "sensitivity": "低（冻结）",
+      "status": "规格定值",
+      "value": "流年天干 0.4 / 流年地支 0.6"
+    },
+    {
+      "basis": "规格 9.3/9.6 锁死四态与红黄绿分数映射；±1 为工程分界",
+      "calibration_status": "风险分阈值规格定值；状态阈值未校准",
+      "evidence_level": "规格定值（红黄绿）；分界经验值",
+      "id": "P-TL-THRESH",
+      "name": "年度分状态阈值",
+      "sensitivity": "中：边界年份四态/风险级别会翻转",
+      "status": "生效",
+      "value": "旺≥+1 / 衰≤−1；红>4 / 黄≥2"
+    },
+    {
+      "basis": "规格 9.7 信号权重；S1/S7 同组取大",
+      "calibration_status": "规格定值（冻结）",
+      "evidence_level": "规格定值",
+      "id": "P-SIG",
+      "name": "S 信号权重",
+      "sensitivity": "中：影响风险红黄绿，不进档位",
+      "status": "规格定值",
+      "value": "S1 3.0 / S2 2.0 / S3 2.5 / S4 1.0 / S5 1.5 / S6 −1.0 / S7 2.0"
+    },
+    {
+      "basis": "规格 7.7.3 四分类；边界 20/50/50/80 为产品经验值",
+      "calibration_status": "未校准",
+      "evidence_level": "经验假设",
+      "id": "P-K-T",
+      "name": "K 判定阈值",
+      "sensitivity": "高：边界样本档位/封顶翻转",
+      "status": "生效",
+      "value": "q≤20% 且 cov≥80%→K1；q>50%→K3；cov<50% 或未填→待核验"
+    },
+    {
+      "basis": "规格 8.3 给出六类权重，P5/P8 表格缺失按必需项均分占位",
+      "calibration_status": "P5/P8 待产品确认；其余规格定值",
+      "evidence_level": "六类规格定值；P5/P8 产品假设",
+      "id": "P-K-W",
+      "name": "P 能力权重表",
+      "sensitivity": "高：权重影响 q/cov 与 K 等级",
+      "status": "部分占位",
+      "value": "P1—P4/P6/P7 规格值；P5/P8 均分占位 1/3"
+    },
+    {
+      "basis": "规格 6.2 未给公式，本实现用 24 例随机盘分位数粗估线性映射",
+      "calibration_status": "未校准",
+      "evidence_level": "弱（无实证校准）",
+      "id": "P-DIR",
+      "name": "六向基线/斜率（本实现新增）",
+      "sensitivity": "中：通过 D9a、K 能力分桶影响结果",
+      "status": "生效（自定公式）",
+      "value": "见 SIX_DIRECTION_BASELINE / SIX_DIRECTION_SLOPE"
+    },
+    {
+      "basis": "规格 8.2 只给上限 ±8，具体规则表由本实现补拟",
+      "calibration_status": "未校准，待产品评审",
+      "evidence_level": "经验假设",
+      "id": "P-PADJ",
+      "name": "P_adj 规则表（本实现新增）",
+      "sensitivity": "中：直接平移 C_adj，可能改变 C 档边界",
+      "status": "可整体关闭（P_ADJ_ENABLED）",
+      "value": "8 条 ±2 候选规则；合计封顶 ±8"
+    },
+    {
+      "basis": "规格 7.11 要求不对称时结论卡强制提示，未给数值阈值",
+      "calibration_status": "待产品确认",
+      "evidence_level": "经验假设",
+      "id": "P-SYM",
+      "name": "不对称度阈值",
+      "sensitivity": "低：只影响结论卡/摘要提示，不改档位",
+      "status": "生效（展示层）",
+      "value": "阈值 25；C_a/C_b 按六维双视角加权"
+    },
+    {
+      "basis": "规格 L0-02 / L0-03 / L0-04 显式触发条件",
+      "calibration_status": "规格定值（冻结）",
+      "evidence_level": "规格定值",
+      "id": "P-CL",
+      "name": "置信度边界阈值",
+      "sensitivity": "中：决定 CL2/CL3 与双解提示",
+      "status": "规格定值",
+      "value": "时辰边界 15 分钟；节气 24 小时；真太阳时差 30 分钟"
+    }
+  ],
+  "persons": {
+    "A": {
+      "birth": {
+        "calendar": "solar",
+        "city": "徐州",
+        "d": 5,
+        "h": 8,
+        "leap": false,
+        "lon": 117.2841,
+        "lon_assumed": true,
+        "lon_city": "徐州",
+        "lon_level": "city",
+        "m": 5,
+        "minute": 0,
+        "province": "",
+        "time_basis": "auto",
+        "truesun": true,
+        "y": 1990
+      },
+      "cl": "CL2",
+      "cl_reasons": [
+        "出生地按城市「徐州」中心经度 117.28°E 估算真太阳时（城市推定，CL2）",
+        "距时辰边界 10.9 分钟（≤15）：时柱双解提示，建议核对精确出生时间",
+        "距节气边界 19.8 小时（≤24）：年柱/月柱双解提示，建议复核交节时刻"
+      ],
+      "da_yun": [
+        {
+          "end_year": 1999,
+          "ganzhi": "辛巳",
+          "index": 1,
+          "start_year": 1990
+        },
+        {
+          "end_year": 2009,
+          "ganzhi": "壬午",
+          "index": 2,
+          "start_year": 2000
+        },
+        {
+          "end_year": 2019,
+          "ganzhi": "癸未",
+          "index": 3,
+          "start_year": 2010
+        },
+        {
+          "end_year": 2029,
+          "ganzhi": "甲申",
+          "index": 4,
+          "start_year": 2020
+        },
+        {
+          "end_year": 2039,
+          "ganzhi": "乙酉",
+          "index": 5,
+          "start_year": 2030
+        },
+        {
+          "end_year": 2049,
+          "ganzhi": "丙戌",
+          "index": 6,
+          "start_year": 2040
+        },
+        {
+          "end_year": 2059,
+          "ganzhi": "丁亥",
+          "index": 7,
+          "start_year": 2050
+        },
+        {
+          "end_year": 2069,
+          "ganzhi": "戊子",
+          "index": 8,
+          "start_year": 2060
+        },
+        {
+          "end_year": 2079,
+          "ganzhi": "己丑",
+          "index": 9,
+          "start_year": 2070
+        }
+      ],
+      "day_element": "金",
+      "day_master": "庚",
+      "jishen": [
+        "水",
+        "木",
+        "火"
+      ],
+      "name": "林川",
+      "pillars": [
+        "庚午",
+        "庚辰",
+        "庚午",
+        "己卯"
+      ],
+      "primary_gan": "甲",
+      "primary_wuxings": [
+        "木"
+      ],
+      "sex": "male",
+      "six_directions": {
+        "levels": {
+          "决策与管理": "中间",
+          "创意与输出": "弱",
+          "经营与获利": "弱",
+          "行动与竞争": "弱",
+          "资源与支持": "强",
+          "风险与承载": "弱"
+        },
+        "note": "六向为 v0.1 工程近似（基线/斜率未校准）",
+        "raw": {
+          "决策与管理": 0.2725,
+          "创意与输出": 0.033,
+          "经营与获利": 0.1258,
+          "行动与竞争": 0.1451,
+          "资源与支持": 0.3055,
+          "风险与承载": 0.4886
+        },
+        "scores": {
+          "决策与管理": 61.0,
+          "创意与输出": 29.0,
+          "经营与获利": 39.0,
+          "行动与竞争": 45.0,
+          "资源与支持": 65.0,
+          "风险与承载": 47.0
+        }
+      },
+      "ten_god_shares": {
+        "印": 0.3516,
+        "官杀": 0.2198,
+        "比劫": 0.2198,
+        "财": 0.1758,
+        "食伤": 0.033
+      },
+      "upstream": {
+        "clean_level": "清纯",
+        "engine_version": "season_v3+direction_v7+geju_v2+tiaohou_v2",
+        "final_xiyong": {
+          "decision_scope": "季节交集方向融合（工程启发式）",
+          "decision_status": "heuristic",
+          "favored": [
+            "木",
+            "火",
+            "土"
+          ],
+          "primary_gan": "甲",
+          "primary_wuxings": [
+            "木"
+          ]
+        },
+        "ge_note": "逆用，格神有力、相神到位、无有力忌神 → 成格",
+        "ge_status": "成格",
+        "geju": "偏印格",
+        "paipan_meta": {
+          "time_convention": "年/月柱按北京时间节气历表；真太阳时只校正日/时柱；sect不改写物理时刻",
+          "八字": "庚午 庚辰 庚午 己卯",
+          "公历": "1990-05-05 06:49:08",
+          "农历": "一九九〇年四月十一",
+          "原始公历": "1990-05-05 08:00:00",
+          "夏令时回拨": true,
+          "性别": "male",
+          "日主": "庚",
+          "时辰来源": "明确钟点",
+          "真太阳时校正分钟": -10.9,
+          "节气参考公历": "1990-05-05 07:00:00"
+        },
+        "tag": "身弱无根",
+        "tiaohou": "庚 日 辰 月：调候用神 甲、丁，首用 甲；仅藏：丁；原局缺：甲；忌：庚（自动抽取，需复核）",
+        "xiyong_wangshuai": {
+          "category": "生扶",
+          "disliked": [],
+          "favored": [
+            "土",
+            "金"
+          ],
+          "neutral": [
+            "水",
+            "木",
+            "火"
+          ],
+          "principle": "中和区扶抑降权，以格局和调候取舍为主，扶抑仅作辅助。",
+          "strength_of_preference": "soft"
+        }
+      },
+      "wangshuai_tag": "身弱无根",
+      "warnings": [],
+      "yongshen": [
+        "土",
+        "金"
+      ]
+    },
+    "B": {
+      "birth": {
+        "calendar": "solar",
+        "city": "上海",
+        "d": 20,
+        "h": 14,
+        "leap": false,
+        "lon": 121.4737,
+        "lon_assumed": true,
+        "lon_city": "上海",
+        "lon_level": "city",
+        "m": 11,
+        "minute": 30,
+        "province": "",
+        "time_basis": "auto",
+        "truesun": true,
+        "y": 1988
+      },
+      "cl": "CL2",
+      "cl_reasons": [
+        "出生地按城市「上海」中心经度 121.47°E 估算真太阳时（城市推定，CL2）"
+      ],
+      "da_yun": [
+        {
+          "end_year": 2002,
+          "ganzhi": "壬戌",
+          "index": 1,
+          "start_year": 1993
+        },
+        {
+          "end_year": 2012,
+          "ganzhi": "辛酉",
+          "index": 2,
+          "start_year": 2003
+        },
+        {
+          "end_year": 2022,
+          "ganzhi": "庚申",
+          "index": 3,
+          "start_year": 2013
+        },
+        {
+          "end_year": 2032,
+          "ganzhi": "己未",
+          "index": 4,
+          "start_year": 2023
+        },
+        {
+          "end_year": 2042,
+          "ganzhi": "戊午",
+          "index": 5,
+          "start_year": 2033
+        },
+        {
+          "end_year": 2052,
+          "ganzhi": "丁巳",
+          "index": 6,
+          "start_year": 2043
+        },
+        {
+          "end_year": 2062,
+          "ganzhi": "丙辰",
+          "index": 7,
+          "start_year": 2053
+        },
+        {
+          "end_year": 2072,
+          "ganzhi": "乙卯",
+          "index": 8,
+          "start_year": 2063
+        },
+        {
+          "end_year": 2082,
+          "ganzhi": "甲寅",
+          "index": 9,
+          "start_year": 2073
+        }
+      ],
+      "day_element": "土",
+      "day_master": "己",
+      "jishen": [
+        "金",
+        "水",
+        "木"
+      ],
+      "name": "苏禾",
+      "pillars": [
+        "戊辰",
+        "癸亥",
+        "己卯",
+        "辛未"
+      ],
+      "primary_gan": "丙",
+      "primary_wuxings": [
+        "火"
+      ],
+      "sex": "female",
+      "six_directions": {
+        "levels": {
+          "决策与管理": "弱",
+          "创意与输出": "弱",
+          "经营与获利": "中间",
+          "行动与竞争": "中间",
+          "资源与支持": "弱",
+          "风险与承载": "弱"
+        },
+        "note": "六向为 v0.1 工程近似（基线/斜率未校准）",
+        "raw": {
+          "决策与管理": 0.1851,
+          "创意与输出": 0.1064,
+          "经营与获利": 0.1963,
+          "行动与竞争": 0.234,
+          "资源与支持": 0.1532,
+          "风险与承载": 0.3758
+        },
+        "scores": {
+          "决策与管理": 43.0,
+          "创意与输出": 43.0,
+          "经营与获利": 53.0,
+          "行动与竞争": 63.0,
+          "资源与支持": 35.0,
+          "风险与承载": 34.0
+        }
+      },
+      "ten_god_shares": {
+        "印": 0.0638,
+        "官杀": 0.266,
+        "比劫": 0.3191,
+        "财": 0.2447,
+        "食伤": 0.1064
+      },
+      "upstream": {
+        "clean_level": "清纯",
+        "engine_version": "season_v3+direction_v7+geju_v2+tiaohou_v2",
+        "final_xiyong": {
+          "decision_scope": "季节交集方向融合（工程启发式）",
+          "decision_status": "heuristic",
+          "favored": [
+            "火",
+            "木",
+            "金"
+          ],
+          "primary_gan": "丙",
+          "primary_wuxings": [
+            "火"
+          ]
+        },
+        "ge_note": "顺用，格神有力、相神到位、无有力忌神 → 成格",
+        "ge_status": "成格",
+        "geju": "正财格",
+        "paipan_meta": {
+          "time_convention": "年/月柱按北京时间节气历表；真太阳时只校正日/时柱；sect不改写物理时刻",
+          "八字": "戊辰 癸亥 己卯 辛未",
+          "公历": "1988-11-20 14:35:53",
+          "农历": "一九八八年十月十二",
+          "原始公历": "1988-11-20 14:30:00",
+          "夏令时回拨": false,
+          "性别": "female",
+          "日主": "己",
+          "时辰来源": "明确钟点",
+          "真太阳时校正分钟": 5.9,
+          "节气参考公历": "1988-11-20 14:30:00"
+        },
+        "tag": "中和偏弱",
+        "tiaohou": "己 日 亥 月：调候用神 丙、甲，首用 丙；仅藏：甲；原局缺：丙；忌：戊、癸（自动抽取，需复核）",
+        "xiyong_wangshuai": {
+          "category": "生扶",
+          "disliked": [],
+          "favored": [
+            "火",
+            "土"
+          ],
+          "neutral": [
+            "金",
+            "水",
+            "木"
+          ],
+          "principle": "中和区扶抑降权，以格局和调候取舍为主，扶抑仅作辅助。",
+          "strength_of_preference": "soft"
+        }
+      },
+      "wangshuai_tag": "中和偏弱",
+      "warnings": [],
+      "yongshen": [
+        "火",
+        "土"
+      ]
+    }
+  },
+  "r_dimensions": {
+    "D6": {
+      "base": 20,
+      "calc_version": "0.6.0/1.7.0",
+      "detail": "正财×偏财（财占比 A=0.18[中·正财] / B=0.24[中·偏财]）基础 20 分",
+      "key": "D6",
+      "label": "财星协同",
+      "levelA": "中",
+      "levelB": "中",
+      "modifiers": [],
+      "name": "财星协同",
+      "score": 20.0,
+      "subtype": "正财×偏财",
+      "typeA": "正财",
+      "typeB": "偏财"
+    },
+    "D7": {
+      "base": 66,
+      "calc_version": "0.6.0/1.7.0",
+      "detail": "双弱（官杀占比 A=0.22[中] / B=0.27[中]）基础 66 分",
+      "key": "D7",
+      "label": "官杀权力",
+      "levelA": "中",
+      "levelB": "中",
+      "modifiers": [],
+      "name": "官杀权力",
+      "score": 66.0,
+      "subtype": "双弱"
+    },
+    "D8": {
+      "base": 20,
+      "calc_version": "0.6.0/1.7.0",
+      "detail": "共享型（比劫占比 A=0.22非旺；B=0.32旺）基础 20 分；修正：+10 分红无上限",
+      "key": "D8",
+      "label": "比劫分配",
+      "modifiers": [
+        {
+          "conflict_group": "G1",
+          "delta": 10.0,
+          "label": "分红无上限"
+        }
+      ],
+      "name": "比劫分配",
+      "score": 30.0,
+      "subtype": "共享型"
+    }
+  },
+  "r_final": 39.9,
+  "status": "正常",
+  "structure": {
+    "conflict": {
+      "fields": [],
+      "pending_clarification": false,
+      "reason": ""
+    },
+    "effective_basis": {
+      "decision": "明确",
+      "division": "明确",
+      "equity": "明确",
+      "funding": "明确",
+      "term": "明确"
+    },
+    "effective_values": {
+      "decision": "共同决策",
+      "division": "主内主外",
+      "equity": "50:50",
+      "funding": "双方出资",
+      "term": "长期"
+    },
+    "equity_established": true,
+    "input_status": {
+      "decision": "明确",
+      "division": "明确",
+      "equity": "明确",
+      "funding": "明确",
+      "term": "明确"
+    },
+    "project_name": "创业经营（产品＋销售）",
+    "project_type": "P1",
+    "template": {
+      "boost": {
+        "D2": 1,
+        "D7": 1
+      },
+      "hits": 3,
+      "match": "full",
+      "note": "完全命中模板 T1",
+      "template": "T1"
+    }
+  },
+  "symmetry": {
+    "C_a": 43.1,
+    "C_b": 46.5,
+    "alert": "",
+    "asymmetry": 3.5,
+    "calc_version": "0.6.0/1.7.0",
+    "dimensions": {
+      "D1": {
+        "a_perspective": "日主庚受己生：A 获得支持，处于受益方",
+        "b_perspective": "日主己生庚：B 输出支持 A，B 处于给予方"
+      },
+      "D2": {
+        "a_perspective": "权力结构「双头」；A 官杀占比 0.22，财占比 0.18",
+        "b_perspective": "权力结构「双头」；B 官杀占比 0.27，财占比 0.24"
+      },
+      "D3": {
+        "a_perspective": "B→A 净贡献 -0.028（影响中性）；A→B 净贡献 -0.060",
+        "b_perspective": "A→B 净贡献 -0.060（受 A 五行耗泄）；B→A 净贡献 -0.028"
+      },
+      "D4": {
+        "a_perspective": "刑冲合害综合 47.6（中性）：加权合计 -2.4（正关系 1 条 / 负关系 2 条），D4=47.6",
+        "b_perspective": "刑冲合害综合 47.6（中性）：加权合计 -2.4（正关系 1 条 / 负关系 2 条），D4=47.6（互动关系对双方同权，注意各自体感差异）"
+      },
+      "D5": {
+        "a_perspective": "B 日支藏干对 A 日主净利 -1.00（受损）；A 日支对 B 净利 +1.00",
+        "b_perspective": "A 日支藏干对 B 日主净利 +1.00（受益）；B 日支对 A 净利 -1.00"
+      },
+      "D6": {
+        "a_perspective": "A 财星中（正财）；B 财星中（偏财）；「正财×偏财」20.0 分",
+        "b_perspective": "B 财星中（偏财）；A 财星中（正财）；「正财×偏财」20.0 分"
+      },
+      "D7": {
+        "a_perspective": "A 官杀中，B 官杀中；结构「双弱」66.0 分",
+        "b_perspective": "B 官杀中，A 官杀中；结构「双弱」66.0 分"
+      },
+      "D8": {
+        "a_perspective": "A 比劫中（占比 0.22）；B 比劫强（占比 0.32）；「共享型」30.0 分",
+        "b_perspective": "B 比劫强（占比 0.32）；A 比劫中（占比 0.22）；「共享型」30.0 分"
+      },
+      "D9a": {
+        "a_perspective": "B 补 A：无；A 补 B：资源与支持；共同缺口：创意与输出、风险与承载；重叠：无",
+        "b_perspective": "B 补 A：无；A 补 B：资源与支持；共同缺口：创意与输出、风险与承载；重叠：无"
+      }
+    },
+    "is_asymmetric": false,
+    "note": "C_a/C_b 口径为本实现假设：方向性维度分别用对方对己的贡献，非方向维度共用；不对称度 > 25 时结论卡强制提示。",
+    "perspectives": {
+      "benefit": {
+        "a": "A 财星中（正财）；B 财星中（偏财）；「正财×偏财」20.0 分；A 比劫中（占比 0.22）；B 比劫强（占比 0.32）；「共享型」30.0 分",
+        "b": "B 财星中（偏财）；A 财星中（正财）；「正财×偏财」20.0 分；B 比劫强（占比 0.32）；A 比劫中（占比 0.22）；「共享型」30.0 分",
+        "title": "利益（D6 财星协同 + D8 比劫分配）"
+      },
+      "capability": {
+        "a": "K=K1（封顶 无）；A 可补 B：产品研发；B 可补 A：市场销售、运营管理；共同缺口：无；未计入：财务管理",
+        "b": "K=K1（封顶 无）；B 可补 A：市场销售、运营管理；A 可补 B：产品研发；共同缺口：无；未计入：财务管理",
+        "title": "现实能力（K 能力覆盖）"
+      },
+      "complement": {
+        "a": "B→A 净贡献 -0.028（影响中性）；A→B 净贡献 -0.060；B 日支藏干对 A 日主净利 -1.00（受损）；A 日支对 B 净利 +1.00；B 补 A：无；A 补 B：资源与支持；共同缺口：创意与输出、风险与承载；重叠：无",
+        "b": "A→B 净贡献 -0.060（受 A 五行耗泄）；B→A 净贡献 -0.028；A 日支藏干对 B 日主净利 +1.00（受益）；B 日支对 A 净利 -1.00；B 补 A：无；A 补 B：资源与支持；共同缺口：创意与输出、风险与承载；重叠：无",
+        "title": "互补（D3 五行供需 + D5 日支十神 + D9a 六向互补）"
+      },
+      "core_interest": {
+        "a": "日主庚受己生：A 获得支持，处于受益方；刑冲合害综合 47.6（中性）：加权合计 -2.4（正关系 1 条 / 负关系 2 条），D4=47.6",
+        "b": "日主己生庚：B 输出支持 A，B 处于给予方；刑冲合害综合 47.6（中性）：加权合计 -2.4（正关系 1 条 / 负关系 2 条），D4=47.6（互动关系对双方同权，注意各自体感差异）",
+        "title": "核心利益（D1 日主关系 + D4 刑冲合害）"
+      },
+      "power": {
+        "a": "权力结构「双头」；A 官杀占比 0.22，财占比 0.18；A 官杀中，B 官杀中；结构「双弱」66.0 分",
+        "b": "权力结构「双头」；B 官杀占比 0.27，财占比 0.24；B 官杀中，A 官杀中；结构「双弱」66.0 分",
+        "title": "权责（D2 十神权力 + D7 官杀权力）"
+      }
+    },
+    "six_rows": [
+      {
+        "a": "B→A 净贡献 -0.028；B 日支对 A 净利 -1.00；B 补 A 的方向：无",
+        "b": "A→B 净贡献 -0.060；A 日支对 B 净利 +1.00；A 补 B 的方向：资源与支持",
+        "name": "获得的支持"
+      },
+      {
+        "a": "双方五行净影响中性，消耗主要取决于实际投入与现金安排",
+        "b": "对方五行多落己方忌神，净耗 0.060；需限制对方对核心资源的直接支配",
+        "name": "承受的消耗"
+      },
+      {
+        "a": "互补 1 项 / 共同缺口 2 项 / 重叠 0 项；B 可补 A：无",
+        "b": "互补 1 项 / 共同缺口 2 项 / 重叠 0 项；A 可补 B：资源与支持",
+        "name": "角色适配"
+      },
+      {
+        "a": "D2「双头」；A 官杀中；结构决策权「共同决策」",
+        "b": "D2「双头」；B 官杀中；结构决策权「共同决策」",
+        "name": "决策关系"
+      },
+      {
+        "a": "D6「正财×偏财」20.0 分；A 财星中；D8「共享型」30.0 分",
+        "b": "D6「正财×偏财」20.0 分；B 财星中；D8「共享型」30.0 分",
+        "name": "利益关系"
+      },
+      {
+        "a": "A 身弱，长期需控制输出与现金承诺；K 覆盖 K1（缺口度 q=0.0% ≤ 20% 且 cov=80.0% ≥ 80% → K1）",
+        "b": "B 身弱，长期需控制输出与现金承诺；K 覆盖 K1（缺口度 q=0.0% ≤ 20% 且 cov=80.0% ≥ 80% → K1）",
+        "name": "长期影响"
+      }
+    ]
+  },
+  "timeline": {
+    "calc_version": "0.6.0/1.7.0",
+    "caveats": [
+      "年度分是同一人不同年份的相对高低，不是人与人之间的强弱排序；跨人比较只在同一套参数与同一规则版本下成立。",
+      "同步承压 ≠ 不适合合作：仅为压力提示，建议降低扩张节奏、避免同时加码。",
+      "同步走高 不推出适合加杠杆/扩张/融资：运势不构成对项目现金流、市场需求或偿债能力的判断。",
+      "大运换运年单独标注，不进档位。"
+    ],
+    "extend_hint": "",
+    "future_three": [
+      2027,
+      2028,
+      2029
+    ],
+    "historical_lookback": 1,
+    "planned_start_year": 2027,
+    "start_year_out_of_window": false,
+    "summary": {
+      "double_decline_note": "存在连续两年及以上同步承压信号：只作用于谨慎程度，不作用于档位",
+      "double_decline_signal": true,
+      "key_event_years": [
+        {
+          "display_class": "错峰",
+          "events": [
+            "签协议"
+          ],
+          "nine_state": "A衰 B旺",
+          "risk_level": "黄",
+          "year": 2026
+        },
+        {
+          "display_class": "错峰",
+          "events": [
+            "启动"
+          ],
+          "nine_state": "A平 B旺",
+          "risk_level": "红",
+          "year": 2027
+        },
+        {
+          "display_class": "错峰",
+          "events": [
+            "扩张"
+          ],
+          "nine_state": "A旺 B平",
+          "risk_level": "红",
+          "year": 2029
+        }
+      ],
+      "longest_consecutive_sync_pressure": 2,
+      "nine_state_counts": {
+        "A平 B旺": 1,
+        "A平 B衰": 1,
+        "A旺 B平": 3,
+        "A衰 B旺": 1,
+        "双方平稳": 1,
+        "同步承压": 3
+      },
+      "sync_ratio": 0.3,
+      "sync_ratio_note": "同向率＝（同步走高＋同步承压）占比，仅作派生描述，不参与任何判定"
+    },
+    "window": {
+      "base_end": 2035,
+      "end": 2035,
+      "extended_years": 0,
+      "start": 2026
+    },
+    "years": [
+      {
+        "dayun_A": "甲申",
+        "dayun_B": "己未",
+        "dayun_change": false,
+        "dayun_change_A": false,
+        "dayun_change_B": false,
+        "dayun_favor_A": true,
+        "dayun_favor_B": true,
+        "display_class": "错峰",
+        "events": [],
+        "gz": "乙巳",
+        "nine_state": "A衰 B平",
+        "phase": "历史回溯",
+        "risk": 5.5,
+        "risk_level": "红",
+        "score_A": -1.5,
+        "score_B": 0.9,
+        "signals": [
+          {
+            "detail": "流年支冲关键柱：苏禾月支亥",
+            "id": "S2",
+            "weight": 2.0
+          },
+          {
+            "detail": "流年五行属用神：苏禾",
+            "id": "S3",
+            "weight": 2.5
+          },
+          {
+            "detail": "流年五行属忌神：林川、苏禾",
+            "id": "S4",
+            "weight": 1.0
+          }
+        ],
+        "state_A": "衰",
+        "state_B": "平",
+        "suiyun_binglin_A": false,
+        "suiyun_binglin_B": false,
+        "year": 2025
+      },
+      {
+        "dayun_A": "甲申",
+        "dayun_B": "己未",
+        "dayun_change": false,
+        "dayun_change_A": false,
+        "dayun_change_B": false,
+        "dayun_favor_A": true,
+        "dayun_favor_B": true,
+        "display_class": "错峰",
+        "events": [
+          "签协议"
+        ],
+        "gz": "丙午",
+        "nine_state": "A衰 B旺",
+        "phase": "窗口内",
+        "risk": 3.5,
+        "risk_level": "黄",
+        "score_A": -1.5,
+        "score_B": 2.5,
+        "signals": [
+          {
+            "detail": "流年五行属用神：苏禾",
+            "id": "S3",
+            "weight": 2.5
+          },
+          {
+            "detail": "流年五行属忌神：林川",
+            "id": "S4",
+            "weight": 1.0
+          }
+        ],
+        "state_A": "衰",
+        "state_B": "旺",
+        "suiyun_binglin_A": false,
+        "suiyun_binglin_B": false,
+        "year": 2026
+      },
+      {
+        "dayun_A": "甲申",
+        "dayun_B": "己未",
+        "dayun_change": false,
+        "dayun_change_A": false,
+        "dayun_change_B": false,
+        "dayun_favor_A": true,
+        "dayun_favor_B": true,
+        "display_class": "错峰",
+        "events": [
+          "启动"
+        ],
+        "gz": "丁未",
+        "nine_state": "A平 B旺",
+        "phase": "未来三年",
+        "risk": 5.0,
+        "risk_level": "红",
+        "score_A": 0.3,
+        "score_B": 1.9,
+        "signals": [
+          {
+            "detail": "流年五行属用神：林川、苏禾",
+            "id": "S3",
+            "weight": 2.5
+          },
+          {
+            "detail": "流年五行属忌神：林川",
+            "id": "S4",
+            "weight": 1.0
+          },
+          {
+            "detail": "流年形成跨盘三合：木局",
+            "id": "S5",
+            "weight": 1.5
+          }
+        ],
+        "state_A": "平",
+        "state_B": "旺",
+        "suiyun_binglin_A": false,
+        "suiyun_binglin_B": false,
+        "year": 2027
+      },
+      {
+        "dayun_A": "甲申",
+        "dayun_B": "己未",
+        "dayun_change": false,
+        "dayun_change_A": false,
+        "dayun_change_B": false,
+        "dayun_favor_A": true,
+        "dayun_favor_B": true,
+        "display_class": "错峰",
+        "events": [],
+        "gz": "戊申",
+        "nine_state": "A旺 B平",
+        "phase": "未来三年",
+        "risk": 3.5,
+        "risk_level": "黄",
+        "score_A": 1.5,
+        "score_B": -0.3,
+        "signals": [
+          {
+            "detail": "流年五行属用神：林川、苏禾",
+            "id": "S3",
+            "weight": 2.5
+          },
+          {
+            "detail": "流年五行属忌神：苏禾",
+            "id": "S4",
+            "weight": 1.0
+          }
+        ],
+        "state_A": "旺",
+        "state_B": "平",
+        "suiyun_binglin_A": false,
+        "suiyun_binglin_B": false,
+        "year": 2028
+      },
+      {
+        "dayun_A": "甲申",
+        "dayun_B": "己未",
+        "dayun_change": false,
+        "dayun_change_A": false,
+        "dayun_change_B": false,
+        "dayun_favor_A": true,
+        "dayun_favor_B": true,
+        "display_class": "错峰",
+        "events": [
+          "扩张"
+        ],
+        "gz": "己酉",
+        "nine_state": "A旺 B平",
+        "phase": "未来三年",
+        "risk": 5.5,
+        "risk_level": "红",
+        "score_A": 1.5,
+        "score_B": -0.3,
+        "signals": [
+          {
+            "detail": "流年支冲关键柱：苏禾日支卯",
+            "id": "S2",
+            "weight": 2.0
+          },
+          {
+            "detail": "流年五行属用神：林川、苏禾",
+            "id": "S3",
+            "weight": 2.5
+          },
+          {
+            "detail": "流年五行属忌神：苏禾",
+            "id": "S4",
+            "weight": 1.0
+          }
+        ],
+        "state_A": "旺",
+        "state_B": "平",
+        "suiyun_binglin_A": false,
+        "suiyun_binglin_B": false,
+        "year": 2029
+      },
+      {
+        "dayun_A": "乙酉",
+        "dayun_B": "己未",
+        "dayun_change": true,
+        "dayun_change_A": true,
+        "dayun_change_B": false,
+        "dayun_favor_A": true,
+        "dayun_favor_B": true,
+        "display_class": "错峰",
+        "events": [],
+        "gz": "庚戌",
+        "nine_state": "A旺 B平",
+        "phase": "窗口内",
+        "risk": 5.5,
+        "risk_level": "红",
+        "score_A": 1.5,
+        "score_B": 0.3,
+        "signals": [
+          {
+            "detail": "流年支冲关键柱：林川月支辰",
+            "id": "S2",
+            "weight": 2.0
+          },
+          {
+            "detail": "流年五行属用神：林川、苏禾",
+            "id": "S3",
+            "weight": 2.5
+          },
+          {
+            "detail": "流年五行属忌神：苏禾",
+            "id": "S4",
+            "weight": 1.0
+          }
+        ],
+        "state_A": "旺",
+        "state_B": "平",
+        "suiyun_binglin_A": false,
+        "suiyun_binglin_B": false,
+        "year": 2030
+      },
+      {
+        "dayun_A": "乙酉",
+        "dayun_B": "己未",
+        "dayun_change": false,
+        "dayun_change_A": false,
+        "dayun_change_B": false,
+        "dayun_favor_A": true,
+        "dayun_favor_B": true,
+        "display_class": "错峰",
+        "events": [],
+        "gz": "辛亥",
+        "nine_state": "A平 B衰",
+        "phase": "窗口内",
+        "risk": 5.0,
+        "risk_level": "红",
+        "score_A": -0.3,
+        "score_B": -1.5,
+        "signals": [
+          {
+            "detail": "流年五行属用神：林川",
+            "id": "S3",
+            "weight": 2.5
+          },
+          {
+            "detail": "流年五行属忌神：林川、苏禾",
+            "id": "S4",
+            "weight": 1.0
+          },
+          {
+            "detail": "流年形成跨盘三合：木局",
+            "id": "S5",
+            "weight": 1.5
+          }
+        ],
+        "state_A": "平",
+        "state_B": "衰",
+        "suiyun_binglin_A": false,
+        "suiyun_binglin_B": false,
+        "year": 2031
+      },
+      {
+        "dayun_A": "乙酉",
+        "dayun_B": "己未",
+        "dayun_change": false,
+        "dayun_change_A": false,
+        "dayun_change_B": false,
+        "dayun_favor_A": true,
+        "dayun_favor_B": true,
+        "display_class": "同步承压",
+        "events": [],
+        "gz": "壬子",
+        "nine_state": "同步承压",
+        "phase": "窗口内",
+        "risk": 3.0,
+        "risk_level": "黄",
+        "score_A": -1.5,
+        "score_B": -1.5,
+        "signals": [
+          {
+            "detail": "流年支冲关键柱：林川日支午",
+            "id": "S2",
+            "weight": 2.0
+          },
+          {
+            "detail": "流年五行属忌神：林川、苏禾",
+            "id": "S4",
+            "weight": 1.0
+          }
+        ],
+        "state_A": "衰",
+        "state_B": "衰",
+        "suiyun_binglin_A": false,
+        "suiyun_binglin_B": false,
+        "year": 2032
+      },
+      {
+        "dayun_A": "乙酉",
+        "dayun_B": "戊午",
+        "dayun_change": true,
+        "dayun_change_A": false,
+        "dayun_change_B": true,
+        "dayun_favor_A": true,
+        "dayun_favor_B": true,
+        "display_class": "平稳",
+        "events": [],
+        "gz": "癸丑",
+        "nine_state": "双方平稳",
+        "phase": "窗口内",
+        "risk": 3.5,
+        "risk_level": "黄",
+        "score_A": 0.3,
+        "score_B": 0.3,
+        "signals": [
+          {
+            "detail": "流年五行属用神：林川、苏禾",
+            "id": "S3",
+            "weight": 2.5
+          },
+          {
+            "detail": "流年五行属忌神：林川、苏禾",
+            "id": "S4",
+            "weight": 1.0
+          }
+        ],
+        "state_A": "平",
+        "state_B": "平",
+        "suiyun_binglin_A": false,
+        "suiyun_binglin_B": false,
+        "year": 2033
+      },
+      {
+        "dayun_A": "乙酉",
+        "dayun_B": "戊午",
+        "dayun_change": false,
+        "dayun_change_A": false,
+        "dayun_change_B": false,
+        "dayun_favor_A": true,
+        "dayun_favor_B": true,
+        "display_class": "同步承压",
+        "events": [],
+        "gz": "甲寅",
+        "nine_state": "同步承压",
+        "phase": "窗口内",
+        "risk": 1.0,
+        "risk_level": "绿",
+        "score_A": -1.5,
+        "score_B": -1.5,
+        "signals": [
+          {
+            "detail": "流年五行属忌神：林川、苏禾",
+            "id": "S4",
+            "weight": 1.0
+          }
+        ],
+        "state_A": "衰",
+        "state_B": "衰",
+        "suiyun_binglin_A": false,
+        "suiyun_binglin_B": false,
+        "year": 2034
+      },
+      {
+        "dayun_A": "乙酉",
+        "dayun_B": "戊午",
+        "dayun_change": false,
+        "dayun_change_A": false,
+        "dayun_change_B": false,
+        "dayun_favor_A": true,
+        "dayun_favor_B": true,
+        "display_class": "同步承压",
+        "events": [],
+        "gz": "乙卯",
+        "nine_state": "同步承压",
+        "phase": "窗口内",
+        "risk": 1.0,
+        "risk_level": "绿",
+        "score_A": -1.5,
+        "score_B": -1.5,
+        "signals": [
+          {
+            "detail": "流年五行属忌神：林川、苏禾",
+            "id": "S4",
+            "weight": 1.0
+          }
+        ],
+        "state_A": "衰",
+        "state_B": "衰",
+        "suiyun_binglin_A": false,
+        "suiyun_binglin_B": false,
+        "year": 2035
+      }
+    ]
+  },
+  "v_constraints": {
+    "V3_timing": {
+      "detail": "未来三年无双方同衰年份；此提示不改变 C、R、档位，不触发任何否决。",
+      "id": "V3",
+      "triggered": false
+    },
+    "V_Cap": null,
+    "cap_sources": [],
+    "items": {
+      "V1": {
+        "detail": "日支 午×卯 不冲；用神互忌（按 yongshen 全集合） 是",
+        "effect": "未触发",
+        "id": "V1",
+        "name": "结构否决：日支六冲 + 用神互忌",
+        "triggered": false
+      },
+      "V2": {
+        "condition": "被克方不做主要出资人、降低股比",
+        "detail": "未触发",
+        "effect": "未触发",
+        "id": "V2",
+        "mitigations": true,
+        "name": "身弱受克且克方为忌",
+        "triggered": false
+      },
+      "V4": {
+        "clause_doc": "",
+        "clause_summary": "",
+        "clauses_ok": false,
+        "detail": "股权关系成立",
+        "effect": "未触发",
+        "id": "V4",
+        "lifecycle": "已填写",
+        "lifecycle_note": "系统仅能保证“已填写/已核验”；“已签署/已执行”为用户上传或后续跟踪状态，系统无法验证，不影响档位",
+        "name": "财官印皆非用神且股权关系成立",
+        "status": "未补充",
+        "status_raw": "未补充",
+        "triggered": false
+      },
+      "V5": {
+        "condition": "设平票裁决人并写入章程",
+        "detail": "官杀占比 0.22/0.27；食伤 0.03/0.11，印 0.35/0.06",
+        "effect": "未触发",
+        "id": "V5",
+        "mitigations": false,
+        "name": "双方官杀旺且无制",
+        "triggered": false
+      },
+      "V6": {
+        "condition": "分钱规则前置并公证",
+        "detail": "财占比 0.18/0.24；比劫 0.22/0.32",
+        "effect": "未触发",
+        "id": "V6",
+        "mitigations": false,
+        "name": "双方财弱且双方比劫旺",
+        "triggered": false
+      }
+    },
+    "note": "V2/V5/V6 满足强制缓解条件可由 mitigations 声明已缓解（需可举证措施）；V4 触发时需补齐四条款并核验通过，核验后不封顶；V1 直接 G4"
+  },
+  "weights": {
+    "C": {
+      "D1": 980,
+      "D2": 1764,
+      "D3": 2943,
+      "D4": 1372,
+      "D5": 392,
+      "D9a": 2549
+    },
+    "R": {
+      "D6": 3809,
+      "D7": 3811,
+      "D8": 2380
+    },
+    "boost": {
+      "D2": 1,
+      "D7": 1
+    },
+    "template": "T1"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "allowed_hosts": [
+    "cdn.jsdelivr.net",
+    "fastly.jsdelivr.net"
+  ],
+  "schemes": [
+    "https"
+  ],
+  "note": "SPA outbound host whitelist; build fails on any unregistered host. Only static GET runtime files are allowed; no analytics/ads/fonts."
+}

@@ -1,0 +1,40 @@
+{
+  "mode": "marriage",
+  "entry": "self",
+  "as_of_year": 2026,
+  "rules": {
+    "include_future": true
+  },
+  "relationship_type": "opposite",
+  "relationship_stage": "single",
+  "focus": [
+    "window",
+    "self"
+  ],
+  "note": "示例：单身，想先看自己在亲密关系里的需要。",
+  "persons": {
+    "person_a": {
+      "name": "苏禾",
+      "sex": "female",
+      "birth": {
+        "calendar": "公历",
+        "y": 1988,
+        "m": 11,
+        "d": 20,
+        "h": 14,
+        "minute": 30,
+        "truesun": true,
+        "city": "上海"
+      }
+    }
+  },
+  "consent": {
+    "mode": "marriage",
+    "notices_confirmed": true,
+    "notice_items": [
+      true,
+      true,
+      true
+    ]
+  }
+}

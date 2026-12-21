@@ -1,0 +1,1340 @@
+{
+  "cautions": [
+    "夫妻宫本气 七杀：强吸引与担当（亲密关系需求假设）"
+  ],
+  "cl": "CL2",
+  "cl3": null,
+  "cl_reasons": [
+    "出生地按城市「上海」中心经度 121.47°E 估算真太阳时（城市推定，CL2）"
+  ],
+  "digest_sha256": "1884887497c3dfb928fad66278618c7e035863e62a2d0dbba7ddf53d338e7336",
+  "dimensions": {},
+  "disclaimers": [
+    "本报告是传统文化视角下的婚恋关系观察，不是科学预测，也不构成心理、法律或婚姻决策建议。",
+    "“我的婚姻底色”为单人模式，不打分、不排名；不预测结婚 / 离婚，也不评价任何人的人品、忠诚度或外貌。",
+    "报告不写克夫克妻、二婚命、出轨等宿命结论，不评价任何一方的人品、忠诚度或外貌。",
+    "报告不提供化解、法事、改运、摆件、择日等服务；相处建议只做现实沟通与核验参考。",
+    "如关系中存在暴力、威胁、跟踪、经济控制或严重心理困扰，请优先联系亲友、专业机构或报警。",
+    "双方出生信息仅在你的浏览器本地计算，不上传服务器；请自行妥善保管导出文件。"
+  ],
+  "entry": "self",
+  "evidence_ledger": [
+    {
+      "certainty_scope": "date_structural",
+      "claim": "夫妻宫 卯（本气 七杀）：强吸引与担当",
+      "claim_type": "chart_fact",
+      "contradicting_signals": [],
+      "evidence_status": "complete_rule_trace",
+      "four": {
+        "advice": "当对方很强硬或很忙时，你是否仍感到被尊重、被告知？",
+        "interpretation": "容易被有决断力、能扛事的人吸引，也需要确认对方是否会给你稳定感与尊重。",
+        "panmian": "日支 卯 藏干：乙（七杀，本气）；原局关系：与年支辰六害、与月支亥半合、与时支未半合",
+        "rule": "日支藏干十神 → 亲密关系需求线索（L2 观察假设）"
+      },
+      "hour_dependency": "none",
+      "hour_independent": true,
+      "id": "E-M-S-PALACE",
+      "impact": {
+        "dimension": "夫妻宫"
+      },
+      "input_snapshot": {
+        "A": {
+          "day_branch": "卯",
+          "day_master": "己土",
+          "name": "苏禾",
+          "pillars": [
+            "戊辰",
+            "癸亥",
+            "己卯",
+            "辛未"
+          ],
+          "wangshuai": "中和偏弱",
+          "yongshen": [
+            "火",
+            "土"
+          ]
+        },
+        "as_of_year": 2026,
+        "cl": "CL2",
+        "entry": "self",
+        "mode": "marriage",
+        "stage": "单身"
+      },
+      "layer": "calculation",
+      "limitations": [
+        "本气十神只作亲密关系需求假设，不判断具体某个人",
+        "不评价人品、忠诚度或外貌"
+      ],
+      "rule_id": "M-SPOUSE-01",
+      "rule_version": "marriage-2.0",
+      "source_signal_ids": [
+        "SIG-S-PALACE"
+      ],
+      "validation_level": "rule_only_not_empirical"
+    },
+    {
+      "certainty_scope": "full_chart_structural",
+      "claim": "伴侣星（辅助）：官杀（正官 / 七杀）占比 27%",
+      "claim_type": "rule_interpretation",
+      "contradicting_signals": [],
+      "evidence_status": "complete_rule_trace",
+      "four": {
+        "advice": "把伴侣星当自我理解的线索，具体仍看真实相处与承诺兑现。",
+        "interpretation": "伴侣星只提示亲密关系里关注什么、容易被什么特质吸引，不用于判断对方长相或人品。",
+        "panmian": "女命以官杀星为伴侣星（传统参考）：占比 27%；天干未透出；藏于 4 处，且坐夫妻宫。",
+        "rule": "传统参考：男命财星、女命官杀为伴侣星（仅明确异性关系；不计分）"
+      },
+      "hour_dependency": "full",
+      "hour_independent": false,
+      "id": "E-M-S-STAR",
+      "input_snapshot": {
+        "A": {
+          "day_branch": "卯",
+          "day_master": "己土",
+          "name": "苏禾",
+          "pillars": [
+            "戊辰",
+            "癸亥",
+            "己卯",
+            "辛未"
+          ],
+          "wangshuai": "中和偏弱",
+          "yongshen": [
+            "火",
+            "土"
+          ]
+        },
+        "as_of_year": 2026,
+        "cl": "CL2",
+        "entry": "self",
+        "mode": "marriage",
+        "stage": "单身"
+      },
+      "layer": "hypothesis",
+      "limitations": [
+        "传统口径，非现实统计",
+        "仅辅助叙事"
+      ],
+      "rule_id": "M-STAR-01",
+      "rule_version": "marriage-2.0",
+      "source_signal_ids": [
+        "SIG-S-STAR"
+      ],
+      "validation_level": "rule_only_not_empirical"
+    },
+    {
+      "certainty_scope": "full_chart_structural",
+      "claim": "十神结构：比劫 32%（自主与空间感较强）",
+      "claim_type": "rule_trigger",
+      "contradicting_signals": [],
+      "evidence_status": "complete_rule_trace",
+      "four": {
+        "advice": "把“我需要一点自己的时间”提前说清楚，而不是在冲突时突然抽离。",
+        "interpretation": "盘面比劫占比 32%：重视平等和自主，关系里需要留出各自的时间与决定空间。",
+        "panmian": "十神占比：比劫 32% ｜ 食伤 11% ｜ 财 24% ｜ 官杀 27% ｜ 印 6%",
+        "rule": "十神大类占比阈值（比劫/食伤/官杀 28%、印 30%、财 32%；财 <10% 提示补位）"
+      },
+      "hour_dependency": "full",
+      "hour_independent": false,
+      "id": "E-M-S-SHARES",
+      "input_snapshot": {
+        "A": {
+          "day_branch": "卯",
+          "day_master": "己土",
+          "name": "苏禾",
+          "pillars": [
+            "戊辰",
+            "癸亥",
+            "己卯",
+            "辛未"
+          ],
+          "wangshuai": "中和偏弱",
+          "yongshen": [
+            "火",
+            "土"
+          ]
+        },
+        "as_of_year": 2026,
+        "cl": "CL2",
+        "entry": "self",
+        "mode": "marriage",
+        "stage": "单身"
+      },
+      "layer": "calculation",
+      "limitations": [
+        "十神占比依赖完整四柱与旺衰口径",
+        "阈值仅作观察提示，不是人格评级"
+      ],
+      "rule_id": "M-SHARE-01",
+      "rule_version": "marriage-2.0",
+      "source_signal_ids": [
+        "SIG-S-SHARES"
+      ],
+      "validation_level": "rule_only_not_empirical"
+    },
+    {
+      "certainty_scope": "full_chart_structural",
+      "claim": "十神结构是关系模式假设：自主与空间感较强",
+      "claim_type": "interaction_hypothesis",
+      "contradicting_signals": [],
+      "evidence_status": "complete_rule_trace",
+      "four": {
+        "advice": "把“我需要一点自己的时间”提前说清楚，而不是在冲突时突然抽离。",
+        "interpretation": "盘面比劫占比 32%：重视平等和自主，关系里需要留出各自的时间与决定空间。",
+        "panmian": "十神占比：比劫 32% ｜ 食伤 11% ｜ 财 24% ｜ 官杀 27% ｜ 印 6%",
+        "rule": "十神大类占比阈值只用于提示观察方向，不作人格标签或关系结局判断"
+      },
+      "hour_dependency": "full",
+      "hour_independent": false,
+      "id": "E-M-S-SHARES-H",
+      "input_snapshot": {
+        "A": {
+          "day_branch": "卯",
+          "day_master": "己土",
+          "name": "苏禾",
+          "pillars": [
+            "戊辰",
+            "癸亥",
+            "己卯",
+            "辛未"
+          ],
+          "wangshuai": "中和偏弱",
+          "yongshen": [
+            "火",
+            "土"
+          ]
+        },
+        "as_of_year": 2026,
+        "cl": "CL2",
+        "entry": "self",
+        "mode": "marriage",
+        "stage": "单身"
+      },
+      "layer": "hypothesis",
+      "limitations": [
+        "十神占比依赖完整四柱口径",
+        "需要结合现实相处核验"
+      ],
+      "rule_id": "M-SHARE-01",
+      "rule_version": "marriage-2.0",
+      "source_signal_ids": [
+        "SIG-S-SHARES-H"
+      ],
+      "validation_level": "rule_only_not_empirical"
+    },
+    {
+      "certainty_scope": "time_window",
+      "claim": "未来 5 年关系议题观察（活跃度）",
+      "claim_type": "rule_trigger",
+      "contradicting_signals": [],
+      "evidence_status": "complete_rule_trace",
+      "four": {
+        "advice": "活跃年份可多主动社交或表达心意；平稳年份按自己的节奏生活。",
+        "interpretation": "只描述关系议题活跃度，不预测是否遇到正缘、是否结婚或分手。",
+        "panmian": "2026 丙午 低活跃（1分）；2027 丁未 低活跃（1分）；2028 戊申 低活跃（0分）；2029 己酉 中活跃（3分）；2030 庚戌 低活跃（1分）",
+        "rule": "年度信号：流年支与夫妻宫结构关系 + 换大运；权重与阈值同双人版"
+      },
+      "hour_dependency": "full",
+      "hour_independent": false,
+      "id": "E-M-S-ACTIVITY",
+      "input_snapshot": {
+        "A": {
+          "day_branch": "卯",
+          "day_master": "己土",
+          "name": "苏禾",
+          "pillars": [
+            "戊辰",
+            "癸亥",
+            "己卯",
+            "辛未"
+          ],
+          "wangshuai": "中和偏弱",
+          "yongshen": [
+            "火",
+            "土"
+          ]
+        },
+        "as_of_year": 2026,
+        "cl": "CL2",
+        "entry": "self",
+        "mode": "marriage",
+        "stage": "单身"
+      },
+      "layer": "calculation",
+      "limitations": [
+        "阈值与权重为暂定产品参数",
+        "不使用配偶星与喜忌计分"
+      ],
+      "rule_id": "M-ACTIVITY-SELF",
+      "rule_version": "marriage-2.0",
+      "source_signal_ids": [
+        "SIG-S-ACTIVITY"
+      ],
+      "validation_level": "rule_only_not_empirical"
+    },
+    {
+      "certainty_scope": "reality_prompt",
+      "claim": "最近一个月，你在亲密关系里最常出现的「自主与空间感较强」模式是什么？它给你和对方分别带来什么？",
+      "claim_type": "reality_question",
+      "contradicting_signals": [],
+      "evidence_status": "complete_rule_trace",
+      "four": {
+        "advice": "选一个具体场景回想，并写下一个可执行的小调整。",
+        "interpretation": "现实确认问题用于核对自身需求与相处模式，不判断结局。",
+        "panmian": "由自我观察卡触发的现实核验问题",
+        "rule": "L3 现实确认问题：个人自查或与可信任的人讨论，不用于测试他人"
+      },
+      "hour_dependency": "none",
+      "hour_independent": true,
+      "id": "E-M-S-ASK-1",
+      "input_snapshot": {
+        "A": {
+          "day_branch": "卯",
+          "day_master": "己土",
+          "name": "苏禾",
+          "pillars": [
+            "戊辰",
+            "癸亥",
+            "己卯",
+            "辛未"
+          ],
+          "wangshuai": "中和偏弱",
+          "yongshen": [
+            "火",
+            "土"
+          ]
+        },
+        "as_of_year": 2026,
+        "cl": "CL2",
+        "entry": "self",
+        "mode": "marriage",
+        "stage": "单身"
+      },
+      "layer": "verification",
+      "limitations": [
+        "不是心理测评",
+        "若存在暴力 / 控制，优先安全与专业支持"
+      ],
+      "rule_id": "M-CARD-SELF",
+      "rule_version": "marriage-2.0",
+      "source_signal_ids": [
+        "SIG-S-CARD-Q"
+      ],
+      "validation_level": "rule_only_not_empirical"
+    },
+    {
+      "certainty_scope": "reality_prompt",
+      "claim": "当对方很强硬或很忙时，你是否仍感到被尊重、被告知？",
+      "claim_type": "reality_question",
+      "contradicting_signals": [],
+      "evidence_status": "complete_rule_trace",
+      "four": {
+        "advice": "选一个具体场景回想，并写下一个可执行的小调整。",
+        "interpretation": "现实确认问题用于核对自身需求与相处模式，不判断结局。",
+        "panmian": "由自我观察卡触发的现实核验问题",
+        "rule": "L3 现实确认问题：个人自查或与可信任的人讨论，不用于测试他人"
+      },
+      "hour_dependency": "none",
+      "hour_independent": true,
+      "id": "E-M-S-ASK-2",
+      "input_snapshot": {
+        "A": {
+          "day_branch": "卯",
+          "day_master": "己土",
+          "name": "苏禾",
+          "pillars": [
+            "戊辰",
+            "癸亥",
+            "己卯",
+            "辛未"
+          ],
+          "wangshuai": "中和偏弱",
+          "yongshen": [
+            "火",
+            "土"
+          ]
+        },
+        "as_of_year": 2026,
+        "cl": "CL2",
+        "entry": "self",
+        "mode": "marriage",
+        "stage": "单身"
+      },
+      "layer": "verification",
+      "limitations": [
+        "不是心理测评",
+        "若存在暴力 / 控制，优先安全与专业支持"
+      ],
+      "rule_id": "M-CARD-SELF",
+      "rule_version": "marriage-2.0",
+      "source_signal_ids": [
+        "SIG-S-CARD-Q"
+      ],
+      "validation_level": "rule_only_not_empirical"
+    },
+    {
+      "certainty_scope": "reality_prompt",
+      "claim": "冲突修复：最近一次争执是谁先停下来？你们有没有约定好的和好方式？",
+      "claim_type": "reality_question",
+      "contradicting_signals": [],
+      "evidence_status": "complete_rule_trace",
+      "four": {
+        "advice": "选一个具体场景回想，并写下一个可执行的小调整。",
+        "interpretation": "现实确认问题用于核对自身需求与相处模式，不判断结局。",
+        "panmian": "由自我观察卡触发的现实核验问题",
+        "rule": "L3 现实确认问题：个人自查或与可信任的人讨论，不用于测试他人"
+      },
+      "hour_dependency": "none",
+      "hour_independent": true,
+      "id": "E-M-S-ASK-3",
+      "input_snapshot": {
+        "A": {
+          "day_branch": "卯",
+          "day_master": "己土",
+          "name": "苏禾",
+          "pillars": [
+            "戊辰",
+            "癸亥",
+            "己卯",
+            "辛未"
+          ],
+          "wangshuai": "中和偏弱",
+          "yongshen": [
+            "火",
+            "土"
+          ]
+        },
+        "as_of_year": 2026,
+        "cl": "CL2",
+        "entry": "self",
+        "mode": "marriage",
+        "stage": "单身"
+      },
+      "layer": "verification",
+      "limitations": [
+        "不是心理测评",
+        "若存在暴力 / 控制，优先安全与专业支持"
+      ],
+      "rule_id": "M-CARD-SELF",
+      "rule_version": "marriage-2.0",
+      "source_signal_ids": [
+        "SIG-S-CARD-Q"
+      ],
+      "validation_level": "rule_only_not_empirical"
+    }
+  ],
+  "focus": {
+    "hints": [
+      {
+        "chapter": "第 9 章（关系议题观察）",
+        "key": "window",
+        "label": "未来几年"
+      },
+      {
+        "chapter": "第 3 章与第 8 章（互动结构与各自底色）",
+        "key": "self",
+        "label": "我在关系里的模式"
+      }
+    ],
+    "keys": [
+      "window",
+      "self"
+    ],
+    "labels": [
+      "未来几年",
+      "我在关系里的模式"
+    ]
+  },
+  "future_enabled": true,
+  "highlights": [],
+  "internal_index": null,
+  "meta": {
+    "as_of_year": 2026,
+    "calc_versions": {
+      "dayun": {
+        "label": "大运 / 流年",
+        "source": "lunar_python",
+        "version": "lunar_python@vendor"
+      },
+      "dimensions": {
+        "label": "D1—D9a 与 D6—D8",
+        "source": "partner_engine",
+        "version": "0.7.8"
+      },
+      "marriage": {
+        "label": "婚恋合盘（双人合盘 / 我的婚姻底色）",
+        "source": "partner_engine",
+        "version": "marriage-2.0"
+      },
+      "pillars": {
+        "label": "四柱 / 藏干 / 十神",
+        "source": "bazi_core + lunar_python",
+        "version": "bazixiyong@vendor"
+      },
+      "wangshuai": {
+        "label": "旺衰 / 喜用 / 忌神",
+        "source": "bazixiyong",
+        "version": "bazixiyong@vendor"
+      }
+    },
+    "engine_version": "0.7.8",
+    "entry": "self",
+    "input_digest_sha256": "be719f8f66861679eec4f40b52c7f7a07fbfd7f41d89a6226d75a3fa0777d89f",
+    "input_snapshot": {
+      "as_of_year": 2026,
+      "consent": {
+        "mode": "marriage",
+        "notice_items": [
+          true,
+          true,
+          true
+        ],
+        "notices_confirmed": true
+      },
+      "entry": "self",
+      "focus": [
+        "window",
+        "self"
+      ],
+      "mode": "marriage",
+      "note": "示例：单身，想先看自己在亲密关系里的需要。",
+      "persons": {
+        "person_a": {
+          "birth": {
+            "calendar": "公历",
+            "city": "上海",
+            "d": 20,
+            "h": 14,
+            "m": 11,
+            "minute": 30,
+            "truesun": true,
+            "y": 1988
+          },
+          "name": "苏禾",
+          "sex": "female"
+        }
+      },
+      "relationship_stage": "single",
+      "relationship_type": "opposite",
+      "rules": {
+        "include_future": true
+      }
+    },
+    "marriage_spec_version": "v1.4",
+    "marriage_version": "marriage-2.0",
+    "mode": "marriage",
+    "rule_version": "1.7.0",
+    "spec_version": "v1.7"
+  },
+  "mode": "marriage",
+  "note": "示例：单身，想先看自己在亲密关系里的需要。",
+  "notes": [
+    "“我的婚姻底色”为单人模式：不打分、不排名；只呈现夫妻宫、十神结构与未来 5 年关系议题观察。",
+    "置信度 CL2：出生地按城市「上海」中心经度 121.47°E 估算真太阳时（城市推定，CL2）",
+    "已启用：传统参考（女命看官杀），仅作 L2 辅助叙事，不计分。"
+  ],
+  "observation_card": {
+    "complementary": [],
+    "limited": true,
+    "limited_text": "单人模式不计算双人五维互补线索；当前展示夫妻宫与现实确认问题。",
+    "max_counts": {
+      "complementary": 3,
+      "questions": 3,
+      "topics": 3
+    },
+    "min_questions": 1,
+    "note": "单人模式仅展示夫妻宫需求假设与现实核验问题，不强行凑互补线索。",
+    "questions": [
+      "最近一个月，你在亲密关系里最常出现的「自主与空间感较强」模式是什么？它给你和对方分别带来什么？",
+      "当对方很强硬或很忙时，你是否仍感到被尊重、被告知？",
+      "冲突修复：最近一次争执是谁先停下来？你们有没有约定好的和好方式？"
+    ],
+    "topics": [
+      "夫妻宫本气 七杀：强吸引与担当（亲密关系需求假设）"
+    ]
+  },
+  "ok": true,
+  "param_registry": [
+    {
+      "basis": "v1.3/v1.4 评审口径；对外不出总分，权重不冻结，先做敏感性审计",
+      "calibration_status": "基线待敏感性审计",
+      "id": "M-W",
+      "name": "五维内部权重（仅内部综合指数）",
+      "value": "A 基线：DAY 30% / SUPPLY 25% / TONE 20% / FRICTION 15% / MONTH_STRUCT 10%；B 均衡 25/25/20/20/10；C 供需优先 25/30/20/15/10"
+    },
+    {
+      "basis": "v1.4 §3.2—3.3；不再使用固定优先级；完整三合 / 三刑仅跨盘叙事不计分",
+      "calibration_status": "待复算评审",
+      "id": "M-DAY-01",
+      "name": "夫妻宫互动（日支结构关系）",
+      "value": "全量识别六合+20 / 半合+12 / 拱合+4 / 同支0 / 六冲−20 / 六合等多项并存；六害−12 / 相破−8 / 子卯刑−16 / 局部刑−10 / 自刑−12；Σ后单对截断 ±22；DAY=clamp(50+offset,0,100)"
+    },
+    {
+      "basis": "v1.4 §3.4；唯一读取喜用 / 忌神的维度",
+      "calibration_status": "待复算评审",
+      "id": "M-SUPPLY-01",
+      "name": "五行供需",
+      "value": "W=位置权重与藏干 0.6/0.3/0.1 折入后按盘归一（ΣW=1）；P∈{+1,0,−1}；c(X→Y)=ΣW_X,e×P_Y,e；SUPPLY=50+50×(c_AB+c_BA)/2；eps=0.03"
+    },
+    {
+      "basis": "v1.4 §3.1/3.5；产品内部赋值，非传统理论分或经验统计",
+      "calibration_status": "待复算评审",
+      "id": "M-TONE-01",
+      "name": "日主互动基调",
+      "value": "五合 78 / 相生 70 / 同气 60 / 相克 50 / 相冲 40；相冲仅甲庚、乙辛、丙壬、丁癸"
+    },
+    {
+      "basis": "天干相冲流派口径不统一，设为可配置项",
+      "calibration_status": "待评审确认",
+      "id": "M-STEM-CHONG",
+      "name": "天干相冲开关",
+      "value": "M-STEM-CHONG-ENABLED 默认 true；关闭时甲庚 / 乙辛 / 丙壬 / 丁癸归相克（50）"
+    },
+    {
+      "basis": "v1.4 §3.6；取消喜忌修正；其余柱对暂不纳入产品模型",
+      "calibration_status": "待复算评审",
+      "id": "M-FRICTION-01",
+      "name": "全盘摩擦（纯结构）",
+      "value": "年×年 20% / 时×时 20% / 日×月 30% / 月×日 30%；单柱对 offset=clamp(天干 offset+地支 offset, −22,+22)；FRICTION=50+加权 offset"
+    },
+    {
+      "basis": "v1.4 §3.7；原“生活与家庭节奏”更名，解释降为观察假设",
+      "calibration_status": "待复算评审",
+      "id": "M-MONTH-01",
+      "name": "月柱结构互动",
+      "value": "0.7 × 月支结构分 + 0.3 × 月干结构分；不读喜忌 / 得令"
+    },
+    {
+      "basis": "v1.4 §4；取消关系窗口分与配偶星计分",
+      "calibration_status": "暂定参数",
+      "id": "M-ACTIVITY-01",
+      "name": "关系议题活跃度",
+      "value": "信号权重：六冲 3；子卯刑 / 局部刑 / 自刑 / 六害 2；相破 / 六合 / 半合 / 拱合 1；换大运 2；阈值：低 ≤1、中 2—4、高 ≥5；每年独立、同侧同类型去重、跨年不累积"
+    },
+    {
+      "basis": "v1.3/v1.4 评审确认",
+      "calibration_status": "已确认",
+      "id": "M-ACTIVITY-Y",
+      "name": "关系议题观察年限",
+      "value": "基准年起 5 年（含基准年），年度粒度；不做月级择日"
+    },
+    {
+      "basis": "传统口径仅作辅助；避免对同性 / 不限定关系误用",
+      "calibration_status": "已确认",
+      "id": "M-STAR",
+      "name": "配偶星启用条件",
+      "value": "仅当关系类型=异性 且性别齐全时启用：男命看财、女命看官杀；仅 L2 辅助叙事，不计分、不进入关系议题观察"
+    },
+    {
+      "basis": "v1.4 §5；不借候选时辰制造假精确",
+      "calibration_status": "已确认",
+      "id": "M-CL3",
+      "name": "时辰未知（CL3）处理",
+      "value": "静态依赖门控：仅执行不读取时柱的规则；可用 TONE / DAY / MONTH_STRUCT / 夫妻宫本气与已知三柱原局关系；隐藏 SUPPLY / FRICTION / 议题观察 / 十神占比 / 配偶星；候选 12 时辰仅作变形回归测试；补时辰输出 kept/added/changed/removed 差异"
+    },
+    {
+      "basis": "用户拍板 + v1.3 评审",
+      "calibration_status": "已确认",
+      "id": "M-CONSENT",
+      "name": "对方信息授权",
+      "value": "不需要对方单独授权；最少信息观察模式只做边界告知"
+    },
+    {
+      "basis": "不做选人 / 选妃",
+      "calibration_status": "已确认",
+      "id": "M-COMPARE",
+      "name": "记录对比门控",
+      "value": "仅允许同一对当事人在不同时间的记录对比；禁止不同对象横向对比或排序"
+    },
+    {
+      "basis": "v1.4 §7.1—7.2",
+      "calibration_status": "待安全测试",
+      "id": "M-MININFO",
+      "name": "最少信息观察模式",
+      "value": "不承诺匿名；姓名 / 城市 / 时辰均可空；默认不把 B 方原始信息写入持久化存储；一键清空本机记录；静态运行时缓存与用户数据分离"
+    }
+  ],
+  "persons": {
+    "A": {
+      "birth": {
+        "calendar": "solar",
+        "city": "上海",
+        "d": 20,
+        "h": 14,
+        "leap": false,
+        "lon": 121.4737,
+        "lon_assumed": true,
+        "lon_city": "上海",
+        "lon_level": "city",
+        "m": 11,
+        "minute": 30,
+        "province": "",
+        "time_basis": "auto",
+        "truesun": true,
+        "y": 1988
+      },
+      "cl": "CL2",
+      "cl_reasons": [
+        "出生地按城市「上海」中心经度 121.47°E 估算真太阳时（城市推定，CL2）"
+      ],
+      "day_branch": "卯",
+      "day_element": "土",
+      "day_master": "己",
+      "day_master_label": "己土",
+      "day_pillar": "己卯",
+      "element_shares": {
+        "土": 0.3855,
+        "木": 0.2048,
+        "水": 0.2731,
+        "火": 0.0361,
+        "金": 0.1004
+      },
+      "element_top": [
+        {
+          "element": "土",
+          "share": 0.3855
+        },
+        {
+          "element": "水",
+          "share": 0.2731
+        }
+      ],
+      "hour_assumed": null,
+      "hour_unknown": false,
+      "jishen": [
+        "金",
+        "水",
+        "木"
+      ],
+      "name": "苏禾",
+      "pillars": [
+        "戊辰",
+        "癸亥",
+        "己卯",
+        "辛未"
+      ],
+      "sex": "female",
+      "sex_label": "女",
+      "spouse_palace": {
+        "day_branch": "卯",
+        "hidden": [
+          {
+            "category": "官杀",
+            "element": "木",
+            "gan": "乙",
+            "is_main": true,
+            "ten_god": "七杀",
+            "weight": 0.6
+          }
+        ],
+        "hour_dependency": "partial_own_relations",
+        "key": "SPOUSE_PALACE",
+        "main_category": "官杀",
+        "main_keyword": "强吸引与担当",
+        "main_need": "容易被有决断力、能扛事的人吸引，也需要确认对方是否会给你稳定感与尊重。",
+        "main_ten_god": "七杀",
+        "main_verify": "当对方很强硬或很忙时，你是否仍感到被尊重、被告知？",
+        "own_relations": [
+          {
+            "branch": "辰",
+            "pos": "年支",
+            "raw": -12.0,
+            "relation": "六害"
+          },
+          {
+            "branch": "亥",
+            "pos": "月支",
+            "raw": 12.0,
+            "relation": "半合"
+          },
+          {
+            "branch": "未",
+            "pos": "时支",
+            "raw": 12.0,
+            "relation": "半合"
+          }
+        ],
+        "own_relations_scope": "year_month_hour",
+        "own_relations_text": "与年支辰六害、与月支亥半合、与时支未半合",
+        "rule_id": "M-SPOUSE-01",
+        "rule_version": "marriage-2.0",
+        "secondary": [],
+        "summary": "日支（夫妻宫）卯，本气藏干 乙 为七杀：强吸引与担当；容易被有决断力、能扛事的人吸引，也需要确认对方是否会给你稳定感与尊重。"
+      },
+      "spouse_star": {
+        "category": "官杀",
+        "enabled": true,
+        "hidden_hit": [
+          {
+            "char": "乙",
+            "day_branch": false,
+            "is_main": false,
+            "pos": "年支",
+            "ten_god": "七杀"
+          },
+          {
+            "char": "甲",
+            "day_branch": false,
+            "is_main": false,
+            "pos": "月支",
+            "ten_god": "正官"
+          },
+          {
+            "char": "乙",
+            "day_branch": true,
+            "is_main": true,
+            "pos": "日支",
+            "ten_god": "七杀"
+          },
+          {
+            "char": "乙",
+            "day_branch": false,
+            "is_main": false,
+            "pos": "时支",
+            "ten_god": "七杀"
+          }
+        ],
+        "hour_independent": false,
+        "in_day_branch": true,
+        "in_day_branch_main": true,
+        "key": "SPOUSE_STAR",
+        "label": "官杀（正官 / 七杀）",
+        "note": "传统命理以男命财星、女命官杀为伴侣星；仅作 L2 辅助叙事，不计分、不进入关系议题观察，不判断对方人品或具体长相。",
+        "share": 0.266,
+        "stems_hit": [],
+        "summary": "女命以官杀星为伴侣星（传统参考）：占比 27%；天干未透出；藏于 4 处，且坐夫妻宫。",
+        "transparent": false
+      },
+      "ten_god_shares": {
+        "印": 0.0638,
+        "官杀": 0.266,
+        "比劫": 0.3191,
+        "财": 0.2447,
+        "食伤": 0.1064
+      },
+      "wangshuai_tag": "中和偏弱",
+      "yongshen": [
+        "火",
+        "土"
+      ]
+    }
+  },
+  "rel_type_label": "异性关系",
+  "relationship_activity": null,
+  "relationship_type": "opposite",
+  "rule_registry": [
+    {
+      "calculation_enabled": true,
+      "effective_version": "marriage-2.0",
+      "input_deps": [
+        "day_zhi"
+      ],
+      "parameters": [
+        "M-DAY-01"
+      ],
+      "rule_id": "M-DAY-01"
+    },
+    {
+      "calculation_enabled": true,
+      "effective_version": "marriage-2.0",
+      "input_deps": [
+        "pillars_all",
+        "hour_gan",
+        "hour_zhi",
+        "hour_present",
+        "yongshen_full"
+      ],
+      "parameters": [
+        "M-SUPPLY-01"
+      ],
+      "rule_id": "M-SUPPLY-01"
+    },
+    {
+      "calculation_enabled": true,
+      "effective_version": "marriage-2.0",
+      "input_deps": [
+        "day_gan"
+      ],
+      "parameters": [
+        "M-TONE-01",
+        "M-STEM-CHONG"
+      ],
+      "rule_id": "M-TONE-01"
+    },
+    {
+      "calculation_enabled": true,
+      "effective_version": "marriage-2.0",
+      "input_deps": [
+        "pillars_year_hour_day_month",
+        "hour_gan",
+        "hour_zhi",
+        "hour_present"
+      ],
+      "parameters": [
+        "M-FRICTION-01"
+      ],
+      "rule_id": "M-FRICTION-01"
+    },
+    {
+      "calculation_enabled": true,
+      "effective_version": "marriage-2.0",
+      "input_deps": [
+        "month_gan",
+        "month_zhi"
+      ],
+      "parameters": [
+        "M-MONTH-01"
+      ],
+      "rule_id": "M-MONTH-01"
+    },
+    {
+      "calculation_enabled": true,
+      "effective_version": "marriage-2.0",
+      "input_deps": [
+        "year_ganzhi",
+        "day_zhi",
+        "dayun"
+      ],
+      "parameters": [
+        "M-ACTIVITY-01",
+        "M-ACTIVITY-Y"
+      ],
+      "rule_id": "M-ACTIVITY-01"
+    },
+    {
+      "calculation_enabled": true,
+      "effective_version": "marriage-2.0",
+      "input_deps": [
+        "year_ganzhi",
+        "day_zhi",
+        "dayun"
+      ],
+      "parameters": [
+        "M-ACTIVITY-01",
+        "M-ACTIVITY-Y"
+      ],
+      "rule_id": "M-ACTIVITY-SELF"
+    },
+    {
+      "calculation_enabled": true,
+      "effective_version": "marriage-2.0",
+      "input_deps": [
+        "day_zhi",
+        "year_zhi",
+        "month_zhi"
+      ],
+      "parameters": [],
+      "rule_id": "M-SPOUSE-01"
+    },
+    {
+      "calculation_enabled": true,
+      "effective_version": "marriage-2.0",
+      "input_deps": [
+        "day_gan",
+        "day_zhi"
+      ],
+      "parameters": [],
+      "rule_id": "M-DAY-NARRATIVE"
+    },
+    {
+      "calculation_enabled": true,
+      "effective_version": "marriage-2.0",
+      "input_deps": [
+        "pillars_all",
+        "hour_gan",
+        "hour_zhi",
+        "hour_present"
+      ],
+      "parameters": [
+        "M-STAR"
+      ],
+      "rule_id": "M-STAR-01"
+    },
+    {
+      "calculation_enabled": true,
+      "effective_version": "marriage-2.0",
+      "input_deps": [
+        "pillars_all",
+        "hour_gan",
+        "hour_zhi",
+        "hour_present"
+      ],
+      "parameters": [],
+      "rule_id": "M-SHARE-01"
+    },
+    {
+      "calculation_enabled": true,
+      "effective_version": "marriage-2.0",
+      "input_deps": [
+        "day_gan",
+        "day_zhi",
+        "month_gan",
+        "month_zhi",
+        "relationship_stage"
+      ],
+      "parameters": [
+        "M-CL3"
+      ],
+      "rule_id": "M-CARD-01"
+    },
+    {
+      "calculation_enabled": true,
+      "effective_version": "marriage-2.0",
+      "input_deps": [
+        "day_gan",
+        "day_zhi",
+        "relationship_stage"
+      ],
+      "parameters": [
+        "M-CL3"
+      ],
+      "rule_id": "M-CARD-SELF"
+    },
+    {
+      "calculation_enabled": true,
+      "effective_version": "marriage-2.0",
+      "input_deps": [
+        "year_zhi",
+        "month_zhi",
+        "day_zhi"
+      ],
+      "parameters": [
+        "M-CL3"
+      ],
+      "rule_id": "M-CL3"
+    },
+    {
+      "calculation_enabled": true,
+      "effective_version": "marriage-2.0",
+      "input_deps": [
+        "five_dimensions"
+      ],
+      "parameters": [
+        "M-W"
+      ],
+      "rule_id": "M-W"
+    },
+    {
+      "calculation_enabled": false,
+      "effective_version": "marriage-1.0",
+      "input_deps": [
+        "day_gan",
+        "day_zhi"
+      ],
+      "parameters": [],
+      "rule_id": "M-LEGACY-D1"
+    },
+    {
+      "calculation_enabled": false,
+      "effective_version": "marriage-1.0",
+      "input_deps": [
+        "pillars_all",
+        "hour_present"
+      ],
+      "parameters": [],
+      "rule_id": "M-LEGACY-D4"
+    },
+    {
+      "calculation_enabled": false,
+      "effective_version": "marriage-1.0",
+      "input_deps": [
+        "pillars_all",
+        "yongshen_full"
+      ],
+      "parameters": [],
+      "rule_id": "M-LEGACY-D5"
+    },
+    {
+      "calculation_enabled": false,
+      "effective_version": "marriage-1.0",
+      "input_deps": [
+        "pillars_all",
+        "yongshen_full"
+      ],
+      "parameters": [],
+      "rule_id": "M-LEGACY-D6"
+    },
+    {
+      "calculation_enabled": false,
+      "effective_version": "marriage-1.0",
+      "input_deps": [
+        "year_ganzhi",
+        "day_zhi",
+        "dayun"
+      ],
+      "parameters": [],
+      "rule_id": "M-LEGACY-WINDOW"
+    },
+    {
+      "calculation_enabled": false,
+      "effective_version": "marriage-1.0",
+      "input_deps": [
+        "pillars_all",
+        "hour_present"
+      ],
+      "parameters": [],
+      "rule_id": "M-LEGACY-SUPERSTAR"
+    }
+  ],
+  "score": null,
+  "score_suppressed": true,
+  "self_profile": {
+    "activity": {
+      "key": "ACTIVITY_SELF",
+      "name": "未来 5 年关系议题观察",
+      "note": "单人结构性观察，不评分、不预测是否结婚 / 遇正缘。",
+      "rule_id": "M-ACTIVITY-SELF",
+      "rule_version": "marriage-2.0",
+      "summary": "2026 低活跃；2027 低活跃；2028 低活跃；2029 中活跃；2030 低活跃",
+      "thresholds": {
+        "low_max": 1,
+        "medium_max": 4
+      },
+      "weights": {
+        "DAYUN_CHANGE": 2,
+        "六冲": 3,
+        "六合": 1,
+        "六害": 2,
+        "半合": 1,
+        "子卯刑": 2,
+        "局部刑": 2,
+        "拱合": 1,
+        "相破": 1,
+        "自刑": 2
+      },
+      "years": [
+        {
+          "dayun": "己未",
+          "ganzhi": "丙午",
+          "level": "低",
+          "level_label": "低活跃度",
+          "points": 1,
+          "signals": [
+            {
+              "chars": "卯—午",
+              "relation_type": "相破",
+              "rule_id": "YEAR_REL",
+              "side": "A",
+              "text": "流年支 午 与夫妻宫 卯：相破",
+              "weight": 1
+            }
+          ],
+          "topics": [
+            "变化、边界与沟通安排"
+          ],
+          "year": 2026
+        },
+        {
+          "dayun": "己未",
+          "ganzhi": "丁未",
+          "level": "低",
+          "level_label": "低活跃度",
+          "points": 1,
+          "signals": [
+            {
+              "chars": "卯—未",
+              "relation_type": "半合",
+              "rule_id": "YEAR_REL",
+              "side": "A",
+              "text": "流年支 未 与夫妻宫 卯：半合",
+              "weight": 1
+            }
+          ],
+          "topics": [
+            "关系协同与共同安排"
+          ],
+          "year": 2027
+        },
+        {
+          "dayun": "己未",
+          "ganzhi": "戊申",
+          "level": "低",
+          "level_label": "低活跃度",
+          "points": 0,
+          "signals": [],
+          "topics": [
+            "平稳，无明显结构性引动"
+          ],
+          "year": 2028
+        },
+        {
+          "dayun": "己未",
+          "ganzhi": "己酉",
+          "level": "中",
+          "level_label": "中活跃度",
+          "points": 3,
+          "signals": [
+            {
+              "chars": "卯—酉",
+              "relation_type": "六冲",
+              "rule_id": "YEAR_REL",
+              "side": "A",
+              "text": "流年支 酉 与夫妻宫 卯：六冲",
+              "weight": 3
+            }
+          ],
+          "topics": [
+            "变化、边界与沟通安排"
+          ],
+          "year": 2029
+        },
+        {
+          "dayun": "己未",
+          "ganzhi": "庚戌",
+          "level": "低",
+          "level_label": "低活跃度",
+          "points": 1,
+          "signals": [
+            {
+              "chars": "卯—戌",
+              "relation_type": "六合",
+              "rule_id": "YEAR_REL",
+              "side": "A",
+              "text": "流年支 戌 与夫妻宫 卯：六合",
+              "weight": 1
+            }
+          ],
+          "topics": [
+            "关系协同与共同安排"
+          ],
+          "year": 2030
+        }
+      ]
+    },
+    "advice": [
+      "单身阶段先看自己的关系需求与节奏，不急着找人填空；遇到新对象时再一起看合盘。",
+      "强吸引之外，明确表达你需要怎样的尊重与稳定感；不要用忍耐换取和平。",
+      "把“我需要一点自己的时间”提前说清楚，而不是在冲突时突然抽离。",
+      "每月一次「关系复盘」：各自说一件感谢、一件希望调整的小事、一个下个月可执行的具体请求。"
+    ],
+    "attraction": "相处中，你更容易注意到有担当、有主见、关键时刻能拿主意、让你有安全感的人。",
+    "element_top": [
+      {
+        "element": "土",
+        "share": 0.3855
+      },
+      {
+        "element": "水",
+        "share": 0.2731
+      }
+    ],
+    "keywords": [
+      "强吸引与担当",
+      "自主与空间感",
+      "先沟通再决定"
+    ],
+    "share_signals": [
+      {
+        "advice": "把“我需要一点自己的时间”提前说清楚，而不是在冲突时突然抽离。",
+        "category": "比劫",
+        "detail": "盘面比劫占比 32%：重视平等和自主，关系里需要留出各自的时间与决定空间。",
+        "share": 0.3191,
+        "title": "自主与空间感较强"
+      }
+    ],
+    "spouse_palace": {
+      "day_branch": "卯",
+      "hidden": [
+        {
+          "category": "官杀",
+          "element": "木",
+          "gan": "乙",
+          "is_main": true,
+          "ten_god": "七杀",
+          "weight": 0.6
+        }
+      ],
+      "hour_dependency": "partial_own_relations",
+      "key": "SPOUSE_PALACE",
+      "main_category": "官杀",
+      "main_keyword": "强吸引与担当",
+      "main_need": "容易被有决断力、能扛事的人吸引，也需要确认对方是否会给你稳定感与尊重。",
+      "main_ten_god": "七杀",
+      "main_verify": "当对方很强硬或很忙时，你是否仍感到被尊重、被告知？",
+      "own_relations": [
+        {
+          "branch": "辰",
+          "pos": "年支",
+          "raw": -12.0,
+          "relation": "六害"
+        },
+        {
+          "branch": "亥",
+          "pos": "月支",
+          "raw": 12.0,
+          "relation": "半合"
+        },
+        {
+          "branch": "未",
+          "pos": "时支",
+          "raw": 12.0,
+          "relation": "半合"
+        }
+      ],
+      "own_relations_scope": "year_month_hour",
+      "own_relations_text": "与年支辰六害、与月支亥半合、与时支未半合",
+      "rule_id": "M-SPOUSE-01",
+      "rule_version": "marriage-2.0",
+      "secondary": [],
+      "summary": "日支（夫妻宫）卯，本气藏干 乙 为七杀：强吸引与担当；容易被有决断力、能扛事的人吸引，也需要确认对方是否会给你稳定感与尊重。"
+    },
+    "spouse_star": {
+      "category": "官杀",
+      "enabled": true,
+      "hidden_hit": [
+        {
+          "char": "乙",
+          "day_branch": false,
+          "is_main": false,
+          "pos": "年支",
+          "ten_god": "七杀"
+        },
+        {
+          "char": "甲",
+          "day_branch": false,
+          "is_main": false,
+          "pos": "月支",
+          "ten_god": "正官"
+        },
+        {
+          "char": "乙",
+          "day_branch": true,
+          "is_main": true,
+          "pos": "日支",
+          "ten_god": "七杀"
+        },
+        {
+          "char": "乙",
+          "day_branch": false,
+          "is_main": false,
+          "pos": "时支",
+          "ten_god": "七杀"
+        }
+      ],
+      "hour_independent": false,
+      "in_day_branch": true,
+      "in_day_branch_main": true,
+      "key": "SPOUSE_STAR",
+      "label": "官杀（正官 / 七杀）",
+      "note": "传统命理以男命财星、女命官杀为伴侣星；仅作 L2 辅助叙事，不计分、不进入关系议题观察，不判断对方人品或具体长相。",
+      "share": 0.266,
+      "stems_hit": [],
+      "summary": "女命以官杀星为伴侣星（传统参考）：占比 27%；天干未透出；藏于 4 处，且坐夫妻宫。",
+      "transparent": false
+    },
+    "star_enabled": true,
+    "star_note": "已启用：传统参考（女命看官杀），仅作 L2 辅助叙事，不计分。",
+    "verify": [
+      "当对方很强硬或很忙时，你是否仍感到被尊重、被告知？",
+      "个人空间与边界：各自最不能让步的 3 件事是什么？对方知道吗？",
+      "冲突修复：最近一次争执是谁先停下来？你们有没有约定好的和好方式？",
+      "金钱与家务：收入/支出/存款、家务与情绪劳动的分工是否谈过，是否有共识？",
+      "安全与尊重：吵架时有没有羞辱、威胁、冷暴力或控制？如果有，这比任何盘面都优先处理。"
+    ]
+  },
+  "stage": "single",
+  "stage_label": "单身",
+  "star_enabled": true,
+  "star_note": "已启用：传统参考（女命看官杀），仅作 L2 辅助叙事，不计分。",
+  "status": "完成"
+}

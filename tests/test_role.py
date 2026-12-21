@@ -1,0 +1,401 @@
+# -*- coding: utf-8 -*-
+"""角色化关系观察（role-1.0）：单元与防误用边界回归。"""
+from __future__ import annotations
+
+import copy
+import json
+
+from partner_engine.role_engine import analyze_role
+from partner_engine.report import render_role_markdown
+
+
+def _base_input(role: str, subtype: str | None = None, note: str = "示例备注") -> dict:
+    raw = json.load(open("examples/sample_role_input.json", encoding="utf-8"))
+    raw["role"] = role
+    raw["relation_subtype"] = subtype
+    raw["note"] = note
+    return raw
+
+
+def test_role_peer_basic_and_no_external_score():
+    r = analyze_role(_base_input("peer"))
+    assert r["ok"] is True
+    assert r["mode"] == "role"
+    assert r["tier"] == "A"
+    assert r["role_label"] == "平级搭档 / 同事"
+    assert r["cl"] in ("CL1", "CL2", "CL3")
+    assert r["evidence_status"] in ("sufficient", "partial", "insufficient", "uncovered")
+
+    assert set(r["directions"].keys()) == {"BA", "AB"}
+    for side, d in r["directions"].items():
+        assert d["label"]
+        for s in d["signals"]:
+            assert s["direction"] in ("complementary", "neutral", "tension")
+            assert s["strength"] in ("weak", "med", "medium", "high", "low")
+            assert s["title"] and s["detail"]
+    assert r["verification_checklist"]
+    assert len(r["evidence_ledger"]) >= 6
+    assert r["disclaimers"]
+
+    payload = json.dumps(r, ensure_ascii=False)
+    # 一期对外不暴露关系指数、档位、排名或内部模块分值
+    for forbidden in ("level_label", "one_sided_shortboard", "grade", "ranking", "winner"):
+        assert forbidden not in payload, forbidden
+    for key in ("score", "index", "total", "breakdown"):
+        assert key not in payload, key
+    for word in ("合伙", "股权", "分红", "退出", "贵人", "强搭档", "录用", "托付"):
+        assert word not in payload, word
+
+
+def test_role_b_subordinate_has_no_verdict_or_score():
+    r = analyze_role(_base_input("subordinate"))
+    assert r["ok"] is True
+    assert r["tier"] == "B"
+    public = {k: v for k, v in r.items() if k not in ("disclaimers", "param_registry", "meta", "evidence_ledger")}
+    payload = json.dumps(public, ensure_ascii=False)
+    for forbidden in ("适配分", "适配指数", "档位", "排名", "录用", "辞退", "托付", "优先合作"):
+        assert forbidden not in payload, forbidden
+    # B 类必须保留现实核验清单
+    assert r["verification_checklist"]
+    joined = "；".join(r["verification_checklist"])
+    assert "履历" in joined or "作品" in joined
+    assert "试岗" in joined or "试工" in joined
+
+
+def test_role_nanny_childcare_subtype_checklist_is_split():
+    r = analyze_role(_base_input("nanny", "childcare"))
+    assert r["ok"] is True
+    assert r["subtype"] == "childcare"
+    assert r["subtype_label"] == "育儿嫂"
+    joined = "；".join(r["verification_checklist"])
+    assert "育儿" in joined or "孩子" in joined or "儿童" in joined
+
+
+def test_role_subtype_validation():
+    missing = analyze_role(_base_input("mentor", None))
+    assert missing["ok"] is False
+    assert missing["code"] == "CL4"
+
+    coach = analyze_role(_base_input("mentor", "coach"))
+    assert coach["ok"] is True
+    assert coach["subtype"] == "coach"
+
+    bad = analyze_role(_base_input("nanny", "housekeeper"))
+    assert bad["ok"] is False
+    assert bad["code"] == "CL4"
+
+
+def test_real_world_note_does_not_change_命理_signals():
+    good = analyze_role(_base_input("peer", note="现实背景：非常优秀，履历亮眼，口碑极好"))
+    poor = analyze_role(_base_input("peer", note="现实背景：一般，反馈较差，承诺兑现存疑"))
+    rules_good = {side: [s["rule_id"] for s in d["signals"]] for side, d in good["directions"].items()}
+    rules_poor = {side: [s["rule_id"] for s in d["signals"]] for side, d in poor["directions"].items()}
+    details_good = {side: [s["detail"] for s in d["signals"]] for side, d in good["directions"].items()}
+    details_poor = {side: [s["detail"] for s in d["signals"]] for side, d in poor["directions"].items()}
+    assert rules_good == rules_poor
+    assert details_good == details_poor
+
+
+def test_role_cl3_hour_unknown_keeps_candidates():
+    raw = _base_input("peer")
+    for person in raw["persons"].values():
+        person["birth"]["h"] = None
+    r = analyze_role(raw)
+    assert r["ok"] is True
+    assert r["cl"] == "CL3"
+    assert r["cl3_candidates"]
+    assert r["evidence_status"] in ("partial", "insufficient")
+    for c in r["cl3_candidates"]:
+        assert c["hours"]["A"] in (8, 12, 20)
+        assert c["hours"]["B"] in (8, 12, 20)
+
+
+def test_role_missing_birthday_refuses_cl4():
+    raw = _base_input("peer")
+    del raw["persons"]["person_a"]["birth"]["y"]
+    r = analyze_role(raw)
+    assert r["ok"] is False
+    assert r["code"] == "CL4"
+    assert "出生日期缺失" in r["reason"]
+
+
+def test_role_unauthorized_party_b_does_not_profile():
+    raw = _base_input("peer")
+    raw["consent"]["party_b_authorized"] = False
+    r = analyze_role(raw)
+    assert r["ok"] is True
+    assert r["evidence_status"] == "insufficient"
+    assert r["directions"]["BA"]["signals"] == []
+    assert r["directions"]["AB"]["signals"] == []
+    assert "persons" not in r
+    assert "B 未明确授权" in r["notes"][0]
+    assert r["authorization"]["mode"] == "self_only"
+
+
+def test_role_unauthorized_party_a_does_not_profile():
+    raw = _base_input("peer")
+    raw["consent"]["party_a_authorized"] = False
+    r = analyze_role(raw)
+    assert r["ok"] is True
+    assert r["evidence_status"] == "insufficient"
+    assert r["directions"]["BA"]["signals"] == []
+    assert r["directions"]["AB"]["signals"] == []
+    assert "persons" not in r
+    assert "A 未明确授权" in r["notes"][0]
+    assert r["authorization"]["mode"] == "self_only"
+
+
+def test_role_blocked_report_renders_without_persons():
+    raw = _base_input("peer")
+    raw["consent"]["party_b_authorized"] = False
+    r = analyze_role(raw)
+    md = render_role_markdown(r)
+    assert "双方命盘摘要" not in md
+    assert "未明确授权" in md
+
+
+def test_role_schema_aligns_with_design():
+    r = analyze_role(_base_input("peer"))
+    assert r["meta"]["confidence"] == r["cl"]
+    for side, d in r["directions"].items():
+        assert d["evidence_status"] == r["evidence_status"]
+        for s in d["signals"]:
+            assert s["rule_id"].startswith("ROLE-peer-")
+            assert s["strength"] in ("weak", "medium", "strong")
+    assert r["asymmetry"]["status"] == "pending_calibration"
+    assert r["verification"] == r["verification_checklist"]
+
+
+def test_role_report_renders_and_has_boundary_copy():
+    r = analyze_role(_base_input("peer"))
+    md = render_role_markdown(r)
+    assert "# 角色化关系观察报告" in md
+    assert "双向互动线索" in md
+    assert "现实核验清单" in md
+    assert "证据账本" in md
+    for forbidden in ("适配分", "关系指数", "档位：A", "档位：B", "录用", "托付"):
+        assert forbidden not in md, forbidden
+
+
+def test_role_deterministic_digest():
+    a = analyze_role(_base_input("peer"))
+    b = analyze_role(_base_input("peer"))
+    assert a["digest_sha256"] == b["digest_sha256"]
+    assert len(a["digest_sha256"]) == 64
+
+
+def test_role_declared_self_only_mode_blocks_party_b():
+    raw = _base_input("peer")
+    raw["consent"] = {"mode": "self_only"}
+    r = analyze_role(raw)
+    assert r["ok"] is True
+    assert r["authorization"]["mode"] == "self_only"
+    assert r["authorization"]["a_authorized"] is True
+    assert r["authorization"]["b_authorized"] is False
+    assert "B 未明确授权" in r["notes"][0]
+    assert "persons" not in r
+
+
+def test_role_output_strips_internal_numbers_and_personal_ratings():
+    r = analyze_role(_base_input("peer"))
+    payload = json.dumps(r, ensure_ascii=False)
+    for bad_key in ('"c_AB"', '"c_BA"', '"s_AB"', '"s_BA"', "_points", '"levels"', "score_A", "score_B"):
+        assert bad_key not in payload, bad_key
+    assert "six_directions" not in r["persons"]["A"]
+    assert "A" not in r["relationship"]["D9a"] and "B" not in r["relationship"]["D9a"]
+    assert "合作" not in payload
+    advice = r["window"]["advice"]
+    assert "协作" in advice or "节奏" in advice
+    assert "试合作" not in advice and "绑定节奏" not in advice and "退出条件" not in advice
+
+
+def test_role_reality_record_is_display_only():
+    note = "现实背景：对方负责渠道，过往反馈一般"
+    r = analyze_role(_base_input("peer", note=note))
+    rr = r["reality_record"]
+    assert rr["user_note"] == note
+    assert rr["included_in_calculation"] is False
+    md = render_role_markdown(r)
+    assert "现实核验记录" in md
+    assert note in md
+    assert "不参与命理计算" in md and "独立留存" in md
+
+
+def test_role_b_tier_has_no_ability_level_ratings():
+    for role, sub in (("subordinate", None), ("nanny", "childcare")):
+        r = analyze_role(_base_input(role, sub))
+        payload = json.dumps({k: v for k, v in r.items() if k not in ("disclaimers", "param_registry")}, ensure_ascii=False)
+        assert '"levels"' not in payload
+        assert "six_directions" not in r["persons"]["A"]
+
+
+def test_role_authorization_defaults_fail_closed():
+    raw = _base_input("peer")
+    raw.pop("consent", None)
+    r = analyze_role(raw)
+    assert r["ok"] is True
+    assert r["status"] == "信息不足"
+    assert r["authorization"] == {"mode": "unknown", "a_authorized": False, "b_authorized": False}
+    assert r["evidence_status"] == "insufficient"
+    assert r["cl"] == "CL3"
+    assert r["meta"]["confidence"] == "CL3"
+    assert "persons" not in r
+    assert "param_registry" in r
+
+    raw = _base_input("peer")
+    raw["consent"] = {"mode": "fox"}
+    r = analyze_role(raw)
+    assert r["authorization"]["mode"] == "unknown"
+    assert "persons" not in r
+
+    raw = _base_input("peer")
+    raw["consent"]["party_b_authorized"] = "false"
+    r = analyze_role(raw)
+    assert r["authorization"] == {"mode": "self_only", "a_authorized": True, "b_authorized": False}
+    assert "persons" not in r
+
+
+def test_role_cl3_meta_confidence_and_direction_status_consistent():
+    raw = _base_input("peer")
+    for person in raw["persons"].values():
+        person["birth"]["h"] = None
+    r = analyze_role(raw)
+    assert r["cl"] == "CL3"
+    assert r["meta"]["confidence"] == "CL3"
+    for d in r["directions"].values():
+        assert d["evidence_status"] == r["evidence_status"]
+
+
+def test_role_month_label_matches_branch_relation_and_details_preserved():
+    r = analyze_role(_base_input("peer"))
+    month = r["relationship"]["month_chassis"]
+    assert month["month_branch_relation"] == "无"
+    assert month["label"] == "月令中性" and month["subtype"] == "月令中性"
+    assert "月支关系" in month["detail"]
+    assert r["relationship"]["D1"]["detail"] == "相生（己→庚）"
+    assert r["relationship"]["D3"]["detail"].startswith("供需象限")
+    assert r["relationship"]["D4"]["detail"].startswith("正向关系")
+    for pair in r["relationship"]["D4"].get("pairs") or []:
+        for rel_item in pair.get("relations") or []:
+            assert "flag" not in rel_item
+    md = render_role_markdown(r)
+    assert "月令中性" in md and "月令张力" not in md
+
+
+def test_role_peer_ten_god_dimension_is_mapped_for_peer():
+    r = analyze_role(_base_input("peer"))
+    tg = [s for s in r["directions"]["BA"]["signals"] if s["rule_id"].endswith("TG-BA")]
+    assert tg and tg[0]["dimension"] == "interaction_style"
+    assert r["directions"]["BA"]["signals"][0]["dimension"] == "equality_style"
+    md = render_role_markdown(r)
+    assert "指导/传授线索" not in md
+    assert "互动风格线索" in md
+
+
+def test_role_b_tier_omits_personal_profile_and_six_direction_signals():
+    for role, sub in (("subordinate", None), ("nanny", "childcare")):
+        r = analyze_role(_base_input(role, sub))
+        assert "profile" not in r["persons"]["A"] and "profile" not in r["persons"]["B"]
+        assert "D9a" not in r["relationship"]
+        sigs = r["directions"]["BA"]["signals"] + r["directions"]["AB"]["signals"]
+        assert sigs
+        dims = {s["dimension"] for s in sigs}
+        assert "interaction_risk" not in dims and "division_topic" not in dims
+        payload = json.dumps({"directions": r["directions"], "observations": r["observations"],
+                              "boundary_hypotheses": r["boundary_hypotheses"], "hypotheses": r["hypotheses"],
+                              "evidence_ledger": r["evidence_ledger"], "verification": r["verification"],
+                              "window": r["window"]}, ensure_ascii=False)
+        for banned in ("格局结构", "旺衰", "劫财", "食伤", "印星占比", "主见较强", "竞争与边界感"):
+            assert banned not in payload, banned
+        assert r["observations"] == r["directions"]["BA"]["signals"]
+        assert r["boundary_hypotheses"] == r["directions"]["AB"]["signals"]
+
+
+def test_role_nanny_wording_is_household_not_workplace():
+    r = analyze_role(_base_input("nanny", "childcare"))
+    text = json.dumps({"directions": r["directions"], "hypotheses": r["hypotheses"],
+                       "verification_checklist": r["verification_checklist"], "evidence_ledger": r["evidence_ledger"],
+                       "relationship": r["relationship"], "window": r["window"]}, ensure_ascii=False)
+    assert "协作" not in text
+    assert "分工" not in text
+    assert "相处" in text
+    assert r["relationship"]["month_chassis"]["name"] == "月令相处底盘"
+    r2 = analyze_role(_base_input("nanny", "childcare", note="家里需要协作"))
+    assert r2["reality_record"]["user_note"] == "家里需要协作"
+
+
+def test_role_report_blocked_numbering_and_authorization_line():
+    raw = _base_input("peer")
+    raw["consent"]["party_b_authorized"] = False
+    md = render_role_markdown(analyze_role(raw))
+    assert "授权状态" in md and "仅 A 已授权" in md
+    heads = [ln for ln in md.splitlines() if ln.startswith("## ")]
+    nums = [int(h.split()[1]) for h in heads]
+    assert nums == list(range(1, len(nums) + 1))
+    assert "证据账本" not in md and "双方命盘摘要" not in md
+
+
+def test_role_b_report_opens_with_personnel_declaration():
+    md = render_role_markdown(analyze_role(_base_input("nanny", "childcare")))
+    assert md.index("人员选择声明") < md.index("## 2 ")
+    assert "不构成录用、辞退、托付或不托付结论" in md
+    assert "观察假设与边界线索" in md
+
+
+def test_role_b_tier_persons_minimal_and_report_hides_energy_columns():
+    for role, sub in (("subordinate", None), ("nanny", "childcare")):
+        r = analyze_role(_base_input(role, sub))
+        allowed = {"name", "pillars", "day_master", "day_element", "birth", "cl"}
+        for tag in ("A", "B"):
+            assert set(r["persons"][tag].keys()) <= allowed
+            for dropped in ("wangshuai_tag", "yongshen", "jishen", "ten_god_shares", "da_yun", "profile"):
+                assert dropped not in r["persons"][tag]
+        md = render_role_markdown(r)
+        assert "| 姓名 | 四柱（年 月 日 时） | 日主 |" in md
+        assert "旺衰" not in md and "| 喜用 |" not in md
+    peer = analyze_role(_base_input("peer"))
+    assert peer["persons"]["A"].get("wangshuai_tag")
+    assert "| 旺衰 |" in render_role_markdown(peer)
+
+
+def test_role_nanny_param_registry_uses_household_wording():
+    r = analyze_role(_base_input("nanny", "childcare"))
+    reg = json.dumps(r["param_registry"], ensure_ascii=False)
+    for banned in ("协作", "分工", "共事"):
+        assert banned not in reg
+    assert "相处" in reg
+    # 其他角色不受影响
+    peer = analyze_role(_base_input("peer"))
+    assert "共事" in json.dumps(peer["param_registry"], ensure_ascii=False)
+
+
+def test_role_b_blocked_keeps_output_skeleton():
+    raw = _base_input("nanny", "childcare")
+    raw["consent"]["party_b_authorized"] = False
+    r = analyze_role(raw)
+    assert r["ok"] is True and r["status"] == "信息不足"
+    assert r["observations"] == [] and r["boundary_hypotheses"] == []
+    assert "persons" not in r and "param_registry" in r
+    assert "共事" not in json.dumps(r["param_registry"], ensure_ascii=False)
+
+
+def test_role_missing_birth_uses_party_labels_when_name_blank():
+    raw = _base_input("peer")
+    raw["persons"]["person_a"]["name"] = ""
+    raw["persons"]["person_b"]["name"] = ""
+    raw["persons"]["person_a"]["birth"]["d"] = None
+    raw["persons"]["person_b"]["birth"]["m"] = None
+    r = analyze_role(raw)
+    assert r["ok"] is False and r["code"] == "CL4"
+    assert "当事人A：出生日期缺失" in r["reason"]
+    assert "当事人B：出生日期缺失" in r["reason"]
+    assert "未命名" not in r["reason"]
+
+
+def test_role_b_report_uses_neutral_dimension_names():
+    md = render_role_markdown(analyze_role(_base_input("nanny", "childcare")))
+    for label in ("沟通与边界线索", "互动节奏线索", "摩擦话题", "五行供需议题"):
+        assert label in md
+    peer_md = render_role_markdown(analyze_role(_base_input("peer")))
+    assert "沟通与边界线索" not in peer_md and "互动节奏线索" not in peer_md
+    assert "平等与分工方向" in peer_md

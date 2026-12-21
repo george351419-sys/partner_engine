@@ -1,0 +1,48 @@
+{
+  "mode": "intro",
+  "as_of_year": 2026,
+  "project_type": "P1",
+  "note": "示例：我负责产品与交付，希望对方负责渠道与变现；初筛仅作盘面参考。",
+  "persons": {
+    "person_a": {
+      "name": "林川",
+      "sex": "male",
+      "birth": {
+        "calendar": "公历",
+        "y": 1990,
+        "m": 5,
+        "d": 5,
+        "h": 8,
+        "minute": 0,
+        "truesun": true,
+        "city": "徐州"
+      }
+    },
+    "person_b": {
+      "name": "苏禾",
+      "sex": "female",
+      "birth": {
+        "calendar": "公历",
+        "y": 1988,
+        "m": 11,
+        "d": 20,
+        "h": 14,
+        "minute": 30,
+        "truesun": true,
+        "city": "上海"
+      }
+    }
+  },
+  "consent": {
+    "mode": "intro",
+    "notices_confirmed": true,
+    "notice_items": [
+      true,
+      true,
+      true
+    ],
+    "party_a_authorized": true,
+    "party_b_authorized": true,
+    "all_confirmed": true
+  }
+}

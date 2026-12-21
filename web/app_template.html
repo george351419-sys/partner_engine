@@ -1,0 +1,3058 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' 'wasm-unsafe-eval' https://cdn.jsdelivr.net https://fastly.jsdelivr.net; connect-src 'self' https://cdn.jsdelivr.net https://fastly.jsdelivr.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; worker-src 'self' blob:; object-src 'none'; base-uri 'none'">
+<title>关系诊断工作台 · 本地规则引擎</title>
+<style>
+:root{
+  --ink:#1c2432; --ink-2:#3b4656; --muted:#6b7484; --paper:#f5f1e8; --paper-2:#ece5d7;
+  --card:#fffdf8; --line:#e2d8c7; --line-2:#efe8dc;
+  --accent:#b0452d; --accent-soft:#f7e8e2; --teal:#1f5c55; --teal-soft:#e3efec; --gold:#a97c2b;
+  --ok:#2e7d4f; --warn:#b26a00; --bad:#b23a2e;
+  --shadow:0 18px 50px rgba(58,42,22,.10), 0 2px 6px rgba(58,42,22,.05);
+  --radius:18px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; color:var(--ink); font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",system-ui,-apple-system,sans-serif;
+  font-size:14px; line-height:1.65;
+  background:
+    radial-gradient(1100px 500px at 85% -10%, rgba(176,69,45,.08), transparent 60%),
+    radial-gradient(900px 460px at -5% 5%, rgba(31,92,85,.07), transparent 55%),
+    var(--paper);
+  min-height:100vh;
+}
+.top{
+  max-width:1460px; margin:0 auto; padding:26px 28px 14px;
+  display:flex; align-items:flex-start; justify-content:space-between; gap:20px; flex-wrap:wrap;
+}
+.brand{display:flex; gap:16px; align-items:center}
+.seal{
+  width:58px; height:58px; border-radius:16px; flex:0 0 auto;
+  background:linear-gradient(145deg,#c1553b,#8f3220); color:#fff7ef;
+  display:flex; align-items:center; justify-content:center;
+  font-family:"Songti SC","Noto Serif SC","STSong",serif; font-size:30px; font-weight:700;
+  box-shadow:0 10px 24px rgba(176,69,45,.28); letter-spacing:1px;
+}
+.brand h1{margin:0; font-family:"Songti SC","Noto Serif SC","STSong",serif; font-size:28px; letter-spacing:2px; line-height:1.2}
+.brand p{margin:6px 0 0; color:var(--muted); font-size:12.5px; letter-spacing:.3px}
+.engine-status{
+  display:flex; align-items:center; gap:9px; padding:9px 14px; border-radius:999px;
+  background:rgba(255,253,248,.8); border:1px solid var(--line); color:var(--ink-2); font-size:12.5px;
+  box-shadow:0 4px 14px rgba(58,42,22,.05); max-width:540px;
+}
+.engine-status .dot{width:8px;height:8px;border-radius:50%;background:#b8b1a3;flex:0 0 auto}
+.engine-status.busy .dot{background:var(--gold); animation:pulse 1.1s infinite}
+.engine-status.ok .dot{background:var(--ok)}
+.engine-status.err .dot{background:var(--bad)}
+@keyframes pulse{0%,100%{opacity:.35}50%{opacity:1}}
+
+.layout{
+  max-width:1460px; margin:0 auto; padding:8px 28px 40px;
+  display:grid; grid-template-columns:minmax(420px, 500px) minmax(0, 1fr); gap:24px; align-items:start;
+}
+.panel{
+  background:var(--card); border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow);
+}
+.form-panel{padding:6px 22px 0; max-height:calc(100vh - 128px); overflow:auto; position:relative}
+.form-panel::-webkit-scrollbar{width:8px}
+.form-panel::-webkit-scrollbar-thumb{background:#d8cdbb;border-radius:8px}
+.sec{padding:18px 0 16px; border-bottom:1px dashed var(--line)}
+.sec:last-of-type{border-bottom:none}
+.sec-title{display:flex; align-items:center; gap:9px; margin:0 0 12px; font-size:15px; font-weight:700; letter-spacing:.5px}
+.sec-title .num{
+  width:22px;height:22px;border-radius:7px;background:var(--accent-soft);color:var(--accent);
+  display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-weight:700
+}
+.sec-title small{font-weight:400;color:var(--muted);font-size:12px;margin-left:auto}
+label{display:block; font-size:12.5px; color:var(--ink-2); font-weight:600}
+label span.hint{font-weight:400; color:var(--muted)}
+input,select,textarea{
+  width:100%; margin-top:5px; padding:8px 10px; border:1px solid var(--line); border-radius:9px;
+  background:#fffefb; color:var(--ink); font:inherit; font-size:13px; outline:none; transition:border .15s, box-shadow .15s;
+}
+input:focus,select:focus,textarea:focus{border-color:#c08a76; box-shadow:0 0 0 3px rgba(176,69,45,.10)}
+input[type=checkbox]{width:auto;margin:0;accent-color:var(--accent)}
+.grid2{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:10px 12px}
+.grid2.sex-date{grid-template-columns:64px minmax(0,1fr); gap:10px}
+.sex-date input[type=date]{padding-left:8px; padding-right:5px; font-size:12.5px}
+.grid2.sex-cal{grid-template-columns:64px minmax(0,1fr); gap:10px}
+.lunar-row label{font-size:11.5px}
+.person-card details.adv{padding:7px 9px; margin-top:8px}
+.person-card details.adv summary{font-size:11.5px}
+.conflict-panel{margin-top:10px; border:1px solid #d9c58f; background:#fbf7ec; border-radius:12px; padding:11px 12px}
+.conflict-panel h4{margin:0 0 6px; font-size:12.5px; color:#7a5a12}
+.conflict-panel textarea{margin-top:4px; font-size:12px; padding:6px 8px}
+.conflict-status{margin-top:7px; font-size:11.5px; border-radius:8px; padding:6px 8px; background:#fffdf8; border:1px dashed var(--line)}
+.conflict-status.ok{border-color:#9cc5a8; background:#eef7f0; color:#1f5c3a}
+.warn-text{color:#8c4a1c}
+.consent-bar{display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:8px; flex-wrap:wrap}
+.consent-meta{display:flex; align-items:center; gap:7px; flex-wrap:wrap}
+.consent-count{font-size:11px; color:var(--ok); background:#edf6ef; border:1px solid #cfe4d5; border-radius:999px; padding:2px 9px; white-space:nowrap; font-weight:700}
+.consent-count.partial{color:var(--warn); background:#fdf4e4; border-color:#ecd3a6}
+.consent-sub{font-size:10.5px; color:var(--muted)}
+.consent-master{display:inline-flex; align-items:center; gap:5px; margin:0; padding:4px 11px; font-size:11.5px; border-radius:999px; border:1px solid #b8d4c0; background:#f3f9f5; color:#256447; box-shadow:none; line-height:1.45; font-weight:700; white-space:nowrap}
+.consent-master::before{content:"✓"; font-size:10px; font-weight:700}
+.consent-master:hover{box-shadow:none; background:#e9f4ec}
+.consent-master[data-state="partial"],.consent-master[data-state="none"]{border-color:#c08a76; background:#fff; color:var(--accent)}
+.consent-master[data-state="partial"]::before,.consent-master[data-state="none"]::before{content:"+"}
+.consent-list{border:1px solid var(--line-2); border-radius:12px; padding:7px 9px; background:#fffcf6}
+.consent-list .check{align-items:flex-start; line-height:1.5; padding:4px 5px; border-radius:7px; font-size:12px; color:var(--ink-2)}
+.consent-list .check:hover{background:#f9f4ea}
+.consent-list .check input[type=checkbox]{appearance:none;-webkit-appearance:none;width:16px;height:16px;border:1.5px solid #c8b7a0;border-radius:5px;background:#fff;position:relative;flex:0 0 auto;margin-top:2px;padding:0;cursor:pointer;transition:background .15s,border-color .15s}
+.consent-list .check input[type=checkbox]:checked{background:var(--accent);border-color:var(--accent)}
+.consent-list .check input[type=checkbox]:checked::after{content:"";position:absolute;left:4.5px;top:1px;width:4px;height:8px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.consent-list .check input[type=checkbox]:focus-visible{outline:2px solid rgba(176,69,45,.35);outline-offset:2px}
+.k-legend{margin-top:8px; padding:8px 10px; border:1px dashed var(--line); border-radius:9px; background:#fbf7ee; font-size:11px; color:var(--ink-2); line-height:1.65}
+.k-legend b{color:var(--ink-2)}
+.accent-num{color:var(--accent); font-weight:700}
+.grid3{display:grid; grid-template-columns:1fr 1fr 1fr; gap:10px 12px}
+.field{margin-bottom:0}
+.person-grid{display:grid; grid-template-columns:1fr 1fr; gap:12px}
+.person-card{border:1px solid var(--line-2); border-radius:13px; padding:12px; background:#fffcf6}
+.person-card h4{margin:0 0 10px; font-size:13px; display:flex; align-items:center; gap:7px}
+.rec-bar{display:flex; gap:6px; margin:0 0 8px}
+.rec-bar select{flex:1; min-width:0; margin:0; padding:6px 7px; font-size:11.5px}
+.rec-bar button{flex:0 0 auto; margin:0; padding:6px 9px; font-size:11.5px; border-radius:8px}
+.rec-bar button.save-ok{background:#eef7f0;border-color:#9cc5a8;color:#1f5c3a}
+.rec-bar button.save-bad{background:#fbeae6;border-color:#e0a59b;color:#8c2c1f}
+.record-book{margin-top:12px; border:1px solid var(--line); border-radius:13px; padding:11px 12px; background:#fffdf8}
+.record-head{display:flex; align-items:center; gap:8px; flex-wrap:wrap}
+.record-head h4{margin:0; font-size:12.5px}
+.record-count{font-size:10.5px; color:var(--muted); background:var(--paper); padding:1px 7px; border-radius:999px}
+.record-hint{margin-left:auto; font-size:10.5px; color:var(--muted)}
+.record-empty{border:1px dashed var(--line); border-radius:10px; padding:10px; margin-top:8px; font-size:11.5px; color:var(--muted); text-align:center; line-height:1.6}
+.rec-item{display:flex; gap:8px; align-items:flex-start; border:1px solid var(--line-2); border-radius:10px; padding:8px 9px; margin-top:7px; background:#fffcf6}
+.rec-item.checked{border-color:#c08a76; background:#fdf4ef}
+.rec-item .rec-check{margin-top:4px; flex:0 0 auto}
+.rec-main{flex:1; min-width:0}
+.rec-title{font-size:12.5px; font-weight:700; display:flex; gap:5px; flex-wrap:wrap; align-items:center}
+.rec-tag{font-size:10px; font-weight:500; color:var(--teal); background:var(--teal-soft); padding:0 5px; border-radius:5px}
+.rec-sub{font-size:10.5px; font-weight:400; color:var(--muted)}
+.rec-pillars{font-size:11.5px; color:var(--ink-2); margin-top:3px; letter-spacing:.4px}
+.rec-pillars .rec-meta{color:var(--muted); font-size:10.5px; margin-left:4px; letter-spacing:0}
+.rec-actions{display:flex; flex-direction:column; gap:4px; flex:0 0 auto}
+.rec-actions button{padding:3px 7px; font-size:10.5px; border-radius:7px; white-space:nowrap; margin:0}
+.rec-actions button.danger{color:var(--bad)}
+.record-compare{display:flex; align-items:center; gap:8px; margin-top:9px; flex-wrap:wrap}
+.record-compare button{padding:6px 11px; font-size:11.5px}
+.record-preview{margin-top:7px; font-size:11px; color:var(--ink-2); border-top:1px dashed var(--line); padding-top:7px; line-height:1.65}
+.record-toast{font-size:11px; color:var(--teal); margin-top:6px}
+.pbadge{width:20px;height:20px;border-radius:6px;background:var(--teal);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:11px}
+.person-card .grid2{margin-top:8px}
+.check{display:flex; align-items:center; gap:6px; font-weight:500; color:var(--ink-2); margin-top:8px; cursor:pointer; font-size:12px}
+details.adv{border:1px solid var(--line-2); border-radius:12px; padding:10px 12px; background:#fffcf6; margin-top:10px}
+details.adv summary{cursor:pointer; font-size:12.5px; font-weight:700; color:var(--ink-2)}
+details.adv .inner{margin-top:10px}
+.tri-note{font-size:11.5px;color:var(--muted);margin-top:6px;line-height:1.55}
+.k-table{width:100%; border-collapse:collapse; margin-top:6px}
+.k-table th,.k-table td{padding:6px 4px; border-bottom:1px solid var(--line-2); vertical-align:middle}
+.k-table th{font-size:11.5px;color:var(--muted);text-align:left;font-weight:600}
+.k-table td:first-child{font-size:12px;white-space:nowrap;color:var(--ink-2);font-weight:600}
+.kcell{display:flex; gap:5px; align-items:center}
+.kcell select{width:58px;flex:0 0 auto;padding:6px 4px;margin:0}
+.kcell input{margin:0;padding:6px 7px;font-size:12px}
+.action-bar{position:sticky; bottom:0; background:linear-gradient(to top, var(--card) 70%, rgba(255,253,248,0)); padding:14px 0 16px; display:flex; gap:10px; align-items:center; z-index:5}
+button{font:inherit; cursor:pointer; border-radius:10px; border:1px solid var(--line); background:#fffdf8; color:var(--ink); padding:9px 15px; font-size:13px; font-weight:600; transition:transform .08s, box-shadow .15s, background .15s}
+button:hover{box-shadow:0 6px 16px rgba(58,42,22,.10)}
+button:active{transform:translateY(1px)}
+button:disabled{opacity:.55; cursor:not-allowed; box-shadow:none}
+button.primary{background:linear-gradient(135deg,#bd4f35,#963624); color:#fff8f1; border-color:#8d3120; box-shadow:0 10px 22px rgba(176,69,45,.26); padding:11px 20px; font-size:14px; letter-spacing:.5px}
+button.ghost{background:transparent; color:var(--muted); border-color:transparent; padding-left:8px; padding-right:8px}
+button.small{padding:6px 11px; font-size:12px}
+button.on{background:var(--ink); color:#fff; border-color:var(--ink)}
+
+.result-panel{padding:20px 24px 24px; position:sticky; top:16px; max-height:calc(100vh - 32px); overflow:auto}
+.result-panel::-webkit-scrollbar{width:8px}
+.result-panel::-webkit-scrollbar-thumb{background:#d8cdbb;border-radius:8px}
+.result-head{display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:10px}
+.result-head h2{margin:0; font-family:"Songti SC","Noto Serif SC","STSong",serif; font-size:19px; letter-spacing:1px}
+.tabs{display:flex; gap:6px; background:var(--paper); padding:4px; border-radius:10px}
+.tabs button{border:none; background:transparent; padding:6px 13px; font-size:12px; box-shadow:none}
+.tabs button.on{background:var(--card); color:var(--ink); box-shadow:0 2px 8px rgba(58,42,22,.10)}
+
+.stale-notice{display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin:0 0 10px; padding:8px 10px 8px 12px; border:1px solid #e1c489; background:#fdf5e3; color:#7a5614; border-radius:11px; font-size:12px; line-height:1.5}
+.stale-notice span{flex:1; min-width:200px; font-weight:600}
+.stale-notice button{margin:0; padding:4px 10px; font-size:11.5px; border-radius:8px; background:#fffdf8; border-color:#d6b87b; color:#7a5614; box-shadow:none; white-space:nowrap}
+.stale-notice button:hover{background:#fff; box-shadow:none}
+.summary{display:flex; flex-wrap:wrap; gap:8px; margin:6px 0 12px}
+.chip{border:1px solid var(--line); background:#fffdf8; border-radius:11px; padding:7px 11px; min-width:92px}
+.chip .k{font-size:10.5px; color:var(--muted); letter-spacing:.6px}
+.chip .v{font-size:13px; font-weight:700; margin-top:1px}
+.chip.g1{border-color:#9cc5a8; background:#eef7f0; color:#1f5c3a}
+.chip.g2{border-color:#d9c58f; background:#fbf4e2; color:#7a5a12}
+.chip.g3{border-color:#e0b696; background:#fcefe4; color:#8c4a1c}
+.chip.g4{border-color:#e0a59b; background:#fbeae6; color:#8c2c1f}
+.chip.warn{border-color:#e0b696; background:#fdf1e5; color:#8c4a1c}
+.chip.bad{border-color:#e0a59b; background:#fbeae6; color:#8c2c1f}
+.hidden{display:none !important}
+.empty{border:1px dashed var(--line); border-radius:14px; padding:34px 24px; text-align:center; color:var(--muted); background:linear-gradient(180deg,#fffdf8,#faf6ee)}
+.empty .big{font-family:"Songti SC","Noto Serif SC","STSong",serif; font-size:18px; color:var(--ink-2); margin-bottom:8px; letter-spacing:1px}
+.empty p{margin:6px auto; max-width:560px; font-size:12.5px}
+.loading{border:1px dashed var(--line); border-radius:14px; padding:34px 24px; text-align:center; color:var(--ink-2); background:#fffcf6}
+.spinner{width:26px;height:26px;border-radius:50%;border:3px solid #eadfce;border-top-color:var(--accent);margin:0 auto 10px;animation:spin .9s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.error{border:1px solid #e3b0a5; background:#fbebe7; color:#7e2a1e; border-radius:12px; padding:14px 16px; font-size:13px; white-space:pre-wrap}
+.result-actions{display:flex; gap:8px; margin-top:14px; flex-wrap:wrap; align-items:center}
+.report{border-top:1px solid var(--line-2); padding-top:6px}
+.report h1{font-family:"Songti SC","Noto Serif SC","STSong",serif; font-size:22px; letter-spacing:1px; margin:18px 0 4px}
+.report h2{font-size:16px; margin:26px 0 10px; padding-left:11px; border-left:4px solid var(--accent); line-height:1.35; letter-spacing:.5px}
+.report p{margin:10px 0; color:var(--ink-2)}
+.report .md-li{margin:5px 0; padding-left:2px; color:var(--ink-2)}
+.report .md-li.lvl1{margin-left:20px}
+.report .md-li.lvl2{margin-left:40px}
+.report .md-li .bullet{color:var(--accent); font-weight:700; margin-right:6px}
+.report .md-li .onum{color:var(--teal); font-weight:700; margin-right:6px}
+.report blockquote{margin:12px 0; padding:10px 14px; background:#f6f1e6; border-left:3px solid #c9b58e; border-radius:0 10px 10px 0; color:var(--ink-2); font-size:12.5px}
+.report code{background:#f1eadc; border-radius:5px; padding:1px 5px; font-size:12px; font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; color:#6b3b2a; word-break:break-all}
+.report table{width:100%; border-collapse:collapse; margin:12px 0 16px; font-size:12px; display:block; overflow-x:auto; white-space:normal}
+.report th,.report td{border:1px solid var(--line); padding:6px 8px; text-align:left; vertical-align:top}
+.report th{background:#f5efe2; font-weight:700; color:var(--ink-2); white-space:nowrap}
+.report tr:nth-child(even) td{background:#fcf9f2}
+.report hr{border:none; border-top:1px solid var(--line); margin:22px 0}
+.report strong{color:var(--ink)}
+.json-view{background:#1e2430; color:#e9e4d8; border-radius:12px; padding:14px 16px; font-size:11.5px; line-height:1.55; overflow:auto; max-height:72vh; font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; white-space:pre}
+/* 证据账本：可筛选、可展开的证据卡 */
+.ev-wrap{margin-top:4px}
+.ev-intro{font-size:12px; color:var(--muted); margin:6px 0 4px; line-height:1.6}
+.ev-toolbar{display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin:10px 0 8px}
+.ev-summary{font-size:12px; color:var(--muted)}
+.ev-summary b{color:var(--ink)}
+.ev-tools{display:flex; gap:6px; flex-wrap:wrap}
+.ev-tools button{padding:4px 9px; font-size:11px; border-radius:8px; box-shadow:none; margin:0}
+.ev-filters{display:flex; flex-wrap:wrap; gap:6px; margin:0 0 10px}
+.ev-filter{padding:5px 10px; border-radius:999px; font-size:11.5px; background:#fffdf8; border:1px solid var(--line); color:var(--ink-2); box-shadow:none; margin:0; font-weight:600}
+.ev-filter:hover{background:#f7f1e6; box-shadow:none}
+.ev-filter.on{background:var(--ink); color:#fff; border-color:var(--ink)}
+.ev-filter .n{font-size:10px; opacity:.65; margin-left:2px; font-weight:500}
+.ev-card{border:1px solid var(--line); border-radius:13px; background:#fffdf8; margin-bottom:8px; overflow:hidden; transition:border-color .15s, box-shadow .15s}
+.ev-card.open{border-color:#cdbba5; box-shadow:0 8px 20px rgba(58,42,22,.07)}
+.ev-card[hidden]{display:none}
+.ev-head{display:flex; flex-direction:column; align-items:stretch; gap:5px; width:100%; padding:10px 12px; background:transparent; border:none; border-radius:0; box-shadow:none; text-align:left; margin:0; color:var(--ink)}
+.ev-head:hover{background:#faf5ec; box-shadow:none}
+.ev-head:active{transform:none}
+.ev-head-main{display:flex; align-items:center; gap:7px; flex-wrap:wrap; width:100%}
+.ev-badge{display:inline-flex; align-items:center; justify-content:center; min-width:34px; padding:1px 7px; border-radius:7px; font-size:10.5px; font-weight:700; letter-spacing:.3px; flex:0 0 auto}
+.ev-badge.cat-C{background:var(--teal-soft); color:var(--teal)}
+.ev-badge.cat-R{background:var(--accent-soft); color:var(--accent)}
+.ev-badge.cat-K{background:#f5ecd7; color:#7d5b17}
+.ev-badge.cat-V{background:#fbe4df; color:var(--bad)}
+.ev-badge.cat-G{background:#e8eef5; color:#3f5d7d}
+.ev-badge.cat-O{background:var(--paper-2); color:var(--ink-2)}
+.ev-claim{flex:1; min-width:190px; font-size:12.5px; font-weight:700; line-height:1.55}
+.ev-rule{font-size:10.5px; color:var(--muted); background:var(--paper); border:1px solid var(--line-2); border-radius:999px; padding:1px 7px; white-space:nowrap; font-weight:500}
+.ev-chev{font-size:11px; color:var(--muted); margin-left:2px; transition:transform .15s; flex:0 0 auto}
+.ev-card.open .ev-chev{transform:rotate(180deg)}
+.ev-snap{display:flex; flex-wrap:wrap; align-items:center; gap:4px 5px; margin-top:1px}
+.ev-snap-label{font-size:10px; color:var(--muted); font-weight:600; margin-right:1px}
+.ev-chip{display:inline-block; font-size:10.5px; line-height:1.55; padding:1px 7px; border-radius:999px; background:var(--paper); color:var(--ink-2); border:1px solid var(--line-2); white-space:nowrap}
+.ev-chip b{font-weight:700; color:var(--ink-2); margin-right:2px}
+.ev-body{display:none; padding:0 12px 12px; border-top:1px dashed var(--line)}
+.ev-card.open .ev-body{display:block}
+.ev-impact{display:flex; flex-wrap:wrap; gap:5px 6px; margin:9px 0 0}
+.ev-metric{font-size:10.5px; color:var(--ink-2); background:#fff; border:1px solid var(--line-2); border-radius:8px; padding:2px 7px}
+.ev-metric b{color:var(--ink); font-weight:700}
+.ev-struct{display:flex; flex-wrap:wrap; gap:4px 5px; align-items:center; margin-top:7px}
+.ev-grid{display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:9px}
+.ev-cell{border:1px solid var(--line-2); border-radius:10px; padding:8px 10px; background:#fffefb; min-width:0}
+.ev-cell .ev-k{display:flex; align-items:center; gap:5px; font-size:10.5px; font-weight:700; margin-bottom:3px; color:var(--ink-2)}
+.ev-cell .ev-k .ico{width:16px; height:16px; border-radius:50%; display:inline-flex; align-items:center; justify-content:center; font-size:10px; font-weight:700; color:#fff; flex:0 0 auto}
+.ev-cell.panmian{border-left:3px solid var(--teal)} .ev-cell.panmian .ico{background:var(--teal)}
+.ev-cell.rule{border-left:3px solid var(--gold)} .ev-cell.rule .ico{background:var(--gold)}
+.ev-cell.interp{border-left:3px solid var(--accent)} .ev-cell.interp .ico{background:var(--accent)}
+.ev-cell.advice{border-left:3px solid var(--ok); background:#f8fcf9} .ev-cell.advice .ico{background:var(--ok)}
+.ev-cell .ev-v{font-size:11.5px; line-height:1.65; color:var(--ink-2); word-break:break-word}
+.ev-raw{margin-top:8px; border-top:1px dashed var(--line-2); padding-top:6px}
+.ev-raw summary{cursor:pointer; font-size:10.5px; color:var(--muted)}
+.ev-raw pre{margin:6px 0 0; padding:8px 10px; background:#f7f3ea; border-radius:8px; font-size:10.5px; line-height:1.5; color:var(--ink-2); overflow:auto; max-height:160px; white-space:pre-wrap; word-break:break-all}
+.footer{max-width:1460px; margin:0 auto; padding:0 28px 30px; color:var(--muted); font-size:11.5px; line-height:1.7}
+.footer b{color:var(--ink-2)}
+/* 模式切换：完整诊断 / 初识期初筛 / 角色观察 / 婚恋合盘 */
+.mode-switch{display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin:14px 0 4px}
+.mode-btn{display:flex; flex-direction:column; align-items:flex-start; gap:3px; text-align:left; padding:10px 12px; border-radius:13px; border:1.5px solid var(--line); background:#fffdf8; box-shadow:none; line-height:1.4}
+.mode-btn:hover{background:#faf5ec; box-shadow:none}
+.mode-btn .mode-title{font-size:13px; font-weight:700; color:var(--ink)}
+.mode-btn .mode-sub{font-size:10.5px; font-weight:400; color:var(--muted); line-height:1.5}
+.mode-btn.on{border-color:var(--accent); background:var(--accent-soft); box-shadow:0 4px 14px rgba(176,69,45,.12)}
+.mode-btn.on .mode-title{color:var(--accent)}
+.mode-btn.on .mode-sub{color:#7a4a3a}
+.intro-banner{border:1px solid #c9d9d4; background:#f1f8f6; border-radius:12px; padding:9px 11px; font-size:11.5px; color:var(--teal); line-height:1.65; margin-top:8px}
+.intro-banner b{color:#164a44}
+.intro-chip-row{display:flex; flex-wrap:wrap; gap:6px; margin:8px 0 0}
+.intro-tag{font-size:11px; border-radius:999px; padding:2px 9px; background:var(--teal-soft); color:var(--teal); border:1px solid #c9ddd8; font-weight:600}
+.intro-tag.risk{background:#fbeae6; color:#8c2c1f; border-color:#e8c1b8}
+.intro-tag.edge{background:#fbf4e2; color:#7a5a12; border-color:#e3d2a4}
+.ev-badge.cat-I{background:#e6f1ee; color:#1f5c55}
+.ev-badge.cat-M{background:#f4e7ef; color:#7a3b63}
+.marriage-banner{border:1px solid #e3c9cc; background:#fbf3f1; border-radius:12px; padding:9px 11px; font-size:11.5px; color:#7c3f33; line-height:1.65; margin-top:8px}
+.marriage-banner b{color:#6b2f26}
+.focus-grid{display:flex; flex-wrap:wrap; gap:6px 12px; margin-top:4px}
+.focus-grid .check{margin-top:2px; font-size:12px}
+@media (max-width:1060px){
+  .layout{grid-template-columns:1fr}
+  .form-panel{max-height:none; overflow:visible}
+  .result-panel{position:static; max-height:none}
+  .mode-switch{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:640px){
+  .top,.layout,.footer{padding-left:14px; padding-right:14px}
+  .person-grid,.grid2,.grid3{grid-template-columns:1fr}
+  .mode-switch{grid-template-columns:1fr}
+  .brand h1{font-size:23px}
+  .form-panel{padding:4px 14px 0}
+  .result-panel{padding:16px 14px 18px}
+  .ev-grid{grid-template-columns:1fr}
+}
+@media print{
+  body{background:#fff}
+  .top,.form-panel,.result-actions,.tabs,.summary,.footer,.engine-status,.ev-tools,.ev-filters{display:none !important}
+  .stale-notice button{display:none !important}
+  .ev-body{display:block !important}
+  .ev-card[hidden]{display:block !important}
+  .ev-card{break-inside:avoid; box-shadow:none}
+  .layout{display:block; padding:0}
+  .panel{box-shadow:none; border:none}
+  .result-panel{max-height:none; overflow:visible; padding:0}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="brand">
+    <div class="seal">合</div>
+    <div>
+      <h1>关系诊断工作台</h1>
+      <p>完整诊断 PRD v3.3 × 规格 v1.7 ｜ 初识期初筛 intro-1.2 ｜ 角色观察 role-1.0 ｜ 婚恋合盘 marriage-2.0（算法规格 v1.4）｜ 排盘 · 旺衰 · 喜用：bazixiyong ｜ 规则引擎 v0.7.8</p>
+    </div>
+  </div>
+  <div class="engine-status" id="engineStatus">
+    <span class="dot"></span><span id="engineStatusText">纯前端本地计算：点击“开始诊断 / 开始初筛 / 开始角色观察 / 开始婚恋合盘”后在浏览器内启动引擎</span>
+  </div>
+</header>
+
+<main class="layout">
+<!-- ===================== 左：输入表单 ===================== -->
+<section class="panel form-panel" id="formPanel">
+
+  <!-- 模式切换 -->
+  <div class="mode-switch" id="modeSwitch" role="tablist" aria-label="诊断模式">
+    <button type="button" class="mode-btn on" data-mode="full" role="tab" aria-selected="true">
+      <span class="mode-title">完整合伙诊断</span>
+      <span class="mode-sub">已谈合作 / 已有分工 · 五维结构 · 治理 · 能力 K · 压力日历 · G 档位</span>
+    </button>
+    <button type="button" class="mode-btn" data-mode="intro" role="tab" aria-selected="false">
+      <span class="mode-title">初识期八字初筛</span>
+      <span class="mode-sub">刚认识 / 多个备选 · 只用八字 · 单人盘 + 月令 + 大运流年 · 不排名</span>
+    </button>
+    <button type="button" class="mode-btn" data-mode="role" role="tab" aria-selected="false">
+      <span class="mode-title">角色关系观察</span>
+      <span class="mode-sub">平级 / 领导 / 导师 / 下属 / 保姆 · 双向线索 + 现实核验 · 不出适配分</span>
+    </button>
+    <button type="button" class="mode-btn" data-mode="marriage" role="tab" aria-selected="false">
+      <span class="mode-title">婚恋合盘</span>
+      <span class="mode-sub">双人五维结构观察 / 我的婚姻底色 · 观察卡 + 依据账本 · 不出总分 · 不判去留</span>
+    </button>
+  </div>
+
+  <!-- 初筛模式：轻量选项（仅初筛显示） -->
+  <div class="sec hidden" id="secIntro">
+    <h3 class="sec-title"><span class="num">0</span>初筛选项<small>只用八字 · 不填分工 / 股权 / 能力问卷</small></h3>
+    <div class="grid2">
+      <label>项目方向 <span class="hint">可选 · 仅用于展示</span>
+        <select id="introProjectType"></select>
+      </label>
+      <label>分析基准年 <span class="hint">大运流年从该年起 3 年</span>
+        <input type="number" id="introAsOfYear" min="1900" max="2200" step="1" value="2026">
+      </label>
+    </div>
+    <label style="margin-top:10px">合作方向 / 我期待对方扮演的角色 <span class="hint">可选备注，仅展示在报告里</span>
+      <textarea id="introNote" rows="2" placeholder="例：我负责产品与交付，希望对方负责渠道和变现；目前还有另外 1 个备选"></textarea>
+    </label>
+    <div class="intro-banner">
+      <b>初筛看什么：</b>双方单人盘（格局承载力、比劫/食伤/官杀/印等现实向信号）+ 月令协作底盘（月柱/月支，不用日支）+ 日主/五行/六向/刑冲 + 未来 3 年大运流年窗口。
+    </div>
+  </div>
+
+  <!-- 角色模式：关系类型（仅角色观察显示） -->
+  <div class="sec hidden" id="secRole">
+    <h3 class="sec-title"><span class="num">0</span>角色关系选项<small>只给线索与核验问题 · 不产生适配评分或人员选择结论</small></h3>
+    <div class="grid2">
+      <label>角色类型
+        <select id="roleType"></select>
+      </label>
+      <label>关系子类型 <span class="hint">按角色显示</span>
+        <select id="roleSubtype"><option value="">不适用</option></select>
+      </label>
+      <label>分析基准年
+        <input type="number" id="roleAsOfYear" min="1900" max="2200" step="1" value="2026">
+      </label>
+    </div>
+    <label style="margin-top:10px">现实背景备注 <span class="hint">可选 · 仅进入现实核验记录，不参与命理计算</span>
+      <textarea id="roleNote" rows="2" placeholder="例：平级协作，对方负责渠道；备注不会改变盘面线索。"></textarea>
+    </label>
+    <div class="intro-banner" id="roleBanner">
+      <b>角色观察边界：</b>只描述传统命理视角下的双向互动线索、证据状态与待核验问题；不评价人格、能力、信用或可靠性，不输出适配分、档位、名次排序或人员选择倾向。
+    </div>
+  </div>
+
+  <!-- 婚恋合盘模式：双人合盘 / 我的婚姻底色（仅婚恋模式显示） -->
+  <div class="sec hidden" id="secMarriage">
+    <h3 class="sec-title"><span class="num">1</span>婚恋合盘选项<small>双人 · 五维观察 + 观察卡 · 不出总分 · 不判去留</small></h3>
+    <div class="mode-switch" style="grid-template-columns:repeat(2,minmax(0,1fr)); margin:0 0 10px">
+      <button type="button" class="mode-btn on" id="mEntryCouple" data-marriage-entry="couple" aria-pressed="true">
+        <span class="mode-title">双人合盘</span>
+        <span class="mode-sub">双方都填生辰 · 五维结构观察 + 关系观察卡 · 不出总分</span>
+      </button>
+      <button type="button" class="mode-btn" id="mEntrySelf" data-marriage-entry="self" aria-pressed="false">
+        <span class="mode-title">我的婚姻底色</span>
+        <span class="mode-sub">只填当事人 A · 单人无总分 · 夫妻宫 + 十神结构 + 关系议题观察</span>
+      </button>
+    </div>
+    <div class="grid2">
+      <label>关系阶段
+        <select id="marriageStage"></select>
+      </label>
+      <label>关系类型 <span class="hint">同性 / 不限定不启用传统配偶星</span>
+        <select id="marriageRelType"></select>
+      </label>
+      <label>分析基准年 <span class="hint">未来 5 年关系议题观察起点</span>
+        <input type="number" id="marriageAsOfYear" min="1900" max="2200" step="1" value="2026">
+      </label>
+      <label class="check" style="margin-top:0">
+        <input type="checkbox" id="marriageIncludeFuture">
+        <span>开启大运 / 未来 5 年议题观察（不勾选则关闭流年与换大运信号）</span>
+      </label>
+    </div>
+    <div style="margin-top:10px">
+      <label>本次关注 <span class="hint">最多选 2 个 · 只影响报告导读，不参与计算</span></label>
+      <div class="focus-grid" id="marriageFocus">
+        <label class="check"><input type="checkbox" class="m-focus" value="compat"> 相处合拍 / 互补</label>
+        <label class="check"><input type="checkbox" class="m-focus" value="conflict"> 为什么总吵 / 摩擦</label>
+        <label class="check"><input type="checkbox" class="m-focus" value="timing"> 关系时机与节奏</label>
+        <label class="check"><input type="checkbox" class="m-focus" value="window"> 未来 5 年议题观察</label>
+        <label class="check"><input type="checkbox" class="m-focus" value="needs"> 各自真正需要什么</label>
+        <label class="check"><input type="checkbox" class="m-focus" value="self"> 我在关系里的模式</label>
+      </div>
+    </div>
+    <label style="margin-top:10px">现实备注 <span class="hint">可选 · 仅展示在报告中，不参与计算</span>
+      <textarea id="marriageNote" rows="2" placeholder="例：准备谈婚论嫁，目前异地；或：单身，想先看自己在亲密关系里的需要。"></textarea>
+    </label>
+    <div class="marriage-banner" id="marriageBanner">
+      <b>双人合盘边界：</b>marriage-2.0 五维结构观察（夫妻宫互动 / 五行供需 / 日主互动 / 全盘摩擦 / 月柱结构互动）+ 观察卡 + 未来 5 年关系议题观察，<b>主报告不展示 0—100 总分与 A/B/C 档</b>；只描述结构线索与沟通建议，<b>不是结婚成功率，不是离婚概率，不判断“该不该结婚 / 分手 / 离婚”</b>；不写克夫克妻、二婚命、出轨等宿命结论；不卖化解 / 法事 / 改运 / 择日；不做 AI 正缘人脸 / 职业 / 姓名；不做多人对比或排序。<br>
+      <b>最少信息观察模式：</b>姓名 / 出生城市 / 时辰均可为空；时辰未知（CL3）不出综合指数，只展示不依赖时柱的线索；不需要对方单独授权（仅边界告知）；全部在浏览器本地计算，出生数据不上传。
+    </div>
+  </div>
+
+  <!-- 1 项目与结构 -->
+  <div class="sec" id="secProject">
+    <h3 class="sec-title"><span class="num">1</span>项目与结构安排<small>2.3 五维 · 7.12 模板</small></h3>
+    <div class="grid2">
+      <label>项目类型
+        <select id="projectType"></select>
+      </label>
+      <label>收益方式 <span class="hint">D6</span>
+        <select id="incomeMode">
+          <option value="分红">分红</option>
+          <option value="固定分成">固定分成</option>
+          <option value="工资＋提成">工资＋提成</option>
+          <option value="一次性">一次性</option>
+        </select>
+      </label>
+    </div>
+    <div class="grid2" style="margin-top:10px">
+      <label>投入方式 <span class="hint">D6</span>
+        <select id="investmentMode">
+          <option value="现金为主">现金为主</option>
+          <option value="资源为主">资源为主</option>
+          <option value="人力为主">人力为主</option>
+          <option value="混合">混合</option>
+        </select>
+      </label>
+      <label>决策机制现状 <span class="hint">D7 · 可选</span>
+        <select id="decisionStatus">
+          <option value="">未填</option>
+          <option value="未约定">未约定</option>
+          <option value="一人拍板">一人拍板</option>
+          <option value="双签">双签</option>
+          <option value="按事项分">按事项分</option>
+        </select>
+      </label>
+    </div>
+    <div class="grid3" style="margin-top:10px">
+      <label>计划启动年
+        <input type="number" id="plannedStartYear" min="2000" max="2100" step="1" placeholder="如 2027">
+      </label>
+      <label>分析基准年
+        <input type="number" id="asOfYear" min="2000" max="2100" step="1" value="2026">
+      </label>
+      <label>单方主导拍板方 <span class="hint">可选</span>
+        <select id="decisionBoss">
+          <option value="">未指定</option>
+          <option value="A">A</option>
+          <option value="B">B</option>
+        </select>
+      </label>
+    </div>
+    <div id="extendHint" class="tri-note warn-text hidden"></div>
+    <div class="tri-note">五维取值若选“待补充 / 尚未决定 / 描述冲突”，引擎按规格 15.6 分别按最不利取值试算、触发 G 规则或标注未解决分歧。</div>
+  </div>
+
+  <div class="sec" id="secStructure">
+    <h3 class="sec-title"><span class="num">2</span>五维结构<small>出资 · 股权 · 决策 · 分工 · 期限</small></h3>
+    <div class="grid2">
+      <label>出资安排
+        <select id="st-funding">
+          <option value="双方出资">双方出资</option>
+          <option value="单方出资">单方出资</option>
+          <option value="分阶段出资">分阶段出资</option>
+          <option value="无现金出资">无现金出资</option>
+          <option value="待补充">不确定 · 待补充</option>
+          <option value="尚未决定">不确定 · 尚未决定</option>
+          <option value="描述冲突">不确定 · 描述冲突</option>
+        </select>
+      </label>
+      <label>股权与收益
+        <select id="st-equity">
+          <option value="50:50">50:50</option>
+          <option value="70:30">70:30</option>
+          <option value="60:40">60:40</option>
+          <option value="利润分成">利润分成</option>
+          <option value="收益权让渡">收益权让渡</option>
+          <option value="待补充">不确定 · 待补充</option>
+          <option value="尚未决定">不确定 · 尚未决定</option>
+          <option value="描述冲突">不确定 · 描述冲突</option>
+        </select>
+      </label>
+      <label>决策权
+        <select id="st-decision">
+          <option value="共同决策">共同决策</option>
+          <option value="单方主导">单方主导</option>
+          <option value="分域授权">分域授权</option>
+          <option value="待补充">不确定 · 待补充</option>
+          <option value="尚未决定">不确定 · 尚未决定</option>
+          <option value="描述冲突">不确定 · 描述冲突</option>
+        </select>
+      </label>
+      <label>职责分工
+        <select id="st-division">
+          <option value="对等">对等</option>
+          <option value="主内主外">主内主外</option>
+          <option value="资金方＋操盘方">资金方＋操盘方</option>
+          <option value="待补充">不确定 · 待补充</option>
+          <option value="尚未决定">不确定 · 尚未决定</option>
+          <option value="描述冲突">不确定 · 描述冲突</option>
+        </select>
+      </label>
+      <label>合作期限
+        <select id="st-term">
+          <option value="长期">长期</option>
+          <option value="阶段性">阶段性</option>
+          <option value="单项目">单项目</option>
+          <option value="待补充">不确定 · 待补充</option>
+          <option value="尚未决定">不确定 · 尚未决定</option>
+          <option value="描述冲突">不确定 · 描述冲突</option>
+        </select>
+      </label>
+    </div>
+    <div id="conflictPanel" class="conflict-panel hidden"></div>
+  </div>
+
+  <!-- 3 双方命盘 -->
+  <div class="sec" id="secPersons">
+    <h3 class="sec-title"><span class="num">3</span><span id="personsSecTitle">双方命盘</span><small id="personsSecSub">公历/农历 · 闰月 · 真太阳时 · CL 分级</small></h3>
+    <datalist id="city-list"></datalist>
+    <div class="person-grid">
+      <div class="person-card">
+        <h4><span class="pbadge">A</span>当事人 A</h4>
+        <div class="rec-bar">
+          <select id="a-record-pick" aria-label="从八字记录选择当事人A"><option value="">从八字记录选择…</option></select>
+          <button type="button" id="a-save-record" title="保存当前出生信息到本机八字记录本">保存</button>
+        </div>
+        <label>姓名<input type="text" id="a-name" placeholder="姓名"></label>
+        <div class="grid2 sex-cal">
+          <label>性别<select id="a-sex"><option value="">未填</option><option value="male">男</option><option value="female">女</option></select></label>
+          <label>历法<select id="a-calendar"><option value="公历">公历（阳历）</option><option value="农历">农历（阴历）</option></select></label>
+        </div>
+        <div id="a-solar-wrap">
+          <label style="margin-top:8px">出生日期（公历）<input type="date" id="a-date"></label>
+        </div>
+        <div id="a-lunar-wrap" class="hidden">
+          <div class="grid3 lunar-row" style="margin-top:8px">
+            <label>农历年<input type="number" id="a-ly" min="1900" max="2100" placeholder="1990"></label>
+            <label>月<select id="a-lm"></select></label>
+            <label>日<select id="a-ld"></select></label>
+          </div>
+          <label class="check"><input type="checkbox" id="a-leap"> 闰月（该年闰月）</label>
+        </div>
+        <div class="grid2">
+          <label>出生时间<input type="time" id="a-time"></label>
+          <label>出生城市<input id="a-city" list="city-list" placeholder="如台州" autocomplete="off"></label>
+        </div>
+        <details class="adv person-adv">
+          <summary>省份兜底 · 时区与夏令时</summary>
+          <div class="inner">
+            <label>省份（仅当出生城市未收录时按省会估算）<select id="a-province"></select></label>
+            <label style="margin-top:8px">时区与夏令时口径
+              <select id="a-timebasis">
+                <option value="auto">自动（真太阳时口径，含 1986—1991 夏令时回拨）</option>
+                <option value="civil">历史民用钟表（明确回拨夏令时）</option>
+                <option value="standard">北京时间标准时（不做夏令时回拨）</option>
+              </select>
+            </label>
+            <div class="tri-note">出生城市按城市中心经度估算真太阳时（全国地级市等约 380 城，降级 CL2）；未填城市或城市未收录时可按省份省会估算（CL2）；两者都未填则不做真太阳时校正。</div>
+          </div>
+        </details>
+        <label class="check"><input type="checkbox" id="a-truesun" checked> 真太阳时校正（按出生城市经度）</label>
+        <label class="check"><input type="checkbox" id="a-minuteUnknown"> 分钟不详（按 0 分计，CL2）</label>
+        <label class="check"><input type="checkbox" id="a-hourUnknown"> 时辰未知（CL3 信息不足 / 区间评估）</label>
+      </div>
+      <div class="person-card" id="personBCard">
+        <h4><span class="pbadge" style="background:var(--accent)">B</span>当事人 B</h4>
+        <div class="rec-bar">
+          <select id="b-record-pick" aria-label="从八字记录选择当事人B"><option value="">从八字记录选择…</option></select>
+          <button type="button" id="b-save-record" title="保存当前出生信息到本机八字记录本">保存</button>
+        </div>
+        <label>姓名<input type="text" id="b-name" placeholder="姓名"></label>
+        <div class="grid2 sex-cal">
+          <label>性别<select id="b-sex"><option value="">未填</option><option value="male">男</option><option value="female">女</option></select></label>
+          <label>历法<select id="b-calendar"><option value="公历">公历（阳历）</option><option value="农历">农历（阴历）</option></select></label>
+        </div>
+        <div id="b-solar-wrap">
+          <label style="margin-top:8px">出生日期（公历）<input type="date" id="b-date"></label>
+        </div>
+        <div id="b-lunar-wrap" class="hidden">
+          <div class="grid3 lunar-row" style="margin-top:8px">
+            <label>农历年<input type="number" id="b-ly" min="1900" max="2100" placeholder="1990"></label>
+            <label>月<select id="b-lm"></select></label>
+            <label>日<select id="b-ld"></select></label>
+          </div>
+          <label class="check"><input type="checkbox" id="b-leap"> 闰月（该年闰月）</label>
+        </div>
+        <div class="grid2">
+          <label>出生时间<input type="time" id="b-time"></label>
+          <label>出生城市<input id="b-city" list="city-list" placeholder="如台州" autocomplete="off"></label>
+        </div>
+        <details class="adv person-adv">
+          <summary>省份兜底 · 时区与夏令时</summary>
+          <div class="inner">
+            <label>省份（仅当出生城市未收录时按省会估算）<select id="b-province"></select></label>
+            <label style="margin-top:8px">时区与夏令时口径
+              <select id="b-timebasis">
+                <option value="auto">自动（真太阳时口径，含 1986—1991 夏令时回拨）</option>
+                <option value="civil">历史民用钟表（明确回拨夏令时）</option>
+                <option value="standard">北京时间标准时（不做夏令时回拨）</option>
+              </select>
+            </label>
+            <div class="tri-note">出生城市按城市中心经度估算真太阳时（全国地级市等约 380 城，降级 CL2）；未填城市或城市未收录时可按省份省会估算（CL2）；两者都未填则不做真太阳时校正。</div>
+          </div>
+        </details>
+        <label class="check"><input type="checkbox" id="b-truesun" checked> 真太阳时校正（按出生城市经度）</label>
+        <label class="check"><input type="checkbox" id="b-minuteUnknown"> 分钟不详（按 0 分计，CL2）</label>
+        <label class="check"><input type="checkbox" id="b-hourUnknown"> 时辰未知（CL3 信息不足 / 区间评估）</label>
+      </div>
+    </div>
+    <div class="record-book" id="recordBook">
+      <div class="record-head">
+        <h4>八字记录本</h4><span class="record-count" id="recordCount">0 条</span>
+        <span class="record-hint">仅手动保存 · 默认不自动保存 B · 出生数据不上传</span>
+        <button type="button" class="small" id="btnClearLocalRecords" title="清空本机保存的记录、当前表单与页面结果（不清理 Pyodide 静态运行时缓存）">一键清空本机数据</button>
+      </div>
+      <div id="recordStorageNote" class="tri-note warn-text hidden"></div>
+      <div id="recordList"><div class="record-empty">还没有保存的八字。填写当事人信息后点上方“保存”，以后可直接选用，或勾选两条记录对比。</div></div>
+      <div class="record-compare">
+        <button type="button" class="small" id="btnCompareRecords" disabled>载入所选到 A / B 并对比</button>
+        <span id="recordCompareHint" class="tri-note" style="margin-top:0">勾选 2 条记录后可载入对比</span>
+      </div>
+      <div id="recordPreview" class="record-preview hidden"></div>
+      <div id="recordToast" class="record-toast hidden"></div>
+    </div>
+    <div class="tri-note" id="personsNote">性别缺失且股权关系成立 → CL4 拒出；时辰未知 → 辰 / 午 / 戌三候选 9 个完整组合给出 [下限档, 上限档]；未填出生城市时可按省份省会粗校正（CL2）。</div>
+  </div>
+
+  <!-- 4 治理与约束 -->
+  <div class="sec" id="secGov">
+    <h3 class="sec-title"><span class="num">4</span>治理约定与约束<small>G001—G007 · V2/V5/V6 · V4</small></h3>
+    <div class="grid2" id="gov-grid">
+      <label>重大事项清单<select data-gov="major_matters_list"><option value="">未知</option><option value="true">有约定</option><option value="false">无约定</option></select></label>
+      <label>单方授权范围<select data-gov="single_authority_scope"><option value="">未知</option><option value="true">有约定</option><option value="false">无约定</option></select></label>
+      <label>分红上限 / 利润分配<select data-gov="dividend_cap"><option value="">未知</option><option value="true">有约定</option><option value="false">无约定</option></select></label>
+      <label>退出估值方法<select data-gov="exit_valuation"><option value="">未知</option><option value="true">有约定</option><option value="false">无约定</option></select></label>
+      <label>单笔支出审批权限<select data-gov="approval_limit"><option value="">未知</option><option value="true">有约定</option><option value="false">无约定</option></select></label>
+      <label>竞业与保密约定<select data-gov="non_compete"><option value="">未知</option><option value="true">有约定</option><option value="false">无约定</option></select></label>
+      <label>裁决人由出资方兼任<select data-gov="veto_person_is_funder"><option value="">未知</option><option value="true">是</option><option value="false">否</option></select></label>
+      <label>股权成熟 / 回购（vesting）<select data-gov="vesting"><option value="">未知</option><option value="true">有约定</option><option value="false">无约定</option></select></label>
+    </div>
+    <div class="grid2" style="margin-top:10px">
+      <label>V4 状态
+        <select id="v4-status">
+          <option value="未补充">未补充</option>
+          <option value="已声明">已声明</option>
+          <option value="已核验">已核验（四条款全满足）</option>
+        </select>
+      </label>
+      <label>V4 生命周期 <span class="hint">仅记录</span>
+        <select id="v4-lifecycle">
+          <option value="已填写">已填写</option>
+          <option value="已核验">已核验</option>
+          <option value="已签署">已签署（上传签署件）</option>
+          <option value="已执行">已执行（后续跟踪）</option>
+        </select>
+      </label>
+    </div>
+    <label style="margin-top:8px">V4 条款摘要或文件编号 <span class="hint">选“已核验”时必填，否则按已声明处理</span>
+      <textarea id="v4-summary" rows="2" placeholder="例：股权决策对齐；重大事项一致同意；退出按净资产估值；争议提交约定机构仲裁（协议 v1 第 8 条）"></textarea>
+    </label>
+    <div class="grid2" style="margin-top:8px">
+      <div>
+        <label>强制缓解条件声明（需有可举证措施）</label>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:7px">
+          <label class="check" style="margin:0"><input type="checkbox" id="mit-V2"> V2 已满足：被克方非主要出资/降低股比</label>
+          <label class="check" style="margin:0"><input type="checkbox" id="mit-V5"> V5 已满足：章程设平票裁决人</label>
+          <label class="check" style="margin:0"><input type="checkbox" id="mit-V6"> V6 已满足：分钱规则前置并公证</label>
+        </div>
+      </div>
+    </div>
+    <details class="adv">
+      <summary>V4 四条款（“已核验”须全部满足）</summary>
+      <div class="inner" style="display:grid;grid-template-columns:1fr 1fr;gap:6px 12px">
+        <label class="check" style="margin:0"><input type="checkbox" id="v4c-equity_decision_aligned" checked> 股权与决策对齐</label>
+        <label class="check" style="margin:0"><input type="checkbox" id="v4c-major_matter_mechanism" checked> 重大事项机制</label>
+        <label class="check" style="margin:0"><input type="checkbox" id="v4c-exit_valuation_method" checked> 退出估值方法</label>
+        <label class="check" style="margin:0"><input type="checkbox" id="v4c-exit_dispute_mechanism" checked> 退出争议机制</label>
+      </div>
+      <div class="tri-note">系统只能保证“已填写 / 已核验”两项；“已签署 / 已执行”仅作记录、不改判定、不参与封顶。</div>
+    </details>
+  </div>
+
+  <!-- 5 K 能力 -->
+  <div class="sec" id="secK">
+    <h3 class="sec-title"><span class="num">5</span>能力核验 K<small>1—5 分 · ≥4 分须附成果举证</small></h3>
+    <table class="k-table">
+      <thead><tr><th>能力项</th><th>当事人 A</th><th>当事人 B</th></tr></thead>
+      <tbody id="k-body"></tbody>
+    </table>
+    <div class="k-legend"><b>1—5 分行为描述（必读）</b><br>
+      <span class="accent-num">1</span> 没做过，也不了解 ｜ <span class="accent-num">2</span> 了解概念，未独立承担 ｜ <span class="accent-num">3</span> 独立承担过，但无成果可举证 ｜
+      <span class="accent-num">4</span> 独立承担过，有可举证成果 ｜ <span class="accent-num">5</span> 多次承担，成果可核对且有外部认可
+    </div>
+    <div class="tri-note">未填 / 一方 3 分 / ≥4 分无举证 → 不进“已核验必需项”；cov &lt; 50% → K 待核验（封顶 G2）；K1 无封顶，K2→G2，K3→G3。仅一方填写时标注数据不完整，不豁免 K 封顶。</div>
+  </div>
+
+  <!-- 6 高级 -->
+  <div class="sec" id="secTimeline">
+    <h3 class="sec-title"><span class="num">6</span>时间轴与高级选项<small>L3 合作压力日历</small></h3>
+    <details class="adv" open>
+      <summary>计划事件（事件-压力叠加提示，不判断可行性）</summary>
+      <div class="inner">
+        <table class="k-table">
+          <thead><tr><th>类型</th><th>年份</th></tr></thead>
+          <tbody id="events-body"></tbody>
+        </table>
+      </div>
+    </details>
+    <div class="grid3" style="margin-top:10px">
+      <label>历史回溯年数
+        <select id="lookback"><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option></select>
+      </label>
+      <label>扩展窗口（≤5）
+        <select id="extendWindow"><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option></select>
+      </label>
+      <div></div>
+    </div>
+  </div>
+
+  <!-- 7 生成前确认 -->
+  <div class="sec" id="consentSec">
+    <h3 class="sec-title"><span class="num">7</span><span id="consentTitle">生成前确认</span><small id="consentSub">15.5 告知清单 · 双方各自授权</small></h3>
+    <div id="consentFull">
+      <div class="consent-bar">
+        <div class="consent-meta">
+          <span class="consent-count" id="consentCount">已确认 8 / 8</span>
+          <span class="consent-sub">默认全部确认，可按需逐项取消</span>
+        </div>
+        <button type="button" class="consent-master" id="consent-all" data-state="all" aria-pressed="true" title="取消全部确认项">取消全选</button>
+      </div>
+      <div class="consent-list">
+        <label class="check"><input type="checkbox" id="consent-n1" checked> 双方共同提出本结构诊断，不是对任一方做筛选、评级或价值判断</label>
+        <label class="check"><input type="checkbox" id="consent-n2" checked> 我已知悉报告可能得出“不建议按当前结构合作”的结论</label>
+        <label class="check"><input type="checkbox" id="consent-n3" checked> 任何一方可拒绝授权或停止评估；任一方不同意时可不出报告</label>
+        <label class="check"><input type="checkbox" id="consent-n4" checked> 报告不产生对任何一方的单人评级、排序或筛选结论</label>
+        <label class="check"><input type="checkbox" id="consent-auth-birth-a" checked> A 已授权出生资料（出资方不得代另一方授权）</label>
+        <label class="check"><input type="checkbox" id="consent-auth-birth-b" checked> B 已授权出生资料</label>
+        <label class="check"><input type="checkbox" id="consent-auth-structure" checked> A、B 已分别确认五维结构描述与各自陈述</label>
+        <label class="check"><input type="checkbox" id="consent-auth-purpose" checked> A、B 已分别确认报告用途（仅作合作结构诊断参考）</label>
+      </div>
+      <div id="consentError" class="tri-note warn-text hidden">还有确认项未勾选。点击右上角“全选”可一键确认，或逐项勾选后再开始诊断。</div>
+    </div>
+    <div id="consentIntro" class="hidden">
+      <div class="consent-bar">
+        <div class="consent-meta">
+          <span class="consent-count" id="consentIntroCount">已确认 5 / 5</span>
+          <span class="consent-sub">默认全部确认，可按需逐项取消</span>
+        </div>
+        <button type="button" class="consent-master" id="consent-intro-all" data-state="all" aria-pressed="true" title="取消全部确认项">取消全选</button>
+      </div>
+      <div class="consent-list">
+        <label class="check"><input type="checkbox" id="consent-i1" checked> 我已知悉初筛仅基于双方八字盘面，不替代现实尽调，不是合作成功率预测</label>
+        <label class="check"><input type="checkbox" id="consent-i2" checked> 我已知悉初筛不对任何一方做人格、信用或能力评级，风险提示仅用于现实核验</label>
+        <label class="check"><input type="checkbox" id="consent-i3" checked> 我已知悉初筛只描述双人盘面倾向，不排名、不淘汰备选对象</label>
+        <label class="check"><input type="checkbox" id="consent-i4" checked> A 已授权其出生资料用于本次初筛</label>
+        <label class="check"><input type="checkbox" id="consent-i5" checked> B 已授权其出生资料用于本次初筛</label>
+      </div>
+      <div id="consentIntroError" class="tri-note warn-text hidden">还有确认项未勾选。点击右上角“全选”可一键确认，或逐项勾选后再开始初筛。</div>
+    </div>
+    <div id="consentRole" class="hidden">
+      <div class="consent-bar">
+        <div class="consent-meta">
+          <span class="consent-count" id="consentRoleCount">已确认 4 / 4</span>
+          <span class="consent-sub">告知项必确认；A / B 授权可分别取消（取消即视为该方未授权）</span>
+        </div>
+        <button type="button" class="consent-master" id="consent-role-all" data-state="all" aria-pressed="true" title="取消全部确认项">取消全选</button>
+      </div>
+      <div class="consent-list">
+        <label class="check"><input type="checkbox" id="consent-r1" checked> 我已知悉角色观察只提供互动线索与待核验问题，不替代现实履历、作品、背调或试岗/试工</label>
+        <label class="check"><input type="checkbox" id="consent-r2" checked> 我已知悉线索不用于评价人格、能力、信用或可靠性，也不形成人员选择结论</label>
+        <label class="check"><input type="checkbox" id="consent-r3" checked> A 已授权其出生资料用于本次角色观察</label>
+        <label class="check"><input type="checkbox" id="consent-r4" checked> B 已授权其出生资料用于本次角色观察</label>
+      </div>
+      <div id="consentRoleError" class="tri-note warn-text hidden">请先勾选 2 项边界告知。A / B 授权可分别取消：取消后只标注信息不足，不生成该方盘面画像。</div>
+    </div>
+    <div id="consentMarriage" class="hidden">
+      <div class="consent-bar">
+        <div class="consent-meta">
+          <span class="consent-count" id="consentMarriageCount">已确认 3 / 3</span>
+          <span class="consent-sub">3 项边界告知 · 无需对方授权 · 默认全选</span>
+        </div>
+        <button type="button" class="consent-master" id="consent-marriage-all" data-state="all" aria-pressed="true" title="取消全部确认项">取消全选</button>
+      </div>
+      <div class="consent-list">
+        <label class="check"><input type="checkbox" id="consent-m1" checked> 我已知悉婚恋合盘是传统文化视角的关系观察参考，不是科学预测，不构成心理、法律或婚姻决策建议</label>
+        <label class="check"><input type="checkbox" id="consent-m2" checked> 我已知悉报告不判断“该不该结婚 / 分手 / 离婚”，不写克夫克妻、二婚命、出轨等宿命结论，也不评价任何一方的人品、忠诚度或外貌</label>
+        <label class="check"><input type="checkbox" id="consent-m3" checked> 我已知悉报告不提供化解 / 法事 / 改运 / 择日，不做 AI 正缘人脸 / 职业 / 姓名，也不做多人对比或排序；出生信息仅在本机浏览器计算</label>
+      </div>
+      <div id="consentMarriageError" class="tri-note warn-text hidden">请先勾选 3 项边界告知（本模式不需要对方单独授权）。点击右上角“全选”可一键恢复。</div>
+    </div>
+  </div>
+
+  <div class="action-bar">
+    <button class="primary" id="btnAnalyze">开始诊断</button>
+    <button id="btnSample" title="填入示例数据">填入示例</button>
+    <button class="ghost" id="btnClear" title="清空表单">清空</button>
+  </div>
+</section>
+
+<!-- ===================== 右：结果 ===================== -->
+<section class="panel result-panel" id="resultPanel">
+  <div class="result-head">
+    <h2 id="resultTitle">诊断结果</h2>
+    <div class="tabs" role="tablist" aria-label="结果视图">
+      <button id="tabReport" class="on" data-tab="report" role="tab" aria-selected="true">报告</button>
+      <button id="tabJson" data-tab="json" role="tab" aria-selected="false">JSON</button>
+    </div>
+  </div>
+  <div id="staleNotice" class="stale-notice hidden" role="status">
+    <span id="staleNoticeText">输入已变更，当前显示的是上一次诊断结果（按变更前输入生成）。</span>
+    <button type="button" id="staleRerun">用当前输入重新诊断</button>
+  </div>
+  <div id="summary" class="summary hidden"></div>
+  <div id="resultEmpty" class="empty">
+    <div class="big" id="resultEmptyTitle">填写合作结构，生成诊断报告</div>
+    <p id="resultEmptyText">全部排盘、喜用、规则计算都在你的浏览器本地完成，出生数据不会上传到任何服务器。</p>
+    <p>首次点击按钮需要从 CDN 下载约 10–15 MB 的 Python/WASM 运行时（Pyodide），之后由浏览器缓存，无需后端服务。</p>
+    <p>想快速体验？点击「填入示例」载入示例数据，再点 <b id="resultEmptyBtn">开始诊断</b>。</p>
+  </div>
+  <div id="resultLoading" class="loading hidden">
+    <div class="spinner"></div>
+    <div id="resultLoadingText">正在准备本地计算引擎…</div>
+  </div>
+  <div id="resultError" class="error hidden"></div>
+  <div id="reportView" class="report hidden"></div>
+  <pre id="jsonView" class="json-view hidden"></pre>
+  <div id="resultActions" class="result-actions hidden">
+    <button class="small" id="btnDownloadMd">下载报告 .md</button>
+    <button class="small" id="btnDownloadJson" title="结果 JSON 含输入快照与双方出生资料，请谨慎保存与转发">下载结果 .json</button>
+    <button class="small" id="btnCopyMd">复制报告</button>
+    <button class="small hidden" id="btnCopyCard" title="只复制当事人A/B、关系结构标签与对话问题，不含姓名、生日、城市、备注">复制观察卡（最少信息）</button>
+    <button class="small hidden" id="btnToFull" title="把已填的双方八字带入完整合伙诊断">转入完整诊断 →</button>
+    <span id="copyHint" style="font-size:12px;color:var(--muted)"></span>
+    <label class="check hidden" id="anonExportWrap" style="margin-top:2px;flex-basis:100%;color:var(--muted)"><input type="checkbox" id="anonExport"> <span id="anonExportLabel">最少信息导出 .md / .json（隐藏姓名、出生日期与城市；角色观察 / 婚恋模式可用）</span></label>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <b>边界声明</b>：本页面输出仅为结构倾向、风险与压力提示，不做成败预测，不构成投资、法律或税务意见。同步承压 ≠ 不适合合作；同步走高不推出适合加杠杆 / 扩张 / 融资。<br>
+  <b>初筛模式边界</b>：初筛仅基于双方八字盘面，给出双人盘面倾向与行动提示，不是合作成功率；不评价任何一方人格、信用或能力，不产生单人评级、排名或淘汰结论。<br>
+  <b>角色观察模式边界</b>：只提供传统命理视角的互动线索、证据状态与待核验问题，不出适配分、档位、排名或人员选择结论；下属 / 保姆类高敏观察不评估候选人 / 服务者能力、人品或照料可靠性，人员选择以资质、履历、背调、试岗 / 试工等现实核验为准。<br>
+  <b>婚恋合盘模式边界</b>：marriage-2.0 五维结构观察 + 观察卡 + 未来 5 年关系议题观察，<b>不出 0—100 总分、不出 A/B/C 档</b>，只描述盘面结构线索与沟通建议，不是结婚成功率、不是离婚概率，不判断该不该结婚 / 分手 / 离婚；“我的婚姻底色”为单人模式，不打分、不排名。时辰未知（CL3）不出综合指数，仅展示不依赖时柱的线索。不写克夫克妻、二婚命、出轨等宿命结论，不评价人品、忠诚度或外貌；不提供化解、法事、改运、择日，不做 AI 正缘人脸 / 职业 / 姓名，不做多人对比或排序。如关系中存在暴力、威胁、跟踪、经济控制或严重心理困扰，请优先联系亲友、专业机构或报警。<br>
+  <b>隐私与最少信息观察模式</b>：姓名 / 出生城市 / 时辰均可为空；最少信息导出会隐藏姓名、出生日期与城市，并删除现实备注；出生输入不写入 URL / hash / 日志；记录本仅手动保存（默认不自动保存 B），一键清空会清理记录本、当前表单、页面结果与已登记临时键（不清 Pyodide 静态运行时缓存）；计算运行时（Pyodide）由 jsDelivr CDN 加载，不参与个人出生数据上传；页面已启用 CSP 白名单，仅允许加载与连接 jsDelivr 静态资源。<br>
+  <b>实现</b>：规则引擎 v0.7.8（完整诊断 RULE_VERSION 1.7.0 ｜ 初筛 intro-1.2 ｜ 角色观察 role-1.0 ｜ 婚恋合盘 marriage-2.0 / 算法规格 v1.4）｜排盘 · 旺衰 · 喜用来自 bazixiyong（commit 25c16549…），大运由 lunar_python 推排｜参数登记与校准状态见报告第 12 章。
+</footer>
+
+<!-- 本地 Python 源码包（base64 zip：partner_engine + bazi_core + lunar_python），由 build_web.py 生成 -->
+<script id="py-bundle" type="application/octet-stream">__PY_BUNDLE_B64__</script>
+
+<script>
+/* =========================================================================
+   数据常量
+   ========================================================================= */
+const SAMPLE_INPUT = __SAMPLE_INPUT_JSON__;
+
+const K_ITEMS = ["产品研发","市场销售","财务管理","运营管理","组织领导","融资资源","技术能力","行业经验"];
+const PROJECT_TYPES = {
+  P1:"P1 创业经营（产品＋销售）", P2:"P2 内容创作／IP", P3:"P3 技术研发型", P4:"P4 商业贸易／渠道",
+  P5:"P5 资源整合／中介", P6:"P6 投资合作", P7:"P7 实体门店经营", P8:"P8 短期项目制"
+};
+const ROLE_OPTIONS = [
+  {value:"peer", label:"平级搭档 / 同事", tier:"A", subtypes:[]},
+  {value:"leader", label:"领导 / 上级", tier:"A", subtypes:[]},
+  {value:"mentor", label:"导师 / 教练 / 顾问", tier:"A", subtypes:[
+    {value:"mentor", label:"长期指导"}, {value:"coach", label:"阶段训练"}, {value:"consultant", label:"付费顾问"}
+  ]},
+  {value:"subordinate", label:"下属 / 员工", tier:"B", subtypes:[]},
+  {value:"nanny", label:"保姆 / 育儿嫂", tier:"B", subtypes:[
+    {value:"housekeeping", label:"普通家政"}, {value:"childcare", label:"育儿嫂"}
+  ]}
+];
+const ROLE_SUBTYPE_LABELS = Object.fromEntries(ROLE_OPTIONS.flatMap(r => r.subtypes.map(s => [s.value, s.label])));
+const MARRIAGE_STAGES = [
+  {value:"talking", label:"了解中 / 暧昧"},
+  {value:"dating", label:"恋爱中"},
+  {value:"premarital", label:"准备结婚 / 谈婚论嫁"},
+  {value:"married", label:"已婚"},
+  {value:"single", label:"单身"}
+];
+const MARRIAGE_REL_TYPES = [
+  {value:"unspecified", label:"不限定 / 不说明"},
+  {value:"opposite", label:"异性关系"},
+  {value:"same", label:"同性关系"}
+];
+const MARRIAGE_CONSENT_IDS = ["consent-m1","consent-m2","consent-m3"];
+const PERSONS_NOTE_DEFAULT = "性别缺失且股权关系成立 → CL4 拒出；时辰未知 → 辰 / 午 / 戌三候选 9 个完整组合给出 [下限档, 上限档]；未填出生城市时可按省份省会粗校正（CL2）。";
+const PERSONS_NOTES = {
+  full: PERSONS_NOTE_DEFAULT,
+  intro: "初筛只用八字：出生日期必填；时辰未知按辰 / 午 / 戌三候选给出区间；未填出生城市时可按省份省会粗校正（CL2）。",
+  role: "角色观察：性别缺失会降级 CL2 并影响部分线索；时辰未知时候选时辰线索不一致会标注“信息不足”；未授权方不生成盘面画像。",
+  marriage: "最少信息观察模式：姓名 / 出生城市 / 时辰均可为空；双人合盘需双方出生日期（年/月/日）；时辰未知（CL3）不出综合指数、不展示内部数值，只展示日主互动、夫妻宫本气与已知三柱内原局引动（年/月支，日支为本宫）及月柱结构互动；“我的婚姻底色”只填当事人 A，单人无总分。"
+};
+const PYODIDE_BASES = [
+  "https://cdn.jsdelivr.net/pyodide/v0.26.4/full/",
+  "https://fastly.jsdelivr.net/pyodide/v0.26.4/full/"
+];
+const PROVINCES = ["北京","天津","河北","山西","内蒙古","辽宁","吉林","黑龙江","上海","江苏","浙江","安徽","福建","江西","山东","河南","湖北","湖南","广东","广西","海南","重庆","四川","贵州","云南","西藏","陕西","甘肃","青海","宁夏","新疆","香港","澳门","台湾"];
+const CITIES = ["北京", "上海", "天津", "重庆", "广州", "深圳", "珠海", "佛山", "东莞", "南京", "苏州", "无锡", "杭州", "宁波", "合肥", "福州", "厦门", "南昌", "济南", "青岛", "郑州", "武汉", "长沙", "南宁", "海口", "成都", "贵阳", "昆明", "拉萨", "西安", "兰州", "西宁", "银川", "乌鲁木齐", "沈阳", "大连", "长春", "哈尔滨", "石家庄", "太原", "呼和浩特", "香港", "澳门", "台北", "温州", "泉州", "烟台", "唐山", "徐州", "洛阳", "桂林", "三亚", "七台河", "万宁", "三明", "三沙", "三门峡", "上饶", "东方", "东营", "中卫", "中山", "临夏", "临汾", "临沂", "临沧", "临高", "丹东", "丽水", "丽江", "乌兰察布", "乌海", "乐东", "乐山", "九江", "云浮", "五家渠", "五指山", "亳州", "仙桃", "伊春", "伊犁", "佳木斯", "保亭", "保定", "保山", "信阳", "儋州", "克孜勒苏", "克拉玛依", "六安", "六盘水", "兴安", "内江", "凉山", "包头", "北屯", "北海", "十堰", "南充", "南平", "南通", "南阳", "博尔塔拉", "双河", "双鸭山", "可克达拉", "台东", "台中", "台南", "台州", "吉安", "吉林", "吐鲁番", "吕梁", "吴忠", "周口", "呼伦贝尔", "和田", "咸宁", "咸阳", "哈密", "商丘", "商洛", "喀什", "嘉义", "嘉兴", "嘉峪关", "四平", "固原", "图木舒克", "基隆", "塔城", "大兴安岭", "大同", "大庆", "大理", "天水", "天门", "威海", "娄底", "孝感", "宁德", "安庆", "安康", "安阳", "安顺", "定安", "定西", "宜兰", "宜宾", "宜昌", "宜春", "宝鸡", "宣城", "宿州", "宿迁", "屏东", "屯昌", "山南", "岳阳", "崇左", "巴中", "巴彦淖尔", "巴音郭楞", "常州", "常德", "平凉", "平顶山", "广元", "广安", "庆阳", "廊坊", "延安", "延边", "开封", "张家口", "张家界", "张掖", "德宏", "德州", "德阳", "忻州", "怀化", "怒江", "恩施", "惠州", "扬州", "承德", "抚州", "抚顺", "揭阳", "攀枝花", "文山", "文昌", "新乡", "新余", "新北", "新竹", "日喀则", "日照", "昆玉", "昌吉", "昌江", "昌都", "昭通", "晋中", "晋城", "普洱", "景德镇", "曲靖", "朔州", "朝阳", "本溪", "来宾", "松原", "林芝", "果洛", "枣庄", "柳州", "株洲", "桃园", "梅州", "梧州", "楚雄", "榆林", "武威", "毕节", "永州", "汉中", "汕头", "汕尾", "江门", "池州", "沧州", "河池", "河源", "泰安", "泰州", "泸州", "济宁", "济源", "海东", "海北", "海南州", "海西", "淄博", "淮北", "淮南", "淮安", "清远", "渭南", "湖州", "湘潭", "湘西", "湛江", "滁州", "滨州", "漯河", "漳州", "潍坊", "潜江", "潮州", "澄迈", "濮阳", "焦作", "牡丹江", "玉林", "玉树", "玉溪", "琼中", "琼海", "甘南", "甘孜", "白城", "白山", "白沙", "白银", "百色", "益阳", "盐城", "盘锦", "眉山", "石嘴山", "石河子", "神农架", "秦皇岛", "红河", "绍兴", "绥化", "绵阳", "聊城", "肇庆", "胡杨河", "自贡", "舟山", "芜湖", "花莲", "茂名", "荆州", "荆门", "莆田", "菏泽", "萍乡", "营口", "葫芦岛", "蚌埠", "衡水", "衡阳", "衢州", "襄阳", "西双版纳", "许昌", "贵港", "贺州", "资阳", "赣州", "赤峰", "辽源", "辽阳", "达州", "运城", "连云港", "迪庆", "通化", "通辽", "遂宁", "遵义", "邢台", "那曲", "邯郸", "邵阳", "郴州", "鄂尔多斯", "鄂州", "酒泉", "金华", "金昌", "钦州", "铁岭", "铁门关", "铜仁", "铜川", "铜陵", "锡林郭勒", "锦州", "镇江", "长治", "阜新", "阜阳", "防城港", "阳江", "阳泉", "阿克苏", "阿勒泰", "阿坝", "阿拉善", "阿拉尔", "阿里", "陇南", "陵水", "随州", "雅安", "鞍山", "韶关", "马鞍山", "驻马店", "高雄", "鸡西", "鹤壁", "鹤岗", "鹰潭", "黄冈", "黄南", "黄山", "黄石", "黑河", "黔东南", "黔南", "黔西南", "齐齐哈尔", "龙岩"];
+const LUNAR_MONTHS = ["正月","二月","三月","四月","五月","六月","七月","八月","九月","十月","冬月","腊月"];
+const LUNAR_DAYS = ["初一","初二","初三","初四","初五","初六","初七","初八","初九","初十","十一","十二","十三","十四","十五","十六","十七","十八","十九","二十","廿一","廿二","廿三","廿四","廿五","廿六","廿七","廿八","廿九","三十"];
+const SCORE_DESCS = {1:"没做过，也不了解",2:"了解概念，未独立承担",3:"独立承担过，但无成果可举证",4:"独立承担过，有可举证成果",5:"多次承担，成果可核对且有外部认可"};
+const FIELD_CN = {funding:"出资安排",equity:"股权与收益",decision:"决策权",division:"职责分工",term:"合作期限"};
+
+const state = { pyodide:null, ready:false, loading:false, loadingPromise:null, result:null, md:"", json:"", tab:"report",
+  mode:"full", marriageEntry:"couple",
+  conflictField:null, conflictDraft:{a:"",b:"",mutex:false,clue:false,evidence_type:""},
+  records:[], recordSel:[], recordStorageOk:true, recordStorageMsg:"", lastPersonMeta:{}, recordToastTimer:null,
+  analyzedInputJson:null, prevCl3Result:null };
+// 所有浏览器持久化 / 临时键的统一登记表（规格 v1.4 §7.2）：
+// 只允许记录本 key；sessionStorage 不放用户输入，也不缓存任何可识别数据。
+const STORAGE_REGISTRY = {
+  localStorage: ["partner_engine_bazi_records_v1"],
+  sessionStorage: []
+};
+const $ = (sel) => document.querySelector(sel);
+const $$ = (sel) => Array.from(document.querySelectorAll(sel));
+
+/* =========================================================================
+   初始化表单（K 表、计划事件、项目类型）
+   ========================================================================= */
+function scoreOptions(selected){
+  let h = '<option value="">—</option>';
+  for(let s=1;s<=5;s++) h += `<option value="${s}" title="${SCORE_DESCS[s]}"${String(s)===String(selected)?" selected":""}>${s}</option>`;
+  return h;
+}
+function initPersonSelects(){
+  for(const tag of ["a","b"]){
+    const prov = $(`#${tag}-province`);
+    if(prov) prov.innerHTML = '<option value="">未填写（不做真太阳时校正）</option>' + PROVINCES.map(v=>`<option value="${v}">${v}</option>`).join("");
+    const cl = $("#city-list"); if(cl && !cl.children.length) cl.innerHTML = CITIES.map(v=>`<option value="${v}"></option>`).join("");
+    const lm = $(`#${tag}-lm`), ld = $(`#${tag}-ld`);
+    if(lm) lm.innerHTML = LUNAR_MONTHS.map((name,i)=>`<option value="${i+1}">${name}</option>`).join("");
+    if(ld) ld.innerHTML = LUNAR_DAYS.map((name,i)=>`<option value="${i+1}">${name}</option>`).join("");
+  }
+}
+function syncCalendar(tag){
+  const cal = $(`#${tag}-calendar`).value;
+  $(`#${tag}-solar-wrap`).classList.toggle("hidden", cal !== "公历");
+  $(`#${tag}-lunar-wrap`).classList.toggle("hidden", cal !== "农历");
+}
+function syncPersonTime(tag){
+  const unknown = $(`#${tag}-hourUnknown`).checked;
+  const t = $(`#${tag}-time`);
+  t.disabled = unknown;
+  $(`#${tag}-minuteUnknown`).disabled = unknown;
+  if(unknown){ t.value = ""; $(`#${tag}-minuteUnknown`).checked = false; }
+}
+function renderKTable(){
+  const tb = $("#k-body"); tb.innerHTML = "";
+  K_ITEMS.forEach((item, idx) => {
+    const tr = document.createElement("tr");
+    tr.innerHTML = `<td>${item}</td>
+      <td><div class="kcell"><select id="k-A-${idx}-score" aria-label="A ${item} 分数">${scoreOptions("")}</select><input id="k-A-${idx}-ev" aria-label="A ${item} 举证" placeholder="≥4 分填成果举证"></div></td>
+      <td><div class="kcell"><select id="k-B-${idx}-score" aria-label="B ${item} 分数">${scoreOptions("")}</select><input id="k-B-${idx}-ev" aria-label="B ${item} 举证" placeholder="≥4 分填成果举证"></div></td>`;
+    tb.appendChild(tr);
+  });
+}
+function eventTypeOptions(selected){
+  const types = ["","签协议","启动","扩张","融资","退出"];
+  const names = {"":"无事件","签协议":"签协议","启动":"启动","扩张":"扩张","融资":"融资","退出":"退出"};
+  return types.map(t=>`<option value="${t}"${t===selected?" selected":""}>${names[t]}</option>`).join("");
+}
+function renderEventRows(events){
+  const tb = $("#events-body"); tb.innerHTML = "";
+  const n = Math.max(4, (events||[]).length);
+  for(let i=0;i<n;i++){
+    const ev = (events||[])[i] || {type:"", year:""};
+    const tr = document.createElement("tr");
+    tr.innerHTML = `<td><select class="event-type" aria-label="事件类型">${eventTypeOptions(ev.type||"")}</select></td>
+      <td><input class="event-year" type="number" min="2000" max="2100" step="1" placeholder="如 2027" value="${ev.year||""}"></td>`;
+    tb.appendChild(tr);
+  }
+}
+function renderProjectTypes(){
+  const entries = Object.entries(PROJECT_TYPES);
+  const sel = $("#projectType");
+  sel.innerHTML = entries.map(([k,v])=>`<option value="${k}">${v}</option>`).join("");
+  const introSel = $("#introProjectType");
+  if(introSel){
+    introSel.innerHTML = `<option value="">未指定（可选）</option>` + entries.map(([k,v])=>`<option value="${k}">${v}</option>`).join("");
+  }
+  const roleSel = $("#roleType");
+  if(roleSel){
+    roleSel.innerHTML = ROLE_OPTIONS.map(r=>`<option value="${r.value}" data-tier="${r.tier}">${r.label}</option>`).join("");
+    syncRoleSubtype();
+  }
+}
+function currentRoleOption(){
+  const v = ($("#roleType") && $("#roleType").value) || "peer";
+  return ROLE_OPTIONS.find(r => r.value === v) || ROLE_OPTIONS[0];
+}
+function syncRoleSubtype(){
+  const sub = $("#roleSubtype"); if(!sub) return;
+  const opt = currentRoleOption();
+  const prev = sub.value;
+  sub.innerHTML = opt.subtypes.length
+    ? opt.subtypes.map(s=>`<option value="${s.value}">${s.label}</option>`).join("")
+    : `<option value="">不适用</option>`;
+  if(opt.subtypes.some(s=>s.value===prev)) sub.value = prev;
+  else if(opt.subtypes.length) sub.value = opt.subtypes[0].value;
+  syncRoleBanner();
+  updateRecordCompareUI();
+}
+function syncRoleBanner(){
+  const banner = $("#roleBanner"); if(!banner) return;
+  const opt = currentRoleOption();
+  banner.innerHTML = opt.tier === "B"
+    ? `<b>高敏观察边界：</b>本工具不评估候选人能力、人品或照料可靠性；录用、辞退、托付均以履历、作品、背调、试岗 / 试工和独立现实核验为准。角色线索不出适配分、档位、排名或人员选择倾向。`
+    : `<b>角色观察边界：</b>只描述传统命理视角下的双向互动线索、证据状态与待核验问题；不评价人格、能力、信用或可靠性，不输出适配分、档位、名次排序或人员选择结论。`;
+}
+function initMarriageSelects(){
+  const st = $("#marriageStage");
+  if(st) st.innerHTML = MARRIAGE_STAGES.map(o=>`<option value="${o.value}">${o.label}</option>`).join("");
+  const rt = $("#marriageRelType");
+  if(rt) rt.innerHTML = MARRIAGE_REL_TYPES.map(o=>`<option value="${o.value}">${o.label}</option>`).join("");
+}
+function applyMarriageEntryUI(){
+  const entry = state.marriageEntry === "self" ? "self" : "couple";
+  const isSelf = entry === "self";
+  $$("[data-marriage-entry]").forEach(btn => {
+    const on = btn.dataset.marriageEntry === entry;
+    btn.classList.toggle("on", on);
+    btn.setAttribute("aria-pressed", on ? "true" : "false");
+  });
+  const cardB = document.getElementById("personBCard");
+  if(cardB) cardB.classList.toggle("hidden", isSelf && state.mode === "marriage");
+  const stageSel = $("#marriageStage");
+  if(stageSel && stageSel.options.length){
+    Array.from(stageSel.options).forEach(o => { if(o.value === "single") o.disabled = !isSelf; });
+    if(!isSelf && stageSel.value === "single") stageSel.value = "dating";
+    if(isSelf && !stageSel.value) stageSel.value = "single";
+  }
+  const banner = $("#marriageBanner");
+  if(banner) banner.innerHTML = isSelf
+    ? `<b>我的婚姻底色边界：</b>单人模式，<b>不打分、不排名</b>；只看夫妻宫十神、十神结构、伴侣星线索（辅助，不计分）与未来 5 年关系议题观察；不预测你会不会结婚 / 离婚，也不描述具体某个人的长相、职业或姓名。<br><b>最少信息观察模式：</b>姓名 / 出生城市 / 时辰均可为空；时辰未知（CL3）不出十神占比、伴侣星与议题观察；不需要对方信息；全部在浏览器本地计算，出生数据不上传。`
+    : `<b>双人合盘边界：</b>marriage-2.0 五维结构观察（夫妻宫互动 / 五行供需 / 日主互动 / 全盘摩擦 / 月柱结构互动）+ 观察卡 + 未来 5 年关系议题观察，<b>主报告不展示 0—100 总分与 A/B/C 档</b>；<b>不是结婚成功率，不是离婚概率，不判断“该不该结婚 / 分手 / 离婚”</b>；不写克夫克妻、二婚命、出轨等宿命结论；不卖化解 / 法事 / 改运 / 择日；不做 AI 正缘人脸 / 职业 / 姓名；不做多人对比或排序。<br><b>最少信息观察模式：</b>姓名 / 出生城市 / 时辰均可为空；时辰未知（CL3）不出综合指数，只展示不依赖时柱的线索；不需要对方单独授权（仅边界告知）；全部在浏览器本地计算，出生数据不上传。`;
+  const secSub = document.querySelector("#secMarriage .sec-title small");
+  if(secSub) secSub.textContent = isSelf ? "单人 · 无总分 · 不排名" : "双人 · 五维观察 + 观察卡 · 不出总分 · 不判去留";
+  const bTitle = $("#resultTitle");
+  if(state.mode === "marriage" && bTitle) bTitle.textContent = isSelf ? "我的婚姻底色" : "婚恋合盘结果";
+  updateRecordCompareUI();
+}
+function setMarriageEntry(entry){
+  if(state.loading){ setEngineStatus("正在计算中，请稍候再切换入口", "busy"); return; }
+  const next = entry === "self" ? "self" : "couple";
+  if(state.marriageEntry === next){ applyMarriageEntryUI(); return; }
+  state.marriageEntry = next;
+  if(state.mode === "marriage"){
+    resetResultView();
+    applyModeUI();
+    renderRecords();
+  } else {
+    applyMarriageEntryUI();
+  }
+  setEngineStatus(next === "self"
+    ? "已切换为「我的婚姻底色」：只填当事人 A，单人无总分、不排名"
+    : "已切换为「双人合盘」：五维结构观察 + 观察卡，主报告不出总分与 A/B/C 档；不需要对方单独授权", "");
+}
+function pad2(n){return String(n).padStart(2,"0");}
+
+/* =========================================================================
+   待澄清四门槛（15.6）· 扩展窗口提示 · 生成前确认（15.5）
+   ========================================================================= */
+function conflictFields(){
+  const out = [];
+  const map = {funding:"st-funding",equity:"st-equity",decision:"st-decision",division:"st-division",term:"st-term"};
+  for(const [k,id] of Object.entries(map)){
+    const el = document.getElementById(id);
+    if(el && el.value === "描述冲突") out.push(k);
+  }
+  return out;
+}
+function updateConflictStatus(){
+  const st = document.getElementById("conflictStatus"); if(!st) return;
+  const a = $("#cf-a").value.trim(), b = $("#cf-b").value.trim();
+  const mutex = $("#cf-mutex").checked, clue = $("#cf-clue").checked;
+  const miss = [];
+  if(!a) miss.push("A 书面陈述");
+  if(!b) miss.push("B 书面陈述");
+  if(!mutex) miss.push("事实互斥");
+  if(!clue) miss.push("凭证线索");
+  if(miss.length === 0){
+    st.className = "conflict-status ok";
+    st.textContent = "✓ 已满足 15.6 四门槛（单字段 / 双方陈述 / 事实互斥 / 有凭证线索）→ 判定为待澄清，不出档位。";
+  } else {
+    st.className = "conflict-status";
+    st.textContent = "未满足四门槛（缺：" + miss.join("、") + "）→ 照常出档，但会在报告中标注“存在未解决分歧，结论基于单方陈述”。";
+  }
+}
+function updateConflictPanel(){
+  const fields = conflictFields();
+  const panel = $("#conflictPanel");
+  if(!fields.length){
+    state.conflictField = null; panel.classList.add("hidden"); panel.innerHTML = ""; return;
+  }
+  panel.classList.remove("hidden");
+  if(fields.length > 1){
+    if(state.conflictField !== "__multi__"){
+      state.conflictField = "__multi__";
+      panel.innerHTML = `<h4>检测到 ${fields.length} 个字段描述冲突：${fields.map(f=>FIELD_CN[f]).join("、")}</h4>
+        <div class="tri-note">不符合 15.6“只命中一项”门槛（要求单字段 + 双方各自陈述 + 事实互斥 + 有凭证线索）。将照常出档，并在第 12 章标注“存在未解决分歧，结论基于单方陈述”。</div>`;
+    }
+    return;
+  }
+  const f = fields[0];
+  if(state.conflictField === f) return;
+  state.conflictField = f;
+  state.conflictDraft = {a:"", b:"", mutex:false, clue:false, evidence_type:""};
+  panel.innerHTML = `<h4>15.6 待澄清四门槛 · 分歧字段：${FIELD_CN[f]}（${f}）</h4>
+    <label>当事人 A 的书面陈述<textarea id="cf-a" rows="2" placeholder="A 的说法（例：由我单独决定）"></textarea></label>
+    <label style="margin-top:6px">当事人 B 的书面陈述<textarea id="cf-b" rows="2" placeholder="B 的说法（例：必须双方签字）"></textarea></label>
+    <label class="check"><input type="checkbox" id="cf-mutex"> 事实互斥：同一时点同一事项，双方陈述不可能同时成立</label>
+    <label class="check"><input type="checkbox" id="cf-clue"> 已有可核对凭证线索（转账记录 / 协议 / 工商登记 / 聊天记录等）</label>
+    <label style="margin-top:6px">凭证线索类型<select id="cf-type"><option value="">未注明</option><option>转账记录</option><option>书面协议</option><option>工商登记</option><option>聊天记录/邮件</option><option>其他书证</option></select></label>
+    <div id="conflictStatus" class="conflict-status"></div>`;
+  const sync = () => {
+    state.conflictDraft = {
+      a: $("#cf-a").value, b: $("#cf-b").value,
+      mutex: $("#cf-mutex").checked, clue: $("#cf-clue").checked,
+      evidence_type: $("#cf-type").value
+    };
+    updateConflictStatus();
+  };
+  ["#cf-a","#cf-b","#cf-type"].forEach(sel => $(sel).addEventListener("input", sync));
+  ["#cf-mutex","#cf-clue"].forEach(sel => $(sel).addEventListener("change", sync));
+  updateConflictStatus();
+}
+function updateExtendHint(){
+  const box = $("#extendHint"); if(!box) return;
+  const asOf = numOrNull($("#asOfYear").value) || 2026;
+  const ext = Number($("#extendWindow").value || 0);
+  const baseEnd = asOf + 9, end = baseEnd + ext;
+  const py = numOrNull($("#plannedStartYear").value);
+  if(!py || py <= baseEnd){
+    box.classList.add("hidden"); box.textContent = ""; return;
+  }
+  if(py > end){
+    box.textContent = `计划启动年 ${py} 超出可评估范围（当前窗口 ${asOf}–${end}）；请选择扩展窗口（最多 +5 年）或调整启动年。`;
+  } else {
+    box.textContent = `计划启动年 ${py} 超出基础窗口 ${asOf}–${baseEnd}；当前扩展窗口 ${ext} 年，可评估至 ${end} 年。`;
+  }
+  box.classList.remove("hidden");
+}
+function collectConsent(){
+  if(state.mode === "marriage"){
+    const vals = MARRIAGE_CONSENT_IDS.map(id => { const el = document.getElementById(id); return !!(el && el.checked); });
+    return {
+      mode: "marriage",
+      notices_confirmed: vals.every(Boolean),
+      notice_items: vals
+    };
+  }
+  if(state.mode === "role"){
+    const vals = ROLE_CONSENT_IDS.map(id => { const el = document.getElementById(id); return !!(el && el.checked); });
+    const aAuth = vals[2], bAuth = vals[3];
+    return {
+      mode: (aAuth && bAuth) ? "both" : ((aAuth || bAuth) ? "self_only" : "unknown"),
+      notices_confirmed: vals[0] && vals[1],
+      notice_items: vals.slice(0, 2),
+      party_a_authorized: aAuth,
+      party_b_authorized: bAuth,
+      all_confirmed: vals.every(Boolean)
+    };
+  }
+  if(state.mode === "intro"){
+    const vals = INTRO_CONSENT_IDS.map(id => { const el = document.getElementById(id); return !!(el && el.checked); });
+    return {
+      mode: "intro",
+      notices_confirmed: vals[0] && vals[1] && vals[2],
+      notice_items: vals.slice(0, 3),
+      party_a_authorized: vals[3],
+      party_b_authorized: vals[4],
+      all_confirmed: vals.every(Boolean)
+    };
+  }
+  const n1 = $("#consent-n1").checked, n2 = $("#consent-n2").checked, n3 = $("#consent-n3").checked, n4 = $("#consent-n4").checked;
+  const birthA = $("#consent-auth-birth-a").checked, birthB = $("#consent-auth-birth-b").checked;
+  const structure = $("#consent-auth-structure").checked, purpose = $("#consent-auth-purpose").checked;
+  return {
+    notices_confirmed: n1 && n2 && n3 && n4,
+    notice_items: [n1, n2, n3, n4],
+    party_a_authorized: birthA,
+    party_b_authorized: birthB,
+    structure_confirmed_by_both: structure,
+    purpose_confirmed_by_both: purpose,
+    all_confirmed: n1 && n2 && n3 && n4 && birthA && birthB && structure && purpose
+  };
+}
+
+/* =========================================================================
+   八字记录本（localStorage 本机保存 · 选择载入 · 双记录对比）
+   ========================================================================= */
+const RECORDS_KEY = "partner_engine_bazi_records_v1";
+
+function personSig(p){
+  const b = (p && p.birth) || {};
+  return JSON.stringify([
+    (p && p.name) || "", (p && p.sex) || "", b.calendar || "公历",
+    b.y ?? null, b.m ?? null, b.d ?? null, b.leap ? 1 : 0,
+    b.h ?? null, b.minute ?? null, b.city || "", b.province || "",
+    b.truesun !== false, b.time_basis || "auto"
+  ]);
+}
+function loadRecords(){
+  state.recordStorageMsg = "";
+  try{
+    const raw = localStorage.getItem(RECORDS_KEY);
+    let arr = [];
+    if(raw){
+      try{
+        arr = JSON.parse(raw);
+        if(!Array.isArray(arr)) throw new Error("记录格式异常");
+      }catch(parseErr){
+        arr = [];
+        state.recordStorageMsg = "本地八字记录数据格式异常，已忽略旧数据；保存新记录后会覆盖修复。";
+      }
+    }
+    state.records = Array.isArray(arr) ? arr.filter(r => r && r.id && r.birth).slice(0, 200) : [];
+    state.records.forEach(r => { r.pillars = Array.isArray(r.pillars) ? r.pillars : []; r.yongshen = Array.isArray(r.yongshen) ? r.yongshen : []; });
+    state.recordStorageOk = !state.recordStorageMsg;
+  }catch(e){
+    state.records = []; state.recordStorageOk = false;
+    state.recordStorageMsg = "当前浏览器禁用了本地存储：新保存的记录仅在本次打开期间有效，刷新后不会保留。";
+  }
+  state.recordSel = state.recordSel.filter(id => state.records.some(r => r.id === id));
+}
+function persistRecords(){
+  try{
+    localStorage.setItem(RECORDS_KEY, JSON.stringify(state.records));
+    state.recordStorageOk = true; state.recordStorageMsg = "";
+  }catch(e){
+    state.recordStorageOk = false;
+    state.recordStorageMsg = "当前浏览器禁用了本地存储：新保存的记录仅在本次打开期间有效，刷新后不会保留。";
+  }
+}
+function flashSaveButton(tag, text, bad){
+  const btn = $(`#${tag}-save-record`); if(!btn) return;
+  if(!btn.dataset.label) btn.dataset.label = btn.textContent;
+  clearTimeout(btn._flashTimer);
+  btn.textContent = text;
+  btn.classList.toggle("save-ok", !bad);
+  btn.classList.toggle("save-bad", !!bad);
+  btn._flashTimer = setTimeout(() => {
+    btn.textContent = btn.dataset.label || "保存";
+    btn.classList.remove("save-ok", "save-bad");
+  }, 1800);
+}
+function showRecordToast(msg, bad){
+  const el = $("#recordToast"); if(!el) return;
+  el.textContent = msg; el.classList.remove("hidden");
+  el.style.color = bad ? "var(--bad)" : "var(--teal)";
+  try{ clearTimeout(state.recordToastTimer); }catch(e){}
+  state.recordToastTimer = setTimeout(() => { el.classList.add("hidden"); }, 3600);
+}
+function fmtBirthDate(b){
+  if(!b) return "出生日期未填";
+  const lunar = (b.calendar === "农历" || b.calendar === "lunar");
+  if(lunar){
+    const m = LUNAR_MONTHS[(b.m || 1) - 1] || ((b.m || "?") + "月");
+    const d = LUNAR_DAYS[(b.d || 1) - 1] || ((b.d || "?") + "日");
+    return `农历 ${b.y || "?"}年${m}${d}${b.leap ? "（闰）" : ""}`;
+  }
+  return (b.y && b.m && b.d) ? `${b.y}-${pad2(b.m)}-${pad2(b.d)}` : "出生日期未填";
+}
+function fmtBirthTime(b){
+  if(!b || b.h === null || b.h === undefined) return "时辰未知";
+  return `${pad2(b.h)}:${(b.minute === null || b.minute === undefined) ? "??" : pad2(b.minute)}`;
+}
+function recordBirthLine(rec){
+  const b = rec.birth || {};
+  const place = b.city || (b.province ? b.province + "（省会估算）" : "未填城市");
+  return `${fmtBirthDate(b)} ${fmtBirthTime(b)} · ${place}`;
+}
+function recordMetaLine(rec){
+  return [
+    rec.day_master ? `日主${rec.day_master}` : "",
+    rec.wangshuai_tag || "",
+    (rec.yongshen && rec.yongshen.length) ? `喜用 ${rec.yongshen.join("、")}` : "",
+    rec.hour_unknown ? "时辰未知（时柱不展示）" : ""
+  ].filter(Boolean).join(" · ");
+}
+function renderRecords(){
+  const list = $("#recordList"); if(!list) return;
+  const cnt = $("#recordCount"); if(cnt) cnt.textContent = `${state.records.length} 条`;
+  const note = $("#recordStorageNote");
+  if(note){
+    note.classList.toggle("hidden", !!state.recordStorageOk);
+    note.textContent = state.recordStorageOk ? "" : (state.recordStorageMsg || "当前浏览器禁用了本地存储：新保存的记录仅在本次打开期间有效，刷新后不会保留。");
+  }
+  const mSelf = state.mode === "marriage" && state.marriageEntry === "self";
+  if(!state.records.length){
+    list.innerHTML = `<div class="record-empty">还没有保存的八字。填写当事人信息后点上方“保存”，以后可直接选用，或勾选两条记录对比。</div>`;
+  } else {
+    list.innerHTML = state.records.map(r => {
+      const checked = state.recordSel.includes(r.id);
+      const p = (r.pillars || []).join(" ");
+      const meta = recordMetaLine(r);
+      const sexTxt = r.sex === "male" ? "男" : (r.sex === "female" ? "女" : "性别未填");
+      const pillarsHtml = p
+        ? `${escapeHtml(p)}${meta ? `<span class="rec-meta">${escapeHtml(meta)}</span>` : ""}`
+        : `<span class="rec-meta">四柱待生成：运行一次诊断 / 初筛后自动补全</span>`;
+      return `<div class="rec-item${checked ? " checked" : ""}" data-id="${escapeHtml(r.id)}">
+        ${mSelf ? "" : `<input type="checkbox" class="rec-check" aria-label="选择记录 ${escapeHtml(r.name || "未命名")} 用于对比"${checked ? " checked" : ""}>`}
+        <div class="rec-main">
+          <div class="rec-title">${escapeHtml(r.name || "未命名")}<span class="rec-tag">${sexTxt}</span><span class="rec-sub">${escapeHtml(recordBirthLine(r))}</span></div>
+          <div class="rec-pillars">${pillarsHtml}</div>
+        </div>
+        <div class="rec-actions">
+          <button type="button" data-act="loadA">设为 A</button>
+          ${mSelf ? "" : '<button type="button" data-act="loadB">设为 B</button>'}
+          <button type="button" data-act="del" class="danger">删除</button>
+        </div>
+      </div>`;
+    }).join("");
+  }
+  for(const tag of ["a","b"]){
+    const sel = $(`#${tag}-record-pick`); if(!sel) continue;
+    sel.innerHTML = `<option value="">从八字记录选择…</option>` + state.records.map(r =>
+      `<option value="${escapeHtml(r.id)}">${escapeHtml((r.name || "未命名") + " · " + recordBirthLine(r))}</option>`
+    ).join("");
+  }
+  updateRecordCompareUI();
+}
+function updateRecordCompareUI(){
+  const picked = state.recordSel.map(id => state.records.find(r => r.id === id)).filter(Boolean);
+  const btn = $("#btnCompareRecords"), hint = $("#recordCompareHint"), prev = $("#recordPreview");
+  const roleOpt = state.mode === "role" ? currentRoleOption() : null;
+  const roleRestricted = !!(roleOpt && roleOpt.tier === "B");
+  const isMarriage = state.mode === "marriage";
+  const marriageSelf = isMarriage && state.marriageEntry === "self";
+  if(btn) btn.disabled = roleRestricted || marriageSelf || picked.length !== 2;
+  const isRoleA = !!(roleOpt && roleOpt.tier === "A");
+  if(hint) hint.textContent = roleRestricted
+    ? "下属 / 保姆类高敏观察不开放多候选横向对比。"
+    : (marriageSelf
+      ? "“我的婚姻底色”为单人模式：用记录上的“设为 A”载入 1 条；不做多人对比。"
+      : (isRoleA
+        ? (picked.length === 2
+          ? "已选 2 条：按勾选顺序载入 A、B，仅作同一角色下的线索并排观察（不排序、不评胜出者；不同角色不可横向比较）"
+          : `已选 ${picked.length} 条 · 勾选 2 条记录可载入；角色观察下仅并排查看线索，不排序、不评胜出者`)
+        : (isMarriage
+          ? (picked.length === 2
+            ? "已选 2 条：按勾选顺序载入 A、B；婚恋模式仅用于同一对当事人复查，不做不同对象横向对比或排序"
+            : `已选 ${picked.length} 条 · 勾选 2 条记录载入双方（仅同一对复查，不做多人对比或排序）`)
+          : (picked.length === 2 ? "已选 2 条：按勾选顺序分别载入 A、B" : `已选 ${picked.length} 条 · 勾选 2 条记录后可载入对比`))));
+  $$(".rec-check").forEach(cb => { cb.disabled = roleRestricted || marriageSelf; });
+  if(prev){
+    if(picked.length === 2){
+      prev.classList.remove("hidden");
+      prev.innerHTML = picked.map((r, i) => {
+        const tag = i === 0 ? "A" : "B";
+        const p = (r.pillars || []).join(" ");
+        const meta = recordMetaLine(r);
+        const chart = p ? `${p}（${meta || "四柱已生成"}）` : "四柱待生成（运行一次诊断 / 初筛后补全）";
+        return `<div><b>${tag} · ${escapeHtml(r.name || "未命名")}</b>：${escapeHtml(recordBirthLine(r))} ｜ ${escapeHtml(chart)}</div>`;
+      }).join("");
+    } else {
+      prev.classList.add("hidden"); prev.innerHTML = "";
+    }
+  }
+}
+function metaFromResultPerson(np){
+  if(!np) return null;
+  const meta = {pillars: np.pillars || [], day_master: np.day_master_label || np.day_master || "", cl: np.cl || "",
+                hour_unknown: !!np.hour_unknown, hour_assumed: (np.hour_unknown ? (np.hour_assumed ?? null) : null)};
+  // 仅在有值时写入，避免 B 类精简后的单人盘摘要把记录本里已有的旺衰 / 喜用清空
+  if(np.wangshuai_tag) meta.wangshuai_tag = np.wangshuai_tag;
+  if(Array.isArray(np.yongshen) && np.yongshen.length) meta.yongshen = np.yongshen;
+  return meta;
+}
+function enrichRecordsFromResult(input, res){
+  if(!res || !res.ok || !res.persons || !input || !input.persons) return;
+  let changed = false;
+  for(const [tag, key] of [["a","A"],["b","B"]]){
+    const p = input.persons["person_" + tag];
+    if(!p) continue;
+    const sig = personSig(p);
+    for(const r of state.records){
+      if(r.sig === sig){
+        const meta = metaFromResultPerson(res.persons[key]);
+        if(meta){ Object.assign(r, meta); changed = true; }
+      }
+    }
+  }
+  if(changed){ persistRecords(); renderRecords(); }
+}
+function savePersonRecord(tag){
+  const p = collectPerson(tag);
+  const label = tag.toUpperCase();
+  // 最少信息观察模式：姓名可空；记录标签用“未命名 / 当事人X”，不阻塞保存
+  if(p.name === ("当事人" + label)) p.name = "未命名" + label;
+  const b = p.birth || {};
+  if(!b.y || !b.m || !b.d){ flashSaveButton(tag, "请先填日期", true); showRecordToast(`请先填写当事人 ${label} 的完整出生日期再保存`, true); return; }
+  const sig = personSig(p);
+  let rec = state.records.find(r => r.sig === sig);
+  const existed = !!rec;
+  const now = Date.now();
+  let meta = null;
+  if(state.result && state.result.ok && state.result.persons && state.lastPersonMeta[tag] && state.lastPersonMeta[tag].sig === sig){
+    meta = metaFromResultPerson(state.result.persons[label]);
+  }
+  if(rec){
+    rec.name = p.name; rec.sex = p.sex; rec.birth = JSON.parse(JSON.stringify(p.birth)); rec.updated_at = now;
+    if(meta) Object.assign(rec, meta);
+  } else {
+    rec = {id: "r_" + now.toString(36) + "_" + Math.random().toString(36).slice(2,7), name: p.name, sex: p.sex,
+           birth: JSON.parse(JSON.stringify(p.birth)), sig: sig, created_at: now, updated_at: now,
+           pillars: [], day_master: "", wangshuai_tag: "", yongshen: [], cl: ""};
+    if(meta) Object.assign(rec, meta);
+    state.records.unshift(rec);
+  }
+  persistRecords(); renderRecords();
+  flashSaveButton(tag, existed ? "已更新 ✓" : "已保存 ✓", false);
+  showRecordToast(`${existed ? "已更新" : "已保存"}「${p.name}」到八字记录本（共 ${state.records.length} 条）`);
+}
+function fillPerson(tag, p){
+  const b = (p && p.birth) || {};
+  $(`#${tag}-name`).value = (p && p.name) || "";
+  setSelect(`${tag}-sex`, (p && p.sex) || "");
+  const cal = (b.calendar === "农历" || b.calendar === "lunar") ? "农历" : "公历";
+  setSelect(`${tag}-calendar`, cal);
+  if(cal === "公历"){
+    $(`#${tag}-date`).value = (b.y && b.m && b.d) ? `${b.y}-${pad2(b.m)}-${pad2(b.d)}` : "";
+  } else {
+    $(`#${tag}-date`).value = "";
+    $(`#${tag}-ly`).value = b.y || "";
+    setSelect(`${tag}-lm`, String(b.m || 1));
+    setSelect(`${tag}-ld`, String(b.d || 1));
+    $(`#${tag}-leap`).checked = !!b.leap;
+  }
+  const knownHour = !(b.h === null || b.h === undefined);
+  $(`#${tag}-hourUnknown`).checked = !knownHour;
+  $(`#${tag}-minuteUnknown`).checked = knownHour && (b.minute === null || b.minute === undefined);
+  if(knownHour) $(`#${tag}-time`).value = `${pad2(b.h)}:${pad2(b.minute ?? 0)}`;
+  else $(`#${tag}-time`).value = "";
+  $(`#${tag}-city`).value = b.city || "";
+  setSelect(`${tag}-province`, b.province || "");
+  setSelect(`${tag}-timebasis`, b.time_basis || "auto");
+  $(`#${tag}-truesun`).checked = b.truesun !== false;
+  syncCalendar(tag); syncPersonTime(tag);
+}
+function applyPersonRecord(tag, rec){
+  if(!rec) return false;
+  fillPerson(tag, {name: rec.name || "", sex: rec.sex || "", birth: rec.birth || {}});
+  const pick = $(`#${tag}-record-pick`); if(pick) pick.value = "";
+  const label = tag.toUpperCase();
+  setEngineStatus(`已载入八字记录「${rec.name || "未命名"}」到当事人 ${label}`, "");
+  refreshStaleNotice();
+  return true;
+}
+function deleteRecord(id){
+  const rec = state.records.find(r => r.id === id); if(!rec) return;
+  if(!window.confirm(`删除八字记录「${rec.name || "未命名"}」？`)) return;
+  state.records = state.records.filter(r => r.id !== id);
+  state.recordSel = state.recordSel.filter(x => x !== id);
+  persistRecords(); renderRecords();
+  showRecordToast(`已删除「${rec.name || "未命名"}」`);
+}
+function clearLocalRecords(){
+  if(state.loading){ setEngineStatus("正在计算中，请稍候再清空本机数据", "busy"); return; }
+  if(!window.confirm("清空本机保存的全部八字记录、当前表单与页面结果？会清理 localStorage / sessionStorage 中已登记的键，不清理 Pyodide 静态运行时缓存；清空后不可恢复。")) return;
+  try{
+    (STORAGE_REGISTRY.localStorage || []).forEach(k => localStorage.removeItem(k));
+    (STORAGE_REGISTRY.sessionStorage || []).forEach(k => sessionStorage.removeItem(k));
+  }catch(e){}
+  state.records = []; state.recordSel = []; state.lastPersonMeta = {}; state.prevCl3Result = null;
+  clearForm();
+  renderRecords();
+  setEngineStatus("已清空本机记录、当前表单与页面结果（不清理 Pyodide 静态运行时缓存）", "ok");
+  showRecordToast("已清空本机记录、当前表单与结果（不清理 Pyodide 静态缓存）");
+}
+
+/* =========================================================================
+   预填示例 / 清空
+   ========================================================================= */
+function setSelect(id, value){
+  const el = document.getElementById(id); if(!el) return;
+  const v = (value === null || value === undefined) ? "" : String(value);
+  const ok = Array.from(el.options).some(o => o.value === v);
+  if(ok) el.value = v;
+}
+const CONSENT_IDS = ["consent-n1","consent-n2","consent-n3","consent-n4","consent-auth-birth-a","consent-auth-birth-b","consent-auth-structure","consent-auth-purpose"];
+const INTRO_CONSENT_IDS = ["consent-i1","consent-i2","consent-i3","consent-i4","consent-i5"];
+const ROLE_CONSENT_IDS = ["consent-r1","consent-r2","consent-r3","consent-r4"];
+function activeConsentIds(){
+  if(state.mode === "marriage") return MARRIAGE_CONSENT_IDS;
+  if(state.mode === "intro") return INTRO_CONSENT_IDS;
+  if(state.mode === "role") return ROLE_CONSENT_IDS;
+  return CONSENT_IDS;
+}
+function syncConsentGroup(ids, countId, btnId, errId){
+  const boxes = ids.map(id => document.getElementById(id)).filter(Boolean);
+  const total = boxes.length, n = boxes.filter(b => b.checked).length;
+  const isAll = n === total;
+  const btn = $(btnId);
+  if(btn){
+    btn.textContent = isAll ? "取消全选" : "全选";
+    btn.dataset.state = isAll ? "all" : (n ? "partial" : "none");
+    btn.setAttribute("aria-pressed", isAll ? "true" : "false");
+    btn.title = isAll ? "取消全部确认项" : (n ? `勾选剩余 ${total - n} 项` : "勾选全部确认项");
+  }
+  const cnt = $(countId);
+  if(cnt){ cnt.textContent = `已确认 ${n} / ${total}`; cnt.classList.toggle("partial", n < total); }
+  if(isAll){ const err = $(errId); if(err) err.classList.add("hidden"); }
+}
+function syncConsentUI(){
+  syncConsentGroup(CONSENT_IDS, "#consentCount", "#consent-all", "#consentError");
+  syncConsentGroup(INTRO_CONSENT_IDS, "#consentIntroCount", "#consent-intro-all", "#consentIntroError");
+  syncConsentGroup(ROLE_CONSENT_IDS, "#consentRoleCount", "#consent-role-all", "#consentRoleError");
+  syncConsentGroup(MARRIAGE_CONSENT_IDS, "#consentMarriageCount", "#consent-marriage-all", "#consentMarriageError");
+}
+function toggleConsentAll(){
+  const boxes = activeConsentIds().map(id => document.getElementById(id)).filter(Boolean);
+  const target = !boxes.every(b => b.checked);
+  boxes.forEach(b => { b.checked = target; });
+  syncConsentUI();
+  refreshStaleNotice();
+}
+function resetConsent(){
+  [...CONSENT_IDS, ...INTRO_CONSENT_IDS, ...ROLE_CONSENT_IDS, ...MARRIAGE_CONSENT_IDS].forEach(id=>{
+    const el = document.getElementById(id); if(el) el.checked = true;
+  });
+  ["#consentError","#consentIntroError","#consentRoleError","#consentMarriageError"].forEach(s => { const err = $(s); if(err) err.classList.add("hidden"); });
+  syncConsentUI();
+}
+function fillSample(){
+  if(state.loading){ setEngineStatus("正在计算中，请稍候再填入示例", "busy"); return; }
+  const s = SAMPLE_INPUT;
+  setSelect("projectType", s.project_type || "P1");
+  setSelect("introProjectType", s.project_type || "P1");
+  $("#introAsOfYear").value = s.as_of_year || 2026;
+  $("#introNote").value = "";
+  setSelect("roleType", "peer");
+  syncRoleSubtype();
+  $("#roleAsOfYear").value = s.as_of_year || 2026;
+  $("#roleNote").value = "";
+  // 婚恋合盘示例：按当前入口填入（couple 用 A/B 两人；self 只用当事人 A）
+  const mEntry = state.marriageEntry === "self" ? "self" : "couple";
+  const mSelf = mEntry === "self";
+  if($("#marriageAsOfYear")) $("#marriageAsOfYear").value = s.as_of_year || 2026;
+  setSelect("marriageStage", mSelf ? "single" : "premarital");
+  setSelect("marriageRelType", "opposite");
+  if($("#marriageIncludeFuture")) $("#marriageIncludeFuture").checked = true;
+  $$("#marriageFocus .m-focus").forEach(cb => { cb.checked = (mSelf ? ["self","window"] : ["conflict","window"]).includes(cb.value); });
+  if($("#marriageNote")) $("#marriageNote").value = mSelf ? "示例：单身，想先看自己在亲密关系里的需要。" : "示例：准备谈婚论嫁，目前异地。";
+  setSelect("incomeMode", s.income_mode || "分红");
+  setSelect("investmentMode", s.investment_mode || "现金为主");
+  setSelect("decisionStatus", s.decision_status || "");
+  $("#asOfYear").value = s.as_of_year || 2026;
+  $("#plannedStartYear").value = s.planned_start_year ?? "";
+  setSelect("decisionBoss", s.decision_boss || "");
+  // 五维
+  const st = s.structure || {};
+  const stMap = {"funding":"st-funding","equity":"st-equity","decision":"st-decision","division":"st-division","term":"st-term"};
+  const unc = st.uncertainty || {};
+  for(const [k,id] of Object.entries(stMap)){
+    let v = st[k];
+    if(!v || v === "不确定") v = unc[k] || "待补充";
+    setSelect(id, v);
+  }
+  // 命盘
+  for(const [tag,p] of [["a", s.persons.person_a], ["b", s.persons.person_b]]){
+    fillPerson(tag, p);
+    const pick = $(`#${tag}-record-pick`); if(pick) pick.value = "";
+  }
+  // “我的婚姻底色”单人示例使用苏禾（B）作为当事人 A，与后端 sample_marriage_self 对齐
+  if(state.mode === "marriage" && state.marriageEntry === "self"){
+    fillPerson("a", s.persons.person_b);
+    const pickA = $("#a-record-pick"); if(pickA) pickA.value = "";
+  }
+  // 治理
+  const gov = s.governance || {};
+  $$("#gov-grid select").forEach(sel => {
+    const k = sel.dataset.gov; const v = gov[k];
+    sel.value = (v === true) ? "true" : (v === false ? "false" : "");
+  });
+  setSelect("v4-status", (s.v4 && s.v4.status) || "未补充");
+  setSelect("v4-lifecycle", (s.v4 && s.v4.lifecycle) || "已填写");
+  $("#v4-summary").value = (s.v4 && (s.v4.clause_summary || s.v4.clause_doc)) || "";
+  const clauses = (s.v4 && s.v4.clauses) || {};
+  for(const k of ["equity_decision_aligned","major_matter_mechanism","exit_valuation_method","exit_dispute_mechanism"]){
+    const el = document.getElementById("v4c-"+k);
+    if(el) el.checked = (s.v4 && s.v4.status === "已核验") ? !!clauses[k] : true;
+  }
+  const mit = s.mitigations || {};
+  $("#mit-V2").checked = !!mit.V2; $("#mit-V5").checked = !!mit.V5; $("#mit-V6").checked = !!mit.V6;
+  // 能力
+  for(const tag of ["A","B"]){
+    const cap = (s.capability && s.capability[tag]) || {};
+    K_ITEMS.forEach((item, idx) => {
+      const v = cap[item];
+      const sc = $("#k-"+tag+"-"+idx+"-score");
+      const ev = $("#k-"+tag+"-"+idx+"-ev");
+      if(sc) sc.value = (v && v.score !== undefined && v.score !== null) ? String(v.score) : "";
+      if(ev) ev.value = (v && v.evidence) ? v.evidence : "";
+    });
+  }
+  // 时间轴
+  setSelect("lookback", String(s.historical_lookback ?? 0));
+  setSelect("extendWindow", String(s.extend_window ?? 0));
+  renderEventRows(s.planned_events || []);
+  // 待澄清面板 / 生成前确认 / 窗口提示
+  state.conflictField = "__reset__";
+  updateConflictPanel();
+  resetConsent();
+  updateExtendHint();
+  refreshStaleNotice();
+  const isIntro = state.mode === "intro";
+  const isRole = state.mode === "role";
+  const isMarriage = state.mode === "marriage";
+  applyMarriageEntryUI();
+  setEngineStatus(isMarriage
+    ? (state.marriageEntry === "self"
+      ? "已填入示例数据（我的婚姻底色：只填当事人 A；边界告知默认全选）；点击“查看我的婚姻底色”"
+      : "已填入示例数据（婚恋合盘：双方生辰；边界告知默认全选）；点击“开始婚恋合盘”")
+    : (isRole ? "已填入示例数据（角色观察确认默认全选）；点击“开始角色观察”"
+      : (isIntro ? "已填入示例数据（初筛前确认默认全选）；点击“开始初筛”"
+      : "已填入示例数据（生成前确认默认全选，可按需取消）；点击“开始诊断”")), "");
+}
+function clearForm(){
+  if(state.loading){ setEngineStatus("正在计算中，请稍候再清空表单", "busy"); return; }
+  setSelect("projectType","P1");
+  setSelect("introProjectType","");
+  $("#introAsOfYear").value = "2026";
+  $("#introNote").value = "";
+  setSelect("roleType", "peer");
+  syncRoleSubtype();
+  $("#roleAsOfYear").value = "2026";
+  $("#roleNote").value = "";
+  state.marriageEntry = "couple";
+  if($("#marriageAsOfYear")) $("#marriageAsOfYear").value = "2026";
+  setSelect("marriageStage", "dating");
+  setSelect("marriageRelType", "unspecified");
+  if($("#marriageIncludeFuture")) $("#marriageIncludeFuture").checked = false;
+  $$("#marriageFocus .m-focus").forEach(cb => { cb.checked = false; });
+  if($("#marriageNote")) $("#marriageNote").value = "";
+  setSelect("incomeMode","分红");
+  setSelect("investmentMode","现金为主");
+  setSelect("decisionStatus","");
+  $("#asOfYear").value = "2026";
+  $("#plannedStartYear").value = "";
+  setSelect("decisionBoss","");
+  ["st-funding","st-equity","st-decision","st-division","st-term"].forEach(id=>{ document.getElementById(id).selectedIndex = 0; });
+  for(const tag of ["a","b"]){
+    $(`#${tag}-name`).value = ""; setSelect(`${tag}-sex`,"");
+    setSelect(`${tag}-calendar`,"公历");
+    $(`#${tag}-date`).value = ""; $(`#${tag}-ly`).value = ""; setSelect(`${tag}-lm`,"1"); setSelect(`${tag}-ld`,"1"); $(`#${tag}-leap`).checked = false;
+    $(`#${tag}-time`).value = ""; $(`#${tag}-city`).value = "";
+    const rp = $(`#${tag}-record-pick`); if(rp) rp.value = "";
+    setSelect(`${tag}-province`,""); setSelect(`${tag}-timebasis`,"auto");
+    $(`#${tag}-truesun`).checked = true; $(`#${tag}-minuteUnknown`).checked = false; $(`#${tag}-hourUnknown`).checked = false;
+    syncCalendar(tag); syncPersonTime(tag);
+  }
+  $$("#gov-grid select").forEach(sel=>{ sel.value = ""; });
+  setSelect("v4-status","未补充");
+  setSelect("v4-lifecycle","已填写");
+  $("#v4-summary").value = "";
+  ["mit-V2","mit-V5","mit-V6"].forEach(id=>{ document.getElementById(id).checked = false; });
+  for(const k of ["equity_decision_aligned","major_matter_mechanism","exit_valuation_method","exit_dispute_mechanism"]){
+    const el = document.getElementById("v4c-"+k); if(el) el.checked = true;
+  }
+  K_ITEMS.forEach((item, idx) => {
+    for(const tag of ["A","B"]){
+      const sc = $(`#k-${tag}-${idx}-score`), ev = $(`#k-${tag}-${idx}-ev`);
+      if(sc) sc.value = ""; if(ev) ev.value = "";
+    }
+  });
+  setSelect("lookback","0"); setSelect("extendWindow","0");
+  renderEventRows([]);
+  state.conflictField = "__reset__";
+  updateConflictPanel();
+  resetConsent();
+  updateExtendHint();
+  resetResultView();
+  applyMarriageEntryUI();
+  setEngineStatus(state.mode === "marriage"
+    ? "表单已清空（八字记录本保留；婚恋边界告知已恢复默认全选）"
+    : (state.mode === "role"
+      ? "表单已清空（八字记录本保留；角色观察确认已恢复默认全选）"
+      : (state.mode === "intro"
+        ? "表单已清空（八字记录本保留；初筛前确认已恢复默认全选）"
+        : "表单已清空（八字记录本保留；生成前确认已恢复默认全选）")), "");
+}
+
+/* =========================================================================
+   采集输入
+   ========================================================================= */
+function numOrNull(v){ if(v === "" || v === null || v === undefined) return null; const n = Number(v); return Number.isFinite(n) ? n : null; }
+function collectPerson(tag){
+  const cal = $(`#${tag}-calendar`).value || "公历";
+  let yy = null, mm = null, dd = null, leap = false;
+  if(cal === "农历"){
+    yy = numOrNull($(`#${tag}-ly`).value);
+    mm = numOrNull($(`#${tag}-lm`).value);
+    dd = numOrNull($(`#${tag}-ld`).value);
+    leap = $(`#${tag}-leap`).checked;
+  } else {
+    const date = $(`#${tag}-date`).value || "";
+    const parts = date.split("-").map(x => parseInt(x, 10));
+    yy = parts[0] || null; mm = parts[1] || null; dd = parts[2] || null;
+  }
+  const unknown = $(`#${tag}-hourUnknown`).checked;
+  const minuteUnknown = $(`#${tag}-minuteUnknown`).checked;
+  const time = $(`#${tag}-time`).value || "";
+  let h = null, minute = null;
+  if(!unknown && time){
+    const [hh, mi] = time.split(":").map(x => parseInt(x, 10));
+    if(Number.isFinite(hh)){ h = hh; minute = minuteUnknown ? null : (Number.isFinite(mi) ? mi : 0); }
+  }
+  const birth = {
+    calendar: cal, y: yy, m: mm, d: dd, h: h, minute: minute,
+    truesun: $(`#${tag}-truesun`).checked
+  };
+  if(cal === "农历") birth.leap = leap;
+  const city = ($(`#${tag}-city`).value || "").trim();
+  if(city) birth.city = city;
+  const prov = $(`#${tag}-province`).value;
+  if(prov) birth.province = prov;
+  const tb = $(`#${tag}-timebasis`).value;
+  if(tb && tb !== "auto") birth.time_basis = tb;
+  const sexVal = $(`#${tag}-sex`).value;
+  return {
+    name: ($(`#${tag}-name`).value || "").trim() || ("当事人" + tag.toUpperCase()),
+    sex: sexVal || null,
+    birth: birth
+  };
+}
+function collectGovernance(){
+  const out = {};
+  $$("#gov-grid select").forEach(sel => {
+    const v = sel.value;
+    out[sel.dataset.gov] = v === "true" ? true : (v === "false" ? false : null);
+  });
+  return out;
+}
+function collectCapability(){
+  const cap = { A:{}, B:{} };
+  K_ITEMS.forEach((item, idx) => {
+    for(const tag of ["A","B"]){
+      const scStr = $(`#k-${tag}-${idx}-score`).value;
+      if(scStr !== ""){
+        cap[tag][item] = { score: Number(scStr), evidence: $(`#k-${tag}-${idx}-ev`).value.trim() };
+      }
+    }
+  });
+  return cap;
+}
+function collectEvents(){
+  const out = [];
+  $$("#events-body tr").forEach(tr => {
+    const type = tr.querySelector(".event-type").value;
+    const year = numOrNull(tr.querySelector(".event-year").value);
+    if(type && year) out.push({type, year});
+  });
+  return out;
+}
+function collectFullInput(){
+  const structure = {}; const uncertainty = {};
+  const stMap = {"funding":"st-funding","equity":"st-equity","decision":"st-decision","division":"st-division","term":"st-term"};
+  for(const [k,id] of Object.entries(stMap)){
+    const v = document.getElementById(id).value;
+    if(["待补充","尚未决定","描述冲突"].includes(v)){ structure[k] = "不确定"; uncertainty[k] = v; }
+    else structure[k] = v;
+  }
+  structure.uncertainty = uncertainty;
+  const cfs = conflictFields();
+  if(cfs.length === 1 && document.getElementById("cf-a")){
+    structure.conflict_detail = { [cfs[0]]: {
+      party_a_statement: $("#cf-a").value.trim(),
+      party_b_statement: $("#cf-b").value.trim(),
+      facts_mutually_exclusive: $("#cf-mutex").checked,
+      evidence_clue: $("#cf-clue").checked,
+      evidence_type: $("#cf-type").value || ""
+    }};
+  }
+
+  const input = {
+    as_of_year: numOrNull($("#asOfYear").value) || 2026,
+    project_type: $("#projectType").value,
+    income_mode: $("#incomeMode").value,
+    investment_mode: $("#investmentMode").value,
+    persons: { person_a: collectPerson("a"), person_b: collectPerson("b") },
+    structure: structure,
+    governance: collectGovernance(),
+    capability: collectCapability(),
+    v4: {
+      status: $("#v4-status").value,
+      lifecycle: $("#v4-lifecycle").value,
+      clause_summary: $("#v4-summary").value.trim(),
+      clauses: $("#v4-status").value === "未补充" ? {} : {
+        equity_decision_aligned: $("#v4c-equity_decision_aligned").checked,
+        major_matter_mechanism: $("#v4c-major_matter_mechanism").checked,
+        exit_valuation_method: $("#v4c-exit_valuation_method").checked,
+        exit_dispute_mechanism: $("#v4c-exit_dispute_mechanism").checked
+      }
+    },
+    mitigations: { V2: $("#mit-V2").checked, V5: $("#mit-V5").checked, V6: $("#mit-V6").checked },
+    planned_start_year: numOrNull($("#plannedStartYear").value),
+    historical_lookback: Number($("#lookback").value || 0),
+    extend_window: Number($("#extendWindow").value || 0),
+    planned_events: collectEvents(),
+    consent: collectConsent()
+  };
+  const boss = $("#decisionBoss").value;
+  if(boss) input.decision_boss = boss;
+  const ds = $("#decisionStatus").value;
+  if(ds) input.decision_status = ds;
+  return input;
+}
+function collectIntroInput(){
+  const input = {
+    mode: "intro",
+    as_of_year: numOrNull($("#introAsOfYear").value) || 2026,
+    project_type: $("#introProjectType").value || "",
+    note: ($("#introNote").value || "").trim(),
+    persons: { person_a: collectPerson("a"), person_b: collectPerson("b") },
+    consent: collectConsent()
+  };
+  return input;
+}
+function collectRoleInput(){
+  const role = currentRoleOption().value;
+  const subtype = $("#roleSubtype").value || null;
+  return {
+    mode: "role",
+    role: role,
+    relation_subtype: subtype,
+    as_of_year: numOrNull($("#roleAsOfYear").value) || 2026,
+    note: ($("#roleNote").value || "").trim(),
+    persons: { person_a: collectPerson("a"), person_b: collectPerson("b") },
+    consent: collectConsent()
+  };
+}
+function collectMarriageInput(){
+  const entry = state.marriageEntry === "self" ? "self" : "couple";
+  const persons = { person_a: collectPerson("a") };
+  if(entry !== "self") persons.person_b = collectPerson("b");
+  const focus = $$("#marriageFocus .m-focus").filter(cb => cb.checked).map(cb => cb.value).slice(0, 2);
+  return {
+    mode: "marriage",
+    entry: entry,
+    as_of_year: numOrNull($("#marriageAsOfYear").value) ?? 2026,
+    relationship_stage: $("#marriageStage").value || (entry === "self" ? "single" : "dating"),
+    relationship_type: $("#marriageRelType").value || "unspecified",
+    rules: { include_future: !!($("#marriageIncludeFuture") && $("#marriageIncludeFuture").checked) },
+    focus: focus,
+    note: ($("#marriageNote").value || "").trim(),
+    persons: persons,
+    consent: collectConsent()
+  };
+}
+function collectInput(){
+  if(state.mode === "marriage") return collectMarriageInput();
+  if(state.mode === "role") return collectRoleInput();
+  return state.mode === "intro" ? collectIntroInput() : collectFullInput();
+}
+
+/* =========================================================================
+   Pyodide 装载（全部本地计算；仅首次需从 CDN 下载运行时）
+   ========================================================================= */
+function b64ToBytes(b64){
+  const bin = atob(b64); const len = bin.length; const bytes = new Uint8Array(len);
+  for(let i=0;i<len;i++) bytes[i] = bin.charCodeAt(i);
+  return bytes;
+}
+function setEngineStatus(text, cls){
+  const box = $("#engineStatus"); const t = $("#engineStatusText");
+  if(t) t.textContent = text;
+  if(box) box.className = "engine-status" + (cls ? " " + cls : "");
+}
+function withTimeout(promise, ms, label){
+  let timer;
+  const timeout = new Promise((_, reject) => { timer = setTimeout(() => reject(new Error(label + "超时")), ms); });
+  return Promise.race([promise, timeout]).finally(() => clearTimeout(timer));
+}
+function loadScript(src){
+  return new Promise((resolve, reject) => {
+    const s = document.createElement("script");
+    const timer = setTimeout(() => { s.onload = null; s.onerror = null; reject(new Error("脚本加载超时：" + src)); }, 15000);
+    s.src = src; s.async = true;
+    s.onload = () => { clearTimeout(timer); resolve(src); };
+    s.onerror = () => { clearTimeout(timer); reject(new Error("脚本加载失败：" + src)); };
+    document.head.appendChild(s);
+  });
+}
+async function initPyodide(){
+  if(state.ready) return state.pyodide;
+  if(state.loadingPromise) return state.loadingPromise;
+  state.loadingPromise = (async () => {
+    const bases = PYODIDE_BASES.slice();
+    const errors = [];
+    for(const base of bases){
+      try {
+        if(typeof window.loadPyodide !== "function"){
+          await loadScript(base + "pyodide.js");
+        }
+        setEngineStatus("正在下载 Python/WASM 运行时（首次约 10–15 MB，之后走浏览器缓存）…", "busy");
+        const py = await withTimeout(window.loadPyodide({ indexURL: base }), 45000, "运行时下载");
+        setEngineStatus("运行时已就绪，正在装载时区数据（tzdata）…", "busy");
+        await withTimeout(py.loadPackage("tzdata"), 30000, "时区数据加载");
+
+        setEngineStatus("正在装载排盘 / 喜用 / 规则模块…", "busy");
+        const b64 = document.getElementById("py-bundle").textContent.trim();
+        py.FS.writeFile("/tmp/partner_bundle.zip", b64ToBytes(b64));
+        await py.runPythonAsync(`
+import zipfile, sys
+zipfile.ZipFile('/tmp/partner_bundle.zip').extractall('/app')
+if '/app' not in sys.path:
+    sys.path.insert(0, '/app')
+import partner_engine.engine as _engine
+import partner_engine.report as _report
+import partner_engine.marriage_engine as _marriage_engine
+`);
+        state.pyodide = py; state.ready = true;
+        setEngineStatus("本地引擎就绪：全部计算在浏览器内完成，出生数据不上传", "ok");
+        return py;
+      } catch(e){ errors.push(base + " → " + (e && e.message ? e.message : String(e))); }
+    }
+    throw new Error("Pyodide 运行时加载失败，请检查网络后重试。" + (errors.length ? "（" + errors.join("；") + "）" : ""));
+  })();
+  try { return await state.loadingPromise; }
+  finally { state.loadingPromise = null; }
+}
+
+/* =========================================================================
+   调用引擎
+   ========================================================================= */
+async function analyze(){
+  if(state.loading) return;
+  const isIntro = state.mode === "intro";
+  const isRole = state.mode === "role";
+  const isMarriage = state.mode === "marriage";
+  const isMarriageSelf = isMarriage && state.marriageEntry === "self";
+  const consent = collectConsent();
+  // 角色模式：仅边界告知项为必勾；A/B 授权项可单独取消（表示该方未授权），由引擎返回“信息不足”且不生成该方盘面画像
+  // 婚恋模式：仅 3 项边界告知必勾，不需要对方授权，引擎不得因授权缺失拒出
+  const consentGateOk = (isRole || isMarriage) ? consent.notices_confirmed : consent.all_confirmed;
+  if(!consentGateOk){
+    const errId = isMarriage ? "#consentMarriageError" : (isRole ? "#consentRoleError" : (isIntro ? "#consentIntroError" : "#consentError"));
+    const err = $(errId); err.classList.remove("hidden");
+    $("#consentSec").scrollIntoView({behavior:"smooth", block:"center"});
+    setEngineStatus(isMarriage
+      ? "请先勾选婚恋合盘的 3 项边界告知（本模式不需要对方单独授权；可点右上角“全选”）"
+      : (isRole
+        ? "请先勾选角色观察的 2 项边界告知（A / B 授权可取消，取消后按“未授权”处理）"
+        : `请先勾选${isIntro ? "第 3 节" : "第 7 节"}全部确认项（可点右上角“全选”一键恢复）`), "err");
+    return;
+  }
+  $("#consentError").classList.add("hidden");
+  $("#consentIntroError").classList.add("hidden");
+  $("#consentRoleError").classList.add("hidden");
+  $("#consentMarriageError").classList.add("hidden");
+  state.loading = true;
+  state.result = null; state.md = ""; state.json = "";
+  const btn = $("#btnAnalyze"); btn.disabled = true;
+  const btnSample = $("#btnSample"), btnClear = $("#btnClear");
+  if(btnSample) btnSample.disabled = true;
+  if(btnClear) btnClear.disabled = true;
+  hideStaleNotice();
+  $("#resultEmpty").classList.add("hidden");
+  $("#resultError").classList.add("hidden");
+  $("#reportView").classList.add("hidden");
+  $("#jsonView").classList.add("hidden");
+  $("#resultActions").classList.add("hidden");
+  $("#summary").classList.add("hidden");
+  $("#resultLoading").classList.remove("hidden");
+  $("#resultLoadingText").textContent = "正在准备本地计算引擎…";
+  let pyRef = null;
+  try{
+    const input = collectInput();
+    state.lastPersonMeta = {a:{sig: personSig(input.persons.person_a)}};
+    if(input.persons.person_b) state.lastPersonMeta.b = {sig: personSig(input.persons.person_b)};
+    state.analyzedInputJson = JSON.stringify(input);
+    if(window.innerWidth <= 1060){ try{ $("#resultPanel").scrollIntoView({behavior:"smooth", block:"start"}); }catch(e){} }
+    const py = await initPyodide();
+    pyRef = py;
+    if(isMarriage){
+      $("#resultLoadingText").textContent = isMarriageSelf
+        ? "正在排盘、读取夫妻宫 / 十神结构 / 伴侣星线索与未来 5 年关系议题观察…"
+        : "正在排盘、计算五维结构（夫妻宫 / 供需 / 日主 / 全盘摩擦 / 月柱）与未来 5 年关系议题观察…";
+      py.globals.set("INPUT_JSON", JSON.stringify(input));
+      const prevPayload = (state.prevCl3Result && state.prevCl3Result.ok && state.prevCl3Result.cl === "CL3" && state.prevCl3Result.entry === input.entry)
+        ? JSON.stringify(state.prevCl3Result) : "null";
+      py.globals.set("PREV_JSON", prevPayload);
+      await py.runPythonAsync(`
+import json
+from partner_engine.marriage_engine import analyze_marriage
+from partner_engine.report import render_marriage_markdown
+_prev = json.loads(PREV_JSON)
+_result = analyze_marriage(json.loads(INPUT_JSON), previous_result=_prev)
+REPORT_MD = render_marriage_markdown(_result)
+RESULT_JSON = json.dumps(_result, ensure_ascii=False, sort_keys=True, indent=2)
+`);
+    } else if(isRole){
+      $("#resultLoadingText").textContent = "正在排盘、生成双向角色线索与现实核验清单…";
+      py.globals.set("INPUT_JSON", JSON.stringify(input));
+      await py.runPythonAsync(`
+import json
+from partner_engine.role_engine import analyze_role
+from partner_engine.report import render_role_markdown
+_result = analyze_role(json.loads(INPUT_JSON))
+REPORT_MD = render_role_markdown(_result)
+RESULT_JSON = json.dumps(_result, ensure_ascii=False, sort_keys=True, indent=2)
+`);
+    } else if(isIntro){
+      $("#resultLoadingText").textContent = "正在排盘、看单人盘 / 月令底盘 / 大运流年并生成初筛报告…";
+      py.globals.set("INPUT_JSON", JSON.stringify(input));
+      await py.runPythonAsync(`
+import json
+from partner_engine.intro import analyze_intro
+from partner_engine.report import render_intro_markdown
+_result = analyze_intro(json.loads(INPUT_JSON))
+REPORT_MD = render_intro_markdown(_result)
+RESULT_JSON = json.dumps(_result, ensure_ascii=False, sort_keys=True, indent=2)
+`);
+    } else {
+      $("#resultLoadingText").textContent = "正在排盘、推大运并计算六维 / 三维 / K / V / 信任档位…";
+      py.globals.set("INPUT_JSON", JSON.stringify(input));
+      await py.runPythonAsync(`
+import json
+from partner_engine.engine import analyze_partnership
+from partner_engine.report import render_markdown
+_result = analyze_partnership(json.loads(INPUT_JSON))
+REPORT_MD = render_markdown(_result)
+RESULT_JSON = json.dumps(_result, ensure_ascii=False, sort_keys=True, indent=2)
+`);
+    }
+    const md = py.globals.get("REPORT_MD");
+    const js = py.globals.get("RESULT_JSON");
+    py.globals.delete("INPUT_JSON"); py.globals.delete("REPORT_MD"); py.globals.delete("RESULT_JSON");
+    if(isMarriage) py.globals.delete("PREV_JSON");
+    const res = JSON.parse(js);
+    if(isMarriage && res.ok){
+      // 仅保留上次 CL3 结果用于补时辰差异对比；完整结果消费后清空，避免重复提示
+      if(res.cl === "CL3") state.prevCl3Result = res;
+      else state.prevCl3Result = null;
+    }
+    state.result = res; state.md = md; state.json = js;
+    showResult(res, md, js);
+    if(res.ok) enrichRecordsFromResult(input, res);
+    refreshStaleNotice();
+    let doneTxt;
+    if(isMarriage){
+      const diffTxt = (res.cl3_supplement_diff && res.cl3_supplement_diff.summary) ? (" · " + res.cl3_supplement_diff.summary) : "";
+      if(!res.ok) doneTxt = "婚恋合盘完成（CL4 拒出）";
+      else if(res.entry === "self") doneTxt = res.cl === "CL3" ? "婚姻底色完成（CL3 时辰未知：仅展示夫妻宫已知线索）" : "婚姻底色完成（单人模式 · 不打分不排名）" + diffTxt;
+      else if(res.cl === "CL3") doneTxt = "婚恋合盘完成（CL3 时辰未知：仅展示日主 / 夫妻宫已知 / 月柱线索，不出综合指数）";
+      else doneTxt = "婚恋合盘完成 · 五维结构观察 + 观察卡（主报告不出总分）" + diffTxt;
+    } else if(isRole){
+      doneTxt = !res.ok ? "角色观察完成（CL4 拒出）"
+        : (res.status === "信息不足" ? "角色观察完成（信息不足：未生成未授权方画像）"
+          : (res.evidence_status === "insufficient" ? "角色观察完成（信息不足：候选时辰线索不一致）" : "角色观察完成"));
+    } else if(isIntro){
+      doneTxt = res.ok ? (res.status && res.status.indexOf("区间初筛") === 0 ? "初筛完成（CL3 时辰未知区间）" : "初筛完成") : "初筛完成（CL4 拒出）";
+    } else {
+      doneTxt = res.ok ? (res.status === "待澄清" ? "分析完成（待澄清，不出档位）" : "分析完成") : "分析完成（CL4 拒出报告）";
+    }
+    setEngineStatus(doneTxt + " · 本地计算 · 数据未上传" + (res.digest_sha256 ? " · 摘要 " + res.digest_sha256.slice(0,10) : ""), res.ok ? "ok" : "err");
+  }catch(err){
+    // 不把输入或异常对象写入日志；错误提示做脱敏，不原样展示内部异常文本
+    state.analyzedInputJson = null;
+    $("#resultLoading").classList.add("hidden");
+    const rawMsg = (err && err.message) ? String(err.message) : "";
+    const isRuntimeErr = /pyodide|运行时|CDN|脚本加载|时区数据|超时/i.test(rawMsg);
+    const box = $("#resultError");
+    box.textContent = isRuntimeErr
+      ? "运行失败：本地运行时加载失败。请确认网络可访问 jsDelivr CDN（仅首次加载 Pyodide 需要），或刷新页面重试。"
+      : "运行失败：本地引擎未能完成本次计算。请检查输入是否完整后重试；若持续失败，请刷新页面。";
+    box.classList.remove("hidden");
+    setEngineStatus("运行失败", "err");
+  }finally{
+    if(pyRef){
+      for(const k of ["INPUT_JSON","REPORT_MD","RESULT_JSON","PREV_JSON","_result","_prev"]){
+        try{ pyRef.globals.delete(k); }catch(e){}
+      }
+    }
+    state.loading = false; btn.disabled = false;
+    if(btnSample) btnSample.disabled = false;
+    if(btnClear) btnClear.disabled = false;
+    $("#resultLoading").classList.add("hidden");
+  }
+}
+
+function addChip(label, value, cls){
+  const d = document.createElement("div");
+  d.className = "chip" + (cls ? " " + cls : "");
+  d.innerHTML = `<div class="k">${escapeHtml(label)}</div><div class="v">${escapeHtml(String(value))}</div>`;
+  $("#summary").appendChild(d);
+}
+const ROLE_STATUS_CN = {sufficient:"线索较充分", partial:"部分线索", insufficient:"信息不足", uncovered:"暂无足够信号"};
+function renderSummary(res){
+  const box = $("#summary"); box.innerHTML = ""; box.classList.remove("hidden");
+  if(!res.ok){
+    if(res.mode === "intro") addChip("模式", "初识期八字初筛", "");
+    if(res.mode === "role") addChip("模式", "角色关系观察", "");
+    if(res.mode === "marriage") addChip("模式", res.entry === "self" ? "我的婚姻底色 · 单人" : "婚恋合盘 · 双人", "");
+    addChip("状态", "拒出报告", "bad");
+    addChip("代码", res.code || "CL4", "bad");
+    if((res.mode === "intro" || res.mode === "role" || res.mode === "marriage") && res.reason) addChip("原因", res.reason, "bad");
+    return;
+  }
+  if(res.mode === "marriage"){
+    const isSelf = res.entry === "self";
+    const unknownHour = res.cl === "CL3";
+    addChip("模式", isSelf ? "我的婚姻底色 · 单人" : "婚恋合盘 · 双人五维观察", "");
+    if(res.stage_label) addChip("关系阶段", res.stage_label, "");
+    if(res.rel_type_label) addChip("关系类型", res.rel_type_label, "");
+    if(res.cl) addChip("置信度", res.cl, unknownHour ? "warn" : "");
+    if(res.cl3_supplement_diff && res.cl3_supplement_diff.summary) addChip("补时辰变化", res.cl3_supplement_diff.summary, "warn");
+    if(isSelf){
+      const prof = res.self_profile || {};
+      const kw = prof.keywords || [];
+      if(kw.length) addChip("关系关键词", kw.join(" ｜ "), "");
+      if(!unknownHour){
+        const selfAct = prof.activity;
+        if(selfAct && Array.isArray(selfAct.years)){
+          const highs = selfAct.years.filter(r => r.level === "高").map(r => r.year);
+          addChip("未来 5 年议题", highs.length ? ("高活跃年 " + highs.join("、")) : "无高活跃年（详见第 6 章）", highs.length ? "warn" : "");
+        } else {
+          addChip("未来 5 年议题", "未开启（可勾选“开启大运 / 未来 5 年议题观察”）", "");
+        }
+      }
+      if(unknownHour) addChip("状态", "CL3 时辰未知 · 仅展示夫妻宫已知线索", "warn");
+      addChip("边界", "单人模式 · 无总分 · 不打分不排名", "");
+    } else {
+      const dims = res.dimensions || {};
+      ["DAY","SUPPLY","TONE","FRICTION","MONTH_STRUCT"].forEach(k => {
+        const d = dims[k];
+        if(!d) return;
+        if(unknownHour){
+          addChip(d.name || k, "CL3 定性 · " + (d.available ? (d.label || "已知线索") : "时辰未知暂不评估"), "warn");
+        } else if(d.available && d.score !== null && d.score !== undefined){
+          const cls = d.score >= 65 ? "g1" : (d.score <= 35 ? "g3" : "");
+          addChip(d.name || k, Number(d.score).toFixed(1) + " · " + (d.label || ""), cls);
+        } else {
+          addChip(d.name || k, d.label || "暂不评估", "warn");
+        }
+      });
+      const card = res.observation_card || {};
+      addChip("关系观察卡", `互补线索 ${(card.complementary||[]).length} · 待沟通议题 ${(card.topics||[]).length} · 对话问题 ${(card.questions||[]).length}`, "");
+      const act = res.relationship_activity;
+      if(act && Array.isArray(act.years)){
+        const highs = act.years.filter(r => r.level === "高").map(r => r.year);
+        addChip("未来 5 年议题", highs.length ? ("高活跃年 " + highs.join("、")) : "无高活跃年（详见第 9 章）", highs.length ? "warn" : "");
+      } else if(!unknownHour){
+        addChip("未来 5 年议题", "未开启（可勾选“开启大运 / 未来 5 年议题观察”）", "");
+      }
+      if(unknownHour) addChip("状态", "CL3 时辰未知 · 不出综合指数", "warn");
+      addChip("边界", "主报告不出总分 / A/B/C 档 · 非成功率 · 不判断去留", "");
+    }
+    return;
+  }
+  if(res.mode === "role"){
+    addChip("模式", "角色关系观察", "");
+    addChip("角色", res.role_label || "—", "");
+    if(res.subtype_label) addChip("子类型", res.subtype_label, "");
+    addChip("类别", res.tier === "B" ? "边界核验型 · B 类" : "双向观察型 · A 类", res.tier === "B" ? "warn" : "");
+    if(res.cl) addChip("置信度", res.cl, res.cl === "CL3" ? "warn" : "");
+    addChip("证据状态", ROLE_STATUS_CN[res.evidence_status] || res.evidence_status || "—", res.evidence_status === "insufficient" ? "warn" : "");
+    if(res.evidence_status === "insufficient" && Array.isArray(res.notes) && res.notes.length){
+      addChip("信息提示", res.notes.join("；"), "warn");
+    }
+    const auth = res.authorization || {};
+    const authMode = auth.mode || "unknown";
+    if(authMode !== "both"){
+      const authTxt = authMode === "self_only"
+        ? ("仅" + (auth.a_authorized ? " A " : " B ") + "已授权 · 不生成未授权方画像")
+        : "双方均未授权 · 不出盘面线索";
+      addChip("授权状态", authTxt, "warn");
+    }
+    const dirs = res.directions || {};
+    ["BA","AB"].forEach(k => {
+      const d = dirs[k];
+      if(d && (d.label || d.evidence_status)){
+        addChip(k === "BA" ? "B → A 方向" : "A → B 方向",
+          [d.label, ROLE_STATUS_CN[d.evidence_status] || d.evidence_status].filter(Boolean).join(" · "),
+          d.evidence_status === "uncovered" || d.evidence_status === "insufficient" ? "warn" : "");
+      }
+    });
+    addChip("边界", "不出适配分 · 不出档位 · 不排名", "");
+    return;
+  }
+  if(res.status === "待澄清"){
+    addChip("状态", "待澄清 · 不出档位", "warn");
+    addChip("置信度", res.cl || "—", "");
+    return;
+  }
+  if(res.mode === "intro" && res.score){
+    const sc = res.score, lvlCls = sc.level === "A" ? "g1" : (sc.level === "B" ? "g2" : "g3");
+    addChip("模式", "初识期八字初筛", "");
+    addChip("置信度", res.cl || "—", "");
+    if(res.cl3_range){
+      const rng = res.cl3_range;
+      addChip("区间分", rng.min.toFixed(1) + "—" + rng.max.toFixed(1), "warn");
+      if(rng.unknown_names && rng.unknown_names.length) addChip("时辰未知", rng.unknown_names.join("、") + "（候选时辰区间）", "warn");
+      addChip("基准（保守端）", rng.base_level + " · " + rng.base_level_name, rng.base_level === "A" ? "g1" : (rng.base_level === "B" ? "g2" : "g3"));
+      if(!rng.same_level) addChip("上限档（参考）", rng.ceiling_level + " · " + rng.ceiling_level_name, rng.ceiling_level === "A" ? "g1" : (rng.ceiling_level === "B" ? "g2" : "g3"));
+    } else {
+      addChip("双人盘面倾向分", sc.total.toFixed(1) + " / 100", lvlCls);
+    }
+    addChip("初筛倾向", sc.level + " · " + sc.title, lvlCls);
+    if(res.cl3_range) addChip("基准分", sc.total.toFixed(1), "");
+    if(res.window) addChip("大运流年", res.window.label + " " + Number(res.window.score).toFixed(1), res.window.score >= 62 ? "g1" : (res.window.score <= 38 ? "g3" : ""));
+    if(res.month_chassis) addChip("月令底盘", res.month_chassis.subtype + " " + Number(res.month_chassis.score).toFixed(1), res.month_chassis.score >= 65 ? "g1" : (res.month_chassis.score <= 35 ? "g3" : ""));
+    addChip("边界", "非成功率 · 不评级 · 不排名", "");
+    return;
+  }
+  const g = res.grading;
+  if(res.cl) addChip("置信度", res.cl, "");
+  if(res.cl3_range){
+    const rng = res.cl3_range;
+    if(rng.display_mode === "same"){
+      addChip("区间档位", rng.base_grade + " " + rng.base_name, "g" + rng.base_grade.slice(1));
+    } else {
+      addChip("基准档（最悲观）", rng.base_grade + " " + rng.base_name, "g" + rng.base_grade.slice(1));
+      addChip("上限档（参考）", rng.ceiling_grade + " " + rng.ceiling_name, "g" + rng.ceiling_grade.slice(1));
+      addChip("区间跨度", rng.grade_gap === 1 ? "跨一档 · 以基准档评价" : "跨 " + rng.grade_gap + " 档 · 建议先补时辰", "warn");
+    }
+  } else {
+    addChip("最终档位", g.final_grade + " " + g.final_name, "g" + g.final_grade.slice(1));
+  }
+  if(res.cl3_range && res.cl3_range.c_range){
+    addChip("C 区间", res.cl3_range.c_range.min.toFixed(1) + "—" + res.cl3_range.c_range.max.toFixed(1) + " · " + res.cl3_range.c_range.bands.join("/"), "");
+  } else {
+    addChip("C", Number(g.C_adj).toFixed(1) + " · " + g.C_band, "");
+  }
+  if(res.cl3_range && res.cl3_range.r_range){
+    addChip("R 区间", res.cl3_range.r_range.min.toFixed(1) + "—" + res.cl3_range.r_range.max.toFixed(1) + " · " + res.cl3_range.r_range.bands.join("/"), "");
+  } else {
+    addChip("R", Number(g.R).toFixed(1) + " · " + g.R_band, "");
+  }
+  if(res.cl3_range && Object.values(res.cl3_range.v_uncertainty||{}).some(v=>v.status==="可能触发")){
+    addChip("否决不确定", "存在可能触发项 · 保护性判断", "warn");
+  }
+  addChip("K", res.k_capability.level + (g.K_Cap ? " → " + g.K_Cap : ""), "");
+  addChip("V 封顶", g.V_Cap || "无", g.V_Cap ? "warn" : "");
+  if(g.capped) addChip("已封顶", g.caps.map(c => c.source + " " + c.before + "→" + c.after).join("；"), "warn");
+  if(res.symmetry){
+    if(res.symmetry.is_asymmetric){
+      addChip("不对称提示", "|C_a−C_b|=" + res.symmetry.asymmetry + " > 25 · 双方分别确认", "bad");
+    } else {
+      addChip("不对称度", "|C_a−C_b|=" + res.symmetry.asymmetry, "");
+    }
+  }
+}
+const EV_CATS = [
+  {key:"all", label:"全部"}, {key:"C", label:"C 六维关系"}, {key:"R", label:"R 利益风险"},
+  {key:"K", label:"K 能力"}, {key:"V", label:"V 否决封顶"}, {key:"G", label:"G 结构修正"},
+  {key:"I", label:"I 初筛证据"},
+  {key:"M", label:"M 婚恋证据"},
+  {key:"O", label:"情境与时间轴"}
+];
+function evMeta(e){
+  const id = String(e.id || e.claim_id || "");
+  if(id.startsWith("E-I-")) return {cat:"I", badge:id.slice(4)};
+  if(id.startsWith("E-M-")) return {cat:"M", badge:id.slice(4)};
+  if(id.startsWith("E-C-")) return {cat:"C", badge:id.slice(4)};
+  if(id.startsWith("E-R-")) return {cat:"R", badge:id.slice(4)};
+  if(id === "E-K") return {cat:"K", badge:"K"};
+  if(id.startsWith("E-V")) return {cat:"V", badge:id.slice(2)};
+  if(id.startsWith("E-G")) return {cat:"G", badge:id.slice(2)};
+  if(id === "E-PADJ") return {cat:"O", badge:"P_adj"};
+  if(id === "E-TL") return {cat:"O", badge:"时间轴"};
+  return {cat:"O", badge:id.replace(/^E-/,"") || "证据"};
+}
+function evImpactHtml(e){
+  const imp = e.impact || {}; const out = [];
+  if(imp.score !== undefined && imp.score !== null) out.push(`得分 <b>${escapeHtml(String(imp.score))}</b>`);
+  if(imp.weight_effective !== undefined && imp.weight_effective !== null) out.push(`权重 <b>${escapeHtml((Number(imp.weight_effective)/100).toFixed(1))}%</b>`);
+  if(imp.contribution !== undefined && imp.contribution !== null) out.push(`贡献 <b>${escapeHtml(Number(imp.contribution).toFixed(2))}</b>`);
+  if(imp.level) out.push(`${imp.dimension === "综合" ? "档位" : "能力等级"} <b>${escapeHtml(imp.level)}</b>`);
+  if(imp.level && imp.cap !== undefined) out.push(`封顶 <b>${escapeHtml(imp.cap || "无")}</b>`);
+  else if(imp.cap !== undefined && imp.cap) out.push(`封顶 <b>${escapeHtml(imp.cap)}</b>`);
+  if(imp.delta !== undefined && imp.delta !== null) out.push(`修正 <b>${Number(imp.delta) > 0 ? "+" : ""}${escapeHtml(String(imp.delta))}</b>`);
+  if(imp.status) out.push(`状态 <b>${escapeHtml(imp.status)}</b>`);
+  if(imp.dimension) out.push(`影响 <b>${escapeHtml(imp.dimension)}</b>`);
+  return out.map(x=>`<span class="ev-metric">${x}</span>`).join("");
+}
+const CLAIM_TYPE_CN = {
+  chart_fact: "盘面事实", rule_trigger: "规则触发", rule_interpretation: "规则解释",
+  interaction_hypothesis: "互动假设", reality_question: "现实确认问题"
+};
+const CERTAINTY_SCOPE_CN = {
+  date_structural: "日柱 / 月柱 / 日干结构", full_chart_structural: "完整四柱结构",
+  full_chart_supply: "完整四柱供需", time_window: "时间窗口", reality_prompt: "现实对话核验"
+};
+const EVIDENCE_STATUS_CN = {
+  complete_rule_trace: "完整规则追溯", partial_hour_missing: "时辰未知（部分线索）",
+  rule_coverage_partial: "规则覆盖部分"
+};
+function renderEvidenceLedger(ledger){
+  const catCounts = {all: ledger.length};
+  const items = ledger.map((e, idx) => {
+    const m = evMeta(e); catCounts[m.cat] = (catCounts[m.cat] || 0) + 1;
+    const snap = e.input_snapshot || {};
+    const f4 = e.four || {};
+    const isIntro = snap.mode === "intro";
+    const isMarriage = snap.mode === "marriage";
+    const eff = snap.structure_effective || {};
+    const pt = snap.project_type || "";
+    const projectName = PROJECT_TYPES[pt] || pt || "未填项目";
+    let metaChips, structChips;
+    if(isIntro){
+      metaChips = [`基准年 ${snap.as_of_year ?? "—"}`, "模式 初筛", `置信度 ${snap.cl || "—"}`]
+        .map(t => `<span class="ev-chip">${escapeHtml(t)}</span>`).join("");
+      structChips = [["A", snap.A || {}], ["B", snap.B || {}]].filter(([,p]) => p && p.name).map(([t,p]) =>
+        `<span class="ev-chip"><b>${t}</b>${escapeHtml([p.name, (p.pillars||[]).join(" "), p.geju || ""].filter(Boolean).join(" · "))}</span>`
+      ).join("");
+    } else if(isMarriage){
+      const isSelfSnap = snap.entry === "self" || !snap.B;
+      metaChips = [
+        `基准年 ${snap.as_of_year ?? "—"}`,
+        `模式 ${isSelfSnap ? "我的婚姻底色 · 单人" : "婚恋合盘 · 双人"}`,
+        `阶段 ${snap.stage || "—"}`,
+        isSelfSnap ? "" : `关系类型 ${snap.rel_type || "—"}`,
+        `置信度 ${snap.cl || "—"}`,
+        e.layer ? `层级 ${e.layer}` : "",
+        e.claim_type ? `类型 ${CLAIM_TYPE_CN[e.claim_type] || e.claim_type}` : "",
+        e.hour_dependency ? `时辰依赖 ${e.hour_dependency}` : ""
+      ].filter(Boolean).map(t => `<span class="ev-chip">${escapeHtml(t)}</span>`).join("");
+      structChips = (isSelfSnap ? [["A", snap.A || {}]] : [["A", snap.A || {}], ["B", snap.B || {}]]).filter(([,p]) => p && p.name).map(([t,p]) =>
+        `<span class="ev-chip"><b>${t}</b>${escapeHtml([p.name, (p.pillars||[]).join(" "), p.day_master || ""].filter(Boolean).join(" · "))}</span>`
+      ).join("");
+    } else {
+      metaChips = [
+        `基准年 ${snap.as_of_year ?? "—"}`, projectName, `模板 ${snap.template || "—"}`, `置信度 ${snap.cl || "—"}`
+      ].map(t => `<span class="ev-chip">${escapeHtml(t)}</span>`).join("");
+      structChips = Object.keys(FIELD_CN).map(k =>
+        (eff[k] !== undefined && eff[k] !== null && eff[k] !== "") ? `<span class="ev-chip"><b>${escapeHtml(FIELD_CN[k])}</b>${escapeHtml(String(eff[k]))}</span>` : ""
+      ).join("");
+    }
+    const impact = evImpactHtml(e);
+    const v2Bits = [];
+    if(e.claim_type) v2Bits.push(`类型：${CLAIM_TYPE_CN[e.claim_type] || e.claim_type}`);
+    if(e.certainty_scope) v2Bits.push(`适用范围：${CERTAINTY_SCOPE_CN[e.certainty_scope] || e.certainty_scope}`);
+    if(e.evidence_status) v2Bits.push(`证据状态：${EVIDENCE_STATUS_CN[e.evidence_status] || e.evidence_status}`);
+    if(e.validation_level) v2Bits.push(`验证级别：${e.validation_level === "rule_only_not_empirical" ? "仅规则复算 · 非实证" : e.validation_level}`);
+    if(e.source_signal_ids && e.source_signal_ids.length) v2Bits.push(`来源信号：${e.source_signal_ids.join(" / ")}`);
+    const lims = Array.isArray(e.limitations) ? e.limitations : [];
+    const contras = Array.isArray(e.contradicting_signals) ? e.contradicting_signals : [];
+    const v2Html = (v2Bits.length || lims.length || contras.length) ? `<div class="ev-v2" style="margin:8px 0;padding:8px 10px;border-radius:8px;background:#f8f6f3;font-size:12px;line-height:1.7">
+      ${v2Bits.length ? `<div><b>marriage-2.0 账本字段</b>：${escapeHtml(v2Bits.join(" ｜ "))}</div>` : ""}
+      ${lims.length ? `<div><b>限制与边界</b>：${escapeHtml(lims.join("；"))}</div>` : ""}
+      ${contras.length ? `<div><b>反向 / 并存信号</b>：${escapeHtml(contras.map(x => (x && x.summary) ? x.summary : JSON.stringify(x)).join("；"))}</div>` : ""}
+    </div>` : "";
+    const raw = JSON.stringify(snap, null, 2);
+    return `<article class="ev-card" data-cat="${m.cat}" data-idx="${idx}">
+      <button type="button" class="ev-head" aria-expanded="false">
+        <span class="ev-head-main">
+          <span class="ev-badge cat-${m.cat}">${escapeHtml(m.badge)}</span>
+          <span class="ev-claim">${escapeHtml(e.claim || e.claim_text || "")}</span>
+          <span class="ev-rule">${escapeHtml(e.rule_id || "—")} · v${escapeHtml(e.rule_version || "—")}</span>
+          <span class="ev-chev">▾</span>
+        </span>
+        <span class="ev-snap"><span class="ev-snap-label">输入快照</span>${metaChips}</span>
+      </button>
+      <div class="ev-body">
+        ${impact ? `<div class="ev-impact">${impact}</div>` : ""}
+        ${structChips ? `<div class="ev-struct"><span class="ev-snap-label">${isIntro ? "双方命盘" : (isMarriage ? (snap.entry === "self" || !snap.B ? "我的命盘" : "双方命盘") : "五维结构")}</span>${structChips}</div>` : ""}
+        ${v2Html}
+        <div class="ev-grid">
+          <section class="ev-cell panmian"><div class="ev-k"><span class="ico">1</span>盘面事实</div><div class="ev-v">${escapeHtml(f4.panmian || "—")}</div></section>
+          <section class="ev-cell rule"><div class="ev-k"><span class="ico">2</span>规则事实</div><div class="ev-v">${escapeHtml(f4.rule || "—")}</div></section>
+          <section class="ev-cell interp"><div class="ev-k"><span class="ico">3</span>解释结论</div><div class="ev-v">${escapeHtml(f4.interpretation || "—")}</div></section>
+          <section class="ev-cell advice"><div class="ev-k"><span class="ico">4</span>${isMarriage ? "现实核验 / 建议" : (isIntro ? "行动建议" : "治理建议")}</div><div class="ev-v">${escapeHtml(String(f4.advice || "—").replace(/^建议[：:]\s*/, ""))}</div></section>
+        </div>
+        <details class="ev-raw"><summary>查看原始输入快照（JSON）</summary><pre>${escapeHtml(raw)}</pre></details>
+      </div>
+    </article>`;
+  }).join("");
+  const filters = EV_CATS.filter(c => c.key === "all" || catCounts[c.key]).map(c =>
+    `<button type="button" class="ev-filter${c.key === "all" ? " on" : ""}" data-cat="${c.key}" aria-pressed="${c.key === "all" ? "true" : "false"}">${escapeHtml(c.label)}<span class="n">${catCounts[c.key] || 0}</span></button>`
+  ).join("");
+  const isIntroLedger = ledger.some(e => e && e.input_snapshot && e.input_snapshot.mode === "intro");
+  const isMarriageLedger = ledger.some(e => e && e.input_snapshot && e.input_snapshot.mode === "marriage");
+  const hasV2 = ledger.some(e => e && e.claim_type);
+  return `<div class="ev-intro">每条结论拆成「① 盘面事实 / ② 规则事实 / ③ 解释结论 / ④ ${isMarriageLedger ? "现实核验 / 建议" : (isIntroLedger ? "行动建议" : "治理建议")}」，输入快照以标签展示。点击卡片展开详情，可按类别筛选。${hasV2 ? " marriage-2.0 账本会额外展示层级、claim_type、适用范围、限制、反向信号与证据状态。" : ""}</div>
+    <div class="ev-toolbar">
+      <div class="ev-summary">共 <b>${ledger.length}</b> 条证据 · 当前显示 <b id="evShownCount">${ledger.length}</b> 条 · 已展开 <b id="evOpenCount">0</b> 条</div>
+      <div class="ev-tools"><button type="button" data-ev="expand">展开全部</button><button type="button" data-ev="collapse">收起全部</button></div>
+    </div>
+    <div class="ev-filters" role="group" aria-label="按证据类别筛选">${filters}</div>
+    <div class="ev-list">${items}</div>`;
+}
+function enhanceReport(reportEl, res){
+  if(res && res.mode === "role") return;
+  const ledger = res && res.evidence_ledger;
+  if(!Array.isArray(ledger) || !ledger.length) return;
+  const h2 = Array.from(reportEl.querySelectorAll("h2")).find(h => h.textContent.includes("证据账本") || h.textContent.includes("依据账本"));
+  if(!h2) return;
+  let node = h2.nextElementSibling;
+  while(node && node.tagName !== "H2"){ const next = node.nextElementSibling; node.remove(); node = next; }
+  const wrap = document.createElement("div"); wrap.className = "ev-wrap"; wrap.innerHTML = renderEvidenceLedger(ledger);
+  h2.insertAdjacentElement("afterend", wrap);
+  const countEl = wrap.querySelector("#evOpenCount"), shownEl = wrap.querySelector("#evShownCount");
+  const updateCount = () => {
+    const cards = Array.from(wrap.querySelectorAll(".ev-card"));
+    const vis = cards.filter(c => !c.hidden);
+    if(shownEl) shownEl.textContent = String(vis.length);
+    if(countEl) countEl.textContent = String(vis.filter(c => c.classList.contains("open")).length);
+  };
+  wrap.querySelectorAll(".ev-head").forEach(btn => btn.addEventListener("click", () => {
+    const card = btn.closest(".ev-card"); const open = card.classList.toggle("open");
+    btn.setAttribute("aria-expanded", open ? "true" : "false"); updateCount();
+  }));
+  wrap.querySelectorAll("[data-ev]").forEach(btn => btn.addEventListener("click", () => {
+    const open = btn.dataset.ev === "expand";
+    wrap.querySelectorAll(".ev-card").forEach(card => {
+      card.classList.toggle("open", open);
+      const h = card.querySelector(".ev-head"); if(h) h.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+    updateCount();
+  }));
+  const filterBtns = wrap.querySelectorAll(".ev-filter");
+  filterBtns.forEach(btn => btn.addEventListener("click", () => {
+    filterBtns.forEach(b => { const on = b === btn; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on ? "true" : "false"); });
+    const cat = btn.dataset.cat;
+    wrap.querySelectorAll(".ev-card").forEach(card => { card.hidden = !(cat === "all" || card.dataset.cat === cat); });
+    updateCount();
+  }));
+  updateCount();
+}
+function hideStaleNotice(){ const n = $("#staleNotice"); if(n) n.classList.add("hidden"); }
+function isInputChangedFromResult(){
+  if(!state.result || !state.analyzedInputJson) return false;
+  try { return JSON.stringify(collectInput()) !== state.analyzedInputJson; } catch(e){ return true; }
+}
+function refreshStaleNotice(){
+  const n = $("#staleNotice"); if(!n) return;
+  if(state.result && isInputChangedFromResult()){
+    const mode = state.result.mode;
+    const label = mode === "marriage" ? (state.result.entry === "self" ? "婚姻底色" : "婚恋合盘") : (mode === "role" ? "角色观察" : (mode === "intro" ? "初筛" : "诊断"));
+    const txt = $("#staleNoticeText"); if(txt) txt.textContent = `输入已变更，当前显示的是上一次${label}结果（按变更前输入生成）。`;
+    const btn = $("#staleRerun"); if(btn) btn.textContent = mode === "marriage"
+      ? (state.result.entry === "self" ? "用当前输入重新查看" : "用当前输入重新合盘")
+      : (mode === "role" ? "用当前输入重新观察" : "用当前输入重新诊断");
+    n.classList.remove("hidden");
+  } else {
+    n.classList.add("hidden");
+  }
+}
+function resetResultView(){
+  state.result = null; state.md = ""; state.json = ""; state.lastPersonMeta = {}; state.analyzedInputJson = null; state.prevCl3Result = null;
+  const shareBtn = $("#btnCopyCard"); if(shareBtn) shareBtn.classList.add("hidden");
+  const summary = $("#summary"); if(summary){ summary.innerHTML = ""; summary.classList.add("hidden"); }
+  const rv = $("#reportView"); if(rv){ rv.innerHTML = ""; rv.classList.add("hidden"); }
+  const jv = $("#jsonView"); if(jv){ jv.textContent = ""; jv.classList.add("hidden"); }
+  const actions = $("#resultActions"); if(actions) actions.classList.add("hidden");
+  const err = $("#resultError"); if(err){ err.classList.add("hidden"); err.textContent = ""; }
+  const loading = $("#resultLoading"); if(loading) loading.classList.add("hidden");
+  const empty = $("#resultEmpty"); if(empty) empty.classList.remove("hidden");
+  const hint = $("#copyHint"); if(hint) hint.textContent = "";
+  const toFull = $("#btnToFull"); if(toFull) toFull.classList.add("hidden");
+  const anon = $("#anonExport"); if(anon) anon.checked = false;
+  const anonWrap = $("#anonExportWrap"); if(anonWrap) anonWrap.classList.add("hidden");
+  hideStaleNotice();
+  switchTab("report");
+}
+function showResult(res, md, js){
+  hideStaleNotice();
+  renderSummary(res);
+  const report = $("#reportView");
+  report.innerHTML = renderMarkdown(md);
+  enhanceReport(report, res);
+  const jsonView = $("#jsonView");
+  jsonView.textContent = js;
+  $("#resultActions").classList.remove("hidden");
+  const toFull = $("#btnToFull"); if(toFull) toFull.classList.toggle("hidden", !(res && res.mode === "intro" && res.ok));
+  const shareBtn = $("#btnCopyCard"); if(shareBtn) shareBtn.classList.toggle("hidden", !(res && res.mode === "marriage" && res.ok));
+  const anonEligible = !!(res && (res.mode === "role" || res.mode === "marriage") && res.ok);
+  const anonWrap = $("#anonExportWrap"); if(anonWrap) anonWrap.classList.toggle("hidden", !anonEligible);
+  const anonBox = $("#anonExport"); if(anonBox && !anonEligible) anonBox.checked = false;
+  const anonLabel = $("#anonExportLabel");
+  if(anonLabel) anonLabel.textContent = (res && res.mode === "marriage")
+    ? "最少信息导出 .md / .json（隐藏姓名、出生日期与城市，删除现实备注；婚恋模式可用）"
+    : "最少信息导出 .md / .json（隐藏姓名、出生日期与城市）";
+  $("#copyHint").textContent = "";
+  switchTab("report");
+}
+function switchTab(tab){
+  state.tab = tab;
+  $("#tabReport").classList.toggle("on", tab === "report");
+  $("#tabJson").classList.toggle("on", tab === "json");
+  $("#tabReport").setAttribute("aria-selected", tab === "report" ? "true" : "false");
+  $("#tabJson").setAttribute("aria-selected", tab === "json" ? "true" : "false");
+  $("#reportView").classList.toggle("hidden", tab !== "report" || !state.result);
+  $("#jsonView").classList.toggle("hidden", tab !== "json" || !state.result);
+}
+
+/* =========================================================================
+   轻量 Markdown 渲染（仅覆盖报告实际用到的语法：标题 / 段落 / 列表 / 引用 / 表格 / 分隔线 / 行内强调与代码）
+   ========================================================================= */
+function escapeHtml(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+function inlineMd(s){
+  let t = escapeHtml(s);
+  t = t.replace(/`([^`]+)`/g, "<code>$1</code>");
+  t = t.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
+  return t;
+}
+function isTableSep(line){ return /^\s*\|?[\s:|\-]+\|[\s:|\-]*$/.test(line) && line.includes("-"); }
+function renderMarkdown(md){
+  const lines = String(md || "").replace(/\r\n/g, "\n").split("\n");
+  let html = ""; let para = [];
+  const flushPara = () => { if(para.length){ html += "<p>" + para.map(inlineMd).join("<br>") + "</p>"; para = []; } };
+  let i = 0;
+  while(i < lines.length){
+    const line = lines[i];
+    if(line.trim() === ""){ flushPara(); i++; continue; }
+    // 表格
+    if(line.trim().startsWith("|") && i + 1 < lines.length && isTableSep(lines[i+1])){
+      flushPara();
+      const parseRow = (l) => {
+        let s = l.trim();
+        if(s.startsWith("|")) s = s.slice(1);
+        if(s.endsWith("|")) s = s.slice(0, -1);
+        return s.split("|").map(c => c.trim());
+      };
+      const head = parseRow(line); i += 2;
+      let th = "<thead><tr>" + head.map(c => `<th>${inlineMd(c)}</th>`).join("") + "</tr></thead>";
+      let tb = "<tbody>";
+      while(i < lines.length && lines[i].trim().startsWith("|")){
+        const cells = parseRow(lines[i]);
+        tb += "<tr>" + cells.map(c => `<td>${inlineMd(c)}</td>`).join("") + "</tr>";
+        i++;
+      }
+      tb += "</tbody>";
+      html += `<table>${th}${tb}</table>`;
+      continue;
+    }
+    // 标题
+    if(line.startsWith("# ")){ flushPara(); html += `<h1>${inlineMd(line.slice(2))}</h1>`; i++; continue; }
+    if(line.startsWith("## ")){ flushPara(); html += `<h2>${inlineMd(line.slice(3))}</h2>`; i++; continue; }
+    if(line.startsWith("### ")){ flushPara(); html += `<h3>${inlineMd(line.slice(4))}</h3>`; i++; continue; }
+    // 分隔线
+    if(/^\s*---+\s*$/.test(line)){ flushPara(); html += "<hr>"; i++; continue; }
+    // 引用
+    if(line.startsWith("> ")){
+      flushPara();
+      const buf = [];
+      while(i < lines.length && lines[i].startsWith("> ")){ buf.push(lines[i].slice(2)); i++; }
+      html += `<blockquote>${buf.map(inlineMd).join("<br>")}</blockquote>`;
+      continue;
+    }
+    // 无序列表
+    const mUl = line.match(/^(\s*)-\s+(.*)$/);
+    if(mUl){
+      flushPara();
+      const lvl = Math.floor(mUl[1].length / 2);
+      html += `<div class="md-li lvl${Math.min(lvl,2)}"><span class="bullet">•</span>${inlineMd(mUl[2])}</div>`;
+      i++; continue;
+    }
+    // 有序列表
+    const mOl = line.match(/^(\s*)(\d+)\.\s+(.*)$/);
+    if(mOl){
+      flushPara();
+      const lvl = Math.floor(mOl[1].length / 2);
+      html += `<div class="md-li lvl${Math.min(lvl,2)}"><span class="onum">${mOl[2]}.</span>${inlineMd(mOl[3])}</div>`;
+      i++; continue;
+    }
+    // 普通段落
+    para.push(line.trim()); i++;
+  }
+  flushPara();
+  return html;
+}
+
+/* =========================================================================
+   下载 / 复制
+   ========================================================================= */
+function downloadText(filename, text, mime){
+  const blob = new Blob([text], {type: mime || "text/plain;charset=utf-8"});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a"); a.href = url; a.download = filename;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1500);
+}
+/* 最少信息导出（原匿名化导出）：隐藏姓名、出生日期与城市；仅在导出副本上处理，不改动当前结果 */
+function roleAnonNameEntries(res){
+  const map = new Map();
+  const add = (n, tag) => {
+    n = (n || "").trim(); if(!n) return;
+    if(!map.has(n)) map.set(n, tag);
+    else if(map.get(n) !== tag) map.set(n, "*");
+  };
+  const addPerson = (p, tag) => {
+    if(!p || typeof p !== "object") return;
+    add(p.name, "当事人" + tag);
+    if(p.birth && typeof p.birth === "object"){
+      const b = p.birth;
+      add(b.city, "某城市");
+      add(b.province, "某省份");
+      if(b.y && b.m && b.d){
+        const y = String(b.y), m = String(b.m).padStart(2,"0"), d = String(b.d).padStart(2,"0");
+        add(`${y}-${m}-${d}`, "某一日");
+        add(`${y}年${Number(b.m)}月${Number(b.d)}日`, "某一日");
+      }
+      if(b.h !== null && b.h !== undefined){
+        const h = String(b.h).padStart(2,"0"), mi = (b.minute === null || b.minute === undefined) ? "00" : String(b.minute).padStart(2,"0");
+        add(`${h}:${mi}`, "某一时辰");
+      }
+    }
+  };
+  const ps = (res && res.persons) || {};
+  const snap = res && res.meta && res.meta.input_snapshot;
+  const sp = (snap && snap.persons) || {};
+  addPerson(ps.A, "A"); addPerson(ps.B, "B");
+  addPerson(sp.person_a, "A"); addPerson(sp.person_b, "B");
+  return Array.from(map.entries())
+    .map(([n, tag]) => [n, tag === "*" ? "当事人" : tag])
+    .sort((a, b) => b[0].length - a[0].length);
+}
+function roleAnonScrubText(text, entries){
+  let s = String(text);
+  entries.forEach(([n], i) => { s = s.split(n).join("\u0001" + i + "\u0001"); });
+  entries.forEach(([, label], i) => { s = s.split("\u0001" + i + "\u0001").join(label); });
+  return s;
+}
+function anonymizeRoleText(text, res){
+  let out = roleAnonScrubText(text, roleAnonNameEntries(res));
+  if(res && res.mode === "marriage"){
+    // 规格 v1.4 §7：最少信息导出默认删除现实备注（仅保留模型说明 / 边界）
+    out = out.split("\n").filter(line => !/^\s*-\s*\*\*(现实背景)?备注（用户填写/.test(line)).join("\n");
+  }
+  return out;
+}
+function stripUserRealityNotes(masked){
+  const clear = (o) => { if(o && typeof o === "object" && !Array.isArray(o)){ delete o.note; if(o.persons && typeof o.persons === "object"){ Object.values(o.persons).forEach(clear); } } };
+  if(masked && typeof masked === "object") clear(masked);
+  const snap = masked && masked.meta && masked.meta.input_snapshot;
+  if(snap && typeof snap === "object") clear(snap);
+  return masked;
+}
+function anonymizeRolePayload(obj, entries){
+  const masked = JSON.parse(JSON.stringify(obj));
+  const maskPerson = (p, tag) => {
+    if(!p || typeof p !== "object") return;
+    p.name = "当事人" + tag;
+    delete p.note;
+    if(p.birth && typeof p.birth === "object") p.birth = {calendar: p.birth.calendar || "公历", redacted: true};
+  };
+  const snap = masked && masked.meta && masked.meta.input_snapshot;
+  if(snap && snap.persons){ maskPerson(snap.persons.person_a, "A"); maskPerson(snap.persons.person_b, "B"); }
+  if(snap && snap.person_a) maskPerson(snap.person_a, "A");
+  if(snap && snap.person_b) maskPerson(snap.person_b, "B");
+  if(masked && masked.persons){ maskPerson(masked.persons.A, "A"); maskPerson(masked.persons.B, "B"); }
+  if(masked && masked.mode === "marriage") stripUserRealityNotes(masked);
+  const scrub = (o) => {
+    if(typeof o === "string") return roleAnonScrubText(o, entries);
+    if(Array.isArray(o)) return o.map(scrub);
+    if(o && typeof o === "object"){ const out = {}; for(const k of Object.keys(o)) out[k] = scrub(o[k]); return out; }
+    return o;
+  };
+  return scrub(masked);
+}
+async function copyReport(){
+  if(!state.md) return;
+  const isAnonEligible = !!(state.result && (state.result.mode === "role" || state.result.mode === "marriage"));
+  const anon = isAnonEligible && $("#anonExport") && $("#anonExport").checked;
+  const text = anon ? anonymizeRoleText(state.md, state.result) : state.md;
+  const okMsg = anon ? "已复制最少信息报告到剪贴板" : "已复制到剪贴板";
+  try{
+    await navigator.clipboard.writeText(text);
+    $("#copyHint").textContent = okMsg;
+  }catch(e){
+    const ta = document.createElement("textarea"); ta.value = text; document.body.appendChild(ta);
+    ta.select(); try{ document.execCommand("copy"); $("#copyHint").textContent = okMsg; }
+    catch(_){ $("#copyHint").textContent = "复制失败，请使用下载按钮"; }
+    ta.remove();
+  }
+}
+/* 分享卡片（规格 v1.4 §7.1）：只含当事人 A/B、关系结构标签与对话问题；不含生日 / 城市 / 姓名 / 备注 */
+function buildShareCard(res){
+  if(!res || res.mode !== "marriage" || !res.ok) return "";
+  const entries = roleAnonNameEntries(res);
+  const scrub = (s) => roleAnonScrubText(String(s || ""), entries);
+  const lines = ["【关系观察卡 · 最少信息分享】", ""];
+  if(res.entry === "self") lines.push("当事方：当事人 A（我的婚姻底色 · 单人）");
+  else {
+    lines.push("当事方：当事人 A ｜ 当事人 B");
+    lines.push("关系类型：" + (res.rel_type_label || "未限定") + " ｜ 关系阶段：" + (res.stage_label || "未限定"));
+  }
+  const dims = res.dimensions || {};
+  const tags = [];
+  if(res.entry === "self"){
+    const sp = (res.self_profile || {}).spouse_palace || {};
+    if(sp.main_ten_god) tags.push("夫妻宫本气：" + scrub(sp.main_ten_god + (sp.main_keyword ? " · " + sp.main_keyword : "")));
+  } else if(res.cl === "CL3"){
+    [["TONE","日主互动"],["DAY","夫妻宫互动"],["MONTH_STRUCT","月柱结构"]].forEach(([k, n]) => {
+      const d = dims[k] || {};
+      if(d.available) tags.push(n + "：" + scrub(d.label || d.stem_relation || "已知线索"));
+    });
+  } else {
+    [["DAY","夫妻宫"],["SUPPLY","五行供需"],["TONE","日主互动"],["FRICTION","全盘摩擦"],["MONTH_STRUCT","月柱结构"]].forEach(([k, n]) => {
+      const d = dims[k] || {};
+      if(d.available && d.label) tags.push(n + "：" + scrub(d.label));
+    });
+  }
+  if(tags.length) lines.push("关系结构标签：" + tags.join("；"));
+  const card = res.observation_card || {};
+  const qs = (card.questions || []).map(scrub).filter(Boolean).slice(0, 3);
+  lines.push("", "对话问题：");
+  if(qs.length) qs.forEach((q, i) => lines.push(`${i + 1}. ${q}`));
+  else lines.push("1. 最近一次小分歧后，你们是怎么修复的？");
+  lines.push("", "提示：本卡片只含当事人 A/B、关系结构标签与对话问题，不含生日、城市、姓名、备注；熟人可能从关系细节识别你们。");
+  return lines.join("\n");
+}
+async function copyShareCard(){
+  const text = buildShareCard(state.result);
+  if(!text) return;
+  const hint = $("#copyHint");
+  try{
+    await navigator.clipboard.writeText(text);
+    if(hint) hint.textContent = "已复制最少信息观察卡（不含生日 / 城市 / 姓名 / 备注）";
+  }catch(e){
+    const ta = document.createElement("textarea"); ta.value = text; document.body.appendChild(ta);
+    ta.select(); try{ document.execCommand("copy"); if(hint) hint.textContent = "已复制最少信息观察卡（不含生日 / 城市 / 姓名 / 备注）"; }
+    catch(_){ if(hint) hint.textContent = "复制失败，请改用最少信息导出"; }
+    ta.remove();
+  }
+}
+
+/* =========================================================================
+   模式切换：完整合伙诊断 / 初识期八字初筛
+   ========================================================================= */
+function applyModeUI(){
+  const mode = state.mode;
+  const isIntro = mode === "intro";
+  const isRole = mode === "role";
+  const isMarriage = mode === "marriage";
+  const isSelfMarriage = isMarriage && state.marriageEntry === "self";
+  document.body.classList.toggle("mode-intro", isIntro);
+  document.body.classList.toggle("mode-role", isRole);
+  document.body.classList.toggle("mode-marriage", isMarriage);
+  $$("#modeSwitch .mode-btn").forEach(btn => {
+    const on = btn.dataset.mode === mode;
+    btn.classList.toggle("on", on);
+    btn.setAttribute("aria-selected", on ? "true" : "false");
+  });
+  const setHidden = (id, hidden) => { const el = document.getElementById(id); if(el) el.classList.toggle("hidden", hidden); };
+  ["secProject","secStructure","secGov","secK","secTimeline"].forEach(id => setHidden(id, !(mode === "full")));
+  setHidden("secIntro", !isIntro);
+  setHidden("secRole", !isRole);
+  setHidden("secMarriage", !isMarriage);
+  setHidden("consentFull", mode !== "full");
+  setHidden("consentIntro", !isIntro);
+  setHidden("consentRole", !isRole);
+  setHidden("consentMarriage", !isMarriage);
+  const cardB = document.getElementById("personBCard");
+  if(cardB) cardB.classList.toggle("hidden", isSelfMarriage);
+  const pTitle = document.getElementById("personsSecTitle");
+  if(pTitle) pTitle.textContent = isSelfMarriage ? "我的命盘" : "双方命盘";
+  const pSub = document.getElementById("personsSecSub");
+  if(pSub) pSub.textContent = isSelfMarriage ? "只填当事人 A · 公历/农历 · 真太阳时 · 时辰未知降级 CL3" : "公历/农历 · 闰月 · 真太阳时 · CL 分级";
+  const pNote = document.getElementById("personsNote");
+  if(pNote) pNote.textContent = PERSONS_NOTES[mode] || PERSONS_NOTE_DEFAULT;
+  const btn = $("#btnAnalyze"); if(btn) btn.textContent = isMarriage
+    ? (isSelfMarriage ? "查看我的婚姻底色" : "开始婚恋合盘")
+    : (isRole ? "开始角色观察" : (isIntro ? "开始初筛" : "开始诊断"));
+  const rt = $("#resultTitle"); if(rt) rt.textContent = isMarriage
+    ? (isSelfMarriage ? "我的婚姻底色" : "婚恋合盘结果")
+    : (isRole ? "角色观察结果" : (isIntro ? "初筛结果" : "诊断结果"));
+  const et = $("#resultEmptyTitle"); if(et) et.textContent = isMarriage
+    ? (isSelfMarriage ? "填写你的生辰，查看我的婚姻底色" : "填写双方生辰，生成婚恋合盘报告")
+    : (isRole ? "填写双方生辰与角色，生成角色观察线索" : (isIntro ? "填写双方生辰，生成八字初筛报告" : "填写合作结构，生成诊断报告"));
+  const ex = $("#resultEmptyText"); if(ex) ex.textContent = isMarriage
+    ? (isSelfMarriage
+      ? "单人模式：读取夫妻宫十神、十神结构、伴侣星线索（辅助，不计分）与未来 5 年关系议题观察；不打分、不排名、不预测结 / 离；全部计算在浏览器本地完成，出生数据不会上传。"
+      : "双人合盘：marriage-2.0 五维结构观察（夫妻宫互动 / 五行供需 / 日主互动 / 全盘摩擦 / 月柱结构互动）+ 关系观察卡 + 未来 5 年关系议题观察，附依据账本；主报告不出 0—100 总分与 A/B/C 档；不是成功率，不判断去留；不需要对方单独授权；全部计算在浏览器本地完成。")
+    : (isRole
+      ? "角色观察只输出双向互动线索、证据状态与现实核验问题，不产生适配分、档位、排名或人员选择结论；全部计算在浏览器本地完成，出生数据不会上传。"
+      : (isIntro
+        ? "初筛只用八字：双方单人盘画像（格局承载力、比劫 / 食伤 / 官杀 / 印等现实向信号）+ 月令协作底盘 + 大运流年窗口；全部计算在浏览器本地完成，出生数据不会上传。"
+        : "全部排盘、喜用、规则计算都在你的浏览器本地完成，出生数据不会上传到任何服务器。"));
+  const eb = $("#resultEmptyBtn"); if(eb) eb.textContent = isMarriage
+    ? (isSelfMarriage ? "查看我的婚姻底色" : "开始婚恋合盘")
+    : (isRole ? "开始角色观察" : (isIntro ? "开始初筛" : "开始诊断"));
+  const ct = $("#consentTitle"); if(ct) ct.textContent = isMarriage
+    ? (isSelfMarriage ? "我的婚姻底色前确认" : "婚恋合盘前确认")
+    : (isRole ? "角色观察前确认" : (isIntro ? "初筛前确认" : "生成前确认"));
+  const cs = $("#consentSub"); if(cs) cs.textContent = isMarriage
+    ? "3 项边界告知 · 无需对方授权 · 默认全选"
+    : (isRole ? "2 项边界告知 · 双方授权 · 默认全选（授权可单独取消）" : (isIntro ? "3 项初筛告知 · 双方各自授权 · 默认全选" : "15.5 告知清单 · 双方各自授权"));
+  const setNum = (id, txt) => { const el = document.querySelector("#" + id + " .sec-title .num"); if(el) el.textContent = txt; };
+  if(isMarriage){
+    setNum("secMarriage", "1"); setNum("secPersons", "2"); setNum("consentSec", "3");
+  } else if(isRole){
+    setNum("secRole", "1"); setNum("secPersons", "2"); setNum("consentSec", "3");
+  } else if(isIntro){
+    setNum("secIntro", "1"); setNum("secPersons", "2"); setNum("consentSec", "3");
+  } else {
+    setNum("secProject", "1"); setNum("secIntro", "0"); setNum("secRole", "0"); setNum("secPersons", "3");
+    setNum("secGov", "4"); setNum("secK", "5"); setNum("secTimeline", "6"); setNum("consentSec", "7");
+  }
+  if(!isMarriage) setNum("secMarriage", "0");
+  syncConsentUI();
+  applyMarriageEntryUI();
+}
+function setMode(mode){
+  if(state.loading){ setEngineStatus("正在计算中，请稍候再切换模式", "busy"); return; }
+  const next = ["full","intro","role","marriage"].includes(mode) ? mode : "full";
+  if(state.mode === next) return;
+  state.mode = next;
+  applyModeUI();
+  resetResultView();
+  renderRecords();
+  setEngineStatus(next === "marriage"
+    ? "已切换为「婚恋合盘」：双人五维结构观察 + 观察卡，主报告不出总分与 A/B/C 档；我的婚姻底色单人无总分；不需要对方授权"
+    : (next === "intro"
+      ? "已切换为「初识期八字初筛」：只用八字，不填分工 / 股权 / 能力问卷；第 3 节初筛前确认默认全选"
+      : (next === "role"
+        ? "已切换为「角色关系观察」：只给线索与现实核验问题，不出适配分、档位或排名"
+        : "已切换为「完整合伙诊断」：五维结构 · 治理 · 能力 K · 压力日历")), "");
+  try { $("#formPanel").scrollIntoView({behavior:"smooth", block:"start"}); } catch(e){}
+}
+function toFullDiagnosis(){
+  if(state.loading){ setEngineStatus("正在计算中，请稍候", "busy"); return; }
+  if(state.mode !== "full"){ state.mode = "full"; applyModeUI(); }
+  const ip = $("#introProjectType") ? $("#introProjectType").value : "";
+  if(ip) setSelect("projectType", ip);
+  resetResultView();
+  setEngineStatus("已把双方八字带入「完整合伙诊断」：请继续补充五维结构、治理约定、能力问卷与时间轴，再点击“开始诊断”", "");
+  try { const t = $("#secStructure"); if(t) t.scrollIntoView({behavior:"smooth", block:"start"}); } catch(e){}
+}
+
+/* =========================================================================
+   事件绑定与启动
+   ========================================================================= */
+function bind(){
+  $("#btnAnalyze").addEventListener("click", analyze);
+  $$("#modeSwitch .mode-btn").forEach(btn => btn.addEventListener("click", () => setMode(btn.dataset.mode)));
+  $$("[data-marriage-entry]").forEach(btn => btn.addEventListener("click", () => setMarriageEntry(btn.dataset.marriageEntry)));
+  $$("#marriageFocus .m-focus").forEach(cb => cb.addEventListener("change", () => {
+    const checked = $$("#marriageFocus .m-focus").filter(c => c.checked);
+    if(checked.length > 2){
+      cb.checked = false;
+      setEngineStatus("本次关注最多选 2 个（只影响报告导读，不参与计算）", "err");
+    }
+    refreshStaleNotice();
+  }));
+  const roleType = $("#roleType"); if(roleType) roleType.addEventListener("change", syncRoleSubtype);
+  const btnToFull = $("#btnToFull");
+  if(btnToFull) btnToFull.addEventListener("click", toFullDiagnosis);
+  $("#btnSample").addEventListener("click", fillSample);
+  $("#btnClear").addEventListener("click", clearForm);
+  const btnClearLocalRecords = $("#btnClearLocalRecords");
+  if(btnClearLocalRecords) btnClearLocalRecords.addEventListener("click", clearLocalRecords);
+  $("#tabReport").addEventListener("click", () => switchTab("report"));
+  $("#tabJson").addEventListener("click", () => switchTab("json"));
+  const resultMode = () => state.result && state.result.mode;
+  $("#btnDownloadMd").addEventListener("click", () => {
+    const res = state.result || {};
+    const mode = res.mode;
+    const anon = (mode === "role" || mode === "marriage") && $("#anonExport") && $("#anonExport").checked;
+    const marriageBase = res.entry === "self" ? "我的婚姻底色报告" : "婚恋合盘报告";
+    const name = mode === "role" ? ("角色关系观察报告" + (anon ? "_最少信息" : "") + ".md")
+      : (mode === "marriage" ? (marriageBase + (anon ? "_最少信息" : "") + ".md")
+        : (mode === "intro" ? "八字初筛报告.md" : "合伙关系诊断报告.md"));
+    if(state.md){
+      const text = anon ? anonymizeRoleText(state.md, state.result) : state.md;
+      downloadText(name, text, "text/markdown;charset=utf-8");
+    }
+  });
+  $("#btnDownloadJson").addEventListener("click", () => {
+    const res = state.result || {};
+    const mode = res.mode;
+    const anon = (mode === "role" || mode === "marriage") && $("#anonExport") && $("#anonExport").checked;
+    const marriageBase = res.entry === "self" ? "我的婚姻底色结果" : "婚恋合盘结果";
+    const name = mode === "role" ? ("角色关系观察结果" + (anon ? "_最少信息" : "") + ".json")
+      : (mode === "marriage" ? (marriageBase + (anon ? "_最少信息" : "") + ".json")
+        : (mode === "intro" ? "八字初筛结果.json" : "合伙关系诊断结果.json"));
+    if(state.json){
+      let text = state.json;
+      if(anon){
+        try{ text = JSON.stringify(anonymizeRolePayload(JSON.parse(state.json), roleAnonNameEntries(state.result)), null, 2); }
+        catch(e){ text = anonymizeRoleText(state.json, state.result); }
+      }
+      downloadText(name, text, "application/json;charset=utf-8");
+    }
+  });
+  $("#btnCopyMd").addEventListener("click", copyReport);
+  const btnCopyCard = $("#btnCopyCard");
+  if(btnCopyCard) btnCopyCard.addEventListener("click", copyShareCard);
+  const anonBox = $("#anonExport");
+  if(anonBox) anonBox.addEventListener("change", () => {
+    const hint = $("#copyHint");
+    if(hint) hint.textContent = anonBox.checked ? "已开启最少信息导出：下载与复制报告会隐藏姓名、出生日期与城市，并删除现实备注（页面展示不变）" : "";
+  });
+  for(const tag of ["a","b"]){
+    $(`#${tag}-hourUnknown`).addEventListener("change", () => syncPersonTime(tag));
+    $(`#${tag}-calendar`).addEventListener("change", () => syncCalendar(tag));
+    $(`#${tag}-save-record`).addEventListener("click", () => savePersonRecord(tag));
+    $(`#${tag}-record-pick`).addEventListener("change", (e) => {
+      const rec = state.records.find(r => r.id === e.target.value);
+      if(rec){
+        applyPersonRecord(tag, rec);
+        showRecordToast(`已把「${rec.name || "未命名"}」载入当事人 ${tag.toUpperCase()}`);
+      }
+    });
+  }
+  const recList = $("#recordList");
+  if(recList){
+    recList.addEventListener("change", (e) => {
+      if(!e.target.classList.contains("rec-check")) return;
+      const item = e.target.closest(".rec-item"); if(!item) return;
+      const id = item.dataset.id;
+      if(e.target.checked){
+        if(!state.recordSel.includes(id)) state.recordSel.push(id);
+        if(state.recordSel.length > 2){
+          state.recordSel.shift();
+          showRecordToast("最多勾选 2 条记录进行对比，已自动取消最早勾选的一条", true);
+        }
+      } else {
+        state.recordSel = state.recordSel.filter(x => x !== id);
+      }
+      renderRecords();
+    });
+    recList.addEventListener("click", (e) => {
+      const btn = e.target.closest("button[data-act]"); if(!btn) return;
+      const item = btn.closest(".rec-item"); if(!item) return;
+      const rec = state.records.find(r => r.id === item.dataset.id); if(!rec) return;
+      const act = btn.dataset.act;
+      if(act === "del"){ deleteRecord(rec.id); return; }
+      if(act === "loadA" || act === "loadB"){
+        const tag = act === "loadA" ? "a" : "b";
+        applyPersonRecord(tag, rec);
+        showRecordToast(`已把「${rec.name || "未命名"}」设为当事人 ${tag.toUpperCase()}`);
+      }
+    });
+  }
+  const btnCompare = $("#btnCompareRecords");
+  if(btnCompare) btnCompare.addEventListener("click", () => {
+    const picked = state.recordSel.map(id => state.records.find(r => r.id === id)).filter(Boolean);
+    if(picked.length !== 2) return;
+    const isMarriageMode = state.mode === "marriage";
+    if(isMarriageMode && state.marriageEntry === "self"){
+      setEngineStatus("“我的婚姻底色”为单人模式：请用记录上的“设为 A”载入 1 条；不做多人对比", "err");
+      return;
+    }
+    applyPersonRecord("a", picked[0]);
+    applyPersonRecord("b", picked[1]);
+    const isIntroMode = state.mode === "intro";
+    const isRoleMode = state.mode === "role";
+    const consentNow = collectConsent();
+    // 角色 / 婚恋模式与主按钮同一门控：边界告知必勾（婚恋不需要对方授权）；角色 A/B 授权可单独取消
+    const gateOk = (isRoleMode || isMarriageMode) ? consentNow.notices_confirmed : consentNow.all_confirmed;
+    if(gateOk){
+      const act = isMarriageMode
+        ? (state.marriageEntry === "self" ? "婚姻底色" : "婚恋合盘（仅同一对当事人复查，不做不同对象对比或排序）")
+        : (isRoleMode ? "角色观察（仅并排查看线索，不排序、不评胜出者）" : (isIntroMode ? "对比初筛" : "对比诊断"));
+      showRecordToast(`已载入「${picked[0].name || "未命名"}」与「${picked[1].name || "未命名"}」，开始${act}`);
+      analyze();
+    } else {
+      const tip = isMarriageMode ? (state.marriageEntry === "self" ? "婚姻底色" : "婚恋合盘") : (isRoleMode ? "角色观察" : (isIntroMode ? "初筛" : "诊断"));
+      const secNo = (isMarriageMode || isRoleMode || isIntroMode) ? "第 3 节" : "第 7 节";
+      const secName = isMarriageMode
+        ? (state.marriageEntry === "self" ? "我的婚姻底色前确认（3 项边界告知必勾）" : "婚恋合盘前确认（3 项边界告知必勾）")
+        : (isRoleMode ? "角色观察前确认（2 项边界告知必勾）" : (isIntroMode ? "初筛前确认" : "生成前确认"));
+      setEngineStatus(`已载入 A / B 两条八字记录；请先完成${secNo}${secName}，再点击“开始${tip}”`, "");
+      showRecordToast(`已载入到 A / B；请先完成${secNo}${secName}，再点击“开始${tip}”`);
+      const sec = $("#consentSec"); if(sec) sec.scrollIntoView({behavior:"smooth", block:"center"});
+    }
+  });
+  ["st-funding","st-equity","st-decision","st-division","st-term"].forEach(id=>{
+    document.getElementById(id).addEventListener("change", updateConflictPanel);
+  });
+  ["plannedStartYear","asOfYear","extendWindow"].forEach(id=>{
+    document.getElementById(id).addEventListener("input", updateExtendHint);
+    document.getElementById(id).addEventListener("change", updateExtendHint);
+  });
+  const consentAll = $("#consent-all");
+  if(consentAll) consentAll.addEventListener("click", toggleConsentAll);
+  const consentIntroAll = $("#consent-intro-all");
+  if(consentIntroAll) consentIntroAll.addEventListener("click", toggleConsentAll);
+  const consentRoleAll = $("#consent-role-all");
+  if(consentRoleAll) consentRoleAll.addEventListener("click", toggleConsentAll);
+  const consentMarriageAll = $("#consent-marriage-all");
+  if(consentMarriageAll) consentMarriageAll.addEventListener("click", toggleConsentAll);
+  [...CONSENT_IDS, ...INTRO_CONSENT_IDS, ...ROLE_CONSENT_IDS, ...MARRIAGE_CONSENT_IDS].forEach(id=>{
+    const el = document.getElementById(id); if(!el) return;
+    el.addEventListener("change", () => { syncConsentUI(); refreshStaleNotice(); });
+  });
+  const staleRerun = $("#staleRerun");
+  if(staleRerun) staleRerun.addEventListener("click", analyze);
+  const formPanel = $("#formPanel");
+  if(formPanel){
+    const onMutation = (e) => {
+      if(e.target && e.target.closest && e.target.closest("#recordList")) return;
+      refreshStaleNotice();
+    };
+    formPanel.addEventListener("input", onMutation);
+    formPanel.addEventListener("change", onMutation);
+  }
+}
+function boot(){
+  initPersonSelects();
+  renderProjectTypes();
+  initMarriageSelects();
+  renderKTable();
+  renderEventRows([]);
+  loadRecords();
+  bind();
+  fillSample();
+  applyModeUI();
+  renderRecords();
+}
+document.addEventListener("DOMContentLoaded", boot);
+</script>
+</body>
+</html>

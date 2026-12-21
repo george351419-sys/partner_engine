@@ -1,0 +1,5 @@
+# Runtime + test dependency lock (Python 3.12; generated 2026-12-21)
+lunar_python==1.4.9
+pytest==9.2.0
+pytest-cov==7.1.0
+coverage==7.18.0

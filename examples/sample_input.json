@@ -1,0 +1,125 @@
+{
+  "as_of_year": 2026,
+  "project_type": "P1",
+  "investment_mode": "现金为主",
+  "income_mode": "分红",
+  "persons": {
+    "person_a": {
+      "name": "林川",
+      "sex": "male",
+      "birth": {
+        "calendar": "公历",
+        "y": 1990,
+        "m": 5,
+        "d": 5,
+        "h": 8,
+        "minute": 0,
+        "truesun": true,
+        "city": "徐州"
+      }
+    },
+    "person_b": {
+      "name": "苏禾",
+      "sex": "female",
+      "birth": {
+        "calendar": "公历",
+        "y": 1988,
+        "m": 11,
+        "d": 20,
+        "h": 14,
+        "minute": 30,
+        "truesun": true,
+        "city": "上海"
+      }
+    }
+  },
+  "structure": {
+    "funding": "双方出资",
+    "equity": "50:50",
+    "decision": "共同决策",
+    "division": "主内主外",
+    "term": "长期",
+    "uncertainty": {}
+  },
+  "governance": {
+    "major_matters_list": false,
+    "single_authority_scope": null,
+    "dividend_cap": false,
+    "exit_valuation": false,
+    "approval_limit": false,
+    "non_compete": true,
+    "veto_person_is_funder": false,
+    "vesting": false
+  },
+  "capability": {
+    "A": {
+      "产品研发": {
+        "score": 5,
+        "evidence": "主导过两款 SaaS 产品从 0 到 1"
+      },
+      "市场销售": {
+        "score": 2,
+        "evidence": ""
+      },
+      "财务管理": {
+        "score": 3,
+        "evidence": ""
+      },
+      "运营管理": {
+        "score": 2,
+        "evidence": ""
+      },
+      "组织领导": {
+        "score": 4,
+        "evidence": "带过 12 人团队"
+      }
+    },
+    "B": {
+      "产品研发": {
+        "score": 2,
+        "evidence": ""
+      },
+      "市场销售": {
+        "score": 5,
+        "evidence": "近三年个人签单 1200 万"
+      },
+      "财务管理": {
+        "score": 4,
+        "evidence": "负责过公司财务预算与审计对接"
+      },
+      "运营管理": {
+        "score": 4,
+        "evidence": "搭建过客服与交付 SOP"
+      },
+      "组织领导": {
+        "score": 4,
+        "evidence": "管理 20 人运营团队"
+      }
+    }
+  },
+  "v4": {
+    "status": "未补充",
+    "clauses": {}
+  },
+  "mitigations": {
+    "V2": true,
+    "V5": false,
+    "V6": false
+  },
+  "planned_start_year": 2027,
+  "historical_lookback": 1,
+  "planned_events": [
+    {
+      "type": "签协议",
+      "year": 2026
+    },
+    {
+      "type": "启动",
+      "year": 2027
+    },
+    {
+      "type": "扩张",
+      "year": 2029
+    }
+  ]
+}

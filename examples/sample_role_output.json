@@ -1,0 +1,1102 @@
+{
+  "asymmetry": {
+    "note": "双向差异待案例集校准，不构成适配或短板判断",
+    "status": "pending_calibration"
+  },
+  "authorization": {
+    "a_authorized": true,
+    "b_authorized": true,
+    "mode": "both"
+  },
+  "cl": "CL2",
+  "cl_reasons": [
+    "出生地按城市「徐州」中心经度 117.28°E 估算真太阳时（城市推定，CL2）",
+    "距时辰边界 10.9 分钟（≤15）：时柱双解提示，建议核对精确出生时间",
+    "距节气边界 19.8 小时（≤24）：年柱/月柱双解提示，建议复核交节时刻",
+    "出生地按城市「上海」中心经度 121.47°E 估算真太阳时（城市推定，CL2）"
+  ],
+  "digest_sha256": "d032e263c3147472f007eba059d7db5f00acca8d3b7e7aa2ffe6bc0b47d39b20",
+  "directions": {
+    "AB": {
+      "evidence_status": "sufficient",
+      "label": "我方在平级协作中对对方呈现的互动线索",
+      "signals": [
+        {
+          "detail": "相生（己→庚）",
+          "dimension": "equality_style",
+          "direction": "complementary",
+          "rule_id": "ROLE-peer-D1",
+          "strength": "weak",
+          "title": "日主关系：相生",
+          "verification": "观察双方在分工、权责或目标上的配合方式。"
+        },
+        {
+          "detail": "盘面五行供需补益方向偏弱；我方是否能提供对方需要的条件需现实核验。",
+          "dimension": "element_topic",
+          "direction": "tension",
+          "rule_id": "ROLE-peer-D3-AB",
+          "strength": "weak",
+          "title": "A 五行对 B 补益方向偏弱",
+          "verification": "观察我方是否能提供对方需要的条件。"
+        },
+        {
+          "detail": "月支关系为无：日常协作节奏需通过现实互动观察。",
+          "dimension": "month_rhythm",
+          "direction": "neutral",
+          "rule_id": "ROLE-peer-MONTH",
+          "strength": "weak",
+          "title": "月令中性线索",
+          "verification": "观察日常对接与交付节奏。"
+        },
+        {
+          "detail": "负向关系 2 条 / 正向关系 1 条：摩擦话题需要提前明确边界。",
+          "dimension": "friction",
+          "direction": "tension",
+          "rule_id": "ROLE-peer-D4",
+          "strength": "weak",
+          "title": "刑冲摩擦话题",
+          "verification": "观察分歧处理、反馈方式与书面约定。"
+        },
+        {
+          "detail": "六向互补项：资源与支持；能否实际互补仍需职责、经验、权限与认可机制核验。",
+          "dimension": "division_topic",
+          "direction": "complementary",
+          "rule_id": "ROLE-peer-D9A",
+          "strength": "weak",
+          "title": "可能存在的分工互补议题",
+          "verification": "观察双方是否愿意承担对应职责、是否具备相关经验与权限。"
+        },
+        {
+          "detail": "表达直接、想法多，规则与反馈方式值得观察。",
+          "dimension": "interaction_style",
+          "direction": "neutral",
+          "rule_id": "ROLE-peer-TG-AB",
+          "strength": "weak",
+          "title": "A 对 B 为 伤官",
+          "verification": "结合现实沟通观察，不据此定性。"
+        },
+        {
+          "detail": "盘面显示成格且清纯不杂，可作为观察其现实履历、成果与表达方式的线索；不代表现实能力高低。",
+          "dimension": "interaction_risk",
+          "direction": "complementary",
+          "rule_id": "ROLE-peer-R-GEJU",
+          "strength": "medium",
+          "title": "格局结构相对清晰（偏印格）",
+          "verification": "核验可举证成果、过往反馈与现实案例。"
+        },
+        {
+          "detail": "天干比劫多透（比肩），比劫占比 22%：自主意识较强，适合边界清晰的协作。",
+          "dimension": "interaction_risk",
+          "direction": "neutral",
+          "rule_id": "ROLE-peer-R-BIJIE-STEM",
+          "strength": "weak",
+          "title": "独立意识较强，边界宜明确",
+          "verification": "明确各自负责领域、沟通渠道与决策边界。"
+        },
+        {
+          "detail": "印星占比 35%：重视信息、学习与信誉，决策可能偏谨慎。",
+          "dimension": "interaction_risk",
+          "direction": "neutral",
+          "rule_id": "ROLE-peer-R-YIN",
+          "strength": "weak",
+          "title": "印星偏旺：思考型、节奏偏稳",
+          "verification": "给足信息与准备时间，同时约定交付节点。"
+        },
+        {
+          "detail": "比劫/印/官杀占比较高：原则性较强，适合用数据、书面方案和分阶段方式推进。",
+          "dimension": "interaction_risk",
+          "direction": "neutral",
+          "rule_id": "ROLE-peer-R-STUBBORN",
+          "strength": "weak",
+          "title": "主见较强，决策弹性需观察",
+          "verification": "先约定试点期、复盘节点与书面沟通方式。"
+        },
+        {
+          "detail": "日主强弱偏于一端，压力期与顺境中的表现可能不同；需通过现实经历核验。",
+          "dimension": "interaction_risk",
+          "direction": "tension",
+          "rule_id": "ROLE-peer-R-EXTREME",
+          "strength": "medium",
+          "title": "旺衰身弱无根：承压状态需观察",
+          "verification": "观察其过去在压力阶段的实际应对方式。"
+        }
+      ]
+    },
+    "BA": {
+      "evidence_status": "sufficient",
+      "label": "对方在平级协作中对我方呈现的互动线索",
+      "signals": [
+        {
+          "detail": "相生（己→庚）",
+          "dimension": "equality_style",
+          "direction": "complementary",
+          "rule_id": "ROLE-peer-D1",
+          "strength": "weak",
+          "title": "日主关系：相生",
+          "verification": "观察双方在分工、权责或目标上的配合方式。"
+        },
+        {
+          "detail": "月支关系为无：日常协作节奏需通过现实互动观察。",
+          "dimension": "month_rhythm",
+          "direction": "neutral",
+          "rule_id": "ROLE-peer-MONTH",
+          "strength": "weak",
+          "title": "月令中性线索",
+          "verification": "观察日常对接与交付节奏。"
+        },
+        {
+          "detail": "负向关系 2 条 / 正向关系 1 条：摩擦话题需要提前明确边界。",
+          "dimension": "friction",
+          "direction": "tension",
+          "rule_id": "ROLE-peer-D4",
+          "strength": "weak",
+          "title": "刑冲摩擦话题",
+          "verification": "观察分歧处理、反馈方式与书面约定。"
+        },
+        {
+          "detail": "六向互补项：资源与支持；能否实际互补仍需职责、经验、权限与认可机制核验。",
+          "dimension": "division_topic",
+          "direction": "complementary",
+          "rule_id": "ROLE-peer-D9A",
+          "strength": "weak",
+          "title": "可能存在的分工互补议题",
+          "verification": "观察双方是否愿意承担对应职责、是否具备相关经验与权限。"
+        },
+        {
+          "detail": "可能偏向稳妥配合与经验传递。",
+          "dimension": "interaction_style",
+          "direction": "neutral",
+          "rule_id": "ROLE-peer-TG-BA",
+          "strength": "weak",
+          "title": "B 对 A 为 正印",
+          "verification": "结合现实沟通观察，不据此定性。"
+        },
+        {
+          "detail": "盘面显示成格且清纯不杂，可作为观察其现实履历、成果与表达方式的线索；不代表现实能力高低。",
+          "dimension": "interaction_risk",
+          "direction": "complementary",
+          "rule_id": "ROLE-peer-R-GEJU",
+          "strength": "medium",
+          "title": "格局结构相对清晰（正财格）",
+          "verification": "核验可举证成果、过往反馈与现实案例。"
+        },
+        {
+          "detail": "盘面显示节奏与承压相对中和；现实互动中的稳定性仍需观察。",
+          "dimension": "interaction_risk",
+          "direction": "complementary",
+          "rule_id": "ROLE-peer-R-BAL",
+          "strength": "weak",
+          "title": "旺衰中和",
+          "verification": "核验现实履历、成果与口碑。"
+        },
+        {
+          "detail": "比劫/印/官杀占比较高：原则性较强，适合用数据、书面方案和分阶段方式推进。",
+          "dimension": "interaction_risk",
+          "direction": "neutral",
+          "rule_id": "ROLE-peer-R-STUBBORN",
+          "strength": "weak",
+          "title": "主见较强，决策弹性需观察",
+          "verification": "先约定试点期、复盘节点与书面沟通方式。"
+        },
+        {
+          "detail": "天干透出劫财，比劫占比 32%、财星占比 24%：独立意识与边界话题较明显，分工、资源与决策边界宜提前明确。",
+          "dimension": "interaction_risk",
+          "direction": "tension",
+          "rule_id": "ROLE-peer-R-JIECAI",
+          "strength": "medium",
+          "title": "竞争与边界感需要先说清",
+          "verification": "核验过往协作中边界、分工与反馈方式。"
+        }
+      ]
+    }
+  },
+  "disclaimers": [
+    "本报告仅基于双方八字盘面与传统十神结构，提供关系互动线索与待核验问题，不是关系成功率预测。",
+    "报告不评价任何一方的人格、能力、信用或人品高低，不产生个人评级、排名或淘汰结论。",
+    "盘中张力提示仅用于安排现实核验，不代表对个人的道德定性。",
+    "不同角色的观察线索不可横向比较；是否推进关系，请结合真实沟通、履历、案例与书面约定自行判断。"
+  ],
+  "evidence_ledger": [
+    {
+      "claim": "日主关系线索",
+      "hypothesis": "日主同气/相生多为配合线索；相克多为权责或目标话题，需现实观察。",
+      "id": "ROLE-peer-D1",
+      "panmian": "相生（己→庚）",
+      "rule": "日主关系分类规则（同气 / 相生 / 相克）",
+      "snapshot": {
+        "A": "林川",
+        "B": "苏禾",
+        "month": "庚辰",
+        "month_b": "癸亥"
+      },
+      "verification": "核验分工边界、决策方式与目标一致性。"
+    },
+    {
+      "claim": "五行供需线索",
+      "hypothesis": "五行供需只作为互补议题线索，不推断能力或可靠性。",
+      "id": "ROLE-peer-D3",
+      "panmian": "中性",
+      "rule": "五行供需方向（补益 / 消耗）分类规则",
+      "snapshot": {
+        "A": "林川",
+        "B": "苏禾",
+        "month": "庚辰",
+        "month_b": "癸亥"
+      },
+      "verification": "核验现实资源、经验与权限是否互补。"
+    },
+    {
+      "claim": "月令协作底盘",
+      "hypothesis": "月令用于观察共事节奏，不代表现实配合结果。",
+      "id": "ROLE-peer-MONTH",
+      "panmian": "月柱 庚辰 × 癸亥；月支关系 无",
+      "rule": "月支关系分类规则（和合 / 张力 / 中性）",
+      "snapshot": {
+        "A": "林川",
+        "B": "苏禾",
+        "month": "庚辰",
+        "month_b": "癸亥"
+      },
+      "verification": "核验分工、节点与沟通机制。"
+    },
+    {
+      "claim": "刑冲合害线索",
+      "hypothesis": "刑冲只作为摩擦话题线索，不预测冲突成败。",
+      "id": "ROLE-peer-D4",
+      "panmian": "正向关系 1 条 / 负向关系 2 条",
+      "rule": "刑冲合害关系计数规则（正负条目对照）",
+      "snapshot": {
+        "A": "林川",
+        "B": "苏禾",
+        "month": "庚辰",
+        "month_b": "癸亥"
+      },
+      "verification": "核验分歧升级路径与沟通记录。"
+    },
+    {
+      "claim": "六向互补线索",
+      "hypothesis": "六向倾向只作为分工议题，不直接判定现实协作适配。",
+      "id": "ROLE-peer-D9A",
+      "panmian": "互补1/缺口2/重叠0；互补项：资源与支持",
+      "rule": "六向互补仅作分工议题，不作适配或能力判定",
+      "snapshot": {
+        "A": "林川",
+        "B": "苏禾",
+        "month": "庚辰",
+        "month_b": "癸亥"
+      },
+      "verification": "核验职责、经验、权限与成果分配机制。"
+    },
+    {
+      "claim": "十神方向线索",
+      "hypothesis": "十神仅形成待核验假设，不推导能力、人品或服从度。",
+      "id": "ROLE-peer-TG",
+      "panmian": "B 日干 己 对 A 日主 庚 为 正印；反向为 伤官",
+      "rule": "日干十神方向规则",
+      "snapshot": {
+        "A": "林川",
+        "B": "苏禾",
+        "month": "庚辰",
+        "month_b": "癸亥"
+      },
+      "verification": "核验现实互动与沟通记录。"
+    },
+    {
+      "claim": "大运流年节奏线索",
+      "hypothesis": "窗口只提示互动节奏变化，不预测离职、留存、健康或成败。",
+      "id": "ROLE-peer-WIN",
+      "panmian": "A（林川）：旺 1 年 / 平 1 年 / 衰 1 年；B（苏禾）：旺 2 年 / 平 1 年 / 衰 0 年。",
+      "rule": "大运流年年度节奏与组合规则",
+      "snapshot": {
+        "A": "林川",
+        "B": "苏禾",
+        "month": "庚辰",
+        "month_b": "癸亥"
+      },
+      "verification": "提前沟通阶段目标、节奏与边界。"
+    }
+  ],
+  "evidence_status": "sufficient",
+  "hypotheses": [
+    "2026（丙午）：流年对A（林川）为忌神五行（承压，协作节奏宜放慢）",
+    "2026（丙午）：流年对B（苏禾）含喜用五行（状态偏顺）",
+    "2027（丁未）：流年对A（林川）含喜用五行（状态偏顺）",
+    "2027（丁未）：流年对B（苏禾）含喜用五行（状态偏顺）",
+    "2028（戊申）：流年对A（林川）含喜用五行（状态偏顺）",
+    "2028（戊申）：流年对B（苏禾）含喜用五行（状态偏顺）"
+  ],
+  "meta": {
+    "as_of_year": 2026,
+    "calc_versions": {
+      "dayun": {
+        "label": "大运 / 流年",
+        "source": "lunar_python",
+        "version": "lunar_python@vendor"
+      },
+      "dimensions": {
+        "label": "D1—D9a 与 D6—D8",
+        "source": "partner_engine",
+        "version": "0.6.0"
+      },
+      "pillars": {
+        "label": "四柱 / 藏干 / 十神",
+        "source": "bazi_core + lunar_python",
+        "version": "bazixiyong@vendor"
+      },
+      "role": {
+        "label": "角色化关系观察",
+        "source": "partner_engine",
+        "version": "role-1.0"
+      },
+      "six_directions": {
+        "label": "六向 / D9a",
+        "source": "partner_engine",
+        "version": "0.6.0"
+      },
+      "wangshuai": {
+        "label": "旺衰 / 喜用 / 忌神",
+        "source": "bazixiyong",
+        "version": "bazixiyong@vendor"
+      }
+    },
+    "confidence": "CL2",
+    "engine_version": "0.6.0",
+    "input_digest_sha256": "09fd22bc7195269bad8087a18cdf21c16c5ba90b89e655eaeadd9fa6a0cd2e7d",
+    "input_snapshot": {
+      "as_of_year": 2026,
+      "consent": {
+        "all_confirmed": true,
+        "mode": "both",
+        "notice_items": [
+          true,
+          true
+        ],
+        "notices_confirmed": true,
+        "party_a_authorized": true,
+        "party_b_authorized": true
+      },
+      "mode": "role",
+      "note": "示例：平级同事/搭档协作观察；只作线索与核验问题，不形成适配评分。",
+      "persons": {
+        "person_a": {
+          "birth": {
+            "calendar": "公历",
+            "city": "徐州",
+            "d": 5,
+            "h": 8,
+            "m": 5,
+            "minute": 0,
+            "truesun": true,
+            "y": 1990
+          },
+          "name": "林川",
+          "sex": "male"
+        },
+        "person_b": {
+          "birth": {
+            "calendar": "公历",
+            "city": "上海",
+            "d": 20,
+            "h": 14,
+            "m": 11,
+            "minute": 30,
+            "truesun": true,
+            "y": 1988
+          },
+          "name": "苏禾",
+          "sex": "female"
+        }
+      },
+      "relation_subtype": null,
+      "role": "peer"
+    },
+    "mode": "role",
+    "prd_version": "v3.3",
+    "role": "peer",
+    "role_version": "role-1.0",
+    "rule_version": "1.7.0",
+    "spec_version": "v1.7",
+    "subtype": null
+  },
+  "mode": "role",
+  "notes": [],
+  "ok": true,
+  "param_registry": [
+    {
+      "basis": "v0.3 评审确认：传统命盘不能直接映射能力、人品、诚信、可靠性或稳定性",
+      "calibration_status": "产品约束（冻结）",
+      "evidence_level": "产品边界",
+      "id": "R-MODE",
+      "name": "角色观察产品边界",
+      "sensitivity": "高：决定输出形态与防误用",
+      "status": "生效（角色模式）",
+      "value": "A 类只输出双向线索/证据状态/核验问题；B 类不输出分数或分级；不做个人评级、名次排序或人员选择倾向判断"
+    },
+    {
+      "basis": "v0.3 评审：加权总分会掩盖单向失配，差值阈值待案例分布校准",
+      "calibration_status": "未校准",
+      "evidence_level": "工程假设",
+      "id": "R-DIR",
+      "name": "双向方向定义",
+      "sensitivity": "中：影响双向展示",
+      "status": "生效（角色模式）",
+      "value": "BA=对方在该角色关系中对我方呈现的线索；AB=我方对对方呈现的线索；一期不对外展示 0—100 指数"
+    },
+    {
+      "basis": "v0.3 规则表要求；统一初值仅作占位，待角色化案例校准",
+      "calibration_status": "未校准",
+      "evidence_level": "工程假设",
+      "id": "R-PALACE",
+      "name": "宫位归属（工程初值）",
+      "sensitivity": "中：影响线索归属",
+      "status": "生效（角色模式）",
+      "value": "日干、日支、日柱整体分别登记；月柱为共事节奏主位；保姆日支提高至与月柱同级"
+    },
+    {
+      "basis": "v0.3 评审：不得把最差候选盘当成确定事实",
+      "calibration_status": "工程口径（冻结）",
+      "evidence_level": "工程近似",
+      "id": "R-CL3",
+      "name": "时辰未知处理",
+      "sensitivity": "中：影响置信度与线索稳定性",
+      "status": "生效（角色模式）",
+      "value": "辰 08 / 午 12 / 戌 20 候选盘分别观察；方向一致给共同结论，冲突标注不稳定，部分命中标注条件性信号"
+    }
+  ],
+  "persons": {
+    "A": {
+      "birth": {
+        "calendar": "solar",
+        "city": "徐州",
+        "d": 5,
+        "h": 8,
+        "leap": false,
+        "lon": 117.2841,
+        "lon_assumed": true,
+        "lon_city": "徐州",
+        "lon_level": "city",
+        "m": 5,
+        "minute": 0,
+        "province": "",
+        "time_basis": "auto",
+        "truesun": true,
+        "y": 1990
+      },
+      "cl": "CL2",
+      "cl_reasons": [
+        "出生地按城市「徐州」中心经度 117.28°E 估算真太阳时（城市推定，CL2）",
+        "距时辰边界 10.9 分钟（≤15）：时柱双解提示，建议核对精确出生时间",
+        "距节气边界 19.8 小时（≤24）：年柱/月柱双解提示，建议复核交节时刻"
+      ],
+      "da_yun": [
+        {
+          "end_year": 1999,
+          "ganzhi": "辛巳",
+          "start_year": 1990
+        },
+        {
+          "end_year": 2009,
+          "ganzhi": "壬午",
+          "start_year": 2000
+        },
+        {
+          "end_year": 2019,
+          "ganzhi": "癸未",
+          "start_year": 2010
+        },
+        {
+          "end_year": 2029,
+          "ganzhi": "甲申",
+          "start_year": 2020
+        },
+        {
+          "end_year": 2039,
+          "ganzhi": "乙酉",
+          "start_year": 2030
+        },
+        {
+          "end_year": 2049,
+          "ganzhi": "丙戌",
+          "start_year": 2040
+        },
+        {
+          "end_year": 2059,
+          "ganzhi": "丁亥",
+          "start_year": 2050
+        },
+        {
+          "end_year": 2069,
+          "ganzhi": "戊子",
+          "start_year": 2060
+        },
+        {
+          "end_year": 2079,
+          "ganzhi": "己丑",
+          "start_year": 2070
+        }
+      ],
+      "day_element": "金",
+      "day_master": "庚",
+      "jishen": [
+        "水",
+        "木",
+        "火"
+      ],
+      "name": "林川",
+      "pillars": [
+        "庚午",
+        "庚辰",
+        "庚午",
+        "己卯"
+      ],
+      "primary_gan": "甲",
+      "primary_wuxings": [
+        "木"
+      ],
+      "profile": {
+        "ge_status": "成格",
+        "geju": "偏印格",
+        "risks": [
+          {
+            "code": "R-EXTREME",
+            "detail": "日主强弱偏于一端，压力期与顺境中的表现可能不同；需通过现实经历核验。",
+            "kind": "risk",
+            "severity": "med",
+            "title": "旺衰身弱无根：承压状态需观察",
+            "verify": "观察其过去在压力阶段的实际应对方式。"
+          }
+        ],
+        "strengths": [
+          {
+            "code": "R-GEJU",
+            "detail": "盘面显示成格且清纯不杂，可作为观察其现实履历、成果与表达方式的线索；不代表现实能力高低。",
+            "kind": "strength",
+            "severity": "med",
+            "title": "格局结构相对清晰（偏印格）",
+            "verify": "核验可举证成果、过往反馈与现实案例。"
+          }
+        ],
+        "traits": [
+          {
+            "code": "R-BIJIE-STEM",
+            "detail": "天干比劫多透（比肩），比劫占比 22%：自主意识较强，适合边界清晰的协作。",
+            "kind": "trait",
+            "severity": "low",
+            "title": "独立意识较强，边界宜明确",
+            "verify": "明确各自负责领域、沟通渠道与决策边界。"
+          },
+          {
+            "code": "R-YIN",
+            "detail": "印星占比 35%：重视信息、学习与信誉，决策可能偏谨慎。",
+            "kind": "trait",
+            "severity": "low",
+            "title": "印星偏旺：思考型、节奏偏稳",
+            "verify": "给足信息与准备时间，同时约定交付节点。"
+          },
+          {
+            "code": "R-STUBBORN",
+            "detail": "比劫/印/官杀占比较高：原则性较强，适合用数据、书面方案和分阶段方式推进。",
+            "kind": "trait",
+            "severity": "low",
+            "title": "主见较强，决策弹性需观察",
+            "verify": "先约定试点期、复盘节点与书面沟通方式。"
+          }
+        ],
+        "verify_items": [
+          "核验可举证成果、过往反馈与现实案例。",
+          "观察其过去在压力阶段的实际应对方式。",
+          "明确各自负责领域、沟通渠道与决策边界。",
+          "给足信息与准备时间，同时约定交付节点。",
+          "先约定试点期、复盘节点与书面沟通方式。"
+        ],
+        "wangshuai_tag": "身弱无根"
+      },
+      "sex": "male",
+      "ten_god_shares": {
+        "印": 0.3516,
+        "官杀": 0.2198,
+        "比劫": 0.2198,
+        "财": 0.1758,
+        "食伤": 0.033
+      },
+      "upstream": {
+        "clean_level": "清纯",
+        "engine_version": "season_v3+direction_v7+geju_v2+tiaohou_v2",
+        "final_xiyong": {
+          "decision_scope": "季节交集方向融合（工程启发式）",
+          "decision_status": "heuristic",
+          "favored": [
+            "木",
+            "火",
+            "土"
+          ],
+          "primary_gan": "甲",
+          "primary_wuxings": [
+            "木"
+          ]
+        },
+        "ge_note": "逆用，格神有力、相神到位、无有力忌神 → 成格",
+        "ge_status": "成格",
+        "geju": "偏印格",
+        "paipan_meta": {
+          "time_convention": "年/月柱按北京时间节气历表；真太阳时只校正日/时柱；sect不改写物理时刻",
+          "八字": "庚午 庚辰 庚午 己卯",
+          "公历": "1990-05-05 06:49:08",
+          "农历": "一九九〇年四月十一",
+          "原始公历": "1990-05-05 08:00:00",
+          "夏令时回拨": true,
+          "性别": "male",
+          "日主": "庚",
+          "时辰来源": "明确钟点",
+          "真太阳时校正分钟": -10.9,
+          "节气参考公历": "1990-05-05 07:00:00"
+        },
+        "tag": "身弱无根",
+        "tiaohou": "庚 日 辰 月：调候用神 甲、丁，首用 甲；仅藏：丁；原局缺：甲；忌：庚（自动抽取，需复核）",
+        "xiyong_wangshuai": {
+          "category": "生扶",
+          "disliked": [],
+          "favored": [
+            "土",
+            "金"
+          ],
+          "neutral": [
+            "水",
+            "木",
+            "火"
+          ],
+          "principle": "中和区扶抑降权，以格局和调候取舍为主，扶抑仅作辅助。",
+          "strength_of_preference": "soft"
+        }
+      },
+      "wangshuai_tag": "身弱无根",
+      "warnings": [],
+      "yongshen": [
+        "土",
+        "金"
+      ]
+    },
+    "B": {
+      "birth": {
+        "calendar": "solar",
+        "city": "上海",
+        "d": 20,
+        "h": 14,
+        "leap": false,
+        "lon": 121.4737,
+        "lon_assumed": true,
+        "lon_city": "上海",
+        "lon_level": "city",
+        "m": 11,
+        "minute": 30,
+        "province": "",
+        "time_basis": "auto",
+        "truesun": true,
+        "y": 1988
+      },
+      "cl": "CL2",
+      "cl_reasons": [
+        "出生地按城市「上海」中心经度 121.47°E 估算真太阳时（城市推定，CL2）"
+      ],
+      "da_yun": [
+        {
+          "end_year": 2002,
+          "ganzhi": "壬戌",
+          "start_year": 1993
+        },
+        {
+          "end_year": 2012,
+          "ganzhi": "辛酉",
+          "start_year": 2003
+        },
+        {
+          "end_year": 2022,
+          "ganzhi": "庚申",
+          "start_year": 2013
+        },
+        {
+          "end_year": 2032,
+          "ganzhi": "己未",
+          "start_year": 2023
+        },
+        {
+          "end_year": 2042,
+          "ganzhi": "戊午",
+          "start_year": 2033
+        },
+        {
+          "end_year": 2052,
+          "ganzhi": "丁巳",
+          "start_year": 2043
+        },
+        {
+          "end_year": 2062,
+          "ganzhi": "丙辰",
+          "start_year": 2053
+        },
+        {
+          "end_year": 2072,
+          "ganzhi": "乙卯",
+          "start_year": 2063
+        },
+        {
+          "end_year": 2082,
+          "ganzhi": "甲寅",
+          "start_year": 2073
+        }
+      ],
+      "day_element": "土",
+      "day_master": "己",
+      "jishen": [
+        "金",
+        "水",
+        "木"
+      ],
+      "name": "苏禾",
+      "pillars": [
+        "戊辰",
+        "癸亥",
+        "己卯",
+        "辛未"
+      ],
+      "primary_gan": "丙",
+      "primary_wuxings": [
+        "火"
+      ],
+      "profile": {
+        "ge_status": "成格",
+        "geju": "正财格",
+        "risks": [
+          {
+            "code": "R-JIECAI",
+            "detail": "天干透出劫财，比劫占比 32%、财星占比 24%：独立意识与边界话题较明显，分工、资源与决策边界宜提前明确。",
+            "kind": "risk",
+            "severity": "med",
+            "title": "竞争与边界感需要先说清",
+            "verify": "核验过往协作中边界、分工与反馈方式。"
+          }
+        ],
+        "strengths": [
+          {
+            "code": "R-GEJU",
+            "detail": "盘面显示成格且清纯不杂，可作为观察其现实履历、成果与表达方式的线索；不代表现实能力高低。",
+            "kind": "strength",
+            "severity": "med",
+            "title": "格局结构相对清晰（正财格）",
+            "verify": "核验可举证成果、过往反馈与现实案例。"
+          },
+          {
+            "code": "R-BAL",
+            "detail": "盘面显示节奏与承压相对中和；现实互动中的稳定性仍需观察。",
+            "kind": "strength",
+            "severity": "weak",
+            "title": "旺衰中和",
+            "verify": ""
+          }
+        ],
+        "traits": [
+          {
+            "code": "R-STUBBORN",
+            "detail": "比劫/印/官杀占比较高：原则性较强，适合用数据、书面方案和分阶段方式推进。",
+            "kind": "trait",
+            "severity": "low",
+            "title": "主见较强，决策弹性需观察",
+            "verify": "先约定试点期、复盘节点与书面沟通方式。"
+          }
+        ],
+        "verify_items": [
+          "核验可举证成果、过往反馈与现实案例。",
+          "核验过往协作中边界、分工与反馈方式。",
+          "先约定试点期、复盘节点与书面沟通方式。"
+        ],
+        "wangshuai_tag": "中和偏弱"
+      },
+      "sex": "female",
+      "ten_god_shares": {
+        "印": 0.0638,
+        "官杀": 0.266,
+        "比劫": 0.3191,
+        "财": 0.2447,
+        "食伤": 0.1064
+      },
+      "upstream": {
+        "clean_level": "清纯",
+        "engine_version": "season_v3+direction_v7+geju_v2+tiaohou_v2",
+        "final_xiyong": {
+          "decision_scope": "季节交集方向融合（工程启发式）",
+          "decision_status": "heuristic",
+          "favored": [
+            "火",
+            "木",
+            "金"
+          ],
+          "primary_gan": "丙",
+          "primary_wuxings": [
+            "火"
+          ]
+        },
+        "ge_note": "顺用，格神有力、相神到位、无有力忌神 → 成格",
+        "ge_status": "成格",
+        "geju": "正财格",
+        "paipan_meta": {
+          "time_convention": "年/月柱按北京时间节气历表；真太阳时只校正日/时柱；sect不改写物理时刻",
+          "八字": "戊辰 癸亥 己卯 辛未",
+          "公历": "1988-11-20 14:35:53",
+          "农历": "一九八八年十月十二",
+          "原始公历": "1988-11-20 14:30:00",
+          "夏令时回拨": false,
+          "性别": "female",
+          "日主": "己",
+          "时辰来源": "明确钟点",
+          "真太阳时校正分钟": 5.9,
+          "节气参考公历": "1988-11-20 14:30:00"
+        },
+        "tag": "中和偏弱",
+        "tiaohou": "己 日 亥 月：调候用神 丙、甲，首用 丙；仅藏：甲；原局缺：丙；忌：戊、癸（自动抽取，需复核）",
+        "xiyong_wangshuai": {
+          "category": "生扶",
+          "disliked": [],
+          "favored": [
+            "火",
+            "土"
+          ],
+          "neutral": [
+            "金",
+            "水",
+            "木"
+          ],
+          "principle": "中和区扶抑降权，以格局和调候取舍为主，扶抑仅作辅助。",
+          "strength_of_preference": "soft"
+        }
+      },
+      "wangshuai_tag": "中和偏弱",
+      "warnings": [],
+      "yongshen": [
+        "火",
+        "土"
+      ]
+    }
+  },
+  "reality_record": {
+    "included_in_calculation": false,
+    "note": "现实背景备注独立留存，不参与命理计算（排盘、规则命中、证据状态与窗口判断均不读取该备注）。",
+    "source": "用户填写（仅展示）",
+    "user_note": "示例：平级同事/搭档协作观察；只作线索与核验问题，不形成适配评分。"
+  },
+  "relationship": {
+    "D1": {
+      "detail": "相生（己→庚）",
+      "key": "D1",
+      "label": "日主",
+      "name": "日主关系",
+      "subtype": "相生"
+    },
+    "D3": {
+      "detail": "供需象限：中性",
+      "key": "D3",
+      "label": "中性",
+      "name": "五行供需",
+      "subtype": "中性"
+    },
+    "D4": {
+      "detail": "正向关系 1 条 / 负向关系 2 条",
+      "key": "D4",
+      "label": "中性",
+      "name": "刑冲合害",
+      "pairs": [
+        {
+          "chars": "庚午×己卯",
+          "pair": "日柱×日柱",
+          "relations": [
+            {
+              "chars": "午-卯",
+              "type": "相破"
+            }
+          ]
+        },
+        {
+          "chars": "庚辰×癸亥",
+          "pair": "月柱×月柱",
+          "relations": []
+        },
+        {
+          "chars": "庚午×癸亥",
+          "pair": "日柱×月柱",
+          "relations": []
+        },
+        {
+          "chars": "庚辰×己卯",
+          "pair": "月柱×日柱",
+          "relations": [
+            {
+              "chars": "辰-卯",
+              "type": "六害"
+            }
+          ]
+        },
+        {
+          "chars": "庚午×戊辰",
+          "pair": "年柱×年柱",
+          "relations": []
+        },
+        {
+          "chars": "己卯×辛未",
+          "pair": "时柱×时柱",
+          "relations": [
+            {
+              "chars": "卯-未",
+              "type": "半合"
+            }
+          ]
+        }
+      ],
+      "subtype": "中性"
+    },
+    "D9a": {
+      "complement": [
+        "资源与支持"
+      ],
+      "detail": "互补1/缺口2/重叠0",
+      "gap": [
+        "创意与输出",
+        "风险与承载"
+      ],
+      "groups": {
+        "中间": [
+          "经营与获利",
+          "决策与管理",
+          "行动与竞争"
+        ],
+        "互补": [
+          "资源与支持"
+        ],
+        "缺口": [
+          "创意与输出",
+          "风险与承载"
+        ],
+        "重叠": []
+      },
+      "key": "D9a",
+      "label": "六向互补",
+      "middle": [
+        "经营与获利",
+        "决策与管理",
+        "行动与竞争"
+      ],
+      "name": "六向互补",
+      "overlap": [],
+      "subtype": "互补1/缺口2/重叠0"
+    },
+    "month_chassis": {
+      "A_month": "庚辰",
+      "B_month": "癸亥",
+      "deling": {
+        "A": true,
+        "B": false
+      },
+      "detail": "月柱 A 庚辰 × B 癸亥；月支关系：无",
+      "key": "D5m",
+      "label": "月令中性",
+      "month_branch_relation": "无",
+      "month_stem_tg": {
+        "A月干对B": "伤官",
+        "B月干对A": "伤官"
+      },
+      "name": "月令协作底盘",
+      "subtype": "月令中性"
+    }
+  },
+  "role": "peer",
+  "role_label": "平级搭档 / 同事",
+  "status": "正常",
+  "subtype": null,
+  "subtype_label": null,
+  "tier": "A",
+  "verification": [
+    "核验可举证成果、过往反馈与现实案例。",
+    "核验过往协作中边界、分工与反馈方式。",
+    "先约定试点期、复盘节点与书面沟通方式。",
+    "观察其过去在压力阶段的实际应对方式。",
+    "明确各自负责领域、沟通渠道与决策边界。",
+    "给足信息与准备时间，同时约定交付节点。",
+    "分工边界与成果归属是否书面明确",
+    "对接人、交付节点与同步机制是否清楚",
+    "分歧升级路径与决策边界是否明确",
+    "过往协作中的反馈方式与承诺兑现记录"
+  ],
+  "verification_checklist": [
+    "核验可举证成果、过往反馈与现实案例。",
+    "核验过往协作中边界、分工与反馈方式。",
+    "先约定试点期、复盘节点与书面沟通方式。",
+    "观察其过去在压力阶段的实际应对方式。",
+    "明确各自负责领域、沟通渠道与决策边界。",
+    "给足信息与准备时间，同时约定交付节点。",
+    "分工边界与成果归属是否书面明确",
+    "对接人、交付节点与同步机制是否清楚",
+    "分歧升级路径与决策边界是否明确",
+    "过往协作中的反馈方式与承诺兑现记录"
+  ],
+  "window": {
+    "advice": "未来 3 年双方节奏不完全同步（部分年份一方偏顺、另一方偏平或承压）；可提前沟通阶段目标与各自职责，节奏较顺的一方多承担推进，另一方侧重把关。",
+    "as_of_year": 2026,
+    "label": "错峰窗口",
+    "summary": "A（林川）：旺 1 年 / 平 1 年 / 衰 1 年；B（苏禾）：旺 2 年 / 平 1 年 / 衰 0 年。",
+    "years": [
+      {
+        "combined": "错峰（一方顺、一方平/承压）",
+        "combined_cls": "mixed",
+        "dayun_A": "甲申",
+        "dayun_B": "己未",
+        "dayun_change_A": false,
+        "dayun_change_B": false,
+        "dayun_state_A": "favor",
+        "dayun_state_B": "favor",
+        "ganzhi": "丙午",
+        "notes": [
+          "流年对A（林川）为忌神五行（承压，协作节奏宜放慢）",
+          "流年对B（苏禾）含喜用五行（状态偏顺）"
+        ],
+        "state_A": "衰",
+        "state_B": "旺",
+        "year": 2026
+      },
+      {
+        "combined": "错峰（一方顺、一方平/承压）",
+        "combined_cls": "mixed",
+        "dayun_A": "甲申",
+        "dayun_B": "己未",
+        "dayun_change_A": false,
+        "dayun_change_B": false,
+        "dayun_state_A": "favor",
+        "dayun_state_B": "favor",
+        "ganzhi": "丁未",
+        "notes": [
+          "流年对A（林川）含喜用五行（状态偏顺）",
+          "流年对B（苏禾）含喜用五行（状态偏顺）"
+        ],
+        "state_A": "平",
+        "state_B": "旺",
+        "year": 2027
+      },
+      {
+        "combined": "错峰（一方顺、一方平/承压）",
+        "combined_cls": "mixed",
+        "dayun_A": "甲申",
+        "dayun_B": "己未",
+        "dayun_change_A": false,
+        "dayun_change_B": false,
+        "dayun_state_A": "favor",
+        "dayun_state_B": "favor",
+        "ganzhi": "戊申",
+        "notes": [
+          "流年对A（林川）含喜用五行（状态偏顺）",
+          "流年对B（苏禾）含喜用五行（状态偏顺）"
+        ],
+        "state_A": "旺",
+        "state_B": "平",
+        "year": 2028
+      }
+    ],
+    "years_count": 3
+  }
+}

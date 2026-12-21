@@ -1,0 +1,4 @@
+source: https://github.com/george351419-sys/bazixiyong
+commit: 25c165490491f072d651b139e4f585db4ab09091 (2026-11-14)
+vendored: bazi_core/, cli.py, README.md, requirements.txt
+note: 排盘与喜用（旺衰／格局／调候／方向融合）直接复用上游 bazi_core；本仓库不改其算法。
