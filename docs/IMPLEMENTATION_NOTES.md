@@ -844,5 +844,14 @@
 - **报告口径单源化**：`_marriage_behavior_lines` 直接读取行为对象 `disclaimer` 作为“口径”行，不再硬编码另一套文案，避免报告与 JSON 漂移。
 - **剩余措辞关系化**：婚恋承诺类标签改为“承诺落实需核验 / 结合日常表现核验 / 超出实际能做到的条件”；印旺为忌条目改为“回应偏慢”；非婚恋模式保持原输出。
 - **新增分支回归**：`test_marriage_behavior_branch_wording_is_relationship_context` 覆盖 `BH-GEJU-BROKEN / BH-STYLE-CAUTIOUS-SLOW / BH-COMMITMENT-CHECK` 等样例未触发的婚恋分支；婚恋测试 105 条，全量 **271 passed**；README 测试计数同步纠错为 271（双人引擎与规则 125 + 婚恋 105 + 群组 41）。
-- **示例**：couple digest `030823ec8bf4c8da1b7cddb374a803387bd14c94483f53fa628ea97e43f0dec7`；self digest `f89dbd3327f89d16c30556ca1306bd3659a08c90284c7eaadb5d6127e7ee7eca`。
+- **示例**：couple digest `e910765f45bb58b84d74ee0dcd9453c59b39074a6f9af2bf1c817b8292296709`；self digest `b91bc25cd9657a7c6e00c90bfd981febcd7f494be51fec2ea8b36a610dd4928f`。
 - **网页**：`web/build_web.py` 已重建单文件包，manifest `sha256=6000b86e7326a75060a30b827b49261a34b905c5f16ece1a59479c1bc6e9cead`，size `911368` bytes；覆盖发布到既有 app `app_17mb35mw4g3`，release_id `7722007593116421110`，status `finished`（`zip_size_bytes=591875`）。
+
+### A-104 婚恋相处倾向第七轮自查（标题口径、CL3 元数据门控与文档/示例校验）
+
+- **报告标题口径**：`_marriage_behavior_lines` 标题由“行为倾向假设”改为“相处倾向假设”（双人 `A/B · 相处倾向假设`、单人 `我的 · 相处倾向假设`），与 `scope / disclaimer / meta.calc_versions.behavior.label` 及 README 对齐。
+- **CL3 元数据门控**：`_base_meta` 不再预置 `behavior`；完整 couple/self 结果才登记 `meta.calc_versions.behavior = {label: 相处倾向假设, version: behavior-0.1}`。CL3 与拒出报告不登记 behavior，避免“元数据声称已计算、输出却无行为块”的追踪不一致。
+- **婚恋分支措辞**：旺衰偏一端改为“顺境与压力期的状态波动可能偏大”；官杀偏高改为“沟通方式与压力反应需要观察”；承诺类文案改为“容易把承诺说得超出实际能办到的范围”；财弱条改为“现实安排与金钱敏感度需留意 / 由双方共同分担或借助外部建议”，清除残留“顺逆境、补位、压力边界、能做到的条件”。
+- **回归与校验**：婚恋测试 105 条、全量 **271 passed**；CL3 两个入口补 `behavior` 不得出现在 `meta.calc_versions` 的断言；新增官杀分支与承诺分支措辞断言；旧双人 digest `4289c39817d8…` 与 intro / role / group 示例 digest 不变。
+- **示例与文档纠错**：重生成婚恋示例：couple digest `afb763c75d145d95093c5543ef845b7a9e7d67b112693c912454027fc6fac028`、self digest `b91bc25cd9657a7c6e00c90bfd981febcd7f494be51fec2ea8b36a610dd4928f`；修正上一轮文档中过期的婚恋 digest 记录，并修正 README 群组示例 digest 为 `e971a00696a8…`。
+- **网页**：`web/build_web.py` 重建单文件包，manifest `sha256=d56884a6a81b643a65d856f8ae2cae59e7bd44e89627b253546dece9e0eef5bf`，size `911472` bytes；已覆盖发布到既有 app `app_17mb35mw4g3`，release_id `7722015412267551730`，status `finished`（`zip_size_bytes=591993`）。

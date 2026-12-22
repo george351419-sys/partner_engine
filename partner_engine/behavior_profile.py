@@ -142,7 +142,7 @@ def behavior_tendencies(chart: Chart, six: dict[str, Any] | None = None, mode: s
             "结合过去压力阶段与顺境阶段的实际表现核验。")
     elif any(x in tag for x in ("无根", "极弱", "极旺")):
         add("BH-STRESS-VOLATILE", "承压状态", "需核验",
-            f"旺衰{tag}", "顺逆境波动可能偏大",
+            f"旺衰{tag}", "顺境与压力期的状态波动可能偏大" if marriage_mode else "顺逆境波动可能偏大",
             f"日主强弱偏于一端，压力期与顺境中的表现可能不同；{'相处节奏与情绪支持安排' if marriage_mode else '协作节奏与资源安排' if role_mode else '合作节奏与现金流安排'}宜留缓冲。",
             "观察其过去在低谷、压力或条件受限阶段的真实应对方式。")
     elif tag:
@@ -180,7 +180,7 @@ def behavior_tendencies(chart: Chart, six: dict[str, Any] | None = None, mode: s
         add("BH-STYLE-DRIVEN", "做事风格", "观察",
             "官杀占比偏高：秩序感与分寸感明显" if marriage_mode else "官杀占比偏高：规则与结果导向明显",
             "偏秩序、分寸与边界感" if marriage_mode else "偏规则、推进与压力约束",
-            f"官杀占比 {_pct(guansha)}：对{'秩序、分寸和边界' if marriage_mode else '秩序、权责和结果'}要求较高，沟通方式与压力边界需要观察。",
+            f"官杀占比 {_pct(guansha)}：对{'秩序、分寸和边界' if marriage_mode else '秩序、权责和结果'}要求较高，{('沟通方式与压力反应' if marriage_mode else '沟通方式与压力边界')}需要观察。",
             "明确自主空间、边界与分歧处理方式。" if marriage_mode else "明确决策权、自主空间与分歧处理方式。")
 
     # 利益边界 / 独立意识
@@ -199,7 +199,7 @@ def behavior_tendencies(chart: Chart, six: dict[str, Any] | None = None, mode: s
         add("BH-COMMITMENT-CHECK", "承诺兑现倾向", "需核验",
             ("愿景表达强，承诺落实需核验" if marriage_mode else "愿景表达强，承诺兑现需核验"),
             ("承诺与回应需要结合日常表现核验" if marriage_mode else "承诺与回应需要对照记录核验"),
-            (f"食伤占比 {_pct(shishang)}、印星仅 {_pct(yin)}：想法多、表达强，容易出现承诺超出实际能做到的条件的情况；不代表一定失约。" if marriage_mode
+            (f"食伤占比 {_pct(shishang)}、印星仅 {_pct(yin)}：想法多、表达强，容易把承诺说得超出实际能办到的范围；不代表一定失约。" if marriage_mode
              else f"食伤占比 {_pct(shishang)}、印星仅 {_pct(yin)}：想法多、表达强，容易出现承诺超出实际交付能力的情况；不代表一定失约。"),
             "把承诺落到日常相处与节点安排；核验近 3 年稳定回应、关系反馈与约定落实。" if marriage_mode
             else "把承诺写进里程碑与违约条款；核验近 3 年交付记录、客户反馈与回款。")
@@ -207,10 +207,10 @@ def behavior_tendencies(chart: Chart, six: dict[str, Any] | None = None, mode: s
     # 变现 / 承载倾向
     if cai < CAI_WEAK:
         add("BH-CAI-WEAK", "现实安排倾向" if marriage_mode else "变现倾向", "观察",
-            "现实安排与金钱敏感度需要补位" if marriage_mode else "财星偏弱：成本与回款敏感度需补位",
+            "现实安排与金钱敏感度需留意" if marriage_mode else "财星偏弱：成本与回款敏感度需补位",
             "现实安排与金钱敏感度偏弱" if marriage_mode else "变现与现金流敏感度偏弱",
             f"财星占比 {_pct(cai)}：对成本、回款和变现的敏感度可能一般，商业化环节需要搭档补位或引入专业角色。" if not marriage_mode
-            else f"财星占比 {_pct(cai)}：对收入、支出和储蓄安排的敏感度可能一般，日常现实安排需要另一方补位或借助外部建议。",
+            else f"财星占比 {_pct(cai)}：对收入、支出和储蓄安排的敏感度可能一般，日常现实安排宜由双方共同分担或借助外部建议。",
             "确认谁负责收入、支出、储蓄与家庭安排；用钱规则提前谈清。" if marriage_mode
             else "确认谁负责定价、回款与现金流；成本/分钱规则提前约定。" if role_mode
             else "确认谁负责定价、回款与现金流；合作前把分钱规则写清。")

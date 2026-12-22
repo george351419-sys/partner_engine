@@ -111,9 +111,12 @@ def _base_meta(raw: dict, as_of_year: int, entry: str) -> dict:
         "input_snapshot": copy.deepcopy(raw),
         "calc_versions": {
             **{k: copy.deepcopy(K.CALC_VERSIONS[k]) for k in ("pillars", "wangshuai", "dayun", "dimensions", "marriage")},
-            "behavior": {"label": "相处倾向假设", "source": "partner_engine", "version": BEHAVIOR_VERSION},
         },
     }
+
+
+def _behavior_calc_version() -> dict:
+    return {"label": "相处倾向假设", "source": "partner_engine", "version": BEHAVIOR_VERSION}
 
 
 def _norm_entry(raw: dict) -> str:
@@ -772,6 +775,7 @@ def _evaluate_couple_once(a: Chart, b: Chart, raw: dict, as_of: int, chong_enabl
     cl = _combine_cl([a.cl, b.cl])
     cl_reasons = _dedupe([f"A：{x}" for x in (a.cl_reasons or [])] + [f"B：{x}" for x in (b.cl_reasons or [])])
     meta = _base_meta(raw, as_of, entry)
+    meta["calc_versions"]["behavior"] = _behavior_calc_version()
     internal = _internal_index(dims, plan="A")
     result = {
         "ok": True, "mode": "marriage", "entry": entry, "status": "完成",
@@ -865,6 +869,7 @@ def _evaluate_self_once(c: Chart, raw: dict, as_of: int) -> dict:
 
     cl = c.cl
     meta = _base_meta(raw, as_of, entry)
+    meta["calc_versions"]["behavior"] = _behavior_calc_version()
     six = six_direction_scores(c)
     prof = {
         "keywords": keywords, "spouse_palace": palace, "spouse_star": star, "star_enabled": star_enabled,

@@ -459,7 +459,8 @@ def test_couple_behavior_hypotheses_are_hypotheses_only():
         work_words = ("职责", "权限", "方案讨论", "成果", "平台", "现金流", "定价", "回款", "分红", "竞争意识")
         for work_word in work_words:
             assert work_word not in payload, work_word
-        for not_marriage in ("信用", "履约", "得分", "六向", "承压底色", "长期兑现", "承诺兑现", "推进慢", "对照记录"):
+        for not_marriage in ("信用", "履约", "得分", "六向", "承压底色", "长期兑现", "承诺兑现", "推进慢", "对照记录",
+                             "顺逆境", "补位", "压力边界", "能做到的条件"):
             assert not_marriage not in payload, not_marriage
         assert "相处倾向" in bh["scope"] and "忠诚度" in bh["scope"]
         assert "相处观察" in bh["disclaimer"]
@@ -476,7 +477,8 @@ def test_couple_behavior_hypotheses_are_hypotheses_only():
             for old_direction in ("经营与获利", "创意与输出", "决策与管理", "资源与支持", "行动与竞争", "风险与承载"):
                 assert old_direction not in item_text, old_direction
     md = render_marriage_markdown(r)
-    assert "行为倾向假设" in md
+    assert "### A · 相处倾向假设" in md and "### B · 相处倾向假设" in md
+    assert "行为倾向假设" not in md
     assert "传统命理视角的相处倾向假设" in md
 
 
@@ -706,7 +708,8 @@ def test_self_behavior_hypotheses_are_hypotheses_only():
         for old_direction in ("经营与获利", "创意与输出", "决策与管理", "资源与支持", "行动与竞争", "风险与承载"):
             assert old_direction not in item_text, old_direction
     md = render_marriage_markdown(r)
-    assert "行为倾向假设" in md
+    assert "### 我的 · 相处倾向假设" in md
+    assert "行为倾向假设" not in md
     assert "传统命理视角的相处倾向假设" in md
 
 
@@ -724,6 +727,8 @@ def test_marriage_behavior_branch_wording_is_relationship_context():
         assert word not in payload, word
     assert "长期稳定与承诺落实需核验" in payload
     assert "回应偏慢" in payload
+    for word in ("顺逆境", "补位", "压力边界", "能做到的条件"):
+        assert word not in payload, word
 
     ch2 = _chart(
         shares={"比劫": 0.10, "食伤": 0.60, "财": 0.10, "官杀": 0.10, "印": 0.10},
@@ -735,8 +740,19 @@ def test_marriage_behavior_branch_wording_is_relationship_context():
     assert "BH-COMMITMENT-CHECK" in {item["code"] for item in bh2["items"]}
     assert "承诺落实需核验" in payload2
     assert "结合日常表现核验" in payload2
-    for word in ("承诺兑现", "对照记录", "实际可兑现条件", "交付能力"):
+    for word in ("承诺兑现", "对照记录", "实际可兑现条件", "交付能力", "能做到的条件"):
         assert word not in payload2, word
+    assert "超出实际能办到的范围" in payload2
+
+    ch3 = _chart(
+        shares={"比劫": 0.10, "食伤": 0.10, "财": 0.20, "官杀": 0.50, "印": 0.10},
+        upstream={"geju": "", "ge_status": "", "clean_level": ""},
+        tag="中和",
+    )
+    bh3 = behavior_tendencies(ch3, None, mode="marriage")
+    payload3 = json.dumps(bh3, ensure_ascii=False)
+    assert "BH-STYLE-DRIVEN" in {item["code"] for item in bh3["items"]}
+    assert "压力反应" in payload3 and "压力边界" not in payload3
 
 
 def test_self_star_disabled_same_or_missing_sex():
@@ -809,6 +825,7 @@ def test_cl3_static_gate_and_12_hour_invariance():
     assert r["persons"]["B"]["pillars"][3] == "时柱未知"
     assert r["persons"]["B"]["wangshuai_tag"] is None and r["persons"]["B"]["yongshen"] == [] and r["persons"]["B"]["jishen"] == []
     assert "behavior" not in r["persons"]["A"] and "behavior" not in r["persons"]["B"]
+    assert "behavior" not in r["meta"]["calc_versions"]
     assert r["relationship_activity"] is None and r["spouse_stars"] == {"A": None, "B": None}
     assert r["spouse_palaces"]["B"]["own_relations_scope"] == "year_month_only"
     assert "（已知三柱内：年 / 月支；日支为本宫）" in r["spouse_palaces"]["B"]["own_relations_text"] and "时支未知未纳入" in r["spouse_palaces"]["B"]["own_relations_text"]
@@ -1335,6 +1352,7 @@ def test_reports_cl3_diff_and_optional_branches():
     md_scl3 = render_marriage_markdown(s_cl3)
     assert "时辰未知（CL3）" in md_scl3 and "时支未知未纳入" in md_scl3
     assert "behavior" not in s_cl3["self_profile"]
+    assert "behavior" not in s_cl3["meta"]["calc_versions"]
     s_diff = analyze_marriage(rs, previous_result=s_cl3)
     md_sdiff = render_marriage_markdown(s_diff)
     assert "补时辰差异" in md_sdiff and "**已更新**" in md_sdiff
