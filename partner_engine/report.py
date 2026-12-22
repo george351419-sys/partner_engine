@@ -1205,8 +1205,8 @@ def render_role_markdown(result: dict) -> str:
             s1.append(f"- **互动倾向分**：暂不出分（{cl_note}）")
             if sig.get("one_liner"):
                 s1.append(f"- **一句话结论**：{sig['one_liner']}")
-        s1.append("- **观察定位**：" + ("B 类高敏观察 · 关系级初筛分，不展示个人喜用 / 忌神" if b_scored
-                                       else "B 类高敏观察 · 不出分"))
+        s1.append("- **观察定位**：" + ("B 类高敏观察 · 关系级初筛分，展示个人喜用 / 忌神，不生成个人画像" if b_scored
+                                       else "B 类高敏观察 · 暂不出分"))
         rh = result.get("relationship_highlights") or {}
         comp_titles = [x.get("title", "") for x in (rh.get("complementary") or []) if x.get("title")]
         ten_titles = [x.get("title", "") for x in (rh.get("tension") or []) if x.get("title")]
@@ -1219,13 +1219,14 @@ def render_role_markdown(result: dict) -> str:
     if sup.get("available"):
         if sup.get("visible_personal"):
             y = sup.get("yongshen") or {}
+            j = sup.get("jishen") or {}
             common = "、".join(sup.get("common_yongshen") or []) or "无交集"
-            s1 += [f"- **喜用供需**：A 喜用 {'/'.join(y.get('A') or []) or '—'} ｜ B 喜用 {'/'.join(y.get('B') or []) or '—'} ｜ 共同喜用 {common}",
+            s1 += [f"- **喜用供需**：A 喜用 {'/'.join(y.get('A') or []) or '—'} ｜ A 忌神 {'/'.join(j.get('A') or []) or '—'} ｜ B 喜用 {'/'.join(y.get('B') or []) or '—'} ｜ B 忌神 {'/'.join(j.get('B') or []) or '—'} ｜ 共同喜用 {common}",
                    f"- **谁补给谁**：{sup['b_to_a']['text']}；{sup['a_to_b']['text']}（整体：{sup.get('quad', '—')}）"]
             if sup.get("plain"):
                 s1.append(f"- **白话看供需**：{sup['plain']}")
         else:
-            s1 += [f"- **五行供需**：{sup.get('quad', '—')}；{sup['b_to_a']['text']}；{sup['a_to_b']['text']}（B 类不展示个人喜用/忌神，仅作关系级方向线索）"]
+            s1 += [f"- **五行供需**：{sup.get('quad', '—')}；{sup['b_to_a']['text']}；{sup['a_to_b']['text']}（仅作关系级方向线索）"]
             if sup.get("plain"):
                 s1.append(f"- **白话看供需**：{sup['plain']}")
     elif result.get("cl") == "CL3":
@@ -1265,7 +1266,7 @@ def render_role_markdown(result: dict) -> str:
                     "本报告不构成录用、辞退、托付或不托付结论，也不得作为拒绝、淘汰或不托付某人的依据。"]
     blocks.append(("角色互动速览", s1))
 
-    # 2 双方命盘摘要（B 类高敏观察只列姓名 / 四柱 / 日主，不展示旺衰与喜用忌神）
+    # 2 双方命盘摘要（B 类高敏观察列姓名 / 四柱 / 日主 / 喜用 / 忌神，不展示旺衰与行为倾向）
     if result.get("persons"):
         rows = []
         for tag in ("A", "B"):
@@ -1273,12 +1274,13 @@ def render_role_markdown(result: dict) -> str:
             base_cols = [tag, p.get("name", "—"), " ".join(p.get("pillars") or []),
                          f"{p.get('day_master', '—')}{p.get('day_element', '')}"]
             if tier == "B":
-                rows.append(base_cols)
+                rows.append(base_cols + ["/".join(p.get("yongshen") or []) or "—",
+                                         "/".join(p.get("jishen") or []) or "—"])
             else:
                 rows.append(base_cols + [p.get("wangshuai_tag") or "—",
                                          "/".join(p.get("yongshen") or []) or "—",
                                          "/".join(p.get("jishen") or []) or "—"])
-        cols = ["", "姓名", "四柱（年 月 日 时）", "日主"] + ([] if tier == "B" else ["旺衰", "喜用", "忌神"])
+        cols = ["", "姓名", "四柱（年 月 日 时）", "日主"] + (["喜用", "忌神"] if tier == "B" else ["旺衰", "喜用", "忌神"])
         body = _table(cols, rows)
         if tier != "B":
             for tag in ("A", "B"):

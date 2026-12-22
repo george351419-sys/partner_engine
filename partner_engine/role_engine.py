@@ -2,8 +2,8 @@
 """角色化关系观察引擎（role-1.0，2026-12 体验修订）。
 
 边界：
-- A 类输出 0—100「互动倾向分」作盘面初筛参考（无 A/B/C 档、不评价个人能力），并给双向线索、喜用供需、对称亮点、证据状态与现实核验；
-- B 类只输出观察假设与核验清单，不出分、不展示个人喜用/忌神，不评价候选人/服务者；
+- A / B 类均输出 0—100「互动倾向分」作盘面初筛参考（无 A/B/C 档、不评价个人能力），并给双向线索、喜用供需、证据状态与现实核验；
+- B 类展示双方个人喜用 / 忌神与关系级初筛分，但不生成个人画像、不做排名或人员选择结论；
 - CL3 时辰未知不出互动倾向分，只保留候选盘条件性线索；
 - 命理模块不读取现实背景备注调分。
 """
@@ -701,7 +701,7 @@ def _supply_level(c: float) -> tuple[str, str]:
 
 
 def _build_yongshen_supply(a: Chart, b: Chart, d3: dict, tier: str, cl3: bool = False) -> dict:
-    """喜用供需：按各自喜用/忌神加权对方命局五行；A 类展示双方喜用，B 类隐藏个人喜用。"""
+    """喜用供需：按各自喜用/忌神加权对方命局五行；A / B 类均展示双方个人喜用 / 忌神。"""
     quad = d3.get("subtype") or d3.get("label") or "—"
     if cl3:
         return {
@@ -729,7 +729,7 @@ def _build_yongshen_supply(a: Chart, b: Chart, d3: dict, tier: str, cl3: bool = 
         "note": ("供需按各自喜用/忌神加权对方命局五行：看的是对方命局五行是否落在你的喜用/忌神上，"
                  "而不是对方喜用本身能否补你；共同喜用只说明双方都需要这类五行，不等于互相补给。"),
     }
-    if tier == "A":
+    if tier in ("A", "B"):
         a_y, b_y = list(a.yongshen or []), list(b.yongshen or [])
         out.update({
             "visible_personal": True,
@@ -737,13 +737,15 @@ def _build_yongshen_supply(a: Chart, b: Chart, d3: dict, tier: str, cl3: bool = 
             "jishen": {"A": list(a.jishen or []), "B": list(b.jishen or [])},
             "common_yongshen": [el for el in a_y if el in b_y],
         })
+        if tier == "B":
+            out["note"] += " B 类个人喜用 / 忌神仅作关系级供需阅读，不生成个人画像或人员选择结论。"
     else:
         out.update({
             "visible_personal": False,
             "yongshen": None,
             "jishen": None,
             "common_yongshen": [],
-            "note": "B 类高敏观察不展示个人喜用/忌神，仅保留关系级五行供需方向；以日常相处观察为准。",
+            "note": "时辰未知或信息不足时不展开个人喜用 / 忌神，仅保留已确认的关系级线索。",
         })
     return out
 
@@ -977,9 +979,9 @@ def _evaluate_once(a: Chart, b: Chart, raw: dict, as_of: int, role: str, subtype
         "param_registry": _role_param_registry(role),
     }
     if result["tier"] == "B":
-        # B 类高敏观察：单人盘只保留姓名 / 四柱 / 日主等最基础盘面事实，
-        # 不输出旺衰、喜用忌神、十神占比、单人画像与分值，避免被读成对候选人 / 服务者的健康、性格或能力判断
-        keep_keys = ("name", "pillars", "day_master", "day_element", "birth", "cl")
+        # B 类高敏观察：单人盘只保留姓名 / 四柱 / 日主 / 喜用忌神等盘面事实，
+        # 不输出旺衰、十神占比、大运、单人画像或行为倾向，避免被读成对候选人 / 服务者的健康、性格或能力判断
+        keep_keys = ("name", "pillars", "day_master", "day_element", "yongshen", "jishen", "birth", "cl")
         result["persons"] = {tag: {k: p[k] for k in keep_keys if k in p} for tag, p in result["persons"].items()}
     else:
         for p in result["persons"].values():
@@ -999,8 +1001,8 @@ def _evaluate_once(a: Chart, b: Chart, raw: dict, as_of: int, role: str, subtype
         if result["tier"] == "B":
             result["score"]["note"] = ("互动倾向分仅作关系级盘面初筛参考；不设 A/B/C 档，"
                                        "不评价个人能力、人品或现实适配。")
-            result["score_note"] = ("B 类高敏观察：互动倾向分仅作关系级初筛参考；不展示个人喜用/忌神，"
-                                    "不做个人画像或人员选择评价。")
+            result["score_note"] = ("B 类高敏观察：互动倾向分仅作关系级初筛参考；展示个人喜用/忌神仅作关系级供需阅读，"
+                                    "不生成个人画像、不做人员选择结论或横向排序。")
         else:
             result["score_note"] = result["score"]["note"]
     else:

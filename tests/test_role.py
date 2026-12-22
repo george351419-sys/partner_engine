@@ -100,15 +100,20 @@ def test_role_a_has_behavior_hypotheses_without_personal_verdict():
     assert "行为倾向假设" in md
 
 
-def test_role_b_subordinate_has_score_without_personal_leak():
+def test_role_b_subordinate_has_score_and_personal_yongshen_without_profile_or_ranking():
     r = analyze_role(_base_input("subordinate"))
     assert r["ok"] is True
     assert r["tier"] == "B"
     assert r["score"]["total"] == 49.6
     assert r["score"]["band"] == "互补与张力并存"
     assert r["score_suppressed"] is False
-    assert r["yongshen_supply"]["visible_personal"] is False
-    assert r["yongshen_supply"].get("yongshen") is None
+    ys = r["yongshen_supply"]
+    assert ys["available"] is True and ys["visible_personal"] is True
+    assert ys["yongshen"]["A"] == r["persons"]["A"]["yongshen"]
+    assert ys["yongshen"]["B"] == r["persons"]["B"]["yongshen"]
+    assert ys["jishen"]["A"] == r["persons"]["A"]["jishen"]
+    assert ys["jishen"]["B"] == r["persons"]["B"]["jishen"]
+    assert ys["common_yongshen"] == [e for e in ys["yongshen"]["A"] if e in ys["yongshen"]["B"]]
     assert r["highlights"] is None
     assert r["relationship_highlights"]["complementary"]
     assert r["action_advice"]["items"]
@@ -117,11 +122,16 @@ def test_role_b_subordinate_has_score_without_personal_leak():
     for forbidden in ("适配分", "适配指数", "档位", "排名", "录用", "辞退", "托付", "优先合作"):
         assert forbidden not in payload, forbidden
     for p in r["persons"].values():
+        assert p.get("yongshen") and p.get("jishen")
         assert "profile" not in p and "behavior" not in p
     assert r["verification_checklist"]
     joined = "；".join(r["verification_checklist"])
     assert "履历" in joined or "作品" in joined
     assert "试岗" in joined or "试工" in joined
+    md = render_role_markdown(r)
+    head = md.split("## 2")[0]
+    assert "B 喜用" in head and "B 忌神" in head and "A 喜用" in head and "A 忌神" in head
+    assert "展示个人喜用 / 忌神，不生成个人画像" in head
 
 
 def test_role_nanny_childcare_subtype_checklist_is_split():
@@ -176,6 +186,8 @@ def test_role_b_relationship_summary_is_conclusion_first_and_relation_level():
         assert head.index("**互动倾向分**") < head.index("**一句话结论**") < head.index("**观察定位**")
         assert "**可借力处**" in head and "**需提前说清**" in head
         assert "**双向线索**" in head
+        assert "**喜用供需**" in head and "A 喜用" in head and "B 喜用" in head
+        assert "A 忌神" in head and "B 忌神" in head and "共同喜用" in head
         assert "行动与相处建议" in md
         assert "个人喜用" not in json.dumps(rh, ensure_ascii=False)
         assert "适配分" not in json.dumps(rh, ensure_ascii=False)
@@ -446,17 +458,25 @@ def test_role_b_report_opens_with_personnel_declaration():
     assert "观察假设与边界线索" in md
 
 
-def test_role_b_tier_persons_minimal_and_report_hides_energy_columns():
+def test_role_b_tier_persons_keep_yongshen_jishen_but_hide_profile_and_wangshuai():
     for role, sub in (("subordinate", None), ("nanny", "childcare")):
         r = analyze_role(_base_input(role, sub))
-        allowed = {"name", "pillars", "day_master", "day_element", "birth", "cl"}
+        allowed = {"name", "pillars", "day_master", "day_element", "yongshen", "jishen", "birth", "cl"}
         for tag in ("A", "B"):
-            assert set(r["persons"][tag].keys()) <= allowed
-            for dropped in ("wangshuai_tag", "yongshen", "jishen", "ten_god_shares", "da_yun", "profile"):
-                assert dropped not in r["persons"][tag]
+            p = r["persons"][tag]
+            assert set(p.keys()) <= allowed
+            assert p.get("yongshen") and p.get("jishen")
+            assert p["yongshen"] == r["yongshen_supply"]["yongshen"][tag]
+            assert p["jishen"] == r["yongshen_supply"]["jishen"][tag]
+            for dropped in ("wangshuai_tag", "ten_god_shares", "da_yun", "profile", "behavior", "six_directions"):
+                assert dropped not in p
         md = render_role_markdown(r)
-        assert "| 姓名 | 四柱（年 月 日 时） | 日主 |" in md
-        assert "旺衰" not in md and "| 喜用 |" not in md
+        assert "| 姓名 | 四柱（年 月 日 时） | 日主 | 喜用 | 忌神 |" in md
+        assert "旺衰" not in md and "| 喜用 |" in md and "| 忌神 |" in md
+        # 第 2 章命盘摘要同时列出双方喜用 / 忌神
+        chapter2 = md.split("## 2 ", 1)[1].split("## 3 ", 1)[0]
+        assert "/".join(r["persons"]["A"]["yongshen"]) in chapter2
+        assert "/".join(r["persons"]["B"]["jishen"]) in chapter2
     peer = analyze_role(_base_input("peer"))
     assert peer["persons"]["A"].get("wangshuai_tag")
     assert "| 旺衰 |" in render_role_markdown(peer)
