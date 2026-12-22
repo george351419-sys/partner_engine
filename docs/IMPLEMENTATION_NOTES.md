@@ -799,4 +799,5 @@
 - **边界**：行为倾向只作为传统命理视角下的待核验线索；现实能力、履约、信用与可靠性必须以履历、可举证成果、反馈、履约记录、试岗/试合作和独立背调为准。
 - **回归**：`tests/test_intro.py` +1、`tests/test_role.py` +1、`tests/test_group.py` +1；全量 **268 passed**（群组 41 条）；旧双人 digest `4289c39817d8…` 不变；群组示例 digest `e971a00696a813b6049087c2c3cf2355cd23b0f92eb71b6a73bc6cff58584029`。
 - **网页**：`web/build_web.py` 已重建单文件包，manifest `sha256=f1b6f2acbe1b10d6e185a019e19fc2b2d278627c09f8b757e276ed84ea47b863`；群组前端入口仍未纳入本轮。
+- **发布**：覆盖发布到既有 app `app_17mb35mw4g3`，release_id `7721946210887191520`，status `finished`（`zip_size_bytes=590410`）。
 
