@@ -820,3 +820,12 @@
 - **示例**：couple digest `c1c1f22308fbc06211b05e40e33c94d94c826f7d1f89969ead22844942a8b6a5`；self digest `5efb145370654846817ceaf809bc696a37ef3171393940206759d2de3adff3da`。
 - **网页**：`web/build_web.py` 已重建单文件包，manifest `sha256=cb7ced12fbeca7fd3ca966aae588401446552f178aed0952c6be53a25a884e8a`，size `911060` bytes；覆盖发布到既有 app `app_17mb35mw4g3`，release_id `7721958310405786556`，status `finished`（`zip_size_bytes=591642`）。
 
+
+### A-101 婚恋行为倾向四轮自查（契约去商业口径、去分数与方向字段映射）
+
+- **边界声明**：婚恋 `mode="marriage"` 下 `scope` 改为“传统命理视角的相处倾向假设，不证明人品、忠诚度、现实能力或可靠性”，`disclaimer` 改为“现实判断以相处观察、过往经历、关系反馈与独立核验为准”；`items[].scope` 同步使用婚恋口径，不再在婚恋 JSON 中残留“信用、履约”等商业词。
+- **方向字段**：`top_direction` 在婚恋模式下输出关系化标签（如“支持与照顾”“主动与边界”），不再泄漏“资源与支持 / 行动与竞争 / 决策与管理”等合伙六向原名；非婚恋模式保持原值。
+- **去分数表达**：婚恋六向线索改为“盘面结构偏「…」/ 相处中更明显的方向：…（强/中间）”，不展示“六向得分”数值，符合婚恋主报告不打分、不出 0—100 的边界；非婚恋模式保留原“六向得分”文案。
+- **回归加固**：`tests/test_marriage.py` 增加婚恋禁词（信用、履约、得分、六向）、`scope/disclaimer` 婚恋口径与 `top_direction` 映射断言；全量 **270 passed**；旧双人 digest `4289c398…` 不变，intro / role / group 示例 digest 不变。
+- **示例**：couple digest `3af19ea7d0d5519cddec583a469db088aa318adb19b793f84cb6cfadebcef332`；self digest `c078fba190fc7b6ca87b6091d0b8519975c920a61cecf736cc2f66bd2fa9da0a`。
+- **网页**：`web/build_web.py` 已重建单文件包，manifest `sha256=0dba07bf531d22cd88cc52b67523fe357813019606efd52dd1ea306967853c4e`，size `911180` bytes；覆盖发布到既有 app `app_17mb35mw4g3`，release_id `7721959654259870942`，status `finished`（`zip_size_bytes=591727`）。

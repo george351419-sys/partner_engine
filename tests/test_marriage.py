@@ -457,6 +457,12 @@ def test_couple_behavior_hypotheses_are_hypotheses_only():
         work_words = ("职责", "权限", "方案讨论", "成果", "平台", "现金流", "定价", "回款", "分红", "竞争意识")
         for work_word in work_words:
             assert work_word not in payload, work_word
+        for not_marriage in ("信用", "履约", "得分", "六向"):
+            assert not_marriage not in payload, not_marriage
+        assert "相处倾向" in bh["scope"] and "忠诚度" in bh["scope"]
+        assert "相处观察" in bh["disclaimer"]
+        if bh["top_direction"]:
+            assert bh["top_direction"] not in ("经营与获利", "创意与输出", "决策与管理", "资源与支持", "行动与竞争", "风险与承载")
         for legacy_category in ("承载力倾向", "做事风格", "利益边界", "承诺兑现倾向", "变现倾向"):
             assert legacy_category not in payload, legacy_category
         for item in bh["items"]:
@@ -677,6 +683,12 @@ def test_self_behavior_hypotheses_are_hypotheses_only():
         assert word not in payload, word
     for work_word in ("职责", "权限", "方案讨论", "成果", "平台", "现金流", "定价", "回款", "分红", "竞争意识"):
         assert work_word not in payload, work_word
+    for not_marriage in ("信用", "履约", "得分", "六向"):
+        assert not_marriage not in payload, not_marriage
+    assert "相处倾向" in bh["scope"] and "忠诚度" in bh["scope"]
+    assert "相处观察" in bh["disclaimer"]
+    if bh["top_direction"]:
+        assert bh["top_direction"] not in ("经营与获利", "创意与输出", "决策与管理", "资源与支持", "行动与竞争", "风险与承载")
     for legacy_category in ("承载力倾向", "做事风格", "利益边界", "承诺兑现倾向", "变现倾向"):
         assert legacy_category not in payload, legacy_category
     for item in bh["items"]:

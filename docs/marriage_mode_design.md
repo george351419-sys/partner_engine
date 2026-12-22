@@ -573,3 +573,10 @@
 - **回归**：`tests/test_marriage.py` 增至 104 条，覆盖 A/B 与 self 行为字段结构、禁用个人判决词、Markdown 渲染与 CL3 不输出行为块；全量 **270 passed**；旧双人 digest `4289c398…` 不变。
 - **示例 digest**：couple `7ba233f2f4b3027e52665dd802946edcb304d3a1e82f97c495ff3dd7640ee330`；self `fabd507e45a26a27b92647d4ed710acba0c8ad4fc7ae73fd12aad551ee01694d`。
 - **网页**：本地单文件包已由 `web/build_web.py` 重建，manifest `sha256=f8b7b982e7e448b4f0dd05b9b82c7f7350143885eb27613523f08b0c2ce07472`，size `910576` bytes；已覆盖发布到既有 app `app_17mb35mw4g3`，release_id `7721952192715328483`，status `finished`（`zip_size_bytes=591291`）。
+
+### A-101 婚恋行为倾向四轮自查（字段与边界声明对齐婚恋语义）
+
+- **边界声明**：婚恋模式下 `scope / disclaimer / items[].scope` 统一为“相处倾向假设”口径，不再出现“信用、履约”等商业词；现实判断以相处观察、过往经历、关系反馈与独立核验为准。
+- **方向字段**：`top_direction` 输出婚恋关系化标签（如“支持与照顾”“主动与边界”），不泄漏“资源与支持 / 行动与竞争 / 决策与管理”等合伙六向原名。
+- **去分数表达**：六向线索不再展示“六向得分”数值，改为“盘面结构偏「…」/ 相处中更明显的方向：…（强/中间）”，与婚恋主报告不打分、不出 0—100 的边界一致；非婚恋模式保持原输出。
+- **回归**：`tests/test_marriage.py` 增加禁词、`scope/disclaimer` 口径与 `top_direction` 映射断言；全量 **270 passed**；旧双人 digest `4289c398…` 不变；婚恋示例 digest `3af19ea7d0d5…`（couple）、`c078fba190fc…`（self）。

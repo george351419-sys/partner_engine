@@ -19,6 +19,7 @@ from .ten_gods import TG_CATEGORY, SHENG_BY, ten_god
 
 BEHAVIOR_VERSION = "behavior-0.1"
 BEHAVIOR_SCOPE = "传统命理视角的行为倾向假设，不证明人品、信用、现实能力或可靠性"
+MARRIAGE_BEHAVIOR_SCOPE = "传统命理视角的相处倾向假设，不证明人品、忠诚度、现实能力或可靠性"
 
 WEAK = 0.12
 YIN_STRONG = 0.30
@@ -78,6 +79,7 @@ def behavior_tendencies(chart: Chart, six: dict[str, Any] | None = None, mode: s
     yin_el = SHENG_BY[chart.day_element]
 
     items: list[dict[str, Any]] = []
+    scope_text = MARRIAGE_BEHAVIOR_SCOPE if marriage_mode else BEHAVIOR_SCOPE
 
     def add(
         code: str,
@@ -105,7 +107,7 @@ def behavior_tendencies(chart: Chart, six: dict[str, Any] | None = None, mode: s
             "tendency": tendency,
             "evidence": evidence,
             "caution": caution,
-            "scope": BEHAVIOR_SCOPE,
+            "scope": scope_text,
         })
 
     # 格局 / 承载力线索
@@ -212,27 +214,33 @@ def behavior_tendencies(chart: Chart, six: dict[str, Any] | None = None, mode: s
 
     # 六向最强方向
     top_direction = ""
+    top_direction_out = ""
     if six and isinstance(six.get("scores"), dict):
         scores = six["scores"]
         top_direction = max(scores.keys(), key=lambda d: scores.get(d, 0)) if scores else ""
         if top_direction:
             level = (six.get("levels") or {}).get(top_direction, "中间")
             direction_label = MARRIAGE_DIRECTION_LABELS.get(top_direction, top_direction) if marriage_mode else top_direction
-            add("BH-CAPABILITY-DIRECTION", "能力方向倾向", "观察",
-                f"盘面六向偏「{direction_label}」", f"六向最强方向：{direction_label}（{level}）",
-                f"六向得分 {scores.get(top_direction, 0)}；" +
-                ("该方向只作为相处议题线索，不作现实能力评级。" if marriage_mode
-                 else "该方向只作为分工议题线索，不作现实能力评级。"),
-                "结合经历、现实安排、相处反馈与实际承担核验。" if marriage_mode
-                else "结合职责、经验、权限、成果分配与实际交付核验。")
+            top_direction_out = direction_label
+            if marriage_mode:
+                add("BH-CAPABILITY-DIRECTION", "能力方向倾向", "观察",
+                    f"盘面结构偏「{direction_label}」", f"相处中更明显的方向：{direction_label}（{level}）",
+                    "该方向只作为相处议题线索，不作现实能力评级。",
+                    "结合经历、现实安排、相处反馈与实际承担核验。")
+            else:
+                add("BH-CAPABILITY-DIRECTION", "能力方向倾向", "观察",
+                    f"盘面六向偏「{direction_label}」", f"六向最强方向：{direction_label}（{level}）",
+                    f"六向得分 {scores.get(top_direction, 0)}；该方向只作为分工议题线索，不作现实能力评级。",
+                    "结合职责、经验、权限、成果分配与实际交付核验。")
 
     summary = "；".join(item["label"] for item in items[:3]) if items else "盘面信号不足，需补充现实信息后再观察"
 
     return {
         "version": BEHAVIOR_VERSION,
-        "scope": BEHAVIOR_SCOPE,
-        "disclaimer": BEHAVIOR_SCOPE + "；现实能力、履约与信用判断须以独立证据为准。",
+        "scope": scope_text,
+        "disclaimer": (scope_text + "；现实判断以相处观察、过往经历、关系反馈与独立核验为准。" if marriage_mode
+                       else scope_text + "；现实能力、履约与信用判断须以独立证据为准。"),
         "items": items,
         "summary": summary,
-        "top_direction": top_direction,
+        "top_direction": top_direction_out,
     }
