@@ -60,8 +60,8 @@ def _three_raw(births=None):
 
 def test_legacy_baseline_unchanged():
     r = analyze_partnership(copy.deepcopy(SAMPLE_PAIR))
-    assert r["digest_sha256"] == "d0bb6c1b3c8202a9456cd0fa5c81f773258a72fed342dd101fcf459b027f08cd"
-    assert partner_engine.__version__ == "0.7.9"
+    assert r["digest_sha256"] == "a4f87ec8bca71afe8392e79fe57641d821fb64b717f943b67bc0b4843982bc0e"
+    assert partner_engine.__version__ == "0.7.10"
     assert callable(partner_engine.analyze_group_partnership)
     # 旧默认同盘自刑行为保留
     assert branch_relation("午", "午") == ("自刑", -1.5)

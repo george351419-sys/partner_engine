@@ -593,7 +593,7 @@ def render_markdown(result: dict) -> str:
               f"- **投入方式**：{raw.get('investment_mode') or '未填'}；**收益方式**：{raw.get('income_mode') or raw.get('income_settlement') or '未填'}；**决策机制现状**：{raw.get('decision_status') or '未填'}",
               f"- **计划启动年**：{raw.get('planned_start_year') or '未填'}；**回溯年数**：{tl.get('historical_lookback', raw.get('historical_lookback', 0))}；**扩展窗口**：{tl.get('window', {}).get('extended_years', raw.get('extend_window', 0))} 年",
               f"- **真太阳时口径**：按出生城市中心经度（覆盖全国地级市等约 380 城）或省级省会粗校正并降级 CL2；1986—1991 中国夏令时支持自动回拨与手动覆盖。",
-              f"- **输入快照摘要**：`{meta.get('input_digest_sha256', '—')[:16]}…`（完整快照保存在 JSON 的 meta.input_snapshot）", ""]
+              f"- **输入快照指纹**：`{meta.get('input_digest_sha256', '—')[:16]}…`（完整快照保存在 JSON 的 meta.input_snapshot）", ""]
     # 命盘与真太阳时
     p_rows = []
     for tag, p in (("A", pa), ("B", pb)):
@@ -993,8 +993,8 @@ def render_markdown(result: dict) -> str:
         lines.append("- **生成前告知/授权记录**：" + "；".join(items) + "（用户声明，系统不验证授权真实性；出资方不得代另一方授权）")
     else:
         lines.append("- **生成前告知/授权记录**：未随输入提供（程序化调用）；网页版默认已勾选 4 项告知与 A/B 双方授权，可一键取消全选或逐项调整；系统不验证授权真实性，出资方不得代另一方授权。")
-    lines += ["- **版本登记**：" + f"引擎 v{meta.get('engine_version', '—')}｜规则 v{meta.get('rule_version', '—')}｜规格 {meta.get('spec_version', '—')}｜PRD {meta.get('prd_version', '—')}｜输入摘要 `{meta.get('input_digest_sha256', '—')}`",
-              f"- **报告摘要（digest）**：`{result.get('digest_sha256', '—')}`",
+    lines += ["- **版本登记**：" + f"引擎 v{meta.get('engine_version', '—')}｜规则 v{meta.get('rule_version', '—')}｜规格 {meta.get('spec_version', '—')}｜PRD {meta.get('prd_version', '—')}｜输入快照指纹 `{meta.get('input_digest_sha256', '—')}`",
+              f"- **报告内容指纹（digest）**：`{result.get('digest_sha256', '—')}`",
               "- **能力边界与免责**：",
               "  1. 本报告是关系结构测量工具，不是成功率预测，不判断事件可行性，不构成投资、法律、税务或心理诊疗建议。",
               "  2. 三轴维度（命理倾向 / 现实结构 / 时间状态）不可通约；不计算单一总分，也不对个人做价值评级、排序或筛选。",
@@ -1025,7 +1025,7 @@ def _pending_birth_text(p: dict) -> str:
 
 
 def _render_pending_and_tail(result: dict, lines: list[str]) -> str:
-    """待澄清状态：仍输出输入摘要、待澄清清单与附录，但不出档位。"""
+    """待澄清状态：仍输出输入快照、待澄清清单与附录，但不出档位。"""
     meta = result.get("meta") or {}
     raw = meta.get("input_snapshot") or {}
     persons = result.get("persons") or {}
@@ -1064,8 +1064,8 @@ def _render_pending_and_tail(result: dict, lines: list[str]) -> str:
               "", "## 13 附录（参数版本、规则版本、免责）", "",
               f"- **生成前告知/授权记录**：{consent_txt}（出资方不得代另一方授权）",
               f"- **版本登记**：引擎 v{meta.get('engine_version', '—')}｜规则 v{meta.get('rule_version', '—')}｜规格 {meta.get('spec_version', '—')}｜PRD {meta.get('prd_version', '—')}",
-              f"- **输入摘要**：`{meta.get('input_digest_sha256', '—')}`",
-              f"- **报告摘要（digest）**：`{result.get('digest_sha256', '—')}`",
+              f"- **输入快照指纹**：`{meta.get('input_digest_sha256', '—')}`",
+              f"- **报告内容指纹（digest）**：`{result.get('digest_sha256', '—')}`",
               "- **免责**：本报告是关系结构测量工具，不是成功率预测，不构成投资、法律或税务意见。",
               ""]
     return "\n".join(lines)
@@ -1310,8 +1310,8 @@ def render_intro_markdown(result: dict) -> str:
         lines.append("- **初筛前确认记录**：未随输入提供（程序化调用）")
     for n in (result.get("notes") or []):
         lines.append(f"- **说明**：{n}")
-    lines += ["", f"- **版本登记**：引擎 v{meta.get('engine_version', '—')}｜初筛口径 {meta.get('intro_version', K.INTRO_VERSION)}｜规格 {meta.get('spec_version', '—')}｜输入摘要 `{meta.get('input_digest_sha256', '—')}`",
-              f"- **报告摘要（digest）**：`{result.get('digest_sha256', '—')}`", ""]
+    lines += ["", f"- **版本登记**：引擎 v{meta.get('engine_version', '—')}｜初筛口径 {meta.get('intro_version', K.INTRO_VERSION)}｜规格 {meta.get('spec_version', '—')}｜输入快照指纹 `{meta.get('input_digest_sha256', '—')}`",
+              f"- **报告内容指纹（digest）**：`{result.get('digest_sha256', '—')}`", ""]
     lines += ["### 参数登记（初筛模式）", ""]
     lines += _table(["参数 ID", "名称", "当前值", "设定依据", "校准状态"],
                     [[p["id"], p["name"], p["value"], p.get("basis", ""), p.get("calibration_status", "")]
@@ -1608,8 +1608,8 @@ def render_role_markdown(result: dict) -> str:
     # 10 边界声明与版本
     s_last = [f"- {d}" for d in (result.get("disclaimers") or [])]
     s_last += ["",
-               f"- **版本登记**：引擎 v{meta.get('engine_version', '—')}｜角色口径 {meta.get('role_version', K.ROLE_VERSION)}｜规格 {meta.get('spec_version', '—')}｜输入摘要 `{meta.get('input_digest_sha256', '—')}`",
-               f"- **报告摘要（digest）**：`{result.get('digest_sha256', '—')}`"]
+               f"- **版本登记**：引擎 v{meta.get('engine_version', '—')}｜角色口径 {meta.get('role_version', K.ROLE_VERSION)}｜规格 {meta.get('spec_version', '—')}｜输入快照指纹 `{meta.get('input_digest_sha256', '—')}`",
+               f"- **报告内容指纹（digest）**：`{result.get('digest_sha256', '—')}`"]
     blocks.append(("边界声明与版本", s_last))
 
     lines = ["# 角色化关系观察报告", ""]
@@ -1815,8 +1815,8 @@ def _marriage_meta_lines(result: dict) -> list[str]:
     bh_version = (calc.get("behavior") or {}).get("version")
     bh_txt = f"｜相处倾向 {bh_version}" if bh_version else ""
     return [
-        f"- **版本登记**：引擎 v{meta.get('engine_version', '—')}｜婚恋口径 {meta.get('marriage_version', K.MARRIAGE_VERSION)}｜算法规格 {meta.get('marriage_spec_version', K.MARRIAGE_SPEC_VERSION)}{bh_txt}｜输入摘要 `{meta.get('input_digest_sha256', '—')}`",
-        f"- **报告摘要（digest）**：`{result.get('digest_sha256', '—')}`",
+        f"- **版本登记**：引擎 v{meta.get('engine_version', '—')}｜婚恋口径 {meta.get('marriage_version', K.MARRIAGE_VERSION)}｜算法规格 {meta.get('marriage_spec_version', K.MARRIAGE_SPEC_VERSION)}{bh_txt}｜输入快照指纹 `{meta.get('input_digest_sha256', '—')}`（可读输入摘要见第 2 章）",
+        f"- **报告内容指纹（digest）**：`{result.get('digest_sha256', '—')}`",
     ]
 
 

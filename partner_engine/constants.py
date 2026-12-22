@@ -6,7 +6,7 @@
 """
 from __future__ import annotations
 
-ENGINE_VERSION = "0.7.9"
+ENGINE_VERSION = "0.7.10"
 SPEC_VERSION = "v1.7"
 RULE_VERSION = "1.8.0"
 INTRO_VERSION = "intro-1.2"

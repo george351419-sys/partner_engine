@@ -961,14 +961,14 @@ def test_self_evidence_ledger_and_question_types():
 # 13. 版本 / 参数 / CL4 / 拒出 / CLI
 # ---------------------------------------------------------------------------
 def test_versions_and_registry():
-    assert partner_engine.__version__ == "0.7.9"
-    assert K.ENGINE_VERSION == "0.7.9"
+    assert partner_engine.__version__ == "0.7.10"
+    assert K.ENGINE_VERSION == "0.7.10"
     assert K.MARRIAGE_VERSION == "marriage-2.0" == partner_engine.MARRIAGE_VERSION
     assert K.MARRIAGE_SPEC_VERSION == "v1.4"
     assert len(MARRIAGE_PARAM_REGISTRY) == 14
     assert len(DISCLAIMERS) == 6
     r = analyze_marriage(_cl1_couple_input())
-    assert r["meta"]["engine_version"] == "0.7.9" and r["meta"]["marriage_version"] == "marriage-2.0"
+    assert r["meta"]["engine_version"] == "0.7.10" and r["meta"]["marriage_version"] == "marriage-2.0"
     assert r["meta"]["marriage_spec_version"] == "v1.4"
     assert len(r["param_registry"]) == 14 and len(r["disclaimers"]) == 6
     assert len(r["rule_registry"]) == len(MARRIAGE_RULE_REGISTRY) == 21
@@ -1425,6 +1425,11 @@ def test_marriage_report_shows_readable_input_summary():
     assert "公历 1990-05-05 08:00" in sec2 and "徐州" in sec2
     assert "真太阳时：开启" in sec2
     assert "**备注（用户填写，仅展示，不参与计算）**：" in sec2
+    assert "｜输入摘要 `" not in md  # 版本登记不再把哈希叫“输入摘要”
+    assert "输入快照指纹 `" in md and "报告内容指纹（digest）" in md
+    assert "可读输入摘要见第 2 章" in md
+    assert "产品交叉观察" in md and "不是经典固定婚配条文" in md
+    assert "亲密关系与家庭日常的衔接" not in md
     rs = analyze_marriage(_self_input())
     md_s = render_marriage_markdown(rs)
     sec2s = md_s.split("## 2 我的命盘摘要", 1)[1].split("## 3 ", 1)[0]

@@ -320,8 +320,8 @@ def tone_dimension_v2(a: Chart, b: Chart, chong_enabled: bool = True) -> dict:
 _FR_PAIRS = [
     ("YY", "年柱×年柱", 0, 0, FRICTION_PAIR_WEIGHTS["YY"], "原生家庭、成长背景与长辈意见"),
     ("HH", "时柱×时柱", 3, 3, FRICTION_PAIR_WEIGHTS["HH"], "未来规划、子女议题与私人空间"),
-    ("DM", "日柱×月柱", 2, 1, FRICTION_PAIR_WEIGHTS["DM"], "亲密关系与家庭日常的衔接（A 日 × B 月）"),
-    ("MD", "月柱×日柱", 1, 2, FRICTION_PAIR_WEIGHTS["MD"], "家庭日常与亲密关系的衔接（A 月 × B 日）"),
+    ("DM", "日柱×月柱", 2, 1, FRICTION_PAIR_WEIGHTS["DM"], "A 的亲密面 × B 的家庭日常（产品交叉观察）"),
+    ("MD", "月柱×日柱", 1, 2, FRICTION_PAIR_WEIGHTS["MD"], "A 的家庭日常 × B 的亲密面（产品交叉观察）"),
 ]
 
 
@@ -361,7 +361,7 @@ def friction_dimension_v2(a: Chart, b: Chart, chong_enabled: bool = True) -> dic
         "detail": detail,
         "formula": "FRICTION = clamp(50 + 0.20×o(年,年) + 0.20×o(时,时) + 0.30×o(日,月) + 0.30×o(月,日), 0, 100)",
         "contradicting_signals": contra,
-        "note": "四组柱对为产品模型范围取舍；不读取喜用 / 忌神 / 旺衰；日×月与月×日等权。",
+        "note": "四组柱对为产品结构观察范围，不是经典固定婚配条文；日柱取自我 / 亲密面，月柱取家庭氛围与生活节奏，日×月与月×日只作交叉观察且等权；不读取喜用 / 忌神 / 旺衰。",
         "rule_id": "M-FRICTION-01", "rule_version": MARRIAGE_VERSION,
     }
 

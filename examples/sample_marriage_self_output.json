@@ -7,7 +7,7 @@
   "cl_reasons": [
     "出生地按城市「上海」中心经度 121.47°E 估算真太阳时（城市推定，CL2）"
   ],
-  "digest_sha256": "2eef6bb4dc3ff17119fc1d492f84a635ff618a9bfb53dd61c2c4d9b43adca38b",
+  "digest_sha256": "761f1498d585b21dcabfa62a4cd9168760d1a1f27ea716b3d7b38528f1bf41bc",
   "dimensions": {},
   "disclaimers": [
     "本报告是传统文化视角下的婚恋关系观察，不是科学预测，也不构成心理、法律或婚姻决策建议。",
@@ -472,7 +472,7 @@
       "dimensions": {
         "label": "D1—D9a 与 D6—D8",
         "source": "partner_engine",
-        "version": "0.7.9"
+        "version": "0.7.10"
       },
       "marriage": {
         "label": "婚恋合盘（双人合盘 / 我的婚姻底色）",
@@ -490,7 +490,7 @@
         "version": "bazixiyong@vendor"
       }
     },
-    "engine_version": "0.7.9",
+    "engine_version": "0.7.10",
     "entry": "self",
     "input_digest_sha256": "be719f8f66861679eec4f40b52c7f7a07fbfd7f41d89a6226d75a3fa0777d89f",
     "input_snapshot": {
@@ -604,7 +604,7 @@
       "value": "M-STEM-CHONG-ENABLED 默认 true；关闭时甲庚 / 乙辛 / 丙壬 / 丁癸归相克（50）"
     },
     {
-      "basis": "v1.4 §3.6；取消喜忌修正；其余柱对暂不纳入产品模型",
+      "basis": "v1.4 §3.6；取消喜忌修正；其余柱对暂不纳入产品模型；日柱 / 月柱主题映射是产品层解释假设，不是古籍固定配法",
       "calibration_status": "待复算评审",
       "id": "M-FRICTION-01",
       "name": "全盘摩擦（纯结构）",

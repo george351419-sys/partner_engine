@@ -564,7 +564,7 @@ def test_pending_clarification_keeps_meta_and_report_version():
     assert r["structure"]["input_status"]["decision"] == "描述冲突"
     md = render_markdown(r)
     assert "分析基准年**：2026" in md and "项目类型**：创业经营（产品＋销售）（P1）" in md
-    assert "报告摘要（digest）" in md and "输入摘要" in md
+    assert "报告内容指纹（digest）" in md and "输入快照指纹" in md
     assert f"引擎 v{K.ENGINE_VERSION}" in md and "引擎 v—" not in md
 
 
@@ -622,7 +622,7 @@ def test_pending_report_keeps_consent_and_digest():
     r = analyze_partnership(inp)
     md = render_markdown(r)
     assert "A 授权出生资料：已完成" in md and "B 授权出生资料：已完成" in md
-    assert "报告摘要（digest）" in md and "输入摘要" in md
+    assert "报告内容指纹（digest）" in md and "输入快照指纹" in md
     assert "徐州" in md and "上海" in md
 
 

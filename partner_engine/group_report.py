@@ -103,7 +103,7 @@ def render_group_markdown(result: dict) -> str:
         lines.append(f"- **拒出原因**：{result.get('reason', '—')}")
         md = result.get("meta") or {}
         lines.append(f"- **规则版本**：群组规则 `{md.get('group_rule_version', K.GROUP_RULE_VERSION)}`｜引擎 v{md.get('engine_version', K.ENGINE_VERSION)}")
-        lines.append(f"- **输入摘要**：`{md.get('input_digest_sha256', '—')}`")
+        lines.append(f"- **输入快照指纹**：`{md.get('input_digest_sha256', '—')}`")
         lines.append("")
         lines.append("> 未满足输入/可信度要求，本报告不输出任何命理或治理结论。请按拒出原因补正后重试。")
         return "\n".join(lines) + "\n"
@@ -186,7 +186,7 @@ def render_group_markdown(result: dict) -> str:
     if meta.get("disclaimer"):
         lines.append(f"> 产品边界：{meta.get('disclaimer')}")
     lines.append(f"> 版本：引擎 v{meta.get('engine_version', K.ENGINE_VERSION)}｜群组规则 `{meta.get('group_rule_version', K.GROUP_RULE_VERSION)}`｜Schema `{meta.get('schema_version', K.GROUP_SCHEMA_VERSION)}`｜基准年 {meta.get('as_of_year', '—')}｜成员 {meta.get('member_count', len(members))} 人｜双人组合 {meta.get('n_pairs', len(pairs))} 对")
-    lines.append(f"> 输入摘要：`{meta.get('input_digest_sha256', '—')}`｜报告摘要：`{result.get('digest_sha256', '—')}`")
+    lines.append(f"> 输入快照指纹：`{meta.get('input_digest_sha256', '—')}`｜报告内容指纹：`{result.get('digest_sha256', '—')}`")
     if result.get("cl_reasons"):
         lines.append("> 可信度说明：" + "；".join(result["cl_reasons"]))
     if meta.get("input_warnings"):
