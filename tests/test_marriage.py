@@ -961,14 +961,14 @@ def test_self_evidence_ledger_and_question_types():
 # 13. 版本 / 参数 / CL4 / 拒出 / CLI
 # ---------------------------------------------------------------------------
 def test_versions_and_registry():
-    assert partner_engine.__version__ == "0.7.11"
-    assert K.ENGINE_VERSION == "0.7.11"
+    assert partner_engine.__version__ == "0.7.12"
+    assert K.ENGINE_VERSION == "0.7.12"
     assert K.MARRIAGE_VERSION == "marriage-2.0" == partner_engine.MARRIAGE_VERSION
     assert K.MARRIAGE_SPEC_VERSION == "v1.4"
     assert len(MARRIAGE_PARAM_REGISTRY) == 14
     assert len(DISCLAIMERS) == 6
     r = analyze_marriage(_cl1_couple_input())
-    assert r["meta"]["engine_version"] == "0.7.11" and r["meta"]["marriage_version"] == "marriage-2.0"
+    assert r["meta"]["engine_version"] == "0.7.12" and r["meta"]["marriage_version"] == "marriage-2.0"
     assert r["meta"]["marriage_spec_version"] == "v1.4"
     assert len(r["param_registry"]) == 14 and len(r["disclaimers"]) == 6
     assert len(r["rule_registry"]) == len(MARRIAGE_RULE_REGISTRY) == 21
@@ -1429,6 +1429,8 @@ def test_marriage_report_shows_readable_input_summary():
     assert "可读输入摘要见第 2 章" in md
     assert "外围摩擦（FRICTION）" in md and "月柱互助（MONTH_STRUCT）" in md
     assert "日×月 / 月×日交叉无直接经典依据，已移除" in md
+    assert "日干×日干归入第 3 章日主互动基调（TONE）" in md
+    assert "日支×日支归入第 4 章夫妻宫互动（DAY）" in md
     assert "亲密关系与家庭日常的衔接" not in md and "产品交叉观察" not in md
     assert "传统四柱合婚的同类柱相配" in md
     rs = analyze_marriage(_self_input())

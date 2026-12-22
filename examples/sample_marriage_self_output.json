@@ -7,7 +7,7 @@
   "cl_reasons": [
     "出生地按城市「上海」中心经度 121.47°E 估算真太阳时（城市推定，CL2）"
   ],
-  "digest_sha256": "8d45c35f0c0c20bb95975397f89953dc95fdd244ded2ca675d6f944eb099bcab",
+  "digest_sha256": "300d897346199b765c9e116a0803526a2186d8e2c8ae0b97bc99c975c0937082",
   "dimensions": {},
   "disclaimers": [
     "本报告是传统文化视角下的婚恋关系观察，不是科学预测，也不构成心理、法律或婚姻决策建议。",
@@ -472,7 +472,7 @@
       "dimensions": {
         "label": "D1—D9a 与 D6—D8",
         "source": "partner_engine",
-        "version": "0.7.11"
+        "version": "0.7.12"
       },
       "marriage": {
         "label": "婚恋合盘（双人合盘 / 我的婚姻底色）",
@@ -490,7 +490,7 @@
         "version": "bazixiyong@vendor"
       }
     },
-    "engine_version": "0.7.11",
+    "engine_version": "0.7.12",
     "entry": "self",
     "input_digest_sha256": "be719f8f66861679eec4f40b52c7f7a07fbfd7f41d89a6226d75a3fa0777d89f",
     "input_snapshot": {
@@ -604,7 +604,7 @@
       "value": "M-STEM-CHONG-ENABLED 默认 true；关闭时甲庚 / 乙辛 / 丙壬 / 丁癸归相克（50）"
     },
     {
-      "basis": "传统四柱合婚同类柱相配；日×日归 DAY / TONE，月×月归 MONTH_STRUCT，不重复计分；移除无直接经典依据的日×月 / 月×日交叉；取消喜忌修正",
+      "basis": "传统四柱合婚同类柱相配；日干×日干归 TONE、日支×日支归 DAY，月×月归 MONTH_STRUCT，不重复计分；移除无直接经典依据的日×月 / 月×日交叉；取消喜忌修正",
       "calibration_status": "待复算评审",
       "id": "M-FRICTION-01",
       "name": "外围摩擦（年×年 + 时×时，纯结构）",

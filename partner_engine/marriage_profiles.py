@@ -339,7 +339,7 @@ MARRIAGE_PARAM_REGISTRY = [
      "calibration_status": "待评审确认"},
     {"id": "M-FRICTION-01", "name": "外围摩擦（年×年 + 时×时，纯结构）",
      "value": "年×年 50% / 时×时 50%；单柱对 offset=clamp(天干 offset+地支 offset, −22,+22)；FRICTION=50+加权 offset",
-     "basis": "传统四柱合婚同类柱相配；日×日归 DAY / TONE，月×月归 MONTH_STRUCT，不重复计分；移除无直接经典依据的日×月 / 月×日交叉；取消喜忌修正",
+     "basis": "传统四柱合婚同类柱相配；日干×日干归 TONE、日支×日支归 DAY，月×月归 MONTH_STRUCT，不重复计分；移除无直接经典依据的日×月 / 月×日交叉；取消喜忌修正",
      "calibration_status": "待复算评审"},
     {"id": "M-MONTH-01", "name": "月柱互助（事业与生活）",
      "value": "月×月直接相配：0.7 × 月支结构分 + 0.3 × 月干结构分；不读喜忌 / 得令；解释为事业节奏、资源协作与家庭生活互助线索",

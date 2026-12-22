@@ -359,7 +359,7 @@ def friction_dimension_v2(a: Chart, b: Chart, chong_enabled: bool = True) -> dic
         "detail": detail,
         "formula": "FRICTION = clamp(50 + 0.50×o(年,年) + 0.50×o(时,时), 0, 100)",
         "contradicting_signals": contra,
-        "note": "传统四柱合婚为同类柱相配（年×年、月×月、日×日、时×时）；日×日已归入夫妻宫互动（DAY）与日主互动（TONE），月×月单列月柱互助（MONTH_STRUCT），本维度只保留年×年（原生家庭、成长背景）与时×时（未来规划、私人空间），不重复计分；日×月 / 月×日交叉无直接经典依据，已移除。不读取喜用 / 忌神 / 旺衰。",
+        "note": "传统四柱合婚为同类柱相配（年×年、月×月、日×日、时×时）；日干×日干归入日主互动（TONE）、日支×日支归入夫妻宫互动（DAY），月×月单列月柱互助（MONTH_STRUCT），本维度只保留年×年（原生家庭、成长背景）与时×时（未来规划、私人空间），不重复计分；日×月 / 月×日交叉无直接经典依据，已移除。不读取喜用 / 忌神 / 旺衰。",
         "rule_id": "M-FRICTION-01", "rule_version": MARRIAGE_VERSION,
     }
 
