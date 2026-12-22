@@ -417,7 +417,12 @@ def test_couple_sample_basic_v2():
     r = analyze_marriage(_couple_input())
     assert r["ok"] is True and r["mode"] == "marriage" and r["entry"] == "couple"
     assert r["status"] == "完成" and r["cl"] == "CL2"
-    assert r["score"] is None and r["score_suppressed"] is True
+    assert r["score_suppressed"] is False
+    sc = r["score"]
+    assert sc["label"] == "合盘倾向分" and sc["max"] == 100
+    assert sc["total"] == r["internal_index"]["total"]
+    assert sc["plan"] == "A" and sc["weights"] == K.MARRIAGE_WEIGHTS
+    assert sc["band"] and sc["summary"] and "不是婚姻成功率" in sc["note"]
     idx = r["internal_index"]
     assert idx["plan"] == "A" and idx["weights"] == K.MARRIAGE_WEIGHTS
     assert idx["weights"] == {"DAY": 0.30, "SUPPLY": 0.25, "TONE": 0.20, "FRICTION": 0.15, "MONTH_STRUCT": 0.10}
@@ -598,13 +603,13 @@ def test_note_does_not_participate_in_calculation():
 def test_stage_rel_type_focus_defaults():
     raw = _couple_input()
     raw.pop("relationship_stage", None); raw.pop("relationship_type", None)
-    raw["focus"] = ["compat", "invalid", "conflict", "needs", "timing"]
+    raw["focus"] = ["compat", "invalid", "conflict", "needs", "timing", "window", "self", "compat"]
     r = analyze_marriage(raw)
     assert r["stage"] == "dating" and r["relationship_type"] == "unspecified"
     assert r["star_enabled"] is False
     assert "不限定 / 不说明" in r["rel_type_label"]
-    assert r["focus"]["keys"] == ["compat", "conflict"]
-    assert len(r["focus"]["hints"]) == 2
+    assert r["focus"]["keys"] == ["compat", "conflict", "needs", "timing", "window", "self"]
+    assert len(r["focus"]["hints"]) == 6
 
     invalid = {**_couple_input(), "relationship_type": "spirit_partner"}
     r_invalid = analyze_marriage(invalid)
@@ -797,7 +802,7 @@ def test_self_deterministic_and_note_not_affect():
 def test_couple_report_sections_and_no_banned_words():
     r = analyze_marriage(_couple_input())
     md = render_marriage_markdown(r)
-    for sec in ("## 1 合盘速览", "**关系观察卡（不是关系评分）**", "## 3 日主互动基调（TONE）",
+    for sec in ("## 1 合盘速览", "**关系观察卡**", "## 3 日主互动基调（TONE）",
                 "## 4 夫妻宫互动（DAY）", "## 5 五行供需（SUPPLY）", "## 6 全盘摩擦（FRICTION）",
                 "## 7 月柱结构互动（MONTH_STRUCT）", "## 9 未来 5 年关系议题观察（活跃度 + 双方同步度）",
                 "## 11 相处建议与核验清单", "## 12 方法与边界", "## 13 附录：依据账本"):
@@ -807,6 +812,19 @@ def test_couple_report_sections_and_no_banned_words():
     assert "综合倾向分" not in md and "上等婚" not in md
     _assert_no_banned(_strip_disclaimers(md))
     assert "None" not in md and "{'" not in md and "True" not in md
+
+
+def test_couple_report_conclusion_first_and_footnote():
+    r = analyze_marriage(_couple_input())
+    md = render_marriage_markdown(r)
+    sec1 = md.split("## 2 双方命盘摘要")[0]
+    assert "**合盘倾向分**：**54.2 / 100**" in sec1
+    assert sec1.index("合盘倾向分") < sec1.index("关系观察卡") < sec1.index("置信度")
+    for old in ("- **模型**", "- **对外边界**", "- **它不是**", "**关系观察卡（不是关系评分）**"):
+        assert old not in sec1, old
+    assert "> 口径：" in sec1 and "不是结婚成功率" in sec1
+    # 置信度细节从开头移到方法与边界
+    assert "置信度说明" in md and "出生地按城市" in md
 
 
 def test_self_report_sections_and_no_banned_words():
@@ -986,9 +1004,9 @@ def test_cli_marriage_subcommand(tmp_path):
                         "-i", "examples/sample_marriage_couple_input.json", "-j", str(out_j), "-m", str(out_m)],
                        capture_output=True, text=True, check=False)
     assert p.returncode == 0, p.stderr
-    assert "marriage=marriage-2.0" in p.stdout and "主报告不出总分" in p.stdout
+    assert "marriage=marriage-2.0" in p.stdout and "合盘倾向分" in p.stdout
     data = json.loads(out_j.read_text(encoding="utf-8"))
-    assert data["ok"] is True and data["score"] is None
+    assert data["ok"] is True and data["score"]["total"] == 54.2
     assert "## 1 合盘速览" in out_m.read_text(encoding="utf-8")
 
 

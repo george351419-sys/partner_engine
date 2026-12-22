@@ -875,3 +875,13 @@
 - **天干五合**：`D1_WUHE_SCORE=72.0`、`D1_WUHE_YONGSHEN_SCORE=82.0`、`D1_WUHE_JISHEN_SCORE=55.0`；`INTRO_MONTH_STEM_WUHE_PTS=5.0`、`INTRO_MONTH_STEM_CHONG_PTS=-4.0`。`d1_pair(include_wuhe=True)`（初筛）与 `month_chassis` 月干关系接入；`INTRO_PARAM_REGISTRY` 新增 `I-D1`、`I-REF` 并扩展 `I-MONTH`。
 - **回归**：新增 4 条初筛测试（日主五合分值、月干五合 / 相冲、对称亮点补位、分位与白话 / CL2 报告）；全量 **276 passed**；旧双人 digest `4289c39817d8…` 不变；初筛示例 digest `c3d59c6909f6…`。
 - **网页**：`web/build_web.py` 重建，manifest `sha256=7449cf2634452eccba44198705976a0c04967065c8745bb2aa2f687395b369bb`，size `932000` bytes；CDP 回归（hero、雷达、role / marriage / self 摘要）consoleErrors=0、brokenImages=0；已覆盖发布到既有 app `app_17mb35mw4g3`，release_id `7722036431019281627`，status `finished`（`zip_size_bytes=599912`）。
+
+### A-107 婚恋与跨模块结论先行改版（2026-12-22）
+
+- **婚恋合盘倾向分**：`marriage_engine._public_score` 复用 `internal_index` 的 A 基线权重（30/25/20/15/10）输出 0—100 合盘倾向分；`_score_band` 分四档（≥70 互补偏多 / 58—69.9 中性偏顺 / 45—57.9 互补与张力并存 / <45 张力偏多），每档带一句话结论；不设 A/B/C 档，`self` 与 CL3 仍 `score=None / score_suppressed=True`，`internal_index` 保留审计。
+- **关注项取消上限**：`_norm_focus` 去掉 `[:2]` 截断，6 项“本次关注”可全选；前端去掉 `.slice(0,2)` 与超出拦截，提示改为“可多选 · 只影响报告章节目录，不参与计算”。
+- **报告结论先行**：婚恋 couple 第 1 章按“合盘倾向分 → 一句话结论 → 相对强项/优先磨合 → 关系观察卡计数 → 未来 5 年议题 → 观察卡”排序，模型/对外边界/它不是/置信度长说明删除或压进章末 `>` 灰色小字，CL 详细原因移到第 12 章；婚恋 self、角色报告、完整诊断与群组报告同步把边界/置信度/版本说明降级到章末引文。报告 blockquote 页面对应改为小号灰字，不占主视觉。
+- **前端摘要去噪**：`renderMarriageSummary` 新增大号合盘倾向分 Hero（分数环、档位、一句话结论、0—100 进度条、五维迷你条、观察卡与未来议题计数）；关系阶段/关系类型/置信度降级为 eyebrow 与小字；CL3/self 单独渲染为轻量 chips；role/full 摘要同步降级说明；移动端五维条两列且第 5 项跨两列。
+- **口径同步**：`M-W` 改为“五维权重（合盘倾向分）”，A 基线对外；`M-COMPARE` 改为“初筛比较与记录对比”——不同对象可比较合盘倾向分，记录本并排仍限同一对复查，不输出排名、淘汰或去留结论；README、`docs/marriage_mode_design.md` §11、前端页脚与告知项同步更新。
+- **回归与示例**：全量 **277 passed**（`tests/test_marriage.py` 107 条，新增 `test_couple_report_conclusion_first_and_footnote`，更新关注 6 项、报告标题与 CLI 断言）；旧完整双人 digest `4289c39817d8…`、初筛 `c3d59c6909f6…` 不变；婚恋 couple digest `858096ad1192159cd2c6e2d33bd737c96bde41956100a4335abde853f8c832da`（CL2 / 54.2 / 互补与张力并存）、self `e6cb5b8a897e88d496cb0d7c80dfeadc5ed70d209ab9c48df8864ad7f68118bf`；重生成完整/角色/群组示例，同步前轮行为倾向措辞与角色四柱字段，群组示例 digest 更新为 `b7264a55c993ae669a0b6264f64197690cc3a46bfc87ea224ff7305491f9a2cd`（核心逻辑未改，README 引用同步）。
+- **网页**：`web/build_web.py` 重建，manifest `sha256=14cafda60ac49a7165e3e7430d1aafc23c566bf89e28eafeb9faa250bafffcb3`，size `935827` bytes；CDP 快检 scriptSyntax/markupIntegrity PASS、consoleErrors=0、brokenImages=0；摘要与 6 项关注 JS 回归无异常；已覆盖发布到既有 app `app_17mb35mw4g3`，release_id `7722043322348997922`，status `finished`（`zip_size_bytes=601853`）。

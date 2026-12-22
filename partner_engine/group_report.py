@@ -121,46 +121,8 @@ def render_group_markdown(result: dict) -> str:
     lines.append("")
     lines.append(f"**状态**：{result.get('status', 'ok')}｜**群体可信度**：`{result.get('cl', '—')}`｜**评估状态**：`{result.get('evaluation_status', '—')}`")
     lines.append("")
-    lines.append(f"> **产品边界**：{meta.get('disclaimer', '')}")
-    lines.append("")
-    lines.append(f"- **版本登记**：引擎 v{meta.get('engine_version', K.ENGINE_VERSION)}｜群组规则 `{meta.get('group_rule_version', K.GROUP_RULE_VERSION)}`｜Schema `{meta.get('schema_version', K.GROUP_SCHEMA_VERSION)}`｜基准年 {meta.get('as_of_year', '—')}")
-    lines.append(f"- **成员**：{meta.get('member_count', len(members))} 人（{', '.join(meta.get('member_ids') or sorted(members))}）｜双人组合 {meta.get('n_pairs', len(pairs))} 对")
-    lines.append(f"- **输入摘要**：`{meta.get('input_digest_sha256', '—')}`")
-    lines.append(f"- **报告摘要（digest）**：`{result.get('digest_sha256', '—')}`")
-    if result.get("cl_reasons"):
-        lines.append("- **可信度说明**：")
-        for r in result["cl_reasons"]:
-            lines.append(f"  - {r}")
-    if meta.get("input_warnings"):
-        lines.append("- **输入提示**：")
-        for w in meta["input_warnings"]:
-            lines.append(f"  - {w}")
-    lines.append("")
 
-    # ---- CL3 block ----
-    if cl3.get("triggered"):
-        lines.append("## 0. CL3 时辰候选与门控说明")
-        lines.append("")
-        lines.append(f"- 未知时辰成员：{_members_list(cl3.get('unknown_hour_members'))}")
-        lines.append(f"- 候选时辰：`{_obj_text(cl3.get('candidate_hours_by_member'))}`；组合数 {cl3.get('combo_count')}（上限 {cl3.get('combo_limit')}）；已评估：{cl3.get('evaluated')}")
-        lines.append(f"- 门控策略：{cl3.get('policy', '—')}")
-        if cl3.get("evaluated"):
-            lines.append(f"- 不稳定分项：{_members_list(cl3.get('unstable_sections'))}")
-            uf = cl3.get("unstable_fields") or {}
-            for mid, fs in (uf.get("members") or {}).items():
-                if fs:
-                    lines.append(f"  - 成员 {mid} 不稳定字段：{_list(fs)}")
-            for pk, fs in (uf.get("pairs") or {}).items():
-                if fs:
-                    lines.append(f"  - 双人 {pk} 不稳定字段：{_list(fs)}")
-            lines.append(f"- 群体分项状态：`{cl3.get('emergence_section_status')}`")
-        else:
-            lines.append("- 候选组合超过上限：仅运行非时辰依赖规则；双人/群体涌现/留一敏感性标记 `not_evaluated`。")
-        lines.append("")
-        lines.append("> CL3 不做候选平均；候选中不一致的字段已置 `null`，不作为稳定结论。补齐出生时辰后可重跑。")
-        lines.append("")
-
-    # ---- Summary ----
+    # ---- Summary（结论先行）----
     lines.append("## 1. 结构化摘要")
     lines.append("")
     for mid in sorted(members):
@@ -195,6 +157,40 @@ def render_group_markdown(result: dict) -> str:
         lines.append(f"- **留一敏感性**：单点依赖 {len(sens.get('sole_source_dependencies') or [])} 项；退出后规则变僵局 {len(sens.get('governance_deadlock_on_exit') or [])} 项（仅提示备份缺口）")
     elif sens.get("status") == "not_evaluated":
         lines.append("- **留一敏感性**：CL3 不稳定/超限，`not_evaluated`（不取候选平均）")
+    lines.append("")
+
+    # ---- CL3 block（读数限制，放在摘要之后）----
+    if cl3.get("triggered"):
+        lines.append("### CL3 时辰候选与门控说明")
+        lines.append("")
+        lines.append(f"- 未知时辰成员：{_members_list(cl3.get('unknown_hour_members'))}")
+        lines.append(f"- 候选时辰：`{_obj_text(cl3.get('candidate_hours_by_member'))}`；组合数 {cl3.get('combo_count')}（上限 {cl3.get('combo_limit')}）；已评估：{cl3.get('evaluated')}")
+        lines.append(f"- 门控策略：{cl3.get('policy', '—')}")
+        if cl3.get("evaluated"):
+            lines.append(f"- 不稳定分项：{_members_list(cl3.get('unstable_sections'))}")
+            uf = cl3.get("unstable_fields") or {}
+            for mid, fs in (uf.get("members") or {}).items():
+                if fs:
+                    lines.append(f"  - 成员 {mid} 不稳定字段：{_list(fs)}")
+            for pk, fs in (uf.get("pairs") or {}).items():
+                if fs:
+                    lines.append(f"  - 双人 {pk} 不稳定字段：{_list(fs)}")
+            lines.append(f"- 群体分项状态：`{cl3.get('emergence_section_status')}`")
+        else:
+            lines.append("- 候选组合超过上限：仅运行非时辰依赖规则；双人/群体涌现/留一敏感性标记 `not_evaluated`。")
+        lines.append("")
+        lines.append("> CL3 不做候选平均；候选中不一致的字段已置 `null`，不作为稳定结论。补齐出生时辰后可重跑。")
+        lines.append("")
+
+    # ---- 口径与版本（灰色小字引文，不占据开头）----
+    if meta.get("disclaimer"):
+        lines.append(f"> 产品边界：{meta.get('disclaimer')}")
+    lines.append(f"> 版本：引擎 v{meta.get('engine_version', K.ENGINE_VERSION)}｜群组规则 `{meta.get('group_rule_version', K.GROUP_RULE_VERSION)}`｜Schema `{meta.get('schema_version', K.GROUP_SCHEMA_VERSION)}`｜基准年 {meta.get('as_of_year', '—')}｜成员 {meta.get('member_count', len(members))} 人｜双人组合 {meta.get('n_pairs', len(pairs))} 对")
+    lines.append(f"> 输入摘要：`{meta.get('input_digest_sha256', '—')}`｜报告摘要：`{result.get('digest_sha256', '—')}`")
+    if result.get("cl_reasons"):
+        lines.append("> 可信度说明：" + "；".join(result["cl_reasons"]))
+    if meta.get("input_warnings"):
+        lines.append("> 输入提示：" + "；".join(str(w) for w in meta["input_warnings"]))
     lines.append("")
 
     # ---- L1 ----

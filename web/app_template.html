@@ -209,7 +209,7 @@ button.on{background:var(--ink); color:#fff; border-color:var(--ink)}
 .report .md-li.lvl2{margin-left:40px}
 .report .md-li .bullet{color:var(--accent); font-weight:700; margin-right:6px}
 .report .md-li .onum{color:var(--teal); font-weight:700; margin-right:6px}
-.report blockquote{margin:12px 0; padding:10px 14px; background:#f6f1e6; border-left:3px solid #c9b58e; border-radius:0 10px 10px 0; color:var(--ink-2); font-size:12.5px}
+.report blockquote{margin:10px 0; padding:8px 12px; background:#f7f3ea; border-left:3px solid #d4c3a4; border-radius:0 9px 9px 0; color:var(--muted); font-size:11.5px; line-height:1.65}
 .report code{background:#f1eadc; border-radius:5px; padding:1px 5px; font-size:12px; font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; color:#6b3b2a; word-break:break-all}
 .report table{width:100%; border-collapse:collapse; margin:12px 0 16px; font-size:12px; display:block; overflow-x:auto; white-space:normal}
 .report th,.report td{border:1px solid var(--line); padding:6px 8px; text-align:left; vertical-align:top}
@@ -291,8 +291,8 @@ button.on{background:var(--ink); color:#fff; border-color:var(--ink)}
 .intro-tag.edge{background:#fbf4e2; color:#7a5a12; border-color:#e3d2a4}
 .ev-badge.cat-I{background:#e6f1ee; color:#1f5c55}
 .ev-badge.cat-M{background:#f4e7ef; color:#7a3b63}
-.marriage-banner{border:1px solid #e3c9cc; background:#fbf3f1; border-radius:12px; padding:9px 11px; font-size:11.5px; color:#7c3f33; line-height:1.65; margin-top:8px}
-.marriage-banner b{color:#6b2f26}
+.marriage-banner{border:1px solid var(--line-2); background:#faf7f0; border-radius:10px; padding:8px 10px; font-size:10.5px; color:var(--muted); line-height:1.65; margin-top:8px}
+.marriage-banner b{color:var(--ink-2)}
 .focus-grid{display:flex; flex-wrap:wrap; gap:6px 12px; margin-top:4px}
 .focus-grid .check{margin-top:2px; font-size:12px}
 
@@ -332,6 +332,22 @@ button.on{background:var(--ink); color:#fff; border-color:var(--ink)}
 .intro-foot{margin-top:11px; font-size:10.5px; color:var(--muted); line-height:1.6}
 .intro-foot b{color:var(--ink-2)}
 .intro-hero-radar{align-self:center; min-width:0}
+/* ===== 婚恋合盘结果 Hero：总分先行，子维度紧凑展示 ===== */
+.marriage-hero{grid-template-columns:1fr; flex-basis:100%; --hero:#8a5a3b; --hero-soft:#f6ece0; --hero-line:#e0c9b4; margin-bottom:10px}
+.marriage-hero .intro-score-row{align-items:center; gap:20px}
+.marriage-hero .intro-ring-inner b{font-size:27px}
+.marriage-verdict{display:flex; align-items:center; gap:7px; flex-wrap:wrap}
+.marriage-summary{font-size:13px; color:var(--ink-2); line-height:1.62; margin:8px 0 0}
+.marriage-dims{display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:8px; margin-top:14px}
+.mhd-item{background:rgba(255,255,255,.68); border:1px solid var(--line-2); border-radius:10px; padding:7px 9px; min-width:0}
+.mhd-top{display:flex; align-items:baseline; justify-content:space-between; gap:4px}
+.mhd-top span{font-size:10.5px; color:var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.mhd-top b{font-size:13px; color:var(--ink); font-variant-numeric:tabular-nums; flex:0 0 auto}
+.mhd-bar{height:4px; border-radius:999px; background:#ebe2d3; margin:5px 0 4px; overflow:hidden}
+.mhd-bar i{display:block; height:100%; border-radius:inherit; background:linear-gradient(90deg,#c49a76,#8a5a3b)}
+.mhd-lbl{font-size:10px; color:var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.marriage-foot{display:flex; gap:5px 16px; flex-wrap:wrap; margin-top:11px; font-size:11.5px; color:var(--ink-2); line-height:1.55}
+.marriage-foot b{color:var(--ink); font-weight:700}
 .radar-box{background:rgba(255,253,248,.78); border:1px solid var(--line-2); border-radius:13px; padding:8px 8px 5px}
 .radar-title{font-size:11px; font-weight:700; color:var(--ink-2); display:flex; justify-content:space-between; gap:6px; align-items:center; padding:0 4px 1px}
 .radar-title span{font-weight:400; color:var(--muted); font-size:10px}
@@ -356,6 +372,11 @@ button.on{background:var(--ink); color:#fff; border-color:var(--ink)}
 @media (max-width:780px){
   .intro-hero{grid-template-columns:1fr; padding:15px 14px 14px 18px}
   .intro-hero-radar{max-width:340px; margin:0 auto; width:100%}
+  .marriage-dims{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .marriage-dims .mhd-item:last-child:nth-child(odd){grid-column:1 / -1}
+  .marriage-hero .intro-score-row{gap:13px}
+  .marriage-hero .intro-ring{width:94px; height:94px}
+  .marriage-hero .intro-ring-inner{width:74px; height:74px}
   .radar-card{grid-template-columns:1fr}
   .radar-card .radar-box{max-width:340px; margin:0 auto; width:100%}
 }
@@ -428,7 +449,7 @@ button.on{background:var(--ink); color:#fff; border-color:var(--ink)}
     </button>
     <button type="button" class="mode-btn" data-mode="marriage" role="tab" aria-selected="false">
       <span class="mode-title">婚恋合盘</span>
-      <span class="mode-sub">双人五维结构观察 / 我的婚姻底色 · 观察卡 + 依据账本 · 不出总分 · 不判去留</span>
+      <span class="mode-sub">双人五维结构观察 · 合盘倾向分 / 我的婚姻底色 · 观察卡 + 依据账本</span>
     </button>
   </div>
 
@@ -475,11 +496,11 @@ button.on{background:var(--ink); color:#fff; border-color:var(--ink)}
 
   <!-- 婚恋合盘模式：双人合盘 / 我的婚姻底色（仅婚恋模式显示） -->
   <div class="sec hidden" id="secMarriage">
-    <h3 class="sec-title"><span class="num">1</span>婚恋合盘选项<small>双人 · 五维观察 + 观察卡 · 不出总分 · 不判去留</small></h3>
+    <h3 class="sec-title"><span class="num">1</span>婚恋合盘选项<small>双人 · 五维观察 + 观察卡 · 合盘倾向分</small></h3>
     <div class="mode-switch" style="grid-template-columns:repeat(2,minmax(0,1fr)); margin:0 0 10px">
       <button type="button" class="mode-btn on" id="mEntryCouple" data-marriage-entry="couple" aria-pressed="true">
         <span class="mode-title">双人合盘</span>
-        <span class="mode-sub">双方都填生辰 · 五维结构观察 + 关系观察卡 · 不出总分</span>
+        <span class="mode-sub">双方都填生辰 · 五维结构观察 + 关系观察卡 · 合盘倾向分</span>
       </button>
       <button type="button" class="mode-btn" id="mEntrySelf" data-marriage-entry="self" aria-pressed="false">
         <span class="mode-title">我的婚姻底色</span>
@@ -502,7 +523,7 @@ button.on{background:var(--ink); color:#fff; border-color:var(--ink)}
       </label>
     </div>
     <div style="margin-top:10px">
-      <label>本次关注 <span class="hint">最多选 2 个 · 只影响报告导读，不参与计算</span></label>
+      <label>本次关注 <span class="hint">可多选 · 只影响报告章节目录，不参与计算</span></label>
       <div class="focus-grid" id="marriageFocus">
         <label class="check"><input type="checkbox" class="m-focus" value="compat"> 相处合拍 / 互补</label>
         <label class="check"><input type="checkbox" class="m-focus" value="conflict"> 为什么总吵 / 摩擦</label>
@@ -516,8 +537,7 @@ button.on{background:var(--ink); color:#fff; border-color:var(--ink)}
       <textarea id="marriageNote" rows="2" placeholder="例：准备谈婚论嫁，目前异地；或：单身，想先看自己在亲密关系里的需要。"></textarea>
     </label>
     <div class="marriage-banner" id="marriageBanner">
-      <b>双人合盘边界：</b>marriage-2.0 五维结构观察（夫妻宫互动 / 五行供需 / 日主互动 / 全盘摩擦 / 月柱结构互动）+ 观察卡 + 未来 5 年关系议题观察，<b>主报告不展示 0—100 总分与 A/B/C 档</b>；只描述结构线索与沟通建议，<b>不是结婚成功率，不是离婚概率，不判断“该不该结婚 / 分手 / 离婚”</b>；不写克夫克妻、二婚命、出轨等宿命结论；不卖化解 / 法事 / 改运 / 择日；不做 AI 正缘人脸 / 职业 / 姓名；不做多人对比或排序。<br>
-      <b>最少信息观察模式：</b>姓名 / 出生城市 / 时辰均可为空；时辰未知（CL3）不出综合指数，只展示不依赖时柱的线索；不需要对方单独授权（仅边界告知）；全部在浏览器本地计算，出生数据不上传。
+      <b>双人合盘：</b>五维盘面结构 + 关系观察卡；合盘倾向分仅作初筛比较，不是成功率、不判去留；不需要对方授权，全部在浏览器本地计算。
     </div>
   </div>
 
@@ -906,7 +926,7 @@ button.on{background:var(--ink); color:#fff; border-color:var(--ink)}
       <div class="consent-list">
         <label class="check"><input type="checkbox" id="consent-m1" checked> 我已知悉婚恋合盘是传统文化视角的关系观察参考，不是科学预测，不构成心理、法律或婚姻决策建议</label>
         <label class="check"><input type="checkbox" id="consent-m2" checked> 我已知悉报告不判断“该不该结婚 / 分手 / 离婚”，不写克夫克妻、二婚命、出轨等宿命结论，也不评价任何一方的人品、忠诚度或外貌</label>
-        <label class="check"><input type="checkbox" id="consent-m3" checked> 我已知悉报告不提供化解 / 法事 / 改运 / 择日，不做 AI 正缘人脸 / 职业 / 姓名，也不做多人对比或排序；出生信息仅在本机浏览器计算</label>
+        <label class="check"><input type="checkbox" id="consent-m3" checked> 我已知悉报告不提供化解 / 法事 / 改运 / 择日，不做 AI 正缘人脸 / 职业 / 姓名，合盘倾向分只作初筛比较、不构成排名或淘汰结论；出生信息仅在本机浏览器计算</label>
       </div>
       <div id="consentMarriageError" class="tri-note warn-text hidden">请先勾选 3 项边界告知（本模式不需要对方单独授权）。点击右上角“全选”可一键恢复。</div>
     </div>
@@ -963,7 +983,7 @@ button.on{background:var(--ink); color:#fff; border-color:var(--ink)}
   <b>边界声明</b>：本页面输出仅为结构倾向、风险与压力提示，不做成败预测，不构成投资、法律或税务意见。同步承压 ≠ 不适合合作；同步走高不推出适合加杠杆 / 扩张 / 融资。<br>
   <b>初筛模式边界</b>：初筛仅基于双方八字盘面，给出双人盘面倾向与行动提示，不是合作成功率；不评价任何一方人格、信用或能力，不产生单人评级、排名或淘汰结论。<br>
   <b>角色观察模式边界</b>：只提供传统命理视角的互动线索、证据状态与待核验问题，不出适配分、档位、排名或人员选择结论；下属 / 保姆类高敏观察不评估候选人 / 服务者能力、人品或照料可靠性，人员选择以资质、履历、背调、试岗 / 试工等现实核验为准。<br>
-  <b>婚恋合盘模式边界</b>：marriage-2.0 五维结构观察 + 观察卡 + 未来 5 年关系议题观察，<b>不出 0—100 总分、不出 A/B/C 档</b>，只描述盘面结构线索与沟通建议，不是结婚成功率、不是离婚概率，不判断该不该结婚 / 分手 / 离婚；“我的婚姻底色”为单人模式，不打分、不排名。时辰未知（CL3）不出综合指数，仅展示不依赖时柱的线索。不写克夫克妻、二婚命、出轨等宿命结论，不评价人品、忠诚度或外貌；不提供化解、法事、改运、择日，不做 AI 正缘人脸 / 职业 / 姓名，不做多人对比或排序。如关系中存在暴力、威胁、跟踪、经济控制或严重心理困扰，请优先联系亲友、专业机构或报警。<br>
+  <b>婚恋合盘模式边界</b>：双人五维盘面结构 + 观察卡 + 未来 5 年议题观察，展示 0—100「合盘倾向分」作为初筛比较参考（不设 A/B/C 档），不是成功率、不判断去留；“我的婚姻底色”为单人模式，不打分、不排名。时辰未知（CL3）不出合盘倾向分，仅展示不依赖时柱的线索。不评价人品、忠诚度或外貌；合盘倾向分可用于初筛比较，但不构成排名或淘汰结论。如关系中存在暴力、威胁、跟踪、经济控制或严重心理困扰，请优先联系亲友、专业机构或报警。<br>
   <b>隐私与最少信息观察模式</b>：姓名 / 出生城市 / 时辰均可为空；最少信息导出会隐藏姓名、出生日期与城市，并删除现实备注；出生输入不写入 URL / hash / 日志；记录本仅手动保存（默认不自动保存 B），一键清空会清理记录本、当前表单、页面结果与已登记临时键（不清 Pyodide 静态运行时缓存）；计算运行时（Pyodide）由 jsDelivr CDN 加载，不参与个人出生数据上传；页面已启用 CSP 白名单，仅允许加载与连接 jsDelivr 静态资源。<br>
   <b>实现</b>：规则引擎 v0.7.8（完整诊断 RULE_VERSION 1.7.0 ｜ 初筛 intro-1.2 ｜ 角色观察 role-1.0 ｜ 婚恋合盘 marriage-2.0 / 算法规格 v1.4）｜排盘 · 旺衰 · 喜用来自 bazixiyong（commit 25c16549…），大运由 lunar_python 推排｜参数登记与校准状态见报告第 12 章。
 </footer>
@@ -1157,9 +1177,9 @@ function applyMarriageEntryUI(){
   const banner = $("#marriageBanner");
   if(banner) banner.innerHTML = isSelf
     ? `<b>我的婚姻底色边界：</b>单人模式，<b>不打分、不排名</b>；只看夫妻宫十神、十神结构、伴侣星线索（辅助，不计分）与未来 5 年关系议题观察；不预测你会不会结婚 / 离婚，也不描述具体某个人的长相、职业或姓名。<br><b>最少信息观察模式：</b>姓名 / 出生城市 / 时辰均可为空；时辰未知（CL3）不出十神占比、伴侣星与议题观察；不需要对方信息；全部在浏览器本地计算，出生数据不上传。`
-    : `<b>双人合盘边界：</b>marriage-2.0 五维结构观察（夫妻宫互动 / 五行供需 / 日主互动 / 全盘摩擦 / 月柱结构互动）+ 观察卡 + 未来 5 年关系议题观察，<b>主报告不展示 0—100 总分与 A/B/C 档</b>；<b>不是结婚成功率，不是离婚概率，不判断“该不该结婚 / 分手 / 离婚”</b>；不写克夫克妻、二婚命、出轨等宿命结论；不卖化解 / 法事 / 改运 / 择日；不做 AI 正缘人脸 / 职业 / 姓名；不做多人对比或排序。<br><b>最少信息观察模式：</b>姓名 / 出生城市 / 时辰均可为空；时辰未知（CL3）不出综合指数，只展示不依赖时柱的线索；不需要对方单独授权（仅边界告知）；全部在浏览器本地计算，出生数据不上传。`;
+    : `<b>双人合盘：</b>五维盘面结构（夫妻宫 / 五行供需 / 日主互动 / 全盘摩擦 / 月柱结构）+ 关系观察卡；合盘倾向分仅作初筛比较，不是成功率、不判去留；不需要对方授权，全部在浏览器本地计算。`;
   const secSub = document.querySelector("#secMarriage .sec-title small");
-  if(secSub) secSub.textContent = isSelf ? "单人 · 无总分 · 不排名" : "双人 · 五维观察 + 观察卡 · 不出总分 · 不判去留";
+  if(secSub) secSub.textContent = isSelf ? "单人 · 无总分 · 不排名" : "双人 · 五维观察 + 观察卡 · 合盘倾向分";
   const bTitle = $("#resultTitle");
   if(state.mode === "marriage" && bTitle) bTitle.textContent = isSelf ? "我的婚姻底色" : "婚恋合盘结果";
   updateRecordCompareUI();
@@ -1178,7 +1198,7 @@ function setMarriageEntry(entry){
   }
   setEngineStatus(next === "self"
     ? "已切换为「我的婚姻底色」：只填当事人 A，单人无总分、不排名"
-    : "已切换为「双人合盘」：五维结构观察 + 观察卡，主报告不出总分与 A/B/C 档；不需要对方单独授权", "");
+    : "已切换为「双人合盘」：五维结构观察 + 观察卡 + 合盘倾向分；不需要对方单独授权", "");
 }
 function pad2(n){return String(n).padStart(2,"0");}
 
@@ -1959,7 +1979,7 @@ function collectMarriageInput(){
   const entry = state.marriageEntry === "self" ? "self" : "couple";
   const persons = { person_a: collectPerson("a") };
   if(entry !== "self") persons.person_b = collectPerson("b");
-  const focus = $$("#marriageFocus .m-focus").filter(cb => cb.checked).map(cb => cb.value).slice(0, 2);
+  const focus = $$("#marriageFocus .m-focus").filter(cb => cb.checked).map(cb => cb.value);
   return {
     mode: "marriage",
     entry: entry,
@@ -2169,7 +2189,7 @@ RESULT_JSON = json.dumps(_result, ensure_ascii=False, sort_keys=True, indent=2)
       if(!res.ok) doneTxt = "婚恋合盘完成（CL4 拒出）";
       else if(res.entry === "self") doneTxt = res.cl === "CL3" ? "婚姻底色完成（CL3 时辰未知：仅展示夫妻宫已知线索）" : "婚姻底色完成（单人模式 · 不打分不排名）" + diffTxt;
       else if(res.cl === "CL3") doneTxt = "婚恋合盘完成（CL3 时辰未知：仅展示日主 / 夫妻宫已知 / 月柱线索，不出综合指数）";
-      else doneTxt = "婚恋合盘完成 · 五维结构观察 + 观察卡（主报告不出总分）" + diffTxt;
+      else doneTxt = "婚恋合盘完成 · 合盘倾向分 " + (res.score && res.score.total != null ? Number(res.score.total).toFixed(1) : "—") + diffTxt;
     } else if(isRole){
       doneTxt = !res.ok ? "角色观察完成（CL4 拒出）"
         : (res.status === "信息不足" ? "角色观察完成（信息不足：未生成未授权方画像）"
@@ -2312,6 +2332,79 @@ function renderIntroSummary(res){
   box.classList.remove("hidden");
 }
 const ROLE_STATUS_CN = {sufficient:"线索较充分", partial:"部分线索", insufficient:"信息不足", uncovered:"暂无足够信号"};
+function renderMarriageSummary(res){
+  const box = $("#summary"); box.innerHTML = "";
+  const isSelf = res.entry === "self";
+  const cl = res.cl || "", conf = CL_INFO[cl] || {label:"—", desc:"置信度未标注"};
+  const stage = res.stage_label || "—", rtype = res.rel_type_label || "—";
+  if(isSelf){
+    const prof = res.self_profile || {};
+    summaryMode("我的婚姻底色 · 单人");
+    const kw = prof.keywords || [];
+    if(kw.length) addChip("关系关键词", kw.join(" ｜ "), "");
+    if(prof.spouse_palace && prof.spouse_palace.main_keyword) addChip("关系底色", prof.spouse_palace.main_keyword, "");
+    if(cl === "CL3"){
+      addChip("状态", "时辰未知 · 仅展示夫妻宫已知线索", "warn");
+    } else {
+      const selfAct = prof.activity;
+      if(selfAct && Array.isArray(selfAct.years)){
+        const highs = selfAct.years.filter(r => r.level === "高").map(r => r.year);
+        addChip("未来 5 年议题", highs.length ? ("高活跃年 " + highs.join("、")) : "无高活跃年（详见第 6 章）", highs.length ? "warn" : "");
+      } else {
+        addChip("未来 5 年议题", "未开启", "");
+      }
+    }
+    summaryNote("单人模式 · 无总分 · 不排名 · 置信 " + clShort(cl) + " · " + stage + " / " + rtype);
+    return;
+  }
+  if(cl === "CL3"){
+    summaryMode("婚恋合盘 · 时辰未知（CL3）");
+    addChip("状态", "不出合盘倾向分 · 只展示已知三柱线索", "warn");
+    const dims = res.dimensions || {};
+    ["DAY","TONE","MONTH_STRUCT"].forEach(k => {
+      const d = dims[k]; if(!d) return;
+      addChip(d.name || k, d.available ? (d.label || "已知线索") : "暂不评估", d.available ? "" : "warn");
+    });
+    const card = res.observation_card || {};
+    addChip("关系观察卡", `互补线索 ${(card.complementary||[]).length} · 待沟通议题 ${(card.topics||[]).length} · 对话问题 ${(card.questions||[]).length}`, "");
+    summaryNote("置信 " + clShort(cl) + " · " + stage + " / " + rtype + " · 补时辰后再看完整五维");
+    return;
+  }
+  const sc = res.score || {};
+  const total = Number(sc.total);
+  const safeTotal = Number.isFinite(total) ? Math.max(0, Math.min(100, total)) : 0;
+  const dims = res.dimensions || {};
+  const dimHtml = ["DAY","SUPPLY","TONE","FRICTION","MONTH_STRUCT"].map(k => {
+    const d = dims[k]; if(!d || !d.available || d.score === null || d.score === undefined) return "";
+    const v = Math.max(0, Math.min(100, Number(d.score) || 0));
+    return `<div class="mhd-item"><div class="mhd-top"><span>${escapeHtml(d.name || k)}</span><b>${v.toFixed(1)}</b></div><div class="mhd-bar"><i style="width:${v}%"></i></div><div class="mhd-lbl" title="${escapeHtml(d.label || "")}">${escapeHtml(d.label || "—")}</div></div>`;
+  }).join("");
+  const card = res.observation_card || {};
+  const act = res.relationship_activity;
+  let winTxt = "未开启";
+  if(act && Array.isArray(act.years)){
+    const highs = act.years.filter(r => r.level === "高").map(r => r.year);
+    winTxt = highs.length ? ("高活跃年 " + highs.join("、")) : "无高活跃年";
+  }
+  box.innerHTML = `<div class="intro-hero marriage-hero">
+    <div class="intro-hero-main">
+      <div class="intro-eyebrow"><span>婚恋合盘 · 五维结构观察</span><span>${escapeHtml(stage)} · ${escapeHtml(rtype)}</span><span class="intro-conf">置信 ${escapeHtml(conf.label)} · ${escapeHtml(cl || "—")}</span></div>
+      <div class="intro-score-row">
+        <div class="intro-ring" style="--p:${safeTotal}" title="合盘倾向分 ${safeTotal.toFixed(1)} / 100"><div class="intro-ring-inner"><b>${safeTotal.toFixed(1)}</b><span>合盘倾向分 / 100</span></div></div>
+        <div class="intro-score-side">
+          <div class="marriage-verdict"><span class="pos-pill">${escapeHtml(sc.band || "盘面观察")}</span></div>
+          <div class="marriage-summary">${escapeHtml(sc.summary || "")}</div>
+          <div class="intro-bar" title="合盘倾向分 ${safeTotal.toFixed(1)} / 100"><i style="width:${safeTotal}%"></i></div>
+          <div class="intro-bar-scale"><span>0 张力偏多</span><span>50</span><span>100 互补偏多</span></div>
+        </div>
+      </div>
+      <div class="marriage-dims">${dimHtml}</div>
+      <div class="marriage-foot"><span><b>观察卡</b>：互补线索 ${(card.complementary||[]).length} · 待沟通议题 ${(card.topics||[]).length} · 对话问题 ${(card.questions||[]).length}</span><span><b>5 年议题</b>：${escapeHtml(winTxt)}</span></div>
+      <div class="intro-foot"><b>${escapeHtml(conf.label)}置信 · ${escapeHtml(cl || "—")}</b>：${escapeHtml(conf.desc)}。合盘倾向分用于盘面结构初筛比较，不是成功率；完整口径见报告第 1 / 12 章。</div>
+    </div>
+  </div>`;
+  box.classList.remove("hidden");
+}
 function renderSummary(res){
   const box = $("#summary"); box.innerHTML = ""; box.classList.remove("hidden");
   if(!res.ok){
@@ -2322,62 +2415,12 @@ function renderSummary(res){
     return;
   }
   if(res.mode === "marriage"){
-    const isSelf = res.entry === "self";
-    const unknownHour = res.cl === "CL3";
-    summaryMode(isSelf ? "我的婚姻底色 · 单人" : "婚恋合盘 · 双人五维观察");
-    if(res.stage_label) addChip("关系阶段", res.stage_label, "");
-    if(res.rel_type_label) addChip("关系类型", res.rel_type_label, "");
-    if(res.cl) addChip("置信度", clShort(res.cl), unknownHour ? "warn" : "");
-    if(res.cl3_supplement_diff && res.cl3_supplement_diff.summary) addChip("补时辰变化", res.cl3_supplement_diff.summary, "warn");
-    if(isSelf){
-      const prof = res.self_profile || {};
-      const kw = prof.keywords || [];
-      if(kw.length) addChip("关系关键词", kw.join(" ｜ "), "");
-      if(!unknownHour){
-        const selfAct = prof.activity;
-        if(selfAct && Array.isArray(selfAct.years)){
-          const highs = selfAct.years.filter(r => r.level === "高").map(r => r.year);
-          addChip("未来 5 年议题", highs.length ? ("高活跃年 " + highs.join("、")) : "无高活跃年（详见第 6 章）", highs.length ? "warn" : "");
-        } else {
-          addChip("未来 5 年议题", "未开启（可勾选“开启大运 / 未来 5 年议题观察”）", "");
-        }
-      }
-      if(unknownHour) addChip("状态", "CL3 时辰未知 · 仅展示夫妻宫已知线索", "warn");
-      summaryNote("单人模式 · 无总分 · 不打分不排名");
-    } else {
-      const dims = res.dimensions || {};
-      ["DAY","SUPPLY","TONE","FRICTION","MONTH_STRUCT"].forEach(k => {
-        const d = dims[k];
-        if(!d) return;
-        if(unknownHour){
-          addChip(d.name || k, "CL3 定性 · " + (d.available ? (d.label || "已知线索") : "时辰未知暂不评估"), "warn");
-        } else if(d.available && d.score !== null && d.score !== undefined){
-          const cls = d.score >= 65 ? "g1" : (d.score <= 35 ? "g3" : "");
-          addChip(d.name || k, Number(d.score).toFixed(1) + " · " + (d.label || ""), cls);
-        } else {
-          addChip(d.name || k, d.label || "暂不评估", "warn");
-        }
-      });
-      const card = res.observation_card || {};
-      addChip("关系观察卡", `互补线索 ${(card.complementary||[]).length} · 待沟通议题 ${(card.topics||[]).length} · 对话问题 ${(card.questions||[]).length}`, "");
-      const act = res.relationship_activity;
-      if(act && Array.isArray(act.years)){
-        const highs = act.years.filter(r => r.level === "高").map(r => r.year);
-        addChip("未来 5 年议题", highs.length ? ("高活跃年 " + highs.join("、")) : "无高活跃年（详见第 9 章）", highs.length ? "warn" : "");
-      } else if(!unknownHour){
-        addChip("未来 5 年议题", "未开启（可勾选“开启大运 / 未来 5 年议题观察”）", "");
-      }
-      if(unknownHour) addChip("状态", "CL3 时辰未知 · 不出综合指数", "warn");
-      summaryNote("主报告不出总分 / A/B/C 档 · 非成功率 · 不判断去留");
-    }
+    renderMarriageSummary(res);
     return;
   }
   if(res.mode === "role"){
-    summaryMode("角色关系观察");
-    addChip("角色", res.role_label || "—", "");
-    if(res.subtype_label) addChip("子类型", res.subtype_label, "");
-    addChip("类别", res.tier === "B" ? "边界核验型 · B 类" : "双向观察型 · A 类", res.tier === "B" ? "warn" : "");
-    if(res.cl) addChip("置信度", clShort(res.cl), res.cl === "CL3" ? "warn" : "");
+    summaryMode("角色关系观察 · " + (res.tier === "B" ? "边界核验型 B 类" : "双向观察型 A 类"));
+    addChip("角色", [res.role_label || "—", res.subtype_label || ""].filter(Boolean).join(" · "), "");
     addChip("证据状态", ROLE_STATUS_CN[res.evidence_status] || res.evidence_status || "—", res.evidence_status === "insufficient" ? "warn" : "");
     if(res.evidence_status === "insufficient" && Array.isArray(res.notes) && res.notes.length){
       addChip("信息提示", res.notes.join("；"), "warn");
@@ -2394,12 +2437,12 @@ function renderSummary(res){
     ["BA","AB"].forEach(k => {
       const d = dirs[k];
       if(d && (d.label || d.evidence_status)){
-        addChip(k === "BA" ? "B → A 方向" : "A → B 方向",
+        addChip(k === "BA" ? "B → A" : "A → B",
           [d.label, ROLE_STATUS_CN[d.evidence_status] || d.evidence_status].filter(Boolean).join(" · "),
           d.evidence_status === "uncovered" || d.evidence_status === "insufficient" ? "warn" : "");
       }
     });
-    summaryNote("不出适配分 · 不出档位 · 不排名");
+    summaryNote("置信 " + clShort(res.cl) + " · 不出适配分 / 档位 / 排名");
     return;
   }
   if(res.status === "待澄清"){
@@ -2412,7 +2455,6 @@ function renderSummary(res){
     return;
   }
   const g = res.grading;
-  if(res.cl) addChip("置信度", clShort(res.cl), "");
   if(res.cl3_range){
     const rng = res.cl3_range;
     if(rng.display_mode === "same"){
@@ -2448,6 +2490,7 @@ function renderSummary(res){
       addChip("不对称度", "|C_a−C_b|=" + res.symmetry.asymmetry, "");
     }
   }
+  if(res.cl) summaryNote("置信度 " + clShort(res.cl) + " · 三轴不可通约，不是成功率预测");
 }
 const EV_CATS = [
   {key:"all", label:"全部"}, {key:"C", label:"C 六维关系"}, {key:"R", label:"R 利益风险"},
@@ -3049,7 +3092,7 @@ function applyModeUI(){
   const ex = $("#resultEmptyText"); if(ex) ex.textContent = isMarriage
     ? (isSelfMarriage
       ? "单人模式：读取夫妻宫十神、十神结构、伴侣星线索（辅助，不计分）与未来 5 年关系议题观察；不打分、不排名、不预测结 / 离；全部计算在浏览器本地完成，出生数据不会上传。"
-      : "双人合盘：marriage-2.0 五维结构观察（夫妻宫互动 / 五行供需 / 日主互动 / 全盘摩擦 / 月柱结构互动）+ 关系观察卡 + 未来 5 年关系议题观察，附依据账本；主报告不出 0—100 总分与 A/B/C 档；不是成功率，不判断去留；不需要对方单独授权；全部计算在浏览器本地完成。")
+      : "双人合盘：五维结构观察 + 关系观察卡 + 未来 5 年议题观察；展示合盘倾向分作为初筛比较参考（不设 A/B/C 档）；不是成功率、不判断去留；不需要对方授权；全部计算在浏览器本地完成。")
     : (isRole
       ? "角色观察只输出双向互动线索、证据状态与现实核验问题，不产生适配分、档位、排名或人员选择结论；全部计算在浏览器本地完成，出生数据不会上传。"
       : (isIntro
@@ -3088,7 +3131,7 @@ function setMode(mode){
   resetResultView();
   renderRecords();
   setEngineStatus(next === "marriage"
-    ? "已切换为「婚恋合盘」：双人五维结构观察 + 观察卡，主报告不出总分与 A/B/C 档；我的婚姻底色单人无总分；不需要对方授权"
+    ? "已切换为「婚恋合盘」：双人五维结构观察 + 观察卡 + 合盘倾向分；我的婚姻底色单人无总分；不需要对方授权"
     : (next === "intro"
       ? "已切换为「初识期八字初筛」：只用八字，不填分工 / 股权 / 能力问卷；第 3 节初筛前确认默认全选"
       : (next === "role"
@@ -3114,11 +3157,6 @@ function bind(){
   $$("#modeSwitch .mode-btn").forEach(btn => btn.addEventListener("click", () => setMode(btn.dataset.mode)));
   $$("[data-marriage-entry]").forEach(btn => btn.addEventListener("click", () => setMarriageEntry(btn.dataset.marriageEntry)));
   $$("#marriageFocus .m-focus").forEach(cb => cb.addEventListener("change", () => {
-    const checked = $$("#marriageFocus .m-focus").filter(c => c.checked);
-    if(checked.length > 2){
-      cb.checked = false;
-      setEngineStatus("本次关注最多选 2 个（只影响报告导读，不参与计算）", "err");
-    }
     refreshStaleNotice();
   }));
   const roleType = $("#roleType"); if(roleType) roleType.addEventListener("change", syncRoleSubtype);

@@ -2,7 +2,7 @@
 """婚恋合盘模式（marriage-2.0）：双人合盘 couple + 我的婚姻底色 self。
 
 实现依据：《marriage-2.0 五维算法规则规格书（评审稿 v1.4）》
-  - 对外不出 0—100 总分与 A/B/C 档；report / observation_card 为主；
+  - 双人合盘对外展示 0—100「合盘倾向分」（五维盘面结构初筛参考，不设 A/B/C 档）；
   - 五维：夫妻宫互动 DAY、五行供需 SUPPLY、日主互动 TONE、全盘摩擦 FRICTION、月柱结构互动 MONTH_STRUCT；
   - 只有 SUPPLY 读取 yongshen / jishen；
   - 夫妻宫多重关系全量保留，分量求和后单对 ±22 截断；
@@ -179,7 +179,7 @@ def _norm_focus(raw: dict) -> list[str]:
     for x in v:
         if isinstance(x, str) and x in FOCUS_LABELS and x not in out:
             out.append(x)
-    return out[:2]
+    return out
 
 
 def _fallback_name(p: dict | None, tag: str) -> str:
@@ -268,8 +268,38 @@ def _internal_index(dims: dict, plan: str = "A") -> dict:
     return {
         "plan": plan, "total": total, "breakdown": breakdown,
         "weights": dict(weights),
-        "note": "仅内部 / 调试复算，不在主报告展示；无对外档位，不代表成功率或现实结局。",
+        "note": "五维盘面结构加权的 0—100 初筛参考分；无 A/B/C 档，不代表成功率或现实结局。",
         "rule_id": "M-W", "rule_version": MARRIAGE_VERSION,
+    }
+
+
+def _score_band(total: float) -> dict:
+    """合盘倾向分的中性档位文案（只描述盘面结构，不作关系去留判断）。"""
+    if total >= 70:
+        return {"key": "high", "label": "互补偏多",
+                "summary": "盘面互补信号相对较多，可作为优先了解对象；仍需现实相处核验。"}
+    if total >= 58:
+        return {"key": "mid_high", "label": "中性偏顺",
+                "summary": "盘面有互补也有磨合点，适合继续接触并围绕低分维度核验。"}
+    if total >= 45:
+        return {"key": "mid", "label": "互补与张力并存",
+                "summary": "盘面互补与张力同时存在，初筛先看具体维度，不急着定论。"}
+    return {"key": "low", "label": "张力偏多",
+            "summary": "盘面磨合点偏多，初筛建议放慢节奏，重点核验摩擦与沟通议题。"}
+
+
+def _public_score(internal: dict) -> dict | None:
+    total = internal.get("total")
+    if total is None:
+        return None
+    band = _score_band(float(total))
+    return {
+        "label": "合盘倾向分", "total": total, "max": 100,
+        "band": band["label"], "band_key": band["key"], "summary": band["summary"],
+        "plan": internal.get("plan", "A"),
+        "breakdown": copy.deepcopy(internal.get("breakdown") or {}),
+        "weights": dict(internal.get("weights") or {}),
+        "note": "按五维盘面结构加权的 0—100 初筛参考分，便于初期筛选与横向比较；不是婚姻成功率，也不是任何一方的个人评分。",
     }
 
 
@@ -777,6 +807,7 @@ def _evaluate_couple_once(a: Chart, b: Chart, raw: dict, as_of: int, chong_enabl
     meta = _base_meta(raw, as_of, entry)
     meta["calc_versions"]["behavior"] = _behavior_calc_version()
     internal = _internal_index(dims, plan="A")
+    public_score = _public_score(internal)
     result = {
         "ok": True, "mode": "marriage", "entry": entry, "status": "完成",
         "cl": cl, "cl_reasons": cl_reasons,
@@ -796,7 +827,7 @@ def _evaluate_couple_once(a: Chart, b: Chart, raw: dict, as_of: int, chong_enabl
         "elements": {"A": el_a, "B": el_b},
         "relationship_activity": activity,
         "internal_index": internal,
-        "score": None, "score_suppressed": True, "cl3": None, "cl3_supplement_diff": None,
+        "score": public_score, "score_suppressed": False, "cl3": None, "cl3_supplement_diff": None,
         "meta": meta, "disclaimers": list(DISCLAIMERS),
         "param_registry": copy.deepcopy(MARRIAGE_PARAM_REGISTRY),
         "rule_registry": copy.deepcopy(MARRIAGE_RULE_REGISTRY),
@@ -810,9 +841,9 @@ def _evaluate_couple_once(a: Chart, b: Chart, raw: dict, as_of: int, chong_enabl
     if star_note:
         result["notes"].append(star_note)
     if future_enabled:
-        result["notes"].append("marriage-2.0：主报告不展示 0—100 总分与 A/B/C 档；五维结构观察 + 关系议题观察 + 现实确认问题。")
+        result["notes"].append("marriage-2.0：合盘倾向分为五维盘面结构初筛参考（0—100，不设 A/B/C 档）；五维结构观察 + 关系议题观察 + 现实确认问题。")
     else:
-        result["notes"].append("marriage-2.0：主报告不展示 0—100 总分与 A/B/C 档；五维结构观察 + 现实确认问题。")
+        result["notes"].append("marriage-2.0：合盘倾向分为五维盘面结构初筛参考（0—100，不设 A/B/C 档）；五维结构观察 + 现实确认问题。")
         result["notes"].append("未开启大运 / 未来议题观察：未计算流年支与换大运信号，不输出未来 5 年活跃度。")
     if cl == "CL2":
         result["notes"].append("置信度 CL2：" + "；".join(cl_reasons[:3]) + (" 等" if len(cl_reasons) > 3 else ""))

@@ -18,7 +18,7 @@
     "A：距节气边界 19.8 小时（≤24）：年柱/月柱双解提示，建议复核交节时刻",
     "B：出生地按城市「上海」中心经度 121.47°E 估算真太阳时（城市推定，CL2）"
   ],
-  "digest_sha256": "75b185dc8d06230491742806da9892fb52778c9518e668a8b4cab852dcc0ad83",
+  "digest_sha256": "858096ad1192159cd2c6e2d33bd737c96bde41956100a4335abde853f8c832da",
   "dimensions": {
     "DAY": {
       "available": true,
@@ -1747,7 +1747,7 @@
         "weight": 0.2
       }
     },
-    "note": "仅内部 / 调试复算，不在主报告展示；无对外档位，不代表成功率或现实结局。",
+    "note": "五维盘面结构加权的 0—100 初筛参考分；无 A/B/C 档，不代表成功率或现实结局。",
     "plan": "A",
     "rule_id": "M-W",
     "rule_version": "marriage-2.0",
@@ -1861,7 +1861,7 @@
   "note": "示例：准备谈婚论嫁，目前异地。",
   "notes": [
     "已启用：传统参考（男命看财、女命看官杀），仅作 L2 辅助叙事，不计分、不进入议题观察。",
-    "marriage-2.0：主报告不展示 0—100 总分与 A/B/C 档；五维结构观察 + 关系议题观察 + 现实确认问题。",
+    "marriage-2.0：合盘倾向分为五维盘面结构初筛参考（0—100，不设 A/B/C 档）；五维结构观察 + 关系议题观察 + 现实确认问题。",
     "置信度 CL2：A：出生地按城市「徐州」中心经度 117.28°E 估算真太阳时（城市推定，CL2）；A：距时辰边界 10.9 分钟（≤15）：时柱双解提示，建议核对精确出生时间；A：距节气边界 19.8 小时（≤24）：年柱/月柱双解提示，建议复核交节时刻 等"
   ],
   "observation_card": {
@@ -1891,11 +1891,11 @@
   "ok": true,
   "param_registry": [
     {
-      "basis": "v1.3/v1.4 评审口径；对外不出总分，权重不冻结，先做敏感性审计",
+      "basis": "v1.3/v1.4 评审口径；双人合盘展示初筛比较分，权重不冻结，先做敏感性审计",
       "calibration_status": "基线待敏感性审计",
       "id": "M-W",
-      "name": "五维内部权重（仅内部综合指数）",
-      "value": "A 基线：DAY 30% / SUPPLY 25% / TONE 20% / FRICTION 15% / MONTH_STRUCT 10%；B 均衡 25/25/20/20/10；C 供需优先 25/30/20/15/10"
+      "name": "五维权重（合盘倾向分）",
+      "value": "当前对外采用 A 基线：DAY 30% / SUPPLY 25% / TONE 20% / FRICTION 15% / MONTH_STRUCT 10%；B 均衡 25/25/20/20/10 与 C 供需优先 25/30/20/15/10 仅登记用于敏感性审计"
     },
     {
       "basis": "v1.4 §3.2—3.3；不再使用固定优先级；完整三合 / 三刑仅跨盘叙事不计分",
@@ -1975,11 +1975,11 @@
       "value": "不需要对方单独授权；最少信息观察模式只做边界告知"
     },
     {
-      "basis": "不做选人 / 选妃",
+      "basis": "用户确认初期筛选需要可比较总分；不把分数当作选人或去留判决",
       "calibration_status": "已确认",
       "id": "M-COMPARE",
-      "name": "记录对比门控",
-      "value": "仅允许同一对当事人在不同时间的记录对比；禁止不同对象横向对比或排序"
+      "name": "初筛比较与记录对比",
+      "value": "记录本并排对比仅限同一对当事人在不同时间的复查；合盘倾向分可用于不同对象的初筛比较，但不输出排名、淘汰或去留结论"
     },
     {
       "basis": "v1.4 §7.1—7.2",
@@ -3181,8 +3181,61 @@
       "rule_id": "M-LEGACY-SUPERSTAR"
     }
   ],
-  "score": null,
-  "score_suppressed": true,
+  "score": {
+    "band": "互补与张力并存",
+    "band_key": "mid",
+    "breakdown": {
+      "DAY": {
+        "contribution": 12.6,
+        "key": "DAY",
+        "name": "夫妻宫互动",
+        "score": 42.0,
+        "weight": 0.3
+      },
+      "FRICTION": {
+        "contribution": 10.02,
+        "key": "FRICTION",
+        "name": "全盘摩擦",
+        "score": 66.8,
+        "weight": 0.15
+      },
+      "MONTH_STRUCT": {
+        "contribution": 5.6,
+        "key": "MONTH_STRUCT",
+        "name": "月柱结构互动",
+        "score": 56.0,
+        "weight": 0.1
+      },
+      "SUPPLY": {
+        "contribution": 11.95,
+        "key": "SUPPLY",
+        "name": "五行供需",
+        "score": 47.8,
+        "weight": 0.25
+      },
+      "TONE": {
+        "contribution": 14.0,
+        "key": "TONE",
+        "name": "日主互动基调",
+        "score": 70.0,
+        "weight": 0.2
+      }
+    },
+    "label": "合盘倾向分",
+    "max": 100,
+    "note": "按五维盘面结构加权的 0—100 初筛参考分，便于初期筛选与横向比较；不是婚姻成功率，也不是任何一方的个人评分。",
+    "plan": "A",
+    "summary": "盘面互补与张力同时存在，初筛先看具体维度，不急着定论。",
+    "total": 54.2,
+    "weights": {
+      "DAY": 0.3,
+      "FRICTION": 0.15,
+      "MONTH_STRUCT": 0.1,
+      "SUPPLY": 0.25,
+      "TONE": 0.2
+    }
+  },
+  "score_suppressed": false,
   "spouse_palaces": {
     "A": {
       "day_branch": "午",

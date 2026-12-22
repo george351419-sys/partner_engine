@@ -320,15 +320,17 @@ def render_markdown(result: dict) -> str:
                   "- **下一步**：补齐凭证线索、重新核对结构描述后重跑；未澄清前不输出任何档位。",
                   "- **边界**：不判断事件可行性，不构成投资/法律意见。", ""]
         return _render_pending_and_tail(result, lines)
+    sec1_notes: list[str] = []
     if cl3:
         lines += [f"- **结论**：{cl3.get('display_text', '')}",
                   f"- **区间（下限档/上限档）**：{cl3.get('base_grade')}（{cl3.get('base_name')}） — {cl3.get('ceiling_grade')}（{cl3.get('ceiling_name')}）",
-                  f"- **三候选时辰**：辰 08:00 / 午 12:00 / 戌 20:00 各跑完整组合，禁止端点拼接；跨档时以最悲观档为基准评价。",
                   f"- **置信度**：CL3 时辰未知（置信度下限）"]
+        sec1_notes.append("CL3 口径：辰 08:00 / 午 12:00 / 戌 20:00 各跑完整组合，跨档时取最悲观档为基准；禁止端点拼接。")
+        sec1_notes.append("档位：G1 建议合伙｜G2 有条件合伙｜G3 建议调整结构｜G4 不建议按当前结构合作；三轴不可通约，不是成功率预测。")
     else:
         lines += [f"- **结论**：**{grading.get('final_grade')} · {grading.get('final_name')}**（C_adj={float(grading.get('C_adj') or 0):.1f} / R={float(grading.get('R') or 0):.1f}；矩阵档位 {grading.get('matrix_grade')}）",
-                  f"- **档位边界**：G1 建议合伙｜G2 有条件合伙｜G3 建议调整结构｜G4 不建议按当前结构合作。三轴不可通约，不是成功率预测。",
                   f"- **置信度**：{result.get('cl', 'CL1')}"]
+        sec1_notes.append("档位：G1 建议合伙｜G2 有条件合伙｜G3 建议调整结构｜G4 不建议按当前结构合作；三轴不可通约，不是成功率预测。")
     # 关键约束
     caps = grading.get("caps") or []
     if caps:
@@ -343,7 +345,6 @@ def render_markdown(result: dict) -> str:
         cr, rr = cl3.get("c_range"), cl3.get("r_range")
         if cr and rr:
             lines.append(f"- **C / R 区间（取真实候选组合 min—max，禁止端点拼接）**：C {cr.get('min')}—{cr.get('max')}（{('/'.join(cr.get('bands') or []))}）｜R {rr.get('min')}—{rr.get('max')}（{('/'.join(rr.get('bands') or []))}）")
-        lines.append("- **档位边界**：G1 建议合伙｜G2 有条件合伙｜G3 建议调整结构｜G4 不建议按当前结构合作。三轴不可通约，不是成功率预测。")
         possible_v = [f"{vid}（{v.get('status')}，{v.get('triggered_count')}/{v.get('total')} 组合）" for vid, v in (cl3.get("v_uncertainty") or {}).items() if v.get("status") == "可能触发"]
         if possible_v:
             lines.append("- **时辰未知的否决不确定性（保护性判断）**：" + "；".join(possible_v))
@@ -376,6 +377,8 @@ def render_markdown(result: dict) -> str:
         lines += ["### 结构整改路径（针对当前结构安排的整改条件）", ""]
         lines += _remediation(result)
         lines.append("")
+    if sec1_notes:
+        lines += ["> " + " ｜ ".join(sec1_notes), ""]
 
     # =====================================================================
     # 2 输入摘要与置信度
@@ -1179,21 +1182,21 @@ def render_role_markdown(result: dict) -> str:
     title = f"{role_label}" + (f"（{subtype_label}）" if subtype_label else "")
     blocks: list[tuple[str, list[str]]] = []
 
-    # 1 角色结论与边界
+    # 1 角色结论：核心结论先行，性质 / 授权 / 说明降级为章末灰色引文
     nature = ("传统命理视角的互动节奏假设与待核验问题，不是适配评分、成功率预测或个人评级；"
               "不评估候选人 / 服务者的能力、人品、可靠性与照料能力。" if tier == "B"
               else "传统命理视角的关系互动线索与待核验问题，不是适配评分、成功率预测或个人评级。")
     s1 = ["- **角色**：" + title,
-          "- **观察性质**：" + nature,
           f"- **证据状态**：{_ROLE_STATUS_CN.get(result.get('evidence_status'), result.get('evidence_status', 'uncovered'))}",
-          f"- **置信度**：{result.get('cl') or '—'}",
-          f"- **授权状态**：{_role_auth_text(result.get('authorization'))}"]
+          f"- **置信度**：{result.get('cl') or '—'}"]
+    foot = [f"观察性质：{nature}", f"授权状态：{_role_auth_text(result.get('authorization'))}"]
     for n in (result.get("notes") or []):
-        s1.append(f"- **说明**：{n}")
+        foot.append(f"说明：{n}")
+    s1 += ["", "> " + "｜".join(foot)]
     if tier == "B":
         s1 += ["", "> **人员选择声明**：人员选择应以资质、工作样本、履历、推荐人、试岗/试工和实际观察为准；"
                     "本报告不构成录用、辞退、托付或不托付结论，也不得作为拒绝、淘汰或不托付某人的依据。"]
-    blocks.append(("角色结论与边界", s1))
+    blocks.append(("角色结论", s1))
 
     # 2 双方命盘摘要（B 类高敏观察只列姓名 / 四柱 / 日主，不展示旺衰与喜用忌神）
     if result.get("persons"):
@@ -1468,7 +1471,7 @@ def _marriage_focus_line(result: dict) -> str | None:
 
 
 def render_marriage_markdown(result: dict) -> str:
-    """婚恋合盘 Markdown：marriage-2.0（主报告不出总分 / A/B/C）。"""
+    """婚恋合盘 Markdown：marriage-2.0（双人展示合盘倾向分，不设 A/B/C 档）。"""
     if not result.get("ok"):
         reason_txt = str(result.get("reason", ""))
         return "\n".join([
@@ -1484,23 +1487,44 @@ def render_marriage_markdown(result: dict) -> str:
 
 def _card_lines(result: dict) -> list[str]:
     card = result.get("observation_card") or {}
-    out = ["**关系观察卡（不是关系评分）**", ""]
+    out = ["**关系观察卡**", ""]
     clues = card.get("complementary") or []
     topics = card.get("topics") or []
     qs = card.get("questions") or []
     if clues:
-        out.append("**可借力 / 互补线索（最多 3 条）**")
+        out.append("**可借力 / 互补线索**")
         out += [f"- {x}" for x in clues]
     else:
         out.append("- **互补线索**：" + (card.get("limited_text") or "当前可识别的线索有限。"))
     if topics:
-        out += ["", "**待沟通议题（最多 3 条）**"] + [f"- {x}" for x in topics]
+        out += ["", "**待沟通议题**"] + [f"- {x}" for x in topics]
     else:
         out += ["", "- **待沟通议题**：当前未触发明确的结构性沟通议题，可按日常相处观察。"]
     if qs:
-        out += ["", "**对话问题（1—3 个，用于共同讨论，不是测试对方）**"] + [f"{i}. {q}" for i, q in enumerate(qs, 1)]
+        out += ["", "**对话问题（共同讨论用）**"] + [f"{i}. {q}" for i, q in enumerate(qs, 1)]
     out.append("")
     return out
+
+
+def _marriage_dim_pair_line(result: dict) -> str | None:
+    """相对强项 / 优先磨合：只做五维内部排序，不做个人评价。"""
+    dims = result.get("dimensions") or {}
+    order = ("DAY", "SUPPLY", "TONE", "FRICTION", "MONTH_STRUCT")
+    avail = [(k, dims.get(k) or {}) for k in order
+             if (dims.get(k) or {}).get("available") and isinstance((dims.get(k) or {}).get("score"), (int, float))]
+    if not avail:
+        return None
+    hi = max(avail, key=lambda x: float(x[1]["score"]))
+    lo = min(avail, key=lambda x: float(x[1]["score"]))
+    if hi[0] == lo[0]:
+        return f"- **相对强项**：{hi[1].get('name', hi[0])} {float(hi[1]['score']):.1f}（{hi[1].get('label', '—')}）"
+    return (f"- **相对强项**：{hi[1].get('name', hi[0])} {float(hi[1]['score']):.1f}（{hi[1].get('label', '—')}）"
+            f"｜**优先磨合**：{lo[1].get('name', lo[0])} {float(lo[1]['score']):.1f}（{lo[1].get('label', '—')}）")
+
+
+def _marriage_cl_brief(cl: str) -> str:
+    label = _CL_LABEL.get(cl, ("未知", ""))[0]
+    return f"{label}（{cl or '—'}）"
 
 
 def _render_marriage_couple(result: dict) -> str:
@@ -1519,21 +1543,37 @@ def _render_marriage_couple(result: dict) -> str:
 
     lines: list[str] = ["# 婚恋合盘报告 · 双人合盘", ""]
 
-    # 1 速览
+    # 1 速览：先给结论，模型 / 置信度 / 免责信息收进章末灰色引文
     lines += ["## 1 合盘速览", ""]
-    lines.append("- **模型**：marriage-2.0 五维结构观察（夫妻宫互动 / 五行供需 / 日主互动 / 全盘摩擦 / 月柱结构互动）")
-    lines.append("- **对外边界**：主报告不展示 0—100 总分与 A/B/C 档；只给结构观察、互补线索、待沟通议题与现实确认问题。")
-    lines.append("- **它不是**：不是结婚成功率，不是离婚概率，不判断“该不该结婚 / 分手 / 离婚”，不评价任何人的人品、忠诚度或外貌。")
-    lines.append(f"- **置信度**：{result.get('cl', '—')}" + (f"｜{'；'.join(result.get('cl_reasons') or [])}" if result.get("cl_reasons") else ""))
-    lines.append(f"- **关系阶段**：{result.get('stage_label', '—')}｜**关系类型**：{result.get('rel_type_label', '—')}")
-    focus_line = _marriage_focus_line(result)
-    if focus_line:
-        lines.append(focus_line)
-    if cl3:
-        lines.append(f"- **时辰未知（CL3）**：{'、'.join(cl3.get('unknown_names') or cl3.get('unknown_sides') or [])} 的出生时辰未知；已启用静态依赖门控，不展示候选分数。")
+    score = result.get("score") if isinstance(result.get("score"), dict) else {}
+    if score.get("total") is not None:
+        lines.append(f"- **合盘倾向分**：**{float(score['total']):.1f} / 100** · {score.get('band', '—')}")
+        if score.get("summary"):
+            lines.append(f"- **一句话结论**：{score['summary']}")
+    elif cl3:
+        lines.append("- **状态**：信息不足（时辰未知 · CL3）｜本次不出合盘倾向分")
+    pair_line = _marriage_dim_pair_line(result)
+    if pair_line:
+        lines.append(pair_line)
+    card = result.get("observation_card") or {}
+    lines.append(f"- **关系观察卡**：互补线索 {len(card.get('complementary') or [])} 条 · 待沟通议题 {len(card.get('topics') or [])} 条 · 对话问题 {len(card.get('questions') or [])} 个")
+    if result.get("future_enabled") and isinstance(act, dict):
+        highs = [str(r.get("year")) for r in (act.get("years") or []) if r.get("level") == "高"]
+        lines.append("- **未来 5 年议题**：" + ("高活跃年 " + "、".join(highs) if highs else "无高活跃年（详见第 9 章）"))
     lines.append("")
     lines += _card_lines(result)
     lines += _marriage_diff_lines(result)
+    foot = ["marriage-2.0 · 五维盘面结构观察", f"置信度 {_marriage_cl_brief(result.get('cl', ''))}",
+            f"关系阶段：{result.get('stage_label', '—')}", f"关系类型：{result.get('rel_type_label', '—')}"]
+    focus_line = _marriage_focus_line(result)
+    if focus_line:
+        foot.append(focus_line.replace("- **本次关注**：", "本次关注："))
+    if cl3:
+        foot.append("时辰未知（CL3）不出综合指数，只展示日主 / 夫妻宫 / 月柱已知线索")
+    if not result.get("future_enabled") and not cl3:
+        foot.append("未来 5 年议题未开启")
+    lines += ["> " + " · ".join(foot),
+              "> 口径：合盘倾向分只作盘面结构初筛比较，不设 A/B/C 档，不是结婚成功率，也不判断去留；不评价任何人的人品、忠诚度或外貌。", ""]
 
     # 2 命盘
     lines += ["## 2 双方命盘摘要", ""]
@@ -1723,6 +1763,8 @@ def _render_marriage_couple(result: dict) -> str:
     lines += ["## 12 方法与边界", ""]
     for d in (result.get("disclaimers") or []):
         lines.append(f"- {d}")
+    if result.get("cl_reasons"):
+        lines.append("- **置信度说明**：" + "；".join(result["cl_reasons"]))
     lines.append(f"- **边界告知记录**：{_marriage_consent_text(result)}")
     for n in (result.get("notes") or []):
         lines.append(f"- **说明**：{n}")
@@ -1752,18 +1794,25 @@ def _render_marriage_self(result: dict) -> str:
     lines: list[str] = ["# 我的婚姻底色 · 单人报告", ""]
 
     lines += ["## 1 婚姻底色速览", ""]
-    lines.append("- **模式**：我的婚姻底色（单人模式，**不打分、不排名**）")
     lines.append("- **三个关键词**：" + " ｜ ".join(prof.get("keywords") or []))
-    lines.append(f"- **当前阶段**：{result.get('stage_label', '—')}｜**关系类型**：{result.get('rel_type_label', '—')}")
-    lines.append(f"- **置信度**：{result.get('cl', '—')}" + (f"｜{'；'.join(result.get('cl_reasons') or [])}" if result.get("cl_reasons") else ""))
-    focus_line = _marriage_focus_line(result)
-    if focus_line:
-        lines.append(focus_line)
+    lines.append(f"- **关系底色**：{palace.get('main_keyword', '—')}（夫妻宫本气 {palace.get('main_ten_god', '—')}）")
+    lines.append(f"- **相处吸引线索**：{prof.get('attraction', '—')}")
+    if result.get("future_enabled") and isinstance(act, dict):
+        highs = [str(r.get("year")) for r in (act.get("years") or []) if r.get("level") == "高"]
+        lines.append("- **未来 5 年议题**：" + ("高活跃年 " + "、".join(highs) if highs else "无高活跃年（详见第 6 章）"))
+    elif not cl3:
+        lines.append("- **未来 5 年议题**：本次未开启")
     if cl3:
-        lines.append("- **时辰未知（CL3）**：只展示静态依赖不读取时柱的夫妻宫线索；十神占比、伴侣星与关系议题观察需补时辰后再看。")
-    lines.append("- **边界**：这是传统文化视角的自我观察参考，不是科学预测，不判断你会不会结婚 / 离婚，也不描述具体某个人的长相或身份。")
+        lines.append("- **状态**：时辰未知（CL3）｜仅展示夫妻宫已知线索，十神占比 / 伴侣星 / 议题观察暂不评估")
     lines.append("")
     lines += _marriage_diff_lines(result)
+    foot = ["我的婚姻底色 · 单人模式（不打分、不排名）", f"置信度 {_marriage_cl_brief(result.get('cl', ''))}",
+            f"当前阶段：{result.get('stage_label', '—')}", f"关系类型：{result.get('rel_type_label', '—')}"]
+    focus_line = _marriage_focus_line(result)
+    if focus_line:
+        foot.append(focus_line.replace("- **本次关注**：", "本次关注："))
+    lines += ["> " + " · ".join(foot),
+              "> 口径：传统文化视角的自我观察参考，不是科学预测，不判断结婚 / 离婚，也不描述具体对象的长相、职业或姓名。", ""]
 
     lines += ["## 2 我的命盘摘要", ""]
     lines += _table(["", "姓名", "四柱（年 月 日 时）", "日主", "日支（夫妻宫）", "旺衰", "喜用", "忌神"], _marriage_person_rows(result))

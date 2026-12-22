@@ -57,7 +57,7 @@ def main(argv: list[str] | None = None) -> int:
     rp.add_argument("--out-json", "-j", default=None)
     rp.add_argument("--out-md", "-m", default=None)
     rp.add_argument("--indent", type=int, default=2)
-    mp = sub.add_parser("marriage", help="婚恋合盘 marriage-2.0：双人五维观察或我的婚姻底色（均不出总分）")
+    mp = sub.add_parser("marriage", help="婚恋合盘 marriage-2.0：双人五维观察 + 合盘倾向分，或我的婚姻底色（无总分）")
     mp.add_argument("--input", "-i", required=True)
     mp.add_argument("--out-json", "-j", default=None)
     mp.add_argument("--out-md", "-m", default=None)
@@ -93,7 +93,9 @@ def main(argv: list[str] | None = None) -> int:
         Path(out_json).write_text(json.dumps(result, ensure_ascii=False, sort_keys=True, indent=args.indent) + "\n", encoding="utf-8")
         Path(out_md).write_text(render_marriage_markdown(result), encoding="utf-8")
         if result.get("ok"):
-            print(f"[ok] entry={result.get('entry')} status={result.get('status')} marriage={result.get('meta', {}).get('marriage_version')} cl={result.get('cl')}（主报告不出总分）→ {out_json} / {out_md}")
+            sc = result.get("score") or {}
+            sc_txt = f"合盘倾向分={sc.get('total')}" if sc.get("total") is not None else "无总分"
+            print(f"[ok] entry={result.get('entry')} status={result.get('status')} marriage={result.get('meta', {}).get('marriage_version')} cl={result.get('cl')}（{sc_txt}）→ {out_json} / {out_md}")
             return 0
         print(f"[拒出] {result.get('reason')}")
         return 1
