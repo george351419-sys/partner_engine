@@ -24,6 +24,8 @@ from .grading import finalize
 from .l1_gates import l1_labels
 from .symmetry import build_symmetry
 from .evidence import build_evidence_ledger
+from .full_reference import FULL_SCORE_REFERENCE
+from .reference import score_position, score_position_range
 
 
 # ---------------------------------------------------------------------------
@@ -223,6 +225,8 @@ def _evaluate_once(a: Chart, b: Chart, raw: dict, as_of_year: int) -> dict:
     p_adj = evaluate_p_adj(project_type, values)
     grading = finalize(c_weighted, c_scores["D3"]["score"], p_adj["delta"], r_final,
                        kcap["level"], vres["V_Cap"])
+    grading["C_position"] = score_position(grading["C_adj"], FULL_SCORE_REFERENCE["C"], higher_is_better=True)
+    grading["R_position"] = score_position(grading["R"], FULL_SCORE_REFERENCE["R"], higher_is_better=False)
 
     # ---- L3 时间线 ----
     timeline = build_timeline(
@@ -484,6 +488,8 @@ def _analyze_cl3_range(pa: dict, pb: dict, raw: dict, as_of: int) -> dict:
         "display_text": disp,
         "c_range": {"min": round(min(c_vals), 1), "max": round(max(c_vals), 1), "bands": c_bands} if c_vals else None,
         "r_range": {"min": round(min(r_vals), 1), "max": round(max(r_vals), 1), "bands": r_bands} if r_vals else None,
+        "c_position_range": score_position_range(min(c_vals), max(c_vals), FULL_SCORE_REFERENCE["C"], higher_is_better=True) if c_vals else None,
+        "r_position_range": score_position_range(min(r_vals), max(r_vals), FULL_SCORE_REFERENCE["R"], higher_is_better=False) if r_vals else None,
         "dimension_ranges": dim_ranges,
         "v_uncertainty": v_uncertainty,
         "protective_note": ("存在可能触发的否决/封顶项，按保护性判断以最悲观完整候选组合为基准，并明确标注为可能触发；补时辰后重算。"

@@ -230,7 +230,7 @@
     "出生地按城市「上海」中心经度 121.47°E 估算真太阳时（城市推定，CL2）"
   ],
   "consent": null,
-  "digest_sha256": "4289c39817d88daf4fb6a591eadb358c55969ee9a22c0f0d74b90b121b25e077",
+  "digest_sha256": "f0bcfd49524942f62babbd54ee4d44cae80dea277afe6ddee1a021fb5de9dd32",
   "event_overlays": {
     "header": "事件-压力叠加提示：本表只描述叠加提示，不判断事件可行性（不做成败预测）。",
     "rows": [
@@ -1403,12 +1403,36 @@
     "C_adj": 43.0398,
     "C_band": "C4",
     "C_pen": 43.0398,
+    "C_position": {
+      "band": "P30–P40",
+      "direction": "higher_better",
+      "label": "中等偏下",
+      "mean": 45.94,
+      "n": 800,
+      "note": "参考分位来自固定种子的随机构造样本（工程参照，不是人群统计，也不作结果预测）",
+      "percentile": 36.0,
+      "raw_percentile": 36.0,
+      "reference_version": "full-ref-2026.1",
+      "sd": 11.84
+    },
     "C_weighted": 44.7998,
     "D3_penalty": 1.76,
     "K_Cap": null,
     "P_adj": 0.0,
     "R": 39.9106,
     "R_band": "R1",
+    "R_position": {
+      "band": "P90–P100",
+      "direction": "lower_better",
+      "label": "相对靠前",
+      "mean": 58.49,
+      "n": 800,
+      "note": "参考分位来自固定种子的随机构造样本（工程参照，不是人群统计，也不作结果预测）",
+      "percentile": 93.4,
+      "raw_percentile": 6.6,
+      "reference_version": "full-ref-2026.1",
+      "sd": 12.14
+    },
     "V_Cap": null,
     "after_k_grade": "G3",
     "calc_version": "0.7.8/1.7.0",

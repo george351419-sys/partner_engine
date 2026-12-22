@@ -319,6 +319,7 @@ button.on{background:var(--ink); color:#fff; border-color:var(--ink)}
 .intro-pos{display:flex; align-items:center; gap:7px; flex-wrap:wrap; font-size:12px; color:var(--ink-2)}
 .pos-pill{display:inline-flex; align-items:center; font-size:12px; font-weight:800; border-radius:999px; padding:2px 9px;
   background:var(--hero-soft); color:var(--hero); border:1px solid var(--hero-line); letter-spacing:.2px}
+.ref-pill{background:#fffdf8; color:var(--ink-2); border-color:var(--line-2); font-weight:700}
 .intro-bar{height:7px; border-radius:999px; background:#ebe2d3; margin:10px 0 4px; overflow:hidden}
 .intro-bar i{display:block; height:100%; border-radius:inherit; background:linear-gradient(90deg,var(--hero),#d59a5a); min-width:4px}
 .intro-bar-scale{display:flex; justify-content:space-between; font-size:10px; color:var(--muted)}
@@ -351,6 +352,7 @@ button.on{background:var(--ink); color:#fff; border-color:var(--ink)}
 .full-ring-cap{display:flex; align-items:center; gap:4px; flex-wrap:wrap; justify-content:center}
 .full-ring-cap .pos-pill{font-size:10.5px; padding:1px 7px; background:#fffdf8; color:var(--ring); border-color:var(--ring)}
 .full-ring-cap small{font-size:9.5px; color:var(--muted)}
+.full-ring-cap .pos-pill.ref-pill{color:var(--muted); border-color:var(--line-2); font-weight:700}
 .full-gauge-side{flex:1; min-width:150px; border:1px solid var(--line-2); background:rgba(255,255,255,.64); border-radius:11px; padding:8px 10px}
 .full-matrix{font-size:11.5px; color:var(--muted); line-height:1.55}
 .full-matrix b{color:var(--ink); font-size:13px}
@@ -2522,6 +2524,10 @@ function renderFullSummary(res){
   const lvCls = /^G[1-4]$/.test(grade) ? ("lv-" + grade) : "lv-G3";
   const cBand = cl3 ? ((cl3.c_range || {}).bands || []).join("/") : (g.C_band || "—");
   const rBand = cl3 ? ((cl3.r_range || {}).bands || []).join("/") : (g.R_band || "—");
+  const cPos = (g.C_position || {});
+  const rPos = (g.R_position || {});
+  const cPosRange = (cl3 && cl3.c_position_range) || {};
+  const rPosRange = (cl3 && cl3.r_position_range) || {};
   const kCap = g.K_Cap || kc.cap || "";
   const vCap = g.V_Cap || (caps.find(c => String(c.source || "").startsWith("V")) || {}).cap || "";
   const triggeredV = Object.keys((res.v_constraints && res.v_constraints.items) || {})
@@ -2547,8 +2553,8 @@ function renderFullSummary(res){
     const rRangeTxt = (rr.min !== undefined && rr.max !== undefined) ? Number(rr.min).toFixed(1) + "—" + Number(rr.max).toFixed(1) : "—";
     const rangeV = possibleV.length ? ("V 可能触发 " + possibleV.join("、")) : (vCap ? ("V 封顶 " + vCap) : "V 无封顶");
     gaugeHtml = `<div class="full-range-grid">
-      <div class="full-range-card"><span>C 关系结构区间 · 越高越好</span><b>${cRangeTxt}</b><small>${escapeHtml(cBand || "—")}</small></div>
-      <div class="full-range-card"><span>R 利益风险区间 · 越低越可控</span><b>${rRangeTxt}</b><small>${escapeHtml(rBand || "—")}</small></div>
+      <div class="full-range-card"><span>C 关系结构区间 · 越高越好</span><b>${cRangeTxt}</b><small>${escapeHtml(cBand || "—")}${cPosRange.band ? " · 参考 " + escapeHtml(cPosRange.band) : ""}</small></div>
+      <div class="full-range-card"><span>R 利益风险区间 · 越低越可控</span><b>${rRangeTxt}</b><small>${escapeHtml(rBand || "—")}${rPosRange.band ? " · 参考 " + escapeHtml(rPosRange.band) + "（低风险方向）" : ""}</small></div>
       <div class="full-range-card"><span>K 能力覆盖 / 否决封顶</span><b>${escapeHtml(kLevel)}${kCap ? " → " + escapeHtml(kCap) : ""}</b><small>${escapeHtml(rangeV)}</small></div>
     </div>`;
   } else {
@@ -2562,11 +2568,11 @@ function renderFullSummary(res){
     gaugeHtml = `<div class="full-gauges">
       <div class="full-ring-wrap">
         <div class="intro-ring full-ring" style="--p:${cVal};--ring:${cCol}" title="C 关系结构 ${cVal.toFixed(1)} / 100"><div class="intro-ring-inner"><b>${cVal.toFixed(1)}</b><span>C 结构 / 100</span></div></div>
-        <div class="full-ring-cap"><span class="pos-pill">${escapeHtml(g.C_band || "—")}</span><small>越高越好</small></div>
+        <div class="full-ring-cap"><span class="pos-pill">${escapeHtml(g.C_band || "—")}${cPos.band ? " · 参考 " + escapeHtml(cPos.band) : ""}</span><small>越高越好</small></div>
       </div>
       <div class="full-ring-wrap">
         <div class="intro-ring full-ring" style="--p:${rVal};--ring:${rCol}" title="R 利益风险 ${rVal.toFixed(1)} / 100"><div class="intro-ring-inner"><b>${rVal.toFixed(1)}</b><span>R 风险 / 100</span></div></div>
-        <div class="full-ring-cap"><span class="pos-pill">${escapeHtml(g.R_band || "—")}</span><small>越低越可控</small></div>
+        <div class="full-ring-cap"><span class="pos-pill">${escapeHtml(g.R_band || "—")}${rPos.band ? " · 参考 " + escapeHtml(rPos.band) : ""}</span><small>越低越可控</small></div>
       </div>
       <div class="full-gauge-side">
         <div class="full-matrix">矩阵判定 <b>${escapeHtml(g.C_band || "—")} × ${escapeHtml(g.R_band || "—")} → ${escapeHtml(g.matrix_grade || grade)}</b></div>
@@ -2615,7 +2621,7 @@ function renderFullSummary(res){
         <div class="full-kp risk"><span>主要失控点（按 R 贡献）</span>${riskHtml}</div>
       </div>
       ${warningsHtml}
-      <div class="intro-foot"><b>${escapeHtml(conf.label)}置信 · ${escapeHtml(cl || "—")}</b>：${escapeHtml(conf.desc)}。三轴不可通约，不是成功率预测；完整口径见报告第 1 / 13 章。</div>
+      <div class="intro-foot"><b>${escapeHtml(conf.label)}置信 · ${escapeHtml(cl || "—")}</b>：${escapeHtml(conf.desc)}。三轴不可通约，不是成功率预测；参考分位来自固定种子样本（工程参照；R 按越低越可控折算），完整口径见报告第 1 / 13 章。</div>
     </div>
     <div class="intro-hero-radar">${radarSummaryBox(res, "0—100 · 越外越强")}</div>
   </div>
@@ -2624,6 +2630,7 @@ function renderFullSummary(res){
     <div><b>一句话结论</b>：${escapeHtml(FULL_VERDICTS[grade] || "")}</div>
     <div><b>置信度 ${escapeHtml(clShort(cl))}</b>：${escapeHtml(conf.desc)}。</div>
     ${cl3 ? `<div><b>CL3 区间</b>：${escapeHtml(cl3.display_text || "")}；补出生时辰后可收窄区间。</div>` : ""}
+    <div><b>参考分位</b>：${cl3 ? escapeHtml((cPosRange.band || "—") + " / " + (rPosRange.band || "—")) : escapeHtml((cPos.band || "—") + " / " + (rPos.band || "—"))}（N=${escapeHtml(String((cl3 && (cPosRange.n || rPosRange.n)) || cPos.n || rPos.n || "—"))} 固定种子随机构造样本，业务配置固定为示例模板，${escapeHtml(cPos.direction === "lower_better" || rPos.direction === "lower_better" ? "R 按越低越可控折算" : "越高越好")}；工程参照，不是人群统计）。</div>
     <div><b>边界</b>：三轴不可通约，不是成功率预测；不判断事件可行性，不构成投资 / 法律意见。</div>
   </div></details>`;
   box.classList.remove("hidden");
@@ -2670,6 +2677,8 @@ function renderMarriageSummary(res){
   const sc = res.score || {};
   const total = Number(sc.total);
   const safeTotal = Number.isFinite(total) ? Math.max(0, Math.min(100, total)) : 0;
+  const mpos = sc.position || {};
+  const mposTxt = [mpos.band, mpos.label].filter(Boolean).join(" · ");
   const dims = res.dimensions || {};
   const dimHtml = ["DAY","SUPPLY","TONE","FRICTION","MONTH_STRUCT"].map(k => {
     const d = dims[k]; if(!d || !d.available || d.score === null || d.score === undefined) return "";
@@ -2689,7 +2698,7 @@ function renderMarriageSummary(res){
       <div class="intro-score-row">
         <div class="intro-ring" style="--p:${safeTotal}" title="合盘倾向分 ${safeTotal.toFixed(1)} / 100"><div class="intro-ring-inner"><b>${safeTotal.toFixed(1)}</b><span>合盘倾向分 / 100</span></div></div>
         <div class="intro-score-side">
-          <div class="marriage-verdict"><span class="pos-pill">${escapeHtml(sc.band || "盘面观察")}</span></div>
+          <div class="marriage-verdict"><span class="pos-pill">${escapeHtml(sc.band || "盘面观察")}</span>${mposTxt ? `<span class="pos-pill ref-pill" title="约高于 ${escapeHtml(String(mpos.percentile ?? ""))}% 的参考组合">参考 ${escapeHtml(mposTxt)}</span>` : ""}</div>
           <div class="marriage-summary">${escapeHtml(sc.summary || "")}</div>
           <div class="intro-bar" title="合盘倾向分 ${safeTotal.toFixed(1)} / 100"><i style="width:${safeTotal}%"></i></div>
           <div class="intro-bar-scale"><span>0 张力偏多</span><span>50</span><span>100 互补偏多</span></div>
@@ -2697,7 +2706,7 @@ function renderMarriageSummary(res){
       </div>
       <div class="marriage-dims">${dimHtml}</div>
       <div class="marriage-foot"><span><b>观察卡</b>：互补线索 ${(card.complementary||[]).length} · 待沟通议题 ${(card.topics||[]).length} · 对话问题 ${(card.questions||[]).length}</span><span><b>5 年议题</b>：${escapeHtml(winTxt)}</span></div>
-      <div class="intro-foot"><b>${escapeHtml(conf.label)}置信 · ${escapeHtml(cl || "—")}</b>：${escapeHtml(conf.desc)}。合盘倾向分用于盘面结构初筛比较，不是成功率；完整口径见报告第 1 / 12 章。</div>
+      <div class="intro-foot"><b>${escapeHtml(conf.label)}置信 · ${escapeHtml(cl || "—")}</b>：${escapeHtml(conf.desc)}。合盘倾向分用于盘面结构初筛比较，不是成功率；参考分位来自 N=${escapeHtml(String(mpos.n || "—"))} 固定种子样本（工程参照），完整口径见报告第 1 / 12 章。</div>
     </div>
   </div>`;
   box.classList.remove("hidden");
@@ -2710,6 +2719,8 @@ function renderRoleSummary(res){
   const evTxt = ROLE_STATUS_CN[res.evidence_status] || res.evidence_status || "—";
   const sc = (res.score && typeof res.score === "object") ? res.score : null;
   const showScore = (tier === "A" || tier === "B") && sc && Number.isFinite(Number(sc.total));
+  const rpos = (sc && sc.position) || {};
+  const rposTxt = [rpos.band, rpos.label].filter(Boolean).join(" · ");
   const sup = res.yongshen_supply || {};
   const hl = res.highlights || null;
   const rh = res.relationship_highlights || null;
@@ -2739,7 +2750,7 @@ function renderRoleSummary(res){
       <div class="intro-score-row">
         <div class="intro-ring" style="--p:${total}" title="互动倾向分 ${total.toFixed(1)} / 100"><div class="intro-ring-inner"><b>${total.toFixed(1)}</b><span>互动倾向分 / 100</span></div></div>
         <div class="intro-score-side">
-          <div class="marriage-verdict"><span class="pos-pill">${escapeHtml(sc.band || "盘面观察")}</span>${tier === "B" ? `<span class="role-b-tag">B 类高敏观察 · 关系级初筛</span>` : ""}</div>
+          <div class="marriage-verdict"><span class="pos-pill">${escapeHtml(sc.band || "盘面观察")}</span>${rposTxt ? `<span class="pos-pill ref-pill" title="约高于 ${escapeHtml(String(rpos.percentile ?? ""))}% 的参考组合">参考 ${escapeHtml(rposTxt)}</span>` : ""}${tier === "B" ? `<span class="role-b-tag">B 类高敏观察 · 关系级初筛</span>` : ""}</div>
           <div class="marriage-summary">${escapeHtml(sc.summary || "")}</div>
           <div class="intro-bar" title="互动倾向分 ${total.toFixed(1)} / 100"><i style="width:${total}%"></i></div>
           <div class="intro-bar-scale"><span>0 张力偏多</span><span>50</span><span>100 互补偏多</span></div>
@@ -2853,7 +2864,8 @@ function renderRoleSummary(res){
   const footBits = [`<b>${escapeHtml(conf.label)}置信 · ${escapeHtml(cl || "—")}</b>：${escapeHtml(conf.desc)}`];
   if(authTxt) footBits.push(escapeHtml(authTxt));
   if(showScore) footBits.push("互动倾向分仅作盘面初筛参考，不评价个人能力或现实适配；CL3 / 信息不足不出分");
-  else if(res.score_note) footBits.push(escapeHtml(res.score_note));
+  if(showScore && rpos.band) footBits.push("参考分位 " + escapeHtml(rpos.band) + " 来自 N=" + escapeHtml(String(rpos.n || "—")) + " 固定种子样本（工程参照）");
+  if(!showScore && res.score_note) footBits.push(escapeHtml(res.score_note));
   box.innerHTML = `<div class="intro-hero role-hero ${showScore ? ("rb-" + escapeHtml(sc.band_key || "mixed")) : ("role-hero-simple " + (tier === "B" ? "rb-B" : "rb-cl3"))}">
     <div class="intro-hero-main">
       ${head}
@@ -2866,6 +2878,7 @@ function renderRoleSummary(res){
     <div><b>模式</b>：角色关系观察（${escapeHtml(tier === "B" ? "B 类高敏观察" : "A 类双向观察")}）· ${escapeHtml(roleTxt)}</div>
     <div><b>置信度 ${escapeHtml(clShort(cl))}</b>：${escapeHtml(conf.desc)}。</div>
     ${showScore ? `<div><b>互动倾向分</b>：${escapeHtml(sc.note || "")}</div>` : `<div><b>不出分</b>：${escapeHtml(res.score_note || "当前不出互动倾向分")}</div>`}
+    ${showScore && rpos.band ? `<div><b>参考分位 ${escapeHtml(rpos.band)}</b>：约高于 ${escapeHtml(String(rpos.percentile ?? "—"))}% 的参考组合（N=${escapeHtml(String(rpos.n || "—"))} 固定种子随机构造样本，${escapeHtml(rpos.reference_version || "—")}；工程参照，不是人群统计、不是成功率）。</div>` : ""}
     <div><b>喜用供需</b>：看的是对方命局五行是否落在你的喜用 / 忌神上，不是对方喜用本身能否补你；共同喜用只说明双方都需要，不等于互相补给。</div>
     <div><b>边界</b>：不是适配评分、成功率或个人评级；不做排名或人员选择结论，现实判断以核验清单为准。</div>
   </div></details>`;

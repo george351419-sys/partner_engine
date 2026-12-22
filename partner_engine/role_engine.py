@@ -25,6 +25,8 @@ from .role_profiles import (
     ROLE_TENDENCY_WEIGHTS, ROLE_TENDENCY_NAMES, ROLE_TENDENCY_BANDS,
 )
 from .six_directions import six_direction_scores
+from .role_reference import ROLE_SCORE_REFERENCE
+from .reference import score_position
 from .ten_gods import SHENG_BY, ten_god
 
 AS_OF_YEAR_MIN, AS_OF_YEAR_MAX = 1900, 2200
@@ -681,6 +683,7 @@ def _role_tendency_score(d1: dict, d3: dict, month: dict, d4: dict, window: dict
         "band_key": band_key,
         "summary": _ROLE_BAND_SUMMARIES.get(band_key, ""),
         "plan": "role-A",
+        "position": score_position(total, ROLE_SCORE_REFERENCE, higher_is_better=True),
         "breakdown": breakdown,
         "weights": dict(ROLE_TENDENCY_WEIGHTS),
         "note": ("互动倾向分仅作双人盘面初筛参考：D1 日主关系 20% + D3 五行供需 25% + 月令互动 25% + "

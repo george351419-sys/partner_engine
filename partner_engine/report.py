@@ -328,6 +328,8 @@ def _full_summary_data(result: dict) -> dict:
         r_text = f"{float(rr.get('min', 0)):.1f}—{float(rr.get('max', 0)):.1f}" if rr else "—"
         c_band = "/".join(cr.get("bands") or []) or "—"
         r_band = "/".join(rr.get("bands") or []) or "—"
+        c_pos = (cl3.get("c_position_range") or {}).get("band") or (g.get("C_position") or {}).get("band") or "—"
+        r_pos = (cl3.get("r_position_range") or {}).get("band") or (g.get("R_position") or {}).get("band") or "—"
         matrix = f"基准 {grade}（上限 {cl3.get('ceiling_grade')}）"
         if cl3.get("display_mode") == "same":
             matrix += " · 三候选时辰档位一致"
@@ -338,6 +340,8 @@ def _full_summary_data(result: dict) -> dict:
         r_text = f"{float(g.get('R') or 0):.1f} / 100"
         c_band = g.get("C_band") or "—"
         r_band = g.get("R_band") or "—"
+        c_pos = (g.get("C_position") or {}).get("band") or "—"
+        r_pos = (g.get("R_position") or {}).get("band") or "—"
         matrix = f"{c_band} × {r_band} → {g.get('matrix_grade') or grade}"
     grade_line = f"{grade} · {grade_name}"
 
@@ -476,6 +480,8 @@ def _full_summary_data(result: dict) -> dict:
         "r_text": r_text,
         "c_band": c_band,
         "r_band": r_band,
+        "c_pos": c_pos,
+        "r_pos": r_pos,
         "k_level": kc.get("level") or "—",
         "k_cap": kc.get("cap") or g.get("K_Cap") or "",
         "k_note": k_note,
@@ -545,8 +551,8 @@ def render_markdown(result: dict) -> str:
     lines += _table(
         ["指标", "读数", "位置 / 状态"],
         [
-            ["C 关系结构（越高越好）", f"**{ssum['c_text']}**", ssum["c_band"]],
-            ["R 利益风险（越低越可控）", f"**{ssum['r_text']}**", ssum["r_band"]],
+            ["C 关系结构（越高越好）", f"**{ssum['c_text']}**", f"{ssum['c_band']} · 参考 {ssum['c_pos']}"],
+            ["R 利益风险（越低越可控）", f"**{ssum['r_text']}**", f"{ssum['r_band']} · 参考 {ssum['r_pos']}（低风险方向）"],
             ["K 能力覆盖", f"**{ssum['k_level']}**", ssum["k_note"]],
             ["V 否决封顶", f"**{ssum['v_text']}**", "保护性判断" if ("可能触发" in ssum["v_text"] or "触发" in ssum["v_text"]) else "未触发 / 无封顶"],
         ],
@@ -575,6 +581,7 @@ def render_markdown(result: dict) -> str:
     ]
     if cl3:
         foot_bits.append("CL3 口径：辰 08:00 / 午 12:00 / 戌 20:00 各跑完整组合，跨档时取最悲观档为基准；禁止端点拼接")
+    foot_bits.append(f"参考分位：N={((result.get('grading') or {}).get('C_position') or {}).get('n', 800)} 固定种子样本（业务配置固定为示例模板；工程参照；C 越高越好、R 按越低越可控折算）")
     foot_bits.append("档位：G1 建议合伙｜G2 有条件合伙｜G3 建议调整结构｜G4 不建议按当前结构合作；三轴不可通约，不是成功率预测")
     lines += ["> " + " ｜ ".join(foot_bits), ""]
 
@@ -1403,7 +1410,9 @@ def render_role_markdown(result: dict) -> str:
     sup = result.get("yongshen_supply") or {}
     s1 = ["- **角色**：" + title]
     if tier == "A" and sc:
-        s1 += [f"- **互动倾向分**：{float(sc.get('total', 0)):.1f} / 100 ｜ {sc.get('band', '—')}",
+        rpos = sc.get("position") or {}
+        pos_txt = f" ｜ 参考 {rpos.get('band', '—')}（约高于 {float(rpos.get('percentile', 0)):.0f}% 参考组合）" if rpos.get("percentile") is not None else ""
+        s1 += [f"- **互动倾向分**：{float(sc.get('total', 0)):.1f} / 100 ｜ {sc.get('band', '—')}{pos_txt}",
                f"- **一句话结论**：{sc.get('summary', '')}"]
     elif tier == "A" and result.get("score_suppressed"):
         s1.append("- **互动倾向分**：暂不出分（" + ("时辰未知（CL3），补时辰后再看完整盘面" if result.get("cl") == "CL3" else "信息不足") + "）")
@@ -1411,7 +1420,9 @@ def render_role_markdown(result: dict) -> str:
         sig = result.get("signal_summary") or {}
         b_scored = bool(sc and not result.get("score_suppressed"))
         if b_scored:
-            s1.append(f"- **互动倾向分**：{float(sc.get('total', 0)):.1f} / 100 ｜ {sc.get('band', '—')}")
+            rpos = sc.get("position") or {}
+            pos_txt = f" ｜ 参考 {rpos.get('band', '—')}（约高于 {float(rpos.get('percentile', 0)):.0f}% 参考组合）" if rpos.get("percentile") is not None else ""
+            s1.append(f"- **互动倾向分**：{float(sc.get('total', 0)):.1f} / 100 ｜ {sc.get('band', '—')}{pos_txt}")
             s1.append(f"- **一句话结论**：{sc.get('summary', '')}")
         else:
             cl_note = "时辰未知（CL3），补时辰后再看完整盘面" if result.get("cl") == "CL3" else "信息不足 / 未授权"
@@ -1899,7 +1910,9 @@ def _render_marriage_couple(result: dict) -> str:
     lines += ["## 1 合盘速览", ""]
     score = result.get("score") if isinstance(result.get("score"), dict) else {}
     if score.get("total") is not None:
-        lines.append(f"- **合盘倾向分**：**{float(score['total']):.1f} / 100** · {score.get('band', '—')}")
+        mpos = score.get("position") or {}
+        pos_txt = f"；参考水位 **{mpos.get('band', '—')}**（约高于 {float(mpos.get('percentile', 0)):.0f}% 参考组合）" if mpos.get("percentile") is not None else ""
+        lines.append(f"- **合盘倾向分**：**{float(score['total']):.1f} / 100** · {score.get('band', '—')}{pos_txt}")
         if score.get("summary"):
             lines.append(f"- **一句话结论**：{score['summary']}")
     elif cl3:

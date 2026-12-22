@@ -18,7 +18,7 @@
     "A：距节气边界 19.8 小时（≤24）：年柱/月柱双解提示，建议复核交节时刻",
     "B：出生地按城市「上海」中心经度 121.47°E 估算真太阳时（城市推定，CL2）"
   ],
-  "digest_sha256": "858096ad1192159cd2c6e2d33bd737c96bde41956100a4335abde853f8c832da",
+  "digest_sha256": "122034f19d4ea79a042f3189360910789631a0fab626256bac9edaf50b3a46f0",
   "dimensions": {
     "DAY": {
       "available": true,
@@ -3225,6 +3225,18 @@
     "max": 100,
     "note": "按五维盘面结构加权的 0—100 初筛参考分，便于初期筛选与横向比较；不是婚姻成功率，也不是任何一方的个人评分。",
     "plan": "A",
+    "position": {
+      "band": "P50–P60",
+      "direction": "higher_better",
+      "label": "中等",
+      "mean": 53.37,
+      "n": 800,
+      "note": "参考分位来自固定种子的随机构造样本（工程参照，不是人群统计，也不作结果预测）",
+      "percentile": 55.7,
+      "raw_percentile": 55.7,
+      "reference_version": "marriage-ref-2026.1",
+      "sd": 5.28
+    },
     "summary": "盘面互补与张力同时存在，初筛先看具体维度，不急着定论。",
     "total": 54.2,
     "weights": {

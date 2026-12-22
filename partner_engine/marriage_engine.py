@@ -20,6 +20,8 @@ from . import __version__, SPEC_VERSION, constants as K
 from .bazi_adapter import CANDIDATE_HOURS, Chart, RefuseAnalysis, build_chart
 from .behavior_profile import BEHAVIOR_VERSION, behavior_tendencies
 from .six_directions import six_direction_scores
+from .marriage_reference import MARRIAGE_SCORE_REFERENCE
+from .reference import score_position
 from .marriage_dimensions import (
     ACTIVITY_THRESHOLDS, ACTIVITY_WEIGHTS, CL3_FORBIDDEN_DEPS, CL3_RULE_GATE, RULE_INPUT_DEPS, _r1,
     day_dimension_v2, day_pillar_narrative, element_shares, friction_dimension_v2,
@@ -299,6 +301,7 @@ def _public_score(internal: dict) -> dict | None:
         "plan": internal.get("plan", "A"),
         "breakdown": copy.deepcopy(internal.get("breakdown") or {}),
         "weights": dict(internal.get("weights") or {}),
+        "position": score_position(float(total), MARRIAGE_SCORE_REFERENCE, higher_is_better=True),
         "note": "按五维盘面结构加权的 0—100 初筛参考分，便于初期筛选与横向比较；不是婚姻成功率，也不是任何一方的个人评分。",
     }
 

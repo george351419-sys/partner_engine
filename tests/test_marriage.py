@@ -423,6 +423,9 @@ def test_couple_sample_basic_v2():
     assert sc["total"] == r["internal_index"]["total"]
     assert sc["plan"] == "A" and sc["weights"] == K.MARRIAGE_WEIGHTS
     assert sc["band"] and sc["summary"] and "不是婚姻成功率" in sc["note"]
+    pos = sc["position"]
+    assert pos["band"] == "P50–P60" and pos["percentile"] == 55.7 and pos["n"] == 800
+    assert pos["direction"] == "higher_better" and pos["reference_version"] == "marriage-ref-2026.1"
     idx = r["internal_index"]
     assert idx["plan"] == "A" and idx["weights"] == K.MARRIAGE_WEIGHTS
     assert idx["weights"] == {"DAY": 0.30, "SUPPLY": 0.25, "TONE": 0.20, "FRICTION": 0.15, "MONTH_STRUCT": 0.10}

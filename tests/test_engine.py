@@ -38,6 +38,32 @@ def test_sample_runs_and_is_deterministic():
     assert any(d["ganzhi"] == "甲申" and d["start_year"] == 2020 for d in r1["persons"]["A"]["da_yun"])
 
 
+def test_full_percentile_positions_on_top_scores_and_reports():
+    r = _run()
+    g = r["grading"]
+    cp, rp = g["C_position"], g["R_position"]
+    assert cp["band"] == "P30–P40" and cp["direction"] == "higher_better" and cp["n"] == 800
+    assert cp["reference_version"] == "full-ref-2026.1"
+    assert rp["band"] == "P90–P100" and rp["direction"] == "lower_better"
+    assert rp["raw_percentile"] < 20 and rp["percentile"] > 80  # R 按越低越可控折算
+    md = render_markdown(r)
+    head = md.split("## 2 输入摘要与置信度", 1)[0]
+    assert "参考 P30–P40" in head and "参考 P90–P100" in head
+    assert "R 按越低越可控折算" in head
+
+
+def test_full_cl3_percentile_range_on_grading_summary():
+    inp = copy.deepcopy(SAMPLE)
+    inp["persons"]["person_a"]["birth"].pop("h")
+    r = analyze_partnership(inp)
+    cl3 = r["cl3_range"]
+    assert cl3["c_position_range"]["band"].startswith("P") and cl3["c_position_range"]["n"] == 800
+    assert cl3["r_position_range"]["direction"] == "lower_better"
+    md = render_markdown(r)
+    head = md.split("## 2 输入摘要与置信度", 1)[0]
+    assert "基准" in head and "参考 P" in head
+
+
 def test_report_rendering():
     r = _run()
     clauses = build_clauses(r)
@@ -424,6 +450,7 @@ def test_web_full_summary_hero_uses_radar_and_conclusion_first():
     assert "radarSummaryBox(res" in seg
     assert "full-ring" in seg and "full-keypoints" in seg
     assert "优先动作" in seg and "可借力" in seg and "主要失控点" in seg
+    assert "C_position" in seg and "R_position" in seg and "参考 " in seg
     assert "SS_FULL_FAKE" not in html
 
 
@@ -434,6 +461,14 @@ def test_web_marriage_summary_does_not_reference_undefined_tier():
     seg = html.split("function renderMarriageSummary(res)", 1)[1].split("function renderRoleSummary(res)", 1)[0]
     assert "marriage-verdict" in seg and "intro-ring" in seg
     assert "tier" not in seg
+    assert "sc.position" in seg and "ref-pill" in seg and "参考分位" in seg
+
+
+def test_web_role_summary_shows_reference_percentile():
+    html = (ROOT / "web" / "app_template.html").read_text(encoding="utf-8")
+    seg = html.split("function renderRoleSummary(res)", 1)[1].split("function renderSummary(res)", 1)[0]
+    assert "sc.position" in seg and "rposTxt" in seg and "ref-pill" in seg
+    assert "参考分位" in seg and "固定种子样本" in seg
 
 
 def test_report_conclusion_card_and_structured_ledger():

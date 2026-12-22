@@ -36,7 +36,7 @@
     "距节气边界 19.8 小时（≤24）：年柱/月柱双解提示，建议复核交节时刻",
     "出生地按城市「上海」中心经度 121.47°E 估算真太阳时（城市推定，CL2）"
   ],
-  "digest_sha256": "fa51004aaa93b1a8d84810142bbf278c9456a8f089f057e28d8487f3391320a7",
+  "digest_sha256": "b3ba6d058e9bbe02fd0bb83474f8faf119baeeab5ab2055fc748e56a7d5bca71",
   "directions": {
     "AB": {
       "evidence_status": "sufficient",
@@ -1212,6 +1212,18 @@
     "max": 100,
     "note": "互动倾向分仅作双人盘面初筛参考：D1 日主关系 20% + D3 五行供需 25% + 月令互动 25% + D4 刑冲合害 15% + 大运流年窗口 15%；不评价个人能力、人品或现实适配。",
     "plan": "role-A",
+    "position": {
+      "band": "P40–P50",
+      "direction": "higher_better",
+      "label": "中等",
+      "mean": 52.56,
+      "n": 800,
+      "note": "参考分位来自固定种子的随机构造样本（工程参照，不是人群统计，也不作结果预测）",
+      "percentile": 40.0,
+      "raw_percentile": 40.0,
+      "reference_version": "role-ref-2026.1",
+      "sd": 10.83
+    },
     "summary": "互补与张力并存：既有可借力处，也有需要提前说清的边界与节奏差异。",
     "total": 49.6,
     "weights": {

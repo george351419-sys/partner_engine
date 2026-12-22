@@ -43,6 +43,9 @@ def test_role_peer_basic_and_tendency_score():
     assert 0 <= sc["total"] <= 100
     assert sc["band"] in ("互补偏多", "略偏互补", "互补与张力并存", "张力偏多")
     assert sc["summary"]
+    pos = sc["position"]
+    assert pos["band"].startswith("P") and pos["n"] == 800 and pos["direction"] == "higher_better"
+    assert pos["reference_version"] == "role-ref-2026.1"
     assert set(sc["breakdown"]) == {"D1", "D3", "MONTH", "D4", "WINDOW"}
     assert sum(sc["weights"].values()) == 1.0
     # 不暴露方向指数、字母档位、排名或内部单人口径
@@ -106,6 +109,7 @@ def test_role_b_subordinate_has_score_and_personal_yongshen_without_profile_or_r
     assert r["tier"] == "B"
     assert r["score"]["total"] == 49.6
     assert r["score"]["band"] == "互补与张力并存"
+    assert r["score"]["position"]["band"] == "P40–P50" and r["score"]["position"]["n"] == 800
     assert r["score_suppressed"] is False
     ys = r["yongshen_supply"]
     assert ys["available"] is True and ys["visible_personal"] is True
@@ -132,6 +136,7 @@ def test_role_b_subordinate_has_score_and_personal_yongshen_without_profile_or_r
     head = md.split("## 2")[0]
     assert "B 喜用" in head and "B 忌神" in head and "A 喜用" in head and "A 忌神" in head
     assert "展示个人喜用 / 忌神，不生成个人画像" in head
+    assert "参考 P40–P50" in head
 
 
 def test_role_nanny_childcare_subtype_checklist_is_split():
