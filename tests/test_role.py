@@ -154,6 +154,26 @@ def test_real_world_note_does_not_change_命理_signals():
     assert details_good == details_poor
 
 
+def test_role_b_relationship_summary_is_conclusion_first_and_relation_level():
+    for role, subtype in (("subordinate", None), ("nanny", "childcare")):
+        r = analyze_role(_base_input(role, subtype))
+        assert r["ok"] is True and r["tier"] == "B"
+        assert r["score"] is None and r["score_suppressed"] is True
+        sig = r["signal_summary"]
+        assert sig["one_liner"] and ("张力" in sig["one_liner"] or "互补" in sig["one_liner"])
+        rh = r["relationship_highlights"]
+        assert rh and rh["complementary"] and rh["tension"]
+        assert "不做个人画像评价" in rh["note"]
+        md = render_role_markdown(r)
+        head = md.split("## 2")[0]
+        assert "**一句话结论**" in head
+        assert head.index("**一句话结论**") < head.index("**观察定位**")
+        assert "**可借力处**" in head and "**需提前说清**" in head
+        assert "**双向线索**" in head
+        assert "个人喜用" not in json.dumps(rh, ensure_ascii=False)
+        assert "适配分" not in json.dumps(rh, ensure_ascii=False)
+
+
 def test_role_cl3_hour_unknown_keeps_candidates():
     raw = _base_input("peer")
     for person in raw["persons"].values():

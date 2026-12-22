@@ -786,13 +786,43 @@ def _role_signal_summary(result: dict) -> dict:
     total = sum(counts.values())
     if total == 0:
         label = "暂无明显信号"
+        one_liner = "当前盘面线索不足，先按现实履历、试岗 / 试工与日常互动观察核验。"
     elif counts["complementary"] > counts["tension"]:
         label = "互补线索偏多"
+        one_liner = (f"双向线索以互补偏多（互补 {counts['complementary']} · 中性 {counts['neutral']} · "
+                     f"张力 {counts['tension']}）；可借力处可作为现实观察方向，边界与节奏仍需核验。")
     elif counts["tension"] > counts["complementary"]:
         label = "张力线索偏多"
+        one_liner = (f"双向线索以张力偏多（互补 {counts['complementary']} · 中性 {counts['neutral']} · "
+                     f"张力 {counts['tension']}）；建议先围绕边界、节奏与反馈方式做现实核验。")
     else:
         label = "互补与张力并存"
-    return {**counts, "total": total, "label": label}
+        one_liner = (f"双向线索互补与张力并存（互补 {counts['complementary']} · 中性 {counts['neutral']} · "
+                     f"张力 {counts['tension']}）；既有可借力处，也有需要提前说清的事项。")
+    return {**counts, "total": total, "label": label, "one_liner": one_liner}
+
+
+def _role_relationship_highlights(result: dict) -> dict | None:
+    """B 类关系级重点：只聚合已有的双向关系线索，不做个人画像或人员评价。"""
+    comp: list[dict] = []
+    ten: list[dict] = []
+    seen_c: set[str] = set()
+    seen_t: set[str] = set()
+    for side in ("BA", "AB"):
+        d = (result.get("directions") or {}).get(side) or {}
+        for s in d.get("signals") or []:
+            direction = s.get("direction")
+            key = str(s.get("rule_id") or s.get("title") or "")
+            item = {"title": s.get("title") or "关系线索", "detail": s.get("detail") or "",
+                    "verification": s.get("verification") or ""}
+            if direction == "complementary" and key not in seen_c:
+                seen_c.add(key)
+                comp.append(item)
+            elif direction == "tension" and key not in seen_t:
+                seen_t.add(key)
+                ten.append(item)
+    return {"complementary": comp[:2], "tension": ten[:2],
+            "note": "关系级线索摘要，不做个人画像评价；对应现实核验见清单。"}
 
 
 def _evaluate_once(a: Chart, b: Chart, raw: dict, as_of: int, role: str, subtype: str | None) -> dict:
@@ -859,6 +889,8 @@ def _evaluate_once(a: Chart, b: Chart, raw: dict, as_of: int, role: str, subtype
         d["evidence_status"] = result["evidence_status"]
     result["yongshen_supply"] = _build_yongshen_supply(a, b, d3, result["tier"])
     result["highlights"] = _role_highlights(result, result["tier"])
+    if result["tier"] == "B":
+        result["relationship_highlights"] = _role_relationship_highlights(result)
     result["signal_summary"] = _role_signal_summary(result)
     if result["tier"] == "A":
         result["score"] = _role_tendency_score(d1, d3, month, d4, window)
@@ -947,7 +979,9 @@ def analyze_role(raw_input: dict) -> dict:
                                 "b_to_a": None, "a_to_b": None, "common_yongshen": [], "plain": "",
                                 "note": "未授权或信息不足，暂不展示喜用供需。"},
             "highlights": None,
-            "signal_summary": {"complementary": 0, "neutral": 0, "tension": 0, "total": 0, "label": "暂无明显信号"},
+            "signal_summary": {"complementary": 0, "neutral": 0, "tension": 0, "total": 0,
+                               "label": "暂无明显信号",
+                               "one_liner": "当前盘面线索不足，先按现实履历、试岗 / 试工与日常互动观察核验。"},
             "authorization": {"mode": auth_mode, "a_authorized": a_auth, "b_authorized": b_auth},
             "param_registry": _role_param_registry(role),
         }

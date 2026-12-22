@@ -1,7 +1,7 @@
 {
   "artifact": "web/partner_engine.html",
-  "size_bytes": 955032,
-  "sha256": "1612ae0085d7dacadc36c5ed2803adda8f0d8d418279c48da3324cd7827f1f1d",
+  "size_bytes": 959324,
+  "sha256": "1b304ea3bbfc80a7066616d5627af8f250c0ff901c2eec9ec0af198ae1284e24",
   "outbound_hosts": {
     "allowed_hosts": [
       "cdn.jsdelivr.net",

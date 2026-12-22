@@ -360,6 +360,21 @@ button.on{background:var(--ink); color:#fff; border-color:var(--ink)}
 .role-hero .intro-title{margin-bottom:9px}
 .role-simple-band{display:inline-flex; align-items:center; font-size:13px; font-weight:800; color:var(--hero); background:var(--hero-soft); border:1px solid var(--hero-line); border-radius:999px; padding:4px 12px; margin:2px 0 0}
 .role-simple-why{font-size:12.5px; color:var(--ink-2); line-height:1.65; margin:8px 0 0}
+.role-b-verdict{display:flex; align-items:center; gap:7px; flex-wrap:wrap}
+.role-b-tag{font-size:10.5px; color:var(--muted); border:1px solid var(--line-2); background:#fffdf8; border-radius:999px; padding:3px 9px}
+.role-b-dims{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:7px; margin:10px 0 9px}
+.role-b-dim{border:1px solid var(--line-2); border-radius:9px; background:#fffdf8; padding:6px 8px; min-width:0}
+.role-b-dim span{display:block; font-size:10px; color:var(--muted); margin-bottom:2px}
+.role-b-dim b{display:block; font-size:11.5px; color:var(--ink); font-weight:700; line-height:1.4}
+.role-rel-hl{grid-column:1 / -1}
+.role-rel-hl-grid{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px}
+.role-rel-hl .rpc-head{font-size:11.5px; font-weight:700; color:var(--ink); margin-bottom:4px}
+.rh-item{border-top:1px dashed var(--line-2); padding:5px 0 1px}
+.rpc-head + .rh-item{border-top:none; padding-top:0}
+.rh-item b{display:block; font-size:11px; font-weight:700; color:var(--ink-2); line-height:1.45}
+.rh-item p{margin:2px 0 0; font-size:10.5px; line-height:1.55; color:var(--muted)}
+.rh-item.plus b{color:#1f5c55}
+.rh-item.minus b{color:#8a6115}
 .role-cards{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:9px; margin-top:14px}
 .role-card{background:rgba(255,255,255,.74); border:1px solid var(--line-2); border-radius:12px; padding:9px 11px; min-width:0}
 .role-card-head{display:flex; justify-content:space-between; align-items:baseline; gap:8px; flex-wrap:wrap; margin-bottom:6px}
@@ -434,6 +449,8 @@ button.on{background:var(--ink); color:#fff; border-color:var(--ink)}
   .role-fav{grid-template-columns:1fr}
   .role-flow-grid{grid-template-columns:1fr}
   .role-pair-grid{grid-template-columns:1fr}
+  .role-rel-hl-grid{grid-template-columns:1fr}
+  .role-b-dims{grid-template-columns:repeat(2,minmax(0,1fr))}
   .role-d9-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .role-hero .intro-score-row{gap:13px}
   .role-hero .intro-ring{width:94px; height:94px}
@@ -2476,6 +2493,7 @@ function renderRoleSummary(res){
   const showScore = tier === "A" && sc && Number.isFinite(Number(sc.total));
   const sup = res.yongshen_supply || {};
   const hl = res.highlights || null;
+  const rh = res.relationship_highlights || null;
   const rel = res.relationship || {};
   const d9 = rel.D9a || null;
   const sig = res.signal_summary || {complementary:0, neutral:0, tension:0, total:0, label:""};
@@ -2514,10 +2532,24 @@ function renderRoleSummary(res){
         <span><b>大运流年</b>：${escapeHtml(winTxt)}</span>
         <span><b>证据状态</b>：${escapeHtml(evTxt)}</span>
       </div>`;
+  } else if(tier === "B" && cl !== "CL3" && res.status !== "信息不足"){
+    const bDims = ["D1","D3","D4","month_chassis"].map(k => {
+      const it = rel[k]; if(!it) return "";
+      return `<div class="role-b-dim"><span>${escapeHtml(it.name || k)}</span><b>${escapeHtml(it.subtype || it.label || "—")}</b></div>`;
+    }).join("");
+    top = `<div class="intro-title">${escapeHtml(roleTxt)}</div>
+      <div class="role-b-verdict"><span class="role-simple-band">${escapeHtml(sig.label || "关系观察")}</span><span class="role-b-tag">高敏观察 · 不出分</span></div>
+      ${sig.one_liner ? `<div class="marriage-summary">${escapeHtml(sig.one_liner)}</div>` : ""}
+      <div class="role-b-dims">${bDims}</div>
+      <div class="marriage-foot">
+        <span><b>双向线索</b>：互补 ${sig.complementary||0} · 中性 ${sig.neutral||0} · 张力 ${sig.tension||0}</span>
+        <span><b>大运流年</b>：${escapeHtml(win.label || "未开启")}</span>
+        <span><b>证据状态</b>：${escapeHtml(evTxt)}</span>
+      </div>`;
   } else {
     const why = res.status === "信息不足" ? "未授权或信息不足 · 暂不出互动倾向分，亦不生成未授权方画像" :
       (cl === "CL3" ? "时辰未知（CL3）· 暂不出互动倾向分，补时辰后再看完整盘面" :
-      (tier === "B" ? "B 类高敏观察 · 不出互动倾向分，只保留双向线索与现实核验" : "信息不足 · 暂不出互动倾向分"));
+      (tier === "B" ? "B 类高敏观察 · 不出分，只保留关系级线索与现实核验" : "信息不足 · 暂不出互动倾向分"));
     const quick = ["D1","D3","D4","month_chassis"].map(k => {
       const it = rel[k]; if(!it) return "";
       return `<span class="intro-tag">${escapeHtml(it.name || k)}：${escapeHtml(it.subtype || it.label || "—")}</span>`;
@@ -2558,6 +2590,18 @@ function renderRoleSummary(res){
     supplyHtml = `<div class="role-card role-supply role-supply-off"><div class="role-card-head"><b>喜用供需</b></div><div class="role-note">${escapeHtml(sup.note)}</div></div>`;
   }
 
+  let relHlHtml = "";
+  if(tier === "B" && rh){
+    const rhItem = (it, cls) => `<div class="rh-item ${cls}"><b>${escapeHtml(it.title || "关系线索")}</b><p>${escapeHtml(it.detail || "")}</p></div>`;
+    const comp = (rh.complementary || []).slice(0,2);
+    const ten = (rh.tension || []).slice(0,2);
+    relHlHtml = `<div class="role-card role-rel-hl"><div class="role-card-head"><b>关系线索重点</b><span>${escapeHtml(rh.note || "关系级摘要，不做个人画像评价")}</span></div>
+      <div class="role-rel-hl-grid">
+        <div class="role-pair-col"><div class="rpc-head">可借力处</div>${comp.length ? comp.map(it => rhItem(it, "plus")).join("") : `<div class="role-note">暂无明显互补类关系线索</div>`}</div>
+        <div class="role-pair-col"><div class="rpc-head">需提前说清</div>${ten.length ? ten.map(it => rhItem(it, "minus")).join("") : `<div class="role-note">暂无明显张力类关系线索</div>`}</div>
+      </div></div>`;
+  }
+
   let pairHtml = "";
   if(hl && hl.A && hl.B){
     const col = (tag, it) => `<div class="role-pair-col">
@@ -2592,7 +2636,7 @@ function renderRoleSummary(res){
     <div class="intro-hero-main">
       ${head}
       ${top}
-      <div class="role-cards">${supplyHtml}${pairHtml}${d9Html}${verifyHtml}</div>
+      <div class="role-cards">${supplyHtml}${relHlHtml}${pairHtml}${d9Html}${verifyHtml}</div>
       <div class="intro-foot">${footBits.join(" · ")}</div>
     </div>
   </div>

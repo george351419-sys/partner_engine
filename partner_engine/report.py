@@ -1195,7 +1195,18 @@ def render_role_markdown(result: dict) -> str:
     elif tier == "A" and result.get("score_suppressed"):
         s1.append("- **互动倾向分**：暂不出分（" + ("时辰未知（CL3），补时辰后再看完整盘面" if result.get("cl") == "CL3" else "信息不足") + "）")
     elif tier == "B":
+        sig = result.get("signal_summary") or {}
+        if sig.get("one_liner"):
+            s1.append(f"- **一句话结论**：{sig['one_liner']}")
         s1.append("- **观察定位**：B 类高敏观察 · 不出互动倾向分")
+        rh = result.get("relationship_highlights") or {}
+        comp_titles = [x.get("title", "") for x in (rh.get("complementary") or []) if x.get("title")]
+        ten_titles = [x.get("title", "") for x in (rh.get("tension") or []) if x.get("title")]
+        if comp_titles:
+            s1.append("- **可借力处**：" + "；".join(comp_titles))
+        if ten_titles:
+            s1.append("- **需提前说清**：" + "；".join(ten_titles))
+        s1.append(f"- **双向线索**：互补 {sig.get('complementary', 0)} · 中性 {sig.get('neutral', 0)} · 张力 {sig.get('tension', 0)}")
 
     if sup.get("available"):
         if sup.get("visible_personal"):

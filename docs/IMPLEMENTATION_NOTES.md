@@ -896,3 +896,13 @@
 - **报告与前端**：`report.render_role_markdown` 第 1 章改为「角色互动速览」，依次呈现角色 → 互动倾向分 / 档位 / 一句话结论（或 B / CL3 不出分说明）→ 喜用供需与谁补给谁 / 白话 → A/B 对称亮点 → 六向互补 → 大运流年 → 证据状态与置信度；观察性质 / 授权 / 分数口径压到章末灰色引文，B 类人员选择声明仍保留在 `## 2` 之前；第 5 章 D3 行优先使用 `plain` 白话。前端 `web/app_template.html` 新增 `renderRoleSummary` 并替换旧角色分支：A 类显示大号分环、档位、一句话结论、0—100 进度条、5 模块条、双向信号计数、喜用供需卡、双方对照、六向 chips、先核验三件事；B / CL3 / 信息不足显示无分 Hero 与标签；同步清理旧“不出适配分”文案。
 - **示例与回归**：`examples/sample_role_output.json` / `sample_role_report.md` 重新生成：peer CL2，互动倾向分 49.6（D1 75.0 / D3 47.8 / 月令 25.0 / D4 47.6 / 流年 61.7），`band=互补与张力并存`；A 喜用 土/金、忌神 水/木/火，B 喜用 火/土、忌神 金/水/木，共同喜用 土；`B→A 基本中性`、`A→B 轻微消耗`；signal_summary 互补 7 / 中性 8 / 张力 5；digest `478dc97eff1108277e580026e0cc9f942498af4178b10569152b84b8d3212e44`。`tests/test_role.py` 新增 `test_role_yongshen_supply_and_symmetric_highlights`，更新 `test_role_peer_basic_and_tendency_score` 与 B / CL3 不出分断言；角色 32 条、全量 **278 passed**。
 - **网页**：`web/build_web.py` 重建单文件包，manifest `sha256=1612ae0085d7dacadc36c5ed2803adda8f0d8d418279c48da3324cd7827f1f1d`，size `955032` bytes；CDP 快检 scriptSyntax / markupIntegrity PASS、consoleErrors=0、brokenImages=0；页面内注入真实 A / B / CL3 输出渲染 `renderRoleSummary`，无 `undefined / NaN / null`，无横向溢出；已覆盖发布到既有 app `app_17mb35mw4g3`，release_id `7722056947154980068`，status `finished`（`zip_size_bytes=609455`）。
+
+
+### A-109 角色 B 类（下属 / 保姆）同设计语言改版（2026-12-22）
+
+- **背景**：上一轮仅 A 类新增互动倾向分 Hero，B 类仍以“无分简版 + 长解释”为主，虽符合高敏边界但缺少同等的结论先行与信息层级。
+- **B 类摘要**：`role_engine._role_signal_summary` 新增 `one_liner` 一句话结论；新增 `_role_relationship_highlights` 仅聚合已有双向关系线索（按 `rule_id` 去重，取前 2 条可借力处 / 前 2 条需提前说清），字段 `relationship_highlights` 仅 B 类输出，注明“关系级线索摘要，不做个人画像评价”，不输出任何单人盘画像、喜用 / 忌神或分数。
+- **报告**：`report.render_role_markdown` 第 1 章 B 类按 角色 → 一句话结论 → 观察定位 → 可借力处 / 需提前说清 → 双向线索计数 → 关系级五行供需 → 大运流年 → 证据状态 排序；观察定位与人员选择声明保持灰色引文，声明仍位于 `## 2` 之前。
+- **前端**：`web/app_template.html` 的 `renderRoleSummary` 为 B 类正常结果新增无分 Hero：结论 pill（如“张力线索偏多”）+“高敏观察 · 不出分”标签 + 一句话结论 + 4 个 `.role-b-dim` 关系模块卡 + 双向线索 / 大运流年 / 证据状态 foot；卡片区新增 `.role-rel-hl` 关系线索重点双栏卡（可借力处 / 需提前说清），保留喜用供需关系级方向与先核验清单；CL3 / 信息不足仍走无分简版；新增 `.role-b-*` / `.role-rel-hl*` CSS 与移动端两列规则。
+- **回归**：新增 `test_role_b_relationship_summary_is_conclusion_first_and_relation_level`（覆盖 subordinate / nanny 的 one_liner、关系级 highlights、报告章首顺序与无个人喜用泄漏）；角色 33 条、全量 **279 passed**；A 类示例 digest `478dc97eff11…` 与旧完整 / 初筛 / 婚恋 / 群组 digest 不变；CDP 回归 A / B / 保姆 / CL3 与移动端无 `undefined / NaN`、无横向溢出、consoleErrors=0。
+- **网页**：`web/build_web.py` 重建单文件包，manifest `sha256=1b304ea3bbfc80a7066616d5627af8f250c0ff901c2eec9ec0af198ae1284e24`，size `959324` bytes；已覆盖发布到既有 app `app_17mb35mw4g3`，release_id `7722059228961229752`，status `finished`（`zip_size_bytes=610672`）。
