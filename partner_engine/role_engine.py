@@ -40,6 +40,8 @@ def _input_digest(raw: dict) -> str:
 
 
 def _with_digest(result: dict) -> dict:
+    if isinstance(result, dict) and result.get("ok") and "action_advice" not in result:
+        result["action_advice"] = _role_action_advice(result)
     payload = json.dumps(result, ensure_ascii=False, sort_keys=True, separators=(",", ":"), default=str)
     result["digest_sha256"] = hashlib.sha256(payload.encode("utf-8")).hexdigest()
     return result
@@ -825,6 +827,105 @@ def _role_relationship_highlights(result: dict) -> dict | None:
             "note": "关系级线索摘要，不做个人画像评价；对应现实核验见清单。"}
 
 
+def _role_action_words(role: str | None) -> dict:
+    if role == "nanny":
+        return {"boundary": "照护范围、作息安排与沟通边界", "task": "试工任务", "review": "家庭复盘",
+                "resource": "家庭支持"}
+    if role == "subordinate":
+        return {"boundary": "岗位职责、汇报关系与反馈时限", "task": "试岗任务", "review": "试用期复盘",
+                "resource": "资源与授权"}
+    if role in ("leader", "mentor"):
+        return {"boundary": "权责边界、沟通权限与反馈期望", "task": "小范围尝试任务", "review": "阶段复盘",
+                "resource": "资源与支持"}
+    return {"boundary": "职责分工、决策权限与反馈时限", "task": "小范围试点任务", "review": "阶段复盘",
+            "resource": "资源与支持"}
+
+
+def _role_action_advice(result: dict) -> dict:
+    """所有角色场景的落地行动与相处建议：只根据盘面线索与现实核验清单生成，不替代现实判断。"""
+    role = result.get("role")
+    cl = result.get("cl") or ""
+    words = _role_action_words(role)
+    items: list[dict] = []
+
+    def add(topic: str, text: str) -> None:
+        items.append({"topic": topic, "text": _role_text(text, role)})
+
+    if result.get("status") == "信息不足":
+        add("先补齐授权与信息", "先确认双方授权与基本出生信息；未授权方不生成盘面画像，不用猜测代替真实资料。")
+        vlist = result.get("verification_checklist") or []
+        if vlist:
+            clean_v = [str(x).strip().rstrip("。；; ") for x in vlist[:2] if str(x).strip()]
+            if clean_v:
+                add("先核验事实", "先核验：" + "；".join(clean_v) + "。")
+        return {"items": items, "note": "行动建议用于现实核验与沟通安排，不替代专业意见。"}
+
+    if cl == "CL3":
+        add("先补时辰", "时辰未知，当前只按候选盘给条件性线索；补时辰后再确定互动节奏与供需，不用当前结果做定论。")
+
+    rel = result.get("relationship") or {}
+    month = rel.get("month_chassis") or {}
+    ms = month.get("subtype") or month.get("label") or "中性"
+    if "中性" in ms:
+        rhythm = f"月令互动为「{ms}」：节奏主要靠现实磨合，先约定固定同步频率、响应时限和{words['review']}节点。"
+    else:
+        rhythm = f"月令互动为「{ms}」：按盘面偏性调整相处节奏，先约定同步频率、响应时限和{words['review']}节点。"
+    add("沟通节奏", rhythm)
+
+    rh = result.get("relationship_highlights") or {}
+    ten_titles = [x.get("title", "") for x in (rh.get("tension") or []) if x.get("title")]
+    if not ten_titles:
+        for d in (result.get("directions") or {}).values():
+            for s in d.get("signals") or []:
+                if s.get("direction") == "tension" and s.get("title") and s["title"] not in ten_titles:
+                    ten_titles.append(s["title"])
+    if ten_titles:
+        add("边界约定", f"把{words['boundary']}写成可检查的清单；围绕「{ten_titles[0]}」提前约定分歧处理与升级路径，不靠口头默认。")
+    else:
+        add("边界约定", f"把{words['boundary']}写成可检查的清单；定期检查模糊地带，出现分歧时按约定路径处理。")
+
+    sup = result.get("yongshen_supply") or {}
+    comp_titles = [x.get("title", "") for x in (rh.get("complementary") or []) if x.get("title")]
+    if not comp_titles and isinstance(result.get("highlights"), dict):
+        for tag in ("A", "B"):
+            st = (result["highlights"].get(tag) or {}).get("strength") or {}
+            if st.get("title") and st["title"] not in comp_titles:
+                comp_titles.append(st["title"])
+    if sup.get("available"):
+        ba = (sup.get("b_to_a") or {}).get("status")
+        ab = (sup.get("a_to_b") or {}).get("status")
+        if "supply" in (ba, ab):
+            supply_txt = f"把补给方向落到具体事项：明确谁提供信息、{words['resource']}与推进支持，先从小范围验证。"
+        elif "drain" in (ba, ab):
+            supply_txt = f"{words['resource']}要提前说清由谁提供，不默认对方主动补位；先从小范围试点验证，再逐步加深。"
+        else:
+            supply_txt = f"供需整体中性：双方更依赖明确约定而非天然互补，先约定{words['resource']}的提供方式。"
+        if comp_titles:
+            supply_txt += f"可借力处「{comp_titles[0]}」可放进{words['task']}中先试。"
+        add("借力与补给", supply_txt)
+    else:
+        add("借力与补给", f"先通过小范围任务观察彼此能补什么、会在哪里消耗，再调整{words['resource']}安排。")
+
+    win = result.get("window") or {}
+    vlist = result.get("verification_checklist") or []
+    action_parts: list[str] = []
+    if win.get("label"):
+        if "错峰" in str(win.get("label")):
+            action_parts.append("未来 3 年属错峰窗口：按年度提前对齐目标与承担，顺的一方多推进、另一方把关，重要节点留复盘")
+        elif win.get("advice"):
+            action_parts.append(str(win["advice"]))
+    if vlist:
+        clean_v = [str(x).strip().rstrip("。；; ") for x in vlist[:2] if str(x).strip()]
+        if clean_v:
+            action_parts.append("先核验：" + "；".join(clean_v))
+    if action_parts:
+        add("近期行动", "；".join(action_parts).rstrip("。；; ") + "。")
+    else:
+        add("近期行动", "按核验清单安排一次小范围试点与复盘，再决定下一步投入。")
+    return {"items": items[:5],
+            "note": "行动建议基于盘面线索与现实核验清单，落地方式以实际反馈调整；不替代履历、背调、试岗 / 试工与专业意见。"}
+
+
 def _evaluate_once(a: Chart, b: Chart, raw: dict, as_of: int, role: str, subtype: str | None) -> dict:
     sda = six_direction_scores(a)
     sdb = six_direction_scores(b)
@@ -892,10 +993,16 @@ def _evaluate_once(a: Chart, b: Chart, raw: dict, as_of: int, role: str, subtype
     if result["tier"] == "B":
         result["relationship_highlights"] = _role_relationship_highlights(result)
     result["signal_summary"] = _role_signal_summary(result)
-    if result["tier"] == "A":
+    if result["tier"] in ("A", "B"):
         result["score"] = _role_tendency_score(d1, d3, month, d4, window)
         result["score_suppressed"] = False
-        result["score_note"] = result["score"]["note"]
+        if result["tier"] == "B":
+            result["score"]["note"] = ("互动倾向分仅作关系级盘面初筛参考；不设 A/B/C 档，"
+                                       "不评价个人能力、人品或现实适配。")
+            result["score_note"] = ("B 类高敏观察：互动倾向分仅作关系级初筛参考；不展示个人喜用/忌神，"
+                                    "不做个人画像或人员选择评价。")
+        else:
+            result["score_note"] = result["score"]["note"]
     else:
         result["score"] = None
         result["score_suppressed"] = True

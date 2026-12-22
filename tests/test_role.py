@@ -100,14 +100,18 @@ def test_role_a_has_behavior_hypotheses_without_personal_verdict():
     assert "行为倾向假设" in md
 
 
-def test_role_b_subordinate_has_no_verdict_or_score():
+def test_role_b_subordinate_has_score_without_personal_leak():
     r = analyze_role(_base_input("subordinate"))
     assert r["ok"] is True
     assert r["tier"] == "B"
-    assert r["score"] is None and r["score_suppressed"] is True
+    assert r["score"]["total"] == 49.6
+    assert r["score"]["band"] == "互补与张力并存"
+    assert r["score_suppressed"] is False
     assert r["yongshen_supply"]["visible_personal"] is False
     assert r["yongshen_supply"].get("yongshen") is None
     assert r["highlights"] is None
+    assert r["relationship_highlights"]["complementary"]
+    assert r["action_advice"]["items"]
     public = {k: v for k, v in r.items() if k not in ("disclaimers", "param_registry", "meta", "evidence_ledger")}
     payload = json.dumps(public, ensure_ascii=False)
     for forbidden in ("适配分", "适配指数", "档位", "排名", "录用", "辞退", "托付", "优先合作"):
@@ -158,7 +162,8 @@ def test_role_b_relationship_summary_is_conclusion_first_and_relation_level():
     for role, subtype in (("subordinate", None), ("nanny", "childcare")):
         r = analyze_role(_base_input(role, subtype))
         assert r["ok"] is True and r["tier"] == "B"
-        assert r["score"] is None and r["score_suppressed"] is True
+        assert r["score"]["total"] == 49.6 and r["score_suppressed"] is False
+        assert r["action_advice"]["items"]
         sig = r["signal_summary"]
         assert sig["one_liner"] and ("张力" in sig["one_liner"] or "互补" in sig["one_liner"])
         rh = r["relationship_highlights"]
@@ -166,12 +171,31 @@ def test_role_b_relationship_summary_is_conclusion_first_and_relation_level():
         assert "不做个人画像评价" in rh["note"]
         md = render_role_markdown(r)
         head = md.split("## 2")[0]
-        assert "**一句话结论**" in head
-        assert head.index("**一句话结论**") < head.index("**观察定位**")
+        assert "**互动倾向分**" in head and "49.6 / 100" in head
+        assert "**一句话结论**" in head and "**观察定位**" in head
+        assert head.index("**互动倾向分**") < head.index("**一句话结论**") < head.index("**观察定位**")
         assert "**可借力处**" in head and "**需提前说清**" in head
         assert "**双向线索**" in head
+        assert "行动与相处建议" in md
         assert "个人喜用" not in json.dumps(rh, ensure_ascii=False)
         assert "适配分" not in json.dumps(rh, ensure_ascii=False)
+
+
+def test_role_action_advice_present_for_all_roles_and_cl3():
+    for role, subtype in (("peer", None), ("leader", None), ("mentor", "mentor"),
+                          ("subordinate", None), ("nanny", "childcare")):
+        r = analyze_role(_base_input(role, subtype))
+        adv = r["action_advice"]
+        assert 3 <= len(adv["items"]) <= 5
+        assert all(it.get("topic") and it.get("text") for it in adv["items"])
+        assert adv.get("note")
+        assert "行动与相处建议" in render_role_markdown(r)
+    raw = _base_input("peer")
+    for person in raw["persons"].values():
+        person["birth"]["h"] = None
+    r = analyze_role(raw)
+    assert r["action_advice"]["items"]
+    assert "行动与相处建议" in render_role_markdown(r)
 
 
 def test_role_cl3_hour_unknown_keeps_candidates():

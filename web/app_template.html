@@ -414,8 +414,10 @@ button.on{background:var(--ink); color:#fff; border-color:var(--ink)}
 .role-d9-chip.gap i{background:#f3e2ba; color:#8a6115}
 .role-d9-chip.overlap{border-color:#e3c1b9; background:#fbefec}
 .role-d9-chip.overlap i{background:#f0d5ce; color:#8c2c1f}
-.role-verify ul{margin:0; padding-left:18px; font-size:11.5px; line-height:1.62; color:var(--ink-2)}
-.role-verify li{margin:2px 0}
+.role-verify ul,.role-advice ul{margin:0; padding-left:18px; font-size:11.5px; line-height:1.62; color:var(--ink-2)}
+.role-verify li,.role-advice li{margin:2px 0}
+.role-advice{grid-column:1 / -1}
+.role-advice li b{color:var(--ink); font-weight:700}
 .radar-box{background:rgba(255,253,248,.78); border:1px solid var(--line-2); border-radius:13px; padding:8px 8px 5px}
 .radar-title{font-size:11px; font-weight:700; color:var(--ink-2); display:flex; justify-content:space-between; gap:6px; align-items:center; padding:0 4px 1px}
 .radar-title span{font-weight:400; color:var(--muted); font-size:10px}
@@ -2470,7 +2472,7 @@ function renderMarriageSummary(res){
       <div class="intro-score-row">
         <div class="intro-ring" style="--p:${safeTotal}" title="合盘倾向分 ${safeTotal.toFixed(1)} / 100"><div class="intro-ring-inner"><b>${safeTotal.toFixed(1)}</b><span>合盘倾向分 / 100</span></div></div>
         <div class="intro-score-side">
-          <div class="marriage-verdict"><span class="pos-pill">${escapeHtml(sc.band || "盘面观察")}</span></div>
+          <div class="marriage-verdict"><span class="pos-pill">${escapeHtml(sc.band || "盘面观察")}</span>${tier === "B" ? `<span class="role-b-tag">B 类高敏观察 · 关系级初筛</span>` : ""}</div>
           <div class="marriage-summary">${escapeHtml(sc.summary || "")}</div>
           <div class="intro-bar" title="合盘倾向分 ${safeTotal.toFixed(1)} / 100"><i style="width:${safeTotal}%"></i></div>
           <div class="intro-bar-scale"><span>0 张力偏多</span><span>50</span><span>100 互补偏多</span></div>
@@ -2490,7 +2492,7 @@ function renderRoleSummary(res){
   const roleTxt = [res.role_label || "—", res.subtype_label || ""].filter(Boolean).join(" · ");
   const evTxt = ROLE_STATUS_CN[res.evidence_status] || res.evidence_status || "—";
   const sc = (res.score && typeof res.score === "object") ? res.score : null;
-  const showScore = tier === "A" && sc && Number.isFinite(Number(sc.total));
+  const showScore = (tier === "A" || tier === "B") && sc && Number.isFinite(Number(sc.total));
   const sup = res.yongshen_supply || {};
   const hl = res.highlights || null;
   const rh = res.relationship_highlights || null;
@@ -2520,7 +2522,7 @@ function renderRoleSummary(res){
       <div class="intro-score-row">
         <div class="intro-ring" style="--p:${total}" title="互动倾向分 ${total.toFixed(1)} / 100"><div class="intro-ring-inner"><b>${total.toFixed(1)}</b><span>互动倾向分 / 100</span></div></div>
         <div class="intro-score-side">
-          <div class="marriage-verdict"><span class="pos-pill">${escapeHtml(sc.band || "盘面观察")}</span></div>
+          <div class="marriage-verdict"><span class="pos-pill">${escapeHtml(sc.band || "盘面观察")}</span>${tier === "B" ? `<span class="role-b-tag">B 类高敏观察 · 关系级初筛</span>` : ""}</div>
           <div class="marriage-summary">${escapeHtml(sc.summary || "")}</div>
           <div class="intro-bar" title="互动倾向分 ${total.toFixed(1)} / 100"><i style="width:${total}%"></i></div>
           <div class="intro-bar-scale"><span>0 张力偏多</span><span>50</span><span>100 互补偏多</span></div>
@@ -2627,6 +2629,9 @@ function renderRoleSummary(res){
   const vlist = Array.isArray(res.verification_checklist) ? res.verification_checklist : [];
   const verifyHtml = vlist.length ? `<div class="role-card role-verify"><div class="role-card-head"><b>先核验这几件事</b><span>共 ${vlist.length} 项，详见报告</span></div><ul>${vlist.slice(0,3).map(v => `<li>${escapeHtml(v)}</li>`).join("")}</ul></div>` : "";
 
+  const adv = res.action_advice || {};
+  const adviceHtml = (adv.items && adv.items.length) ? `<div class="role-card role-advice"><div class="role-card-head"><b>行动与相处建议</b><span>${escapeHtml(adv.note || "结合现实反馈调整")}</span></div><ul>${adv.items.map(it => `<li><b>${escapeHtml(it.topic || "建议")}</b>：${escapeHtml(it.text || "")}</li>`).join("")}</ul></div>` : "";
+
   const authTxt = auth.mode && auth.mode !== "both" ? (auth.mode === "self_only" ? `仅 ${auth.a_authorized ? "A" : "B"} 已授权，未授权方不生成画像` : "双方均未授权，不出盘面线索") : "";
   const footBits = [`<b>${escapeHtml(conf.label)}置信 · ${escapeHtml(cl || "—")}</b>：${escapeHtml(conf.desc)}`];
   if(authTxt) footBits.push(escapeHtml(authTxt));
@@ -2636,7 +2641,7 @@ function renderRoleSummary(res){
     <div class="intro-hero-main">
       ${head}
       ${top}
-      <div class="role-cards">${supplyHtml}${relHlHtml}${pairHtml}${d9Html}${verifyHtml}</div>
+      <div class="role-cards">${supplyHtml}${relHlHtml}${pairHtml}${d9Html}${verifyHtml}${adviceHtml}</div>
       <div class="intro-foot">${footBits.join(" · ")}</div>
     </div>
   </div>

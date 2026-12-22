@@ -1196,9 +1196,17 @@ def render_role_markdown(result: dict) -> str:
         s1.append("- **互动倾向分**：暂不出分（" + ("时辰未知（CL3），补时辰后再看完整盘面" if result.get("cl") == "CL3" else "信息不足") + "）")
     elif tier == "B":
         sig = result.get("signal_summary") or {}
-        if sig.get("one_liner"):
-            s1.append(f"- **一句话结论**：{sig['one_liner']}")
-        s1.append("- **观察定位**：B 类高敏观察 · 不出互动倾向分")
+        b_scored = bool(sc and not result.get("score_suppressed"))
+        if b_scored:
+            s1.append(f"- **互动倾向分**：{float(sc.get('total', 0)):.1f} / 100 ｜ {sc.get('band', '—')}")
+            s1.append(f"- **一句话结论**：{sc.get('summary', '')}")
+        else:
+            cl_note = "时辰未知（CL3），补时辰后再看完整盘面" if result.get("cl") == "CL3" else "信息不足 / 未授权"
+            s1.append(f"- **互动倾向分**：暂不出分（{cl_note}）")
+            if sig.get("one_liner"):
+                s1.append(f"- **一句话结论**：{sig['one_liner']}")
+        s1.append("- **观察定位**：" + ("B 类高敏观察 · 关系级初筛分，不展示个人喜用 / 忌神" if b_scored
+                                       else "B 类高敏观察 · 不出分"))
         rh = result.get("relationship_highlights") or {}
         comp_titles = [x.get("title", "") for x in (rh.get("complementary") or []) if x.get("title")]
         ten_titles = [x.get("title", "") for x in (rh.get("tension") or []) if x.get("title")]
@@ -1312,6 +1320,14 @@ def render_role_markdown(result: dict) -> str:
             rel_rows.append([item.get("name", key), item.get("subtype") or item.get("label") or "—", rel_detail])
         if rel_rows:
             blocks.append(("结构事实线索", _table(["模块", "标签", "盘面事实"], rel_rows)))
+
+    # 行动与相处建议：所有角色场景均给落地建议
+    adv = result.get("action_advice") or {}
+    if adv.get("items"):
+        s_adv = [f"- **{it.get('topic', '建议')}**：{it.get('text', '')}" for it in adv["items"]]
+        if adv.get("note"):
+            s_adv += ["", f"> {adv['note']}"]
+        blocks.append(("行动与相处建议", s_adv))
 
     # 6 大运流年窗口
     win = result.get("window") or {}

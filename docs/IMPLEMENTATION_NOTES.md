@@ -906,3 +906,14 @@
 - **前端**：`web/app_template.html` 的 `renderRoleSummary` 为 B 类正常结果新增无分 Hero：结论 pill（如“张力线索偏多”）+“高敏观察 · 不出分”标签 + 一句话结论 + 4 个 `.role-b-dim` 关系模块卡 + 双向线索 / 大运流年 / 证据状态 foot；卡片区新增 `.role-rel-hl` 关系线索重点双栏卡（可借力处 / 需提前说清），保留喜用供需关系级方向与先核验清单；CL3 / 信息不足仍走无分简版；新增 `.role-b-*` / `.role-rel-hl*` CSS 与移动端两列规则。
 - **回归**：新增 `test_role_b_relationship_summary_is_conclusion_first_and_relation_level`（覆盖 subordinate / nanny 的 one_liner、关系级 highlights、报告章首顺序与无个人喜用泄漏）；角色 33 条、全量 **279 passed**；A 类示例 digest `478dc97eff11…` 与旧完整 / 初筛 / 婚恋 / 群组 digest 不变；CDP 回归 A / B / 保姆 / CL3 与移动端无 `undefined / NaN`、无横向溢出、consoleErrors=0。
 - **网页**：`web/build_web.py` 重建单文件包，manifest `sha256=1b304ea3bbfc80a7066616d5627af8f250c0ff901c2eec9ec0af198ae1284e24`，size `959324` bytes；已覆盖发布到既有 app `app_17mb35mw4g3`，release_id `7722059228961229752`，status `finished`（`zip_size_bytes=610672`）。
+
+
+### A-110 角色 B 类互动倾向分与全角色行动建议（2026-12-22）
+
+- **场景口径调整**：下属 / 保姆同样常用于初期筛选，不再以“后期共处建议”为由隐藏分数。`role_engine._evaluate_once` 对 A / B 类均计算 0—100「互动倾向分」（D1 20% + D3 25% + 月令 25% + D4 15% + 流年窗口 15%，四档同一口径）；B 类 `score_suppressed=False`，`score.note` / `score_note` 明确关系级初筛参考、不展示个人喜用 / 忌神、不做个人画像或人员选择评价；CL3 / 未授权仍 `score=None`。
+- **全角色行动建议**：新增 `_role_action_advice`，由 `_with_digest` 在生成 digest 前为所有 `ok=True` 结果挂载 `action_advice`（3—5 条：沟通节奏 / 边界约定 / 借力与补给 / 近期行动）；A / B 类与 CL3 均生成，信息不足（未授权）给 2 条补齐授权与核验建议。保姆语境通过角色词表与 `_role_text` 使用照护范围 / 家庭复盘 / 试工任务 / 家庭支持等词；B 类仅聚合关系级线索，不引入个人画像。
+- **报告**：`report.render_role_markdown` 的 B 类第 1 章新增互动倾向分 / 一句话结论（来自 `score.summary`）与观察定位“关系级初筛分，不展示个人喜用 / 忌神”；所有角色报告在“结构事实线索”后新增「行动与相处建议」章节；B 类人员选择声明仍位于 `## 2` 前，观察性质与授权说明保持在章末灰色引文。
+- **前端**：`web/app_template.html` 的 `showScore` 放开至 A / B 类，B 类使用同款分环 Hero 加“B 类高敏观察 · 关系级初筛”标签，保留 `relationship_highlights` 关系线索重点双栏卡与先核验清单；新增 `.role-advice` 建议卡（A / B / CL3 / 未授权均展示）；新增 `.role-b-*` / `.role-advice` CSS 与移动端规则。
+- **参数登记**：`R-MODE` / `R-SCORE` 更新为 A / B 类均输出关系级互动倾向分、B 类隐藏个人喜用 / 忌神、所有角色均给行动与相处建议；CL3 / 未授权不出分。
+- **回归与示例**：新增 `test_role_action_advice_present_for_all_roles_and_cl3`，更新 `test_role_b_subordinate_has_score_without_personal_leak` 与 B 类结论先行报告测试；角色 34 条、全量 **280 passed**；角色示例重生成：digest `0aadb088acf302416207c812c22cb965d041d24c84feb4dde7505be0e5792ebe`（peer CL2 / 49.6 / 互补与张力并存 / 4 条 advice）；旧完整 / 初筛 / 婚恋 / 群组 digest 不变。
+- **网页**：`web/build_web.py` 重建，manifest `sha256=306860a6ca2e8efb239abd82677d2133aa8ee374f61f440ecfb0ba72bb3e8835`，size `962870` bytes；CDP 回归 A / B / 保姆 / CL3 / 未授权无 `undefined / NaN`、无横向溢出、consoleErrors=0；已覆盖发布到既有 app `app_17mb35mw4g3`，release_id `7722062305019612105`，status `finished`（`zip_size_bytes=612797`）。
