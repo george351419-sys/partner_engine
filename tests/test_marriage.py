@@ -28,7 +28,7 @@ from partner_engine.marriage_dimensions import (
 from partner_engine.behavior_profile import behavior_tendencies
 from partner_engine.marriage_engine import analyze_marriage, marriage_cl3_diff
 from partner_engine.marriage_profiles import (
-    BANNED_WORDS, DISCLAIMERS, MARRIAGE_PARAM_REGISTRY, MARRIAGE_RULE_REGISTRY,
+    BANNED_WORDS, DISCLAIMERS, MARRIAGE_PARAM_REGISTRY, MARRIAGE_RULE_REGISTRY, PAIR_TOPIC,
 )
 from partner_engine.report import _marriage_behavior_lines, render_marriage_markdown
 
@@ -226,6 +226,26 @@ def test_friction_pairs_weights_and_contra():
     b_sw = copy.copy(b); b_sw.yongshen = ["木"]; b_sw.jishen = ["金"]
     assert friction_dimension_v2(a_sw, b_sw)["score"] == d["score"]
     assert friction_dimension_v2(a_sw, b_sw)["pairs"] == d["pairs"]
+
+
+def test_friction_scope_ignores_day_month_and_pair_topic_cleanup():
+    # 日干、日支、月干、月支变化都不应影响外围摩擦；只有年柱 / 时柱进入 FRICTION。
+    a = _chart("甲", "子", pillars=[{"gan": "甲", "zhi": "子"}, {"gan": "丙", "zhi": "寅"},
+                                    {"gan": "甲", "zhi": "子"}, {"gan": "甲", "zhi": "子"}])
+    b = _chart("己", "丑", pillars=[{"gan": "己", "zhi": "卯"}, {"gan": "丁", "zhi": "卯"},
+                                    {"gan": "己", "zhi": "丑"}, {"gan": "己", "zhi": "丑"}])
+    base = friction_dimension_v2(a, b)["score"]
+    for idx, part, val in [(2, "gan", "丙"), (2, "zhi", "午"), (1, "gan", "庚"), (1, "zhi", "申")]:
+        a2 = copy.copy(a); a2.pillars = [dict(p) for p in a.pillars]; a2.pillars[idx][part] = val
+        if idx == 2 and part == "gan":
+            a2.day_gan = val
+        assert friction_dimension_v2(a2, b)["score"] == base
+    # 年干变化应进入 FRICTION
+    a3 = copy.copy(a); a3.pillars = [dict(p) for p in a.pillars]; a3.pillars[0]["gan"] = "丙"
+    assert friction_dimension_v2(a3, b)["score"] != base
+    # 已移除的跨柱对主题不得继续留在对外映射表中
+    assert set(PAIR_TOPIC) == {"年柱×年柱", "月柱×月柱", "时柱×时柱"}
+    assert "日柱×月柱" not in PAIR_TOPIC and "月柱×日柱" not in PAIR_TOPIC
 
 
 def test_friction_contradicting_mixed_pair():
@@ -961,14 +981,14 @@ def test_self_evidence_ledger_and_question_types():
 # 13. 版本 / 参数 / CL4 / 拒出 / CLI
 # ---------------------------------------------------------------------------
 def test_versions_and_registry():
-    assert partner_engine.__version__ == "0.7.12"
-    assert K.ENGINE_VERSION == "0.7.12"
+    assert partner_engine.__version__ == "0.7.13"
+    assert K.ENGINE_VERSION == "0.7.13"
     assert K.MARRIAGE_VERSION == "marriage-2.0" == partner_engine.MARRIAGE_VERSION
     assert K.MARRIAGE_SPEC_VERSION == "v1.4"
     assert len(MARRIAGE_PARAM_REGISTRY) == 14
     assert len(DISCLAIMERS) == 6
     r = analyze_marriage(_cl1_couple_input())
-    assert r["meta"]["engine_version"] == "0.7.12" and r["meta"]["marriage_version"] == "marriage-2.0"
+    assert r["meta"]["engine_version"] == "0.7.13" and r["meta"]["marriage_version"] == "marriage-2.0"
     assert r["meta"]["marriage_spec_version"] == "v1.4"
     assert len(r["param_registry"]) == 14 and len(r["disclaimers"]) == 6
     assert len(r["rule_registry"]) == len(MARRIAGE_RULE_REGISTRY) == 21

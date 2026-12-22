@@ -18,7 +18,7 @@
     "A：距节气边界 19.8 小时（≤24）：年柱/月柱双解提示，建议复核交节时刻",
     "B：出生地按城市「上海」中心经度 121.47°E 估算真太阳时（城市推定，CL2）"
   ],
-  "digest_sha256": "4bf6fdb5568fc6f56c1e9676e54da27f8315a96426bf6c61eab32a9beeb6793c",
+  "digest_sha256": "d7ae395b2a46b7bebe782c0a3413f89e8f7da55cf4160f691200407cec060328",
   "dimensions": {
     "DAY": {
       "available": true,
@@ -1843,7 +1843,7 @@
       "dimensions": {
         "label": "D1—D9a 与 D6—D8",
         "source": "partner_engine",
-        "version": "0.7.12"
+        "version": "0.7.13"
       },
       "marriage": {
         "label": "婚恋合盘（双人合盘 / 我的婚姻底色）",
@@ -1861,7 +1861,7 @@
         "version": "bazixiyong@vendor"
       }
     },
-    "engine_version": "0.7.12",
+    "engine_version": "0.7.13",
     "entry": "couple",
     "input_digest_sha256": "65dbd98e7fd478f99aab86af7fb3498a565f31a0b7bc9edf44c22bb0e4a2d893",
     "input_snapshot": {

@@ -2,7 +2,7 @@
 
 **把关系里“说不清的感觉”，拆成可解释、可追溯、可复算、可核验的结构信号。**
 
-![version](https://img.shields.io/badge/version-0.7.12-2563eb)
+![version](https://img.shields.io/badge/version-0.7.13-2563eb)
 ![group](https://img.shields.io/badge/group--M0-3%E2%80%948%20partners-0ea5e9)
 ![marriage](https://img.shields.io/badge/marriage--2.0-spec%20v1.4-7c3aed)
 ![python](https://img.shields.io/badge/Python-3.10%2B-0f766e)
@@ -139,7 +139,7 @@
 | **婚恋合盘 / 我的婚姻底色** | 双人合盘（`couple`）或单人自我观察（`self`） | 合盘倾向分（双人，含参考分位）、五维结构观察、双方/单人相处倾向假设、关系观察卡、未来 5 年关系议题观察、证据账本；`self` 看夫妻宫十神、十神结构、伴侣星线索与个人议题 | 双人展示 0—100「合盘倾向分」作初筛比较，**不设 A/B/C 档**，不是成功率；`self` 无总分、不排名；行为线索不判定人品、忠诚度、能力或可靠性 | `marriage` / `marriage_engine.analyze_marriage` |
 | **多人合伙（群组 M0）** | 3 人及以上商业合伙人，需要看有向关系、群体结构、角色覆盖与股东会治理 | L1 个体（含行为倾向假设）/ L2 双人有向 / L3 群体涌现 / L4 股东会联盟沙盘 / L5 现实能力与留一敏感性；CL3 候选门控；证据账本与 Markdown 报告 | **不输出团队总分、成员排名、淘汰建议、自动 CEO 推荐或成败概率**；引擎支持 3—8 人，产品 M0 建议 3—5 人 | `group` / `group_engine.analyze_group_partnership` |
 
-> 所有模式共享同一套排盘、旺衰、喜用与置信度底座：`bazi_core`（vendored，固定 upstream commit）+ `lunar_python` 大运推算。群组 M0 使用独立入口与独立规则版本 `group-0.1.0`；双人引擎版本号仍为 `0.7.12`，各模式结果 digest 由自身规则与公开字段决定。
+> 所有模式共享同一套排盘、旺衰、喜用与置信度底座：`bazi_core`（vendored，固定 upstream commit）+ `lunar_python` 大运推算。群组 M0 使用独立入口与独立规则版本 `group-0.1.0`；双人引擎版本号仍为 `0.7.13`，各模式结果 digest 由自身规则与公开字段决定。
 
 ---
 
@@ -456,7 +456,7 @@ $$
 
 ### 3. 贯穿五层的约束
 
-- **规则版本**：群组规则 `group-0.1.0`，Schema `group-0.1`，与双人引擎 v0.7.12 / 规则 1.8.0 分开登记；
+- **规则版本**：群组规则 `group-0.1.0`，Schema `group-0.1`，与双人引擎 v0.7.13 / 规则 1.8.0 分开登记；
 - **输入约束**：`project_type` 缺省 P1（非法值拒出）；`as_of_year` 须为 1900—2200 的整数；`capability` 每项 score 须为 1—5 的整数（允许字符串整数/整值浮点），非法/NaN/Infinity/越界直接拒出；成员缺 `timezone` 时按 Asia/Shanghai 处理并写入输入提醒；
 - **可信度 CL**：出生日期非法、时区不支持（M0 仅中国标准时 UTC+8）、时区/日期格式错误 → CL4 拒出；未知时辰走 CL3 候选网格（来自 `candidate_hours_for`，不硬编码 `3^m`；组合数按实际可排盘候选重算），全候选一致才保留稳定结论，不做候选平均；候选数超过 `GROUP_CL3_COMBO_LIMIT=500` 时只运行非时辰依赖规则（治理/能力/基础成员信息），其余标记 `not_evaluated`；CL3 比较覆盖 D9a 内部逐人六向与 legacy D3 参考，防止嵌套不稳定值残留；
 - **现实字段类型**：`actual_role` / `capability_note` / `notes` 限字符串，`verified_skills` 限字符串数组，`full_time` 限可解析布尔；`governance_notes` 为可选字符串，保留至 `meta` 与 L4 报告，不参与命盘或治理计算；`board_seats` 仅记录展示，M0 不计算董事会表决；
@@ -532,10 +532,11 @@ $$
 
 ### 4. 测试与质量
 
-当前版本 `0.7.12`：
+当前版本 `0.7.13`：
 
-- 全量 **287 passed**：双人引擎 / 规则 / 初筛 106 条（引擎 46 + 规则 26 + 初筛 34）+ 角色关系观察 34 条 + 婚恋规格测试 106 条 + 群组 M0 `tests/test_group.py` 41 条；角色示例（peer CL2，互动倾向分 65.7，参考 P50–P60）digest `da06bb1a1573…`；
-- 各模式顶部总结得分统一展示参考分位 Pxx–Pxx（工程参照：固定种子 N=800 随机样本，不是人群统计或成功率；完整诊断 C / R 在示例业务配置下生成、R 按越低越可控折算）；输出新增 `score.position` / `grading.C_position` / `grading.R_position` 与 CL3 区间分位，完整 / 婚恋 / 角色的结果 digest 因此更新；
+- 全量 **288 passed**：双人引擎 / 规则 / 初筛 106 条（引擎 46 + 规则 26 + 初筛 34）+ 角色关系观察 34 条 + 婚恋规格测试 107 条 + 群组 M0 `tests/test_group.py` 41 条；角色示例（peer CL2，互动倾向分 65.7，参考 P50–P60）digest `e01af90ae71f…`；
+- 各模式顶部总结得分统一展示参考分位 Pxx–Pxx 与约 P 值（工程参照：固定种子 N=800 随机样本，不是人群统计或成功率；完整诊断 C / R 在示例业务配置下生成、R 按越低越可控折算）；输出新增 `score.position` / `grading.C_position` / `grading.R_position` 与 CL3 区间分位，完整 / 婚恋 / 角色的结果 digest 因此更新；
+- 分位表稳定性复核：`marriage-ref-2026.3` 另用 N=4000（同种子）与 N=2000（独立种子）复算，十分位阈值偏差 ≤0.2 分，53.6→P45.8 / 56.1→P65.0 的档位判断不变（详见 `docs/IMPLEMENTATION_NOTES.md` A-118）；
 - 分支覆盖率（婚恋基线）：`marriage_dimensions.py` 93% / `marriage_engine.py` 91% / `marriage_profiles.py` 100% / `report.py` 90%；
 - 覆盖规格硬验收向量、五维公式、CL3 门控与 12 时辰不变性、非法输入拒出、确定性 digest、报告禁用词、群组有向网络 / 跨盘候选边界 / 精确联盟枚举 / CL3 超限降级 / 留一敏感性等；
 - 输入边界加固：非法日期、非法闰月、布尔/浮点冒充整数、非法枚举对象等不再崩溃或静默改写盘面。
@@ -727,25 +728,25 @@ partner_engine/
 
 ## 十、文档与版本
 
-- 当前引擎版本：`0.7.12`
+- 当前引擎版本：`0.7.13`
 - 婚恋算法：`marriage-2.0`（规格 `v1.4`）
 - 完整合伙诊断：规格 `v1.7` / PRD `v3.3` / 规则 `1.8.0`
 - 初筛：`intro-1.2`（2026-12 体验与可读性修订：置信度中文化、参考分位 P0—P100、对称亮点、六向雷达、日主 / 月干五合纳入初筛）
 - 角色观察：`role-1.0`
 - 行为倾向假设：`behavior-0.1`
-- 多人合伙群组 M0：`group-0.1.0` / Schema `group-0.1`（引擎版本随主包 `0.7.12` 登记）
+- 多人合伙群组 M0：`group-0.1.0` / Schema `group-0.1`（引擎版本随主包 `0.7.13` 登记）
 - 上游：`bazixiyong` commit `25c165490491f072d651b139e4f585db4ab09091`
 
-**示例输出摘要（v0.7.12）：**
+**示例输出摘要（v0.7.13）：**
 
 | 示例 | 结果 | 说明 |
 |---|---|---|
-| 完整合伙诊断 | G2 / CL2，C 50.1（参考 P40–P50）/ R 39.9（参考 P80–P90） | `examples/sample_output.json`，digest `9a49d98155fb…` |
-| 初筛 | B / CL2，倾向分 60.5（P50–P60） | `examples/sample_intro_output.json`，digest `4c3fe6d89d00…` |
-| 角色平级观察 | CL2 / 线索较充分，互动倾向分 65.7（参考 P50–P60） | `examples/sample_role_output.json`，digest `da06bb1a1573…` |
-| 婚恋合盘 `couple` | CL2 / 合盘倾向分 58.1（互补与张力并存，参考 P70–P80，约 P78） | digest `4bf6fdb5568f…` |
-| 我的婚姻底色 `self` | CL2 / 无总分 | digest `300d89734619…` |
-| 多人合伙群组 `group` | 3 人 / CL2 / 2 条治理规则 / 17 条证据 | `examples/sample_group_output.json`，digest `1e9816e95c30…` |
+| 完整合伙诊断 | G2 / CL2，C 50.1（参考 P40–P50）/ R 39.9（参考 P80–P90） | `examples/sample_output.json`，digest `e6be133feed6…` |
+| 初筛 | B / CL2，倾向分 60.5（P50–P60） | `examples/sample_intro_output.json`，digest `1383106980ed…` |
+| 角色平级观察 | CL2 / 线索较充分，互动倾向分 65.7（参考 P50–P60） | `examples/sample_role_output.json`，digest `e01af90ae71f…` |
+| 婚恋合盘 `couple` | CL2 / 合盘倾向分 58.1（互补与张力并存，参考 P70–P80，约 P78） | digest `d7ae395b2a46…` |
+| 我的婚姻底色 `self` | CL2 / 无总分 | digest `aa034d5aff31…` |
+| 多人合伙群组 `group` | 3 人 / CL2 / 2 条治理规则 / 17 条证据 | `examples/sample_group_output.json`，digest `a44b7f070539…` |
 
 详细演进记录见 [`docs/CHANGELOG.md`](docs/CHANGELOG.md)。
 
