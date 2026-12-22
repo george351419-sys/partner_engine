@@ -348,6 +348,59 @@ button.on{background:var(--ink); color:#fff; border-color:var(--ink)}
 .mhd-lbl{font-size:10px; color:var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
 .marriage-foot{display:flex; gap:5px 16px; flex-wrap:wrap; margin-top:11px; font-size:11.5px; color:var(--ink-2); line-height:1.55}
 .marriage-foot b{color:var(--ink); font-weight:700}
+/* ===== 角色关系观察 Hero：互动倾向分 + 喜用供需 + 对称对照 ===== */
+.role-hero{grid-template-columns:1fr; --hero:#8a5a3b; --hero-soft:#f6ece0; --hero-line:#e0c9b4; margin-bottom:10px}
+.role-hero.rb-complement{--hero:#2e7d4f; --hero-soft:#eaf5ee; --hero-line:#b9d9c5}
+.role-hero.rb-lean_complement{--hero:#3f6b55; --hero-soft:#edf5ef; --hero-line:#c6dccd}
+.role-hero.rb-mixed{--hero:#9a5f2e; --hero-soft:#f8eee2; --hero-line:#e4cbb0}
+.role-hero.rb-tension{--hero:#b0452d; --hero-soft:#f9e9e3; --hero-line:#e4c0b6}
+.role-hero.rb-B,.role-hero.rb-cl3{--hero:#5b6472; --hero-soft:#eef0f3; --hero-line:#d3d8df}
+.role-hero .intro-score-row{align-items:center; gap:20px}
+.role-hero .intro-ring-inner b{font-size:27px}
+.role-hero .intro-title{margin-bottom:9px}
+.role-simple-band{display:inline-flex; align-items:center; font-size:13px; font-weight:800; color:var(--hero); background:var(--hero-soft); border:1px solid var(--hero-line); border-radius:999px; padding:4px 12px; margin:2px 0 0}
+.role-simple-why{font-size:12.5px; color:var(--ink-2); line-height:1.65; margin:8px 0 0}
+.role-cards{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:9px; margin-top:14px}
+.role-card{background:rgba(255,255,255,.74); border:1px solid var(--line-2); border-radius:12px; padding:9px 11px; min-width:0}
+.role-card-head{display:flex; justify-content:space-between; align-items:baseline; gap:8px; flex-wrap:wrap; margin-bottom:6px}
+.role-card-head b{font-size:12.5px; color:var(--ink); font-weight:700}
+.role-card-head span{font-size:10.5px; color:var(--muted)}
+.role-supply,.role-pair{grid-column:1 / -1}
+.role-fav{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:7px; margin-bottom:8px}
+.role-fav>div{border:1px solid var(--line-2); background:#fffdf8; border-radius:9px; padding:6px 8px; min-width:0}
+.role-fav span{display:block; font-size:10px; color:var(--muted)}
+.role-fav b{display:block; font-size:12.5px; color:var(--ink); margin:2px 0}
+.role-fav small{display:block; font-size:10px; color:var(--muted); line-height:1.45}
+.role-flow-grid{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:7px}
+.role-flow{border:1px solid var(--line-2); border-radius:9px; padding:7px 9px; background:#fffdf8; min-width:0}
+.role-flow.status-supply{border-color:#b9d9c5; background:#f2faf5}
+.role-flow.status-drain{border-color:#e4c0b6; background:#fcf3ef}
+.role-flow .rf-dir{font-size:10.5px; color:var(--muted); font-weight:700; margin-right:6px}
+.role-flow .rf-lv{font-size:11.5px; font-weight:700; color:var(--ink-2)}
+.role-flow.status-supply .rf-lv{color:#236057}
+.role-flow.status-drain .rf-lv{color:#8c2c1f}
+.role-flow p{margin:4px 0 0; font-size:11px; line-height:1.55; color:var(--ink-2)}
+.role-plain{margin-top:8px; font-size:12px; line-height:1.62; color:var(--ink-2)}
+.role-note{margin-top:6px; font-size:10.5px; line-height:1.6; color:var(--muted)}
+.role-pair-grid{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px}
+.role-pair-col{border:1px solid var(--line-2); border-radius:9px; padding:8px 9px; background:#fffdf8; min-width:0}
+.rpc-head{font-size:11.5px; font-weight:700; color:var(--ink); margin-bottom:4px}
+.rpc-row{display:flex; gap:6px; align-items:flex-start; font-size:11.5px; line-height:1.5; margin-top:5px}
+.rpc-row span{flex:0 0 auto; font-size:10px; font-weight:700; border-radius:999px; padding:1px 6px; margin-top:1px}
+.rpc-row.plus span{background:#e6f2ee; color:#1f5c55}
+.rpc-row.minus span{background:#fbf1df; color:#8a6115}
+.rpc-row b{font-weight:600; color:var(--ink-2)}
+.role-d9-grid{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:6px}
+.role-d9-chip{display:flex; align-items:center; justify-content:space-between; gap:4px; font-size:11px; border:1px solid var(--line-2); border-radius:8px; padding:5px 7px; background:#fffdf8; color:var(--ink-2)}
+.role-d9-chip i{font-style:normal; font-size:10px; font-weight:700; border-radius:999px; padding:1px 5px; background:#f0ece4; color:var(--muted)}
+.role-d9-chip.comp{border-color:#bfdbd2; background:#eef8f3}
+.role-d9-chip.comp i{background:#d5ede3; color:#1f5c55}
+.role-d9-chip.gap{border-color:#e7d1a5; background:#fdf7ea}
+.role-d9-chip.gap i{background:#f3e2ba; color:#8a6115}
+.role-d9-chip.overlap{border-color:#e3c1b9; background:#fbefec}
+.role-d9-chip.overlap i{background:#f0d5ce; color:#8c2c1f}
+.role-verify ul{margin:0; padding-left:18px; font-size:11.5px; line-height:1.62; color:var(--ink-2)}
+.role-verify li{margin:2px 0}
 .radar-box{background:rgba(255,253,248,.78); border:1px solid var(--line-2); border-radius:13px; padding:8px 8px 5px}
 .radar-title{font-size:11px; font-weight:700; color:var(--ink-2); display:flex; justify-content:space-between; gap:6px; align-items:center; padding:0 4px 1px}
 .radar-title span{font-weight:400; color:var(--muted); font-size:10px}
@@ -377,6 +430,14 @@ button.on{background:var(--ink); color:#fff; border-color:var(--ink)}
   .marriage-hero .intro-score-row{gap:13px}
   .marriage-hero .intro-ring{width:94px; height:94px}
   .marriage-hero .intro-ring-inner{width:74px; height:74px}
+  .role-cards{grid-template-columns:1fr}
+  .role-fav{grid-template-columns:1fr}
+  .role-flow-grid{grid-template-columns:1fr}
+  .role-pair-grid{grid-template-columns:1fr}
+  .role-d9-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .role-hero .intro-score-row{gap:13px}
+  .role-hero .intro-ring{width:94px; height:94px}
+  .role-hero .intro-ring-inner{width:74px; height:74px}
   .radar-card{grid-template-columns:1fr}
   .radar-card .radar-box{max-width:340px; margin:0 auto; width:100%}
 }
@@ -445,7 +506,7 @@ button.on{background:var(--ink); color:#fff; border-color:var(--ink)}
     </button>
     <button type="button" class="mode-btn" data-mode="role" role="tab" aria-selected="false">
       <span class="mode-title">角色关系观察</span>
-      <span class="mode-sub">平级 / 领导 / 导师 / 下属 / 保姆 · 双向线索 + 现实核验 · 不出适配分</span>
+      <span class="mode-sub">平级 / 领导 / 导师：互动倾向分 + 喜用供需；下属 / 保姆：只给边界线索与现实核验</span>
     </button>
     <button type="button" class="mode-btn" data-mode="marriage" role="tab" aria-selected="false">
       <span class="mode-title">婚恋合盘</span>
@@ -490,7 +551,7 @@ button.on{background:var(--ink); color:#fff; border-color:var(--ink)}
       <textarea id="roleNote" rows="2" placeholder="例：平级协作，对方负责渠道；备注不会改变盘面线索。"></textarea>
     </label>
     <div class="intro-banner" id="roleBanner">
-      <b>角色观察边界：</b>只描述传统命理视角下的双向互动线索、证据状态与待核验问题；不评价人格、能力、信用或可靠性，不输出适配分、档位、名次排序或人员选择倾向。
+      <b>角色观察边界：</b>A 类给出盘面互动倾向分（初筛参考）与双向线索；B 类高敏观察不出分、不展示个人喜用；均不评价人格、能力、信用或可靠性，不做排名或人员选择倾向。
     </div>
   </div>
 
@@ -982,7 +1043,7 @@ button.on{background:var(--ink); color:#fff; border-color:var(--ink)}
 <footer class="footer">
   <b>边界声明</b>：本页面输出仅为结构倾向、风险与压力提示，不做成败预测，不构成投资、法律或税务意见。同步承压 ≠ 不适合合作；同步走高不推出适合加杠杆 / 扩张 / 融资。<br>
   <b>初筛模式边界</b>：初筛仅基于双方八字盘面，给出双人盘面倾向与行动提示，不是合作成功率；不评价任何一方人格、信用或能力，不产生单人评级、排名或淘汰结论。<br>
-  <b>角色观察模式边界</b>：只提供传统命理视角的互动线索、证据状态与待核验问题，不出适配分、档位、排名或人员选择结论；下属 / 保姆类高敏观察不评估候选人 / 服务者能力、人品或照料可靠性，人员选择以资质、履历、背调、试岗 / 试工等现实核验为准。<br>
+  <b>角色观察模式边界</b>：A 类给出 0—100 盘面互动倾向分（初筛参考，不设 A/B/C 档，不是适配率或个人能力评价）；B 类高敏观察不出分、不展示个人喜用，只保留关系级线索。下属 / 保姆人员选择以资质、履历、背调、试岗 / 试工等现实核验为准。<br>
   <b>婚恋合盘模式边界</b>：双人五维盘面结构 + 观察卡 + 未来 5 年议题观察，展示 0—100「合盘倾向分」作为初筛比较参考（不设 A/B/C 档），不是成功率、不判断去留；“我的婚姻底色”为单人模式，不打分、不排名。时辰未知（CL3）不出合盘倾向分，仅展示不依赖时柱的线索。不评价人品、忠诚度或外貌；合盘倾向分可用于初筛比较，但不构成排名或淘汰结论。如关系中存在暴力、威胁、跟踪、经济控制或严重心理困扰，请优先联系亲友、专业机构或报警。<br>
   <b>隐私与最少信息观察模式</b>：姓名 / 出生城市 / 时辰均可为空；最少信息导出会隐藏姓名、出生日期与城市，并删除现实备注；出生输入不写入 URL / hash / 日志；记录本仅手动保存（默认不自动保存 B），一键清空会清理记录本、当前表单、页面结果与已登记临时键（不清 Pyodide 静态运行时缓存）；计算运行时（Pyodide）由 jsDelivr CDN 加载，不参与个人出生数据上传；页面已启用 CSP 白名单，仅允许加载与连接 jsDelivr 静态资源。<br>
   <b>实现</b>：规则引擎 v0.7.8（完整诊断 RULE_VERSION 1.7.0 ｜ 初筛 intro-1.2 ｜ 角色观察 role-1.0 ｜ 婚恋合盘 marriage-2.0 / 算法规格 v1.4）｜排盘 · 旺衰 · 喜用来自 bazixiyong（commit 25c16549…），大运由 lunar_python 推排｜参数登记与校准状态见报告第 12 章。
@@ -1149,8 +1210,8 @@ function syncRoleBanner(){
   const banner = $("#roleBanner"); if(!banner) return;
   const opt = currentRoleOption();
   banner.innerHTML = opt.tier === "B"
-    ? `<b>高敏观察边界：</b>本工具不评估候选人能力、人品或照料可靠性；录用、辞退、托付均以履历、作品、背调、试岗 / 试工和独立现实核验为准。角色线索不出适配分、档位、排名或人员选择倾向。`
-    : `<b>角色观察边界：</b>只描述传统命理视角下的双向互动线索、证据状态与待核验问题；不评价人格、能力、信用或可靠性，不输出适配分、档位、名次排序或人员选择结论。`;
+    ? `<b>高敏观察边界：</b>本工具不评估候选人能力、人品或照料可靠性；录用、辞退、托付均以履历、作品、背调、试岗 / 试工和独立现实核验为准。角色线索不出分、不出档位、不做排名或人员选择倾向；个人喜用/忌神亦不展示。`
+    : `<b>角色观察边界：</b>A 类给出盘面互动倾向分（初筛参考）与双向线索、喜用供需；B 类不出分；不评价人格、能力、信用或可靠性，不做排名或人员选择倾向。`;
 }
 function initMarriageSelects(){
   const st = $("#marriageStage");
@@ -2405,6 +2466,145 @@ function renderMarriageSummary(res){
   </div>`;
   box.classList.remove("hidden");
 }
+function renderRoleSummary(res){
+  const box = $("#summary"); box.innerHTML = "";
+  const tier = res.tier || "A";
+  const cl = res.cl || "", conf = CL_INFO[cl] || {label:"—", desc:"置信度未标注"};
+  const roleTxt = [res.role_label || "—", res.subtype_label || ""].filter(Boolean).join(" · ");
+  const evTxt = ROLE_STATUS_CN[res.evidence_status] || res.evidence_status || "—";
+  const sc = (res.score && typeof res.score === "object") ? res.score : null;
+  const showScore = tier === "A" && sc && Number.isFinite(Number(sc.total));
+  const sup = res.yongshen_supply || {};
+  const hl = res.highlights || null;
+  const rel = res.relationship || {};
+  const d9 = rel.D9a || null;
+  const sig = res.signal_summary || {complementary:0, neutral:0, tension:0, total:0, label:""};
+  const win = res.window || {};
+  const pA = (res.persons && res.persons.A) || {};
+  const pB = (res.persons && res.persons.B) || {};
+  const nameA = pA.name || "A", nameB = pB.name || "B";
+  const auth = res.authorization || {};
+  const clCls = cl === "CL3" ? "cl3" : (cl === "CL4" ? "cl4" : "");
+
+  let head = `<div class="intro-eyebrow"><span>角色关系观察</span><span>${escapeHtml(roleTxt)}</span><span class="intro-conf ${clCls}">置信 ${escapeHtml(conf.label)} · ${escapeHtml(cl || "—")}</span></div>`;
+  let top = "";
+  if(showScore){
+    const total = Math.max(0, Math.min(100, Number(sc.total) || 0));
+    const bk = sc.band_key || "mixed";
+    const dims = sc.breakdown || {};
+    const dimHtml = ["D1","D3","MONTH","D4","WINDOW"].map(k => {
+      const d = dims[k]; if(!d) return "";
+      const v = Math.max(0, Math.min(100, Number(d.score) || 0));
+      return `<div class="mhd-item"><div class="mhd-top"><span>${escapeHtml(d.name || k)}</span><b>${v.toFixed(1)}</b></div><div class="mhd-bar"><i style="width:${v}%"></i></div><div class="mhd-lbl" title="权重 ${Math.round((Number(d.weight)||0)*100)}%">权重 ${Math.round((Number(d.weight)||0)*100)}%</div></div>`;
+    }).join("");
+    const winTxt = win.label ? `${win.label}` : "未开启";
+    top = `<div class="intro-title">${escapeHtml(roleTxt)}</div>
+      <div class="intro-score-row">
+        <div class="intro-ring" style="--p:${total}" title="互动倾向分 ${total.toFixed(1)} / 100"><div class="intro-ring-inner"><b>${total.toFixed(1)}</b><span>互动倾向分 / 100</span></div></div>
+        <div class="intro-score-side">
+          <div class="marriage-verdict"><span class="pos-pill">${escapeHtml(sc.band || "盘面观察")}</span></div>
+          <div class="marriage-summary">${escapeHtml(sc.summary || "")}</div>
+          <div class="intro-bar" title="互动倾向分 ${total.toFixed(1)} / 100"><i style="width:${total}%"></i></div>
+          <div class="intro-bar-scale"><span>0 张力偏多</span><span>50</span><span>100 互补偏多</span></div>
+        </div>
+      </div>
+      <div class="marriage-dims">${dimHtml}</div>
+      <div class="marriage-foot">
+        <span><b>双向线索</b>：互补 ${sig.complementary||0} · 中性 ${sig.neutral||0} · 张力 ${sig.tension||0}</span>
+        <span><b>大运流年</b>：${escapeHtml(winTxt)}</span>
+        <span><b>证据状态</b>：${escapeHtml(evTxt)}</span>
+      </div>`;
+  } else {
+    const why = res.status === "信息不足" ? "未授权或信息不足 · 暂不出互动倾向分，亦不生成未授权方画像" :
+      (cl === "CL3" ? "时辰未知（CL3）· 暂不出互动倾向分，补时辰后再看完整盘面" :
+      (tier === "B" ? "B 类高敏观察 · 不出互动倾向分，只保留双向线索与现实核验" : "信息不足 · 暂不出互动倾向分"));
+    const quick = ["D1","D3","D4","month_chassis"].map(k => {
+      const it = rel[k]; if(!it) return "";
+      return `<span class="intro-tag">${escapeHtml(it.name || k)}：${escapeHtml(it.subtype || it.label || "—")}</span>`;
+    }).join("");
+    top = `<div class="intro-title">${escapeHtml(roleTxt)}</div>
+      <div class="role-simple-band">${escapeHtml(sig.label || why)}</div>
+      <div class="role-simple-why">${escapeHtml(why)}</div>
+      <div class="intro-chip-row">${quick}<span class="intro-tag">双向线索：互补 ${sig.complementary||0} · 中性 ${sig.neutral||0} · 张力 ${sig.tension||0}</span></div>`;
+  }
+
+  let supplyHtml = "";
+  if(sup && sup.available){
+    let fav = "";
+    if(sup.visible_personal && sup.yongshen){
+      const yA = (sup.yongshen.A || []).join(" / ") || "—";
+      const yB = (sup.yongshen.B || []).join(" / ") || "—";
+      const jA = ((sup.jishen && sup.jishen.A) || []).join(" / ") || "—";
+      const jB = ((sup.jishen && sup.jishen.B) || []).join(" / ") || "—";
+      const common = (sup.common_yongshen || []).join(" / ") || "无交集";
+      fav = `<div class="role-fav">
+        <div><span>A · ${escapeHtml(nameA)}</span><b>喜用 ${escapeHtml(yA)}</b><small>忌神 ${escapeHtml(jA)}</small></div>
+        <div><span>B · ${escapeHtml(nameB)}</span><b>喜用 ${escapeHtml(yB)}</b><small>忌神 ${escapeHtml(jB)}</small></div>
+        <div><span>共同喜用</span><b>${escapeHtml(common)}</b><small>双方都需要，不等于互相补给</small></div>
+      </div>`;
+    }
+    const flow = (key, label) => {
+      const d = sup[key]; if(!d) return "";
+      return `<div class="role-flow status-${escapeHtml(d.status || "neutral")}"><div><span class="rf-dir">${label}</span><span class="rf-lv">${escapeHtml(d.level || "—")}</span></div><p>${escapeHtml(d.text || "")}</p></div>`;
+    };
+    supplyHtml = `<div class="role-card role-supply">
+      <div class="role-card-head"><b>喜用供需</b><span>${sup.visible_personal ? "按各自喜用 / 忌神加权对方命局五行" : "B 类不展示个人喜用，仅保留关系级方向"}</span></div>
+      ${fav}
+      <div class="role-flow-grid">${flow("b_to_a", "B → A")}${flow("a_to_b", "A → B")}</div>
+      ${sup.plain ? `<div class="role-plain">${escapeHtml(sup.plain)}</div>` : ""}
+      ${sup.note ? `<div class="role-note">${escapeHtml(sup.note)}</div>` : ""}
+    </div>`;
+  } else if(sup && sup.note){
+    supplyHtml = `<div class="role-card role-supply role-supply-off"><div class="role-card-head"><b>喜用供需</b></div><div class="role-note">${escapeHtml(sup.note)}</div></div>`;
+  }
+
+  let pairHtml = "";
+  if(hl && hl.A && hl.B){
+    const col = (tag, it) => `<div class="role-pair-col">
+      <div class="rpc-head">${tag} · ${escapeHtml(it.name || tag)}</div>
+      <div class="rpc-row plus"><span>可借力点</span><b>${escapeHtml((it.strength && it.strength.title) || "暂无明显强项线索")}</b></div>
+      <div class="rpc-row minus"><span>需留意</span><b>${escapeHtml((it.risk && it.risk.title) || "暂无明显张力线索")}</b></div>
+    </div>`;
+    pairHtml = `<div class="role-card role-pair"><div class="role-card-head"><b>双方对照</b><span>各 1 条可借力点 + 1 条需留意，缺项用核验提示补位</span></div><div class="role-pair-grid">${col("A", hl.A)}${col("B", hl.B)}</div></div>`;
+  }
+
+  let d9Html = "";
+  if(d9 && d9.groups){
+    const groups = d9.groups || {};
+    const clsMap = {"互补":"comp","缺口":"gap","重叠":"overlap","中间":"mid"};
+    const chips = SIX_DIRS.map(d => {
+      let st = "中间";
+      Object.keys(groups).forEach(g => { if((groups[g] || []).indexOf(d) >= 0) st = g; });
+      return `<span class="role-d9-chip ${clsMap[st] || "mid"}">${escapeHtml(d)}<i>${escapeHtml(st)}</i></span>`;
+    }).join("");
+    d9Html = `<div class="role-card role-d9a"><div class="role-card-head"><b>六向互补</b><span>${escapeHtml(d9.subtype || d9.detail || "互补 / 缺口 / 重叠")}</span></div><div class="role-d9-grid">${chips}</div><div class="role-note">六向只作分工议题线索，是否愿意承担、有没有经验与权限，仍需现实核验。</div></div>`;
+  }
+
+  const vlist = Array.isArray(res.verification_checklist) ? res.verification_checklist : [];
+  const verifyHtml = vlist.length ? `<div class="role-card role-verify"><div class="role-card-head"><b>先核验这几件事</b><span>共 ${vlist.length} 项，详见报告</span></div><ul>${vlist.slice(0,3).map(v => `<li>${escapeHtml(v)}</li>`).join("")}</ul></div>` : "";
+
+  const authTxt = auth.mode && auth.mode !== "both" ? (auth.mode === "self_only" ? `仅 ${auth.a_authorized ? "A" : "B"} 已授权，未授权方不生成画像` : "双方均未授权，不出盘面线索") : "";
+  const footBits = [`<b>${escapeHtml(conf.label)}置信 · ${escapeHtml(cl || "—")}</b>：${escapeHtml(conf.desc)}`];
+  if(authTxt) footBits.push(escapeHtml(authTxt));
+  if(showScore) footBits.push("互动倾向分仅作盘面初筛参考，不评价个人能力或现实适配；B 类与 CL3 不出分");
+  else if(res.score_note) footBits.push(escapeHtml(res.score_note));
+  box.innerHTML = `<div class="intro-hero role-hero ${showScore ? ("rb-" + escapeHtml(sc.band_key || "mixed")) : ("role-hero-simple " + (tier === "B" ? "rb-B" : "rb-cl3"))}">
+    <div class="intro-hero-main">
+      ${head}
+      ${top}
+      <div class="role-cards">${supplyHtml}${pairHtml}${d9Html}${verifyHtml}</div>
+      <div class="intro-foot">${footBits.join(" · ")}</div>
+    </div>
+  </div>
+  <details class="intro-details"><summary>口径与边界说明</summary><div class="body">
+    <div><b>模式</b>：角色关系观察（${escapeHtml(tier === "B" ? "B 类高敏观察" : "A 类双向观察")}）· ${escapeHtml(roleTxt)}</div>
+    <div><b>置信度 ${escapeHtml(clShort(cl))}</b>：${escapeHtml(conf.desc)}。</div>
+    ${showScore ? `<div><b>互动倾向分</b>：${escapeHtml(sc.note || "")}</div>` : `<div><b>不出分</b>：${escapeHtml(res.score_note || "当前不出互动倾向分")}</div>`}
+    <div><b>喜用供需</b>：看的是对方命局五行是否落在你的喜用 / 忌神上，不是对方喜用本身能否补你；共同喜用只说明双方都需要，不等于互相补给。</div>
+    <div><b>边界</b>：不是适配评分、成功率或个人评级；不做排名或人员选择结论，现实判断以核验清单为准。</div>
+  </div></details>`;
+  box.classList.remove("hidden");
+}
 function renderSummary(res){
   const box = $("#summary"); box.innerHTML = ""; box.classList.remove("hidden");
   if(!res.ok){
@@ -2419,30 +2619,7 @@ function renderSummary(res){
     return;
   }
   if(res.mode === "role"){
-    summaryMode("角色关系观察 · " + (res.tier === "B" ? "边界核验型 B 类" : "双向观察型 A 类"));
-    addChip("角色", [res.role_label || "—", res.subtype_label || ""].filter(Boolean).join(" · "), "");
-    addChip("证据状态", ROLE_STATUS_CN[res.evidence_status] || res.evidence_status || "—", res.evidence_status === "insufficient" ? "warn" : "");
-    if(res.evidence_status === "insufficient" && Array.isArray(res.notes) && res.notes.length){
-      addChip("信息提示", res.notes.join("；"), "warn");
-    }
-    const auth = res.authorization || {};
-    const authMode = auth.mode || "unknown";
-    if(authMode !== "both"){
-      const authTxt = authMode === "self_only"
-        ? ("仅" + (auth.a_authorized ? " A " : " B ") + "已授权 · 不生成未授权方画像")
-        : "双方均未授权 · 不出盘面线索";
-      addChip("授权状态", authTxt, "warn");
-    }
-    const dirs = res.directions || {};
-    ["BA","AB"].forEach(k => {
-      const d = dirs[k];
-      if(d && (d.label || d.evidence_status)){
-        addChip(k === "BA" ? "B → A" : "A → B",
-          [d.label, ROLE_STATUS_CN[d.evidence_status] || d.evidence_status].filter(Boolean).join(" · "),
-          d.evidence_status === "uncovered" || d.evidence_status === "insufficient" ? "warn" : "");
-      }
-    });
-    summaryNote("置信 " + clShort(res.cl) + " · 不出适配分 / 档位 / 排名");
+    renderRoleSummary(res);
     return;
   }
   if(res.status === "待澄清"){
@@ -3094,7 +3271,7 @@ function applyModeUI(){
       ? "单人模式：读取夫妻宫十神、十神结构、伴侣星线索（辅助，不计分）与未来 5 年关系议题观察；不打分、不排名、不预测结 / 离；全部计算在浏览器本地完成，出生数据不会上传。"
       : "双人合盘：五维结构观察 + 关系观察卡 + 未来 5 年议题观察；展示合盘倾向分作为初筛比较参考（不设 A/B/C 档）；不是成功率、不判断去留；不需要对方授权；全部计算在浏览器本地完成。")
     : (isRole
-      ? "角色观察只输出双向互动线索、证据状态与现实核验问题，不产生适配分、档位、排名或人员选择结论；全部计算在浏览器本地完成，出生数据不会上传。"
+      ? "角色观察：A 类给互动倾向分、双向线索、喜用供需与对称亮点；B 类只给边界线索与核验清单、不出分；全部计算在浏览器本地完成，出生数据不会上传。"
       : (isIntro
         ? "初筛只用八字：双方单人盘画像（格局承载力、比劫 / 食伤 / 官杀 / 印等现实向信号）+ 月令协作底盘 + 大运流年窗口；全部计算在浏览器本地完成，出生数据不会上传。"
         : "全部排盘、喜用、规则计算都在你的浏览器本地完成，出生数据不会上传到任何服务器。"));
@@ -3135,7 +3312,7 @@ function setMode(mode){
     : (next === "intro"
       ? "已切换为「初识期八字初筛」：只用八字，不填分工 / 股权 / 能力问卷；第 3 节初筛前确认默认全选"
       : (next === "role"
-        ? "已切换为「角色关系观察」：只给线索与现实核验问题，不出适配分、档位或排名"
+        ? "已切换为「角色关系观察」：A 类给互动倾向分与喜用供需；B 类只给边界线索与核验清单、不出分"
         : "已切换为「完整合伙诊断」：五维结构 · 治理 · 能力 K · 压力日历")), "");
   try { $("#formPanel").scrollIntoView({behavior:"smooth", block:"start"}); } catch(e){}
 }

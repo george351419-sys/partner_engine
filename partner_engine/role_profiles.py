@@ -1,12 +1,34 @@
 # -*- coding: utf-8 -*-
 """角色化关系观察配置（role-1.0）。
 
-v0.3 边界：
-- A 类（peer/leader/mentor）对外不展示 0—100 适配指数，只展示线索、方向、证据状态与核验问题；
+2026-12 体验修订边界（ROLE_VERSION 仍 role-1.0 以保兼容）：
+- A 类（peer/leader/mentor）展示 0—100「互动倾向分」作为盘面初筛参考（双向模块加权，不评价个人能力，不设 A/B/C 档）；
 - B 类（subordinate/nanny）不输出分数、档位、排名或录用/托付倾向；
 - 所有命理信号均为待核验假设，不评价个人能力、人品、诚信、健康或可靠性。
 """
 from __future__ import annotations
+
+# A 类「互动倾向分」权重（role-1.0 体验修订）：只使用双人模块，不使用任何单人命理打分。
+ROLE_TENDENCY_WEIGHTS = {
+    "D1": 0.20,     # 日主关系
+    "D3": 0.25,     # 五行供需（含双方喜用/忌神）
+    "MONTH": 0.25,  # 月令协作底盘
+    "D4": 0.15,     # 刑冲合害
+    "WINDOW": 0.15, # 大运流年窗口（未来 3 年）
+}
+ROLE_TENDENCY_NAMES = {
+    "D1": "日主关系",
+    "D3": "五行供需",
+    "MONTH": "月令互动",
+    "D4": "刑冲合害",
+    "WINDOW": "大运流年窗口",
+}
+ROLE_TENDENCY_BANDS = [
+    (70.0, "complement", "互补偏多"),
+    (58.0, "lean_complement", "略偏互补"),
+    (45.0, "mixed", "互补与张力并存"),
+    (0.0, "tension", "张力偏多"),
+]
 
 ROLE_PROFILES = {
     "peer": {

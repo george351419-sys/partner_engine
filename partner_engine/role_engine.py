@@ -1,10 +1,10 @@
 # -*- coding: utf-8 -*-
-"""角色化关系观察引擎（role-1.0）。
+"""角色化关系观察引擎（role-1.0，2026-12 体验修订）。
 
-v0.3 边界：
-- 对外不输出 0—100 关系指数、档位或排名；
-- A 类输出双向线索、证据状态、关系假设与现实核验；
-- B 类只输出观察假设与核验清单，不评价候选人/服务者；
+边界：
+- A 类输出 0—100「互动倾向分」作盘面初筛参考（无 A/B/C 档、不评价个人能力），并给双向线索、喜用供需、对称亮点、证据状态与现实核验；
+- B 类只输出观察假设与核验清单，不出分、不展示个人喜用/忌神，不评价候选人/服务者；
+- CL3 时辰未知不出互动倾向分，只保留候选盘条件性线索；
 - 命理模块不读取现实背景备注调分。
 """
 from __future__ import annotations
@@ -22,6 +22,7 @@ from .dimensions_c import d1_pair, d2_power, d3_supply_demand, d4_relations, d9a
 from .intro import _stem_ten_gods, month_chassis, window_analysis, _person_summary
 from .role_profiles import (
     ROLE_PROFILES, SUBTYPE_LABELS, TEN_GOD_HYPOTHESES, DISCLAIMERS, validate_subtype,
+    ROLE_TENDENCY_WEIGHTS, ROLE_TENDENCY_NAMES, ROLE_TENDENCY_BANDS,
 )
 from .six_directions import six_direction_scores
 from .ten_gods import SHENG_BY, ten_god
@@ -642,6 +643,158 @@ _ROLE_WINDOW_ADVICE = {
 }
 
 
+_ROLE_BAND_SUMMARIES = {
+    "complement": "盘面互补线索相对较多，值得进一步接触了解；仍需通过真实协作或相处验证。",
+    "lean_complement": "盘面略偏互补，可作为优先观察对象；关键仍看现实沟通、边界与履约记录。",
+    "mixed": "互补与张力并存：既有可借力处，也有需要提前说清的边界与节奏差异。",
+    "tension": "盘面张力线索偏多，建议放慢投入，先核验分歧处理、边界与真实协作记录。",
+}
+
+
+def _role_tendency_score(d1: dict, d3: dict, month: dict, d4: dict, window: dict) -> dict:
+    """A 类互动倾向分：仅使用双人盘面模块，不纳入任何单人画像分。"""
+    parts = {"D1": d1.get("score"), "D3": d3.get("score"), "MONTH": month.get("score"),
+             "D4": d4.get("score"), "WINDOW": window.get("score")}
+    breakdown: dict = {}
+    total_raw = 0.0
+    for key, weight in ROLE_TENDENCY_WEIGHTS.items():
+        raw_val = parts.get(key)
+        val = float(raw_val) if isinstance(raw_val, (int, float)) else 50.0
+        contrib = val * weight
+        total_raw += contrib
+        breakdown[key] = {"name": ROLE_TENDENCY_NAMES[key], "score": _r(val),
+                          "weight": weight, "contribution": _r(contrib)}
+    total = _r(max(0.0, min(100.0, total_raw)), 1)
+    band_key = "tension"
+    band = "张力偏多"
+    for lo, key, label in ROLE_TENDENCY_BANDS:
+        if total >= lo:
+            band_key, band = key, label
+            break
+    return {
+        "label": "互动倾向分",
+        "total": total,
+        "max": 100,
+        "band": band,
+        "band_key": band_key,
+        "summary": _ROLE_BAND_SUMMARIES.get(band_key, ""),
+        "plan": "role-A",
+        "breakdown": breakdown,
+        "weights": dict(ROLE_TENDENCY_WEIGHTS),
+        "note": ("互动倾向分仅作双人盘面初筛参考：D1 日主关系 20% + D3 五行供需 25% + 月令互动 25% + "
+                 "D4 刑冲合害 15% + 大运流年窗口 15%；不评价个人能力、人品或现实适配。"),
+    }
+
+
+def _supply_level(c: float) -> tuple[str, str]:
+    if c > 0.15:
+        return "supply", "明显补给"
+    if c > 0.03:
+        return "supply", "轻微补给"
+    if c < -0.15:
+        return "drain", "明显消耗"
+    if c < -0.03:
+        return "drain", "轻微消耗"
+    return "neutral", "基本中性"
+
+
+def _build_yongshen_supply(a: Chart, b: Chart, d3: dict, tier: str, cl3: bool = False) -> dict:
+    """喜用供需：按各自喜用/忌神加权对方命局五行；A 类展示双方喜用，B 类隐藏个人喜用。"""
+    quad = d3.get("subtype") or d3.get("label") or "—"
+    if cl3:
+        return {
+            "available": False,
+            "visible_personal": False,
+            "quad": quad,
+            "b_to_a": None,
+            "a_to_b": None,
+            "common_yongshen": [],
+            "plain": "",
+            "note": "时辰未知（CL3）：双方喜用与五行供需可能随时辰变化，补时辰后再展开。",
+        }
+    name_a = a.name or "A"
+    name_b = b.name or "B"
+    st_ba, lv_ba = _supply_level(float(d3.get("c_BA") or 0.0))
+    st_ab, lv_ab = _supply_level(float(d3.get("c_AB") or 0.0))
+    out: dict = {
+        "available": True,
+        "quad": quad,
+        "b_to_a": {"from": "B", "to": "A", "status": st_ba, "level": lv_ba,
+                   "text": f"{name_b} 的命局五行对 {name_a}：{lv_ba}"},
+        "a_to_b": {"from": "A", "to": "B", "status": st_ab, "level": lv_ab,
+                   "text": f"{name_a} 的命局五行对 {name_b}：{lv_ab}"},
+        "plain": d3.get("plain") or "",
+        "note": ("供需按各自喜用/忌神加权对方命局五行：看的是对方命局五行是否落在你的喜用/忌神上，"
+                 "而不是对方喜用本身能否补你；共同喜用只说明双方都需要这类五行，不等于互相补给。"),
+    }
+    if tier == "A":
+        a_y, b_y = list(a.yongshen or []), list(b.yongshen or [])
+        out.update({
+            "visible_personal": True,
+            "yongshen": {"A": a_y, "B": b_y},
+            "jishen": {"A": list(a.jishen or []), "B": list(b.jishen or [])},
+            "common_yongshen": [el for el in a_y if el in b_y],
+        })
+    else:
+        out.update({
+            "visible_personal": False,
+            "yongshen": None,
+            "jishen": None,
+            "common_yongshen": [],
+            "note": "B 类高敏观察不展示个人喜用/忌神，仅保留关系级五行供需方向；以日常相处观察为准。",
+        })
+    return out
+
+
+def _role_highlights(result: dict, tier: str) -> dict | None:
+    """A 类双人对称亮点：双方各列 1 条可借力点 + 1 条需留意，缺项用核验提示补位。"""
+    if tier != "A":
+        return None
+    out: dict = {}
+    for tag in ("A", "B"):
+        p = result["persons"].get(tag, {})
+        prof = p.get("profile") or {}
+        strengths = prof.get("strengths") or []
+        risks = prof.get("risks") or []
+        st = strengths[0] if strengths else None
+        rk = risks[0] if risks else None
+        out[tag] = {
+            "name": p.get("name") or tag,
+            "strength": {
+                "title": (st or {}).get("title") or "暂无明显强项线索",
+                "detail": (st or {}).get("detail") or "盘面未命中强项信号，结合现实观察与过往记录核验。",
+                "verify": (st or {}).get("verify") or "结合过往协作与相处反馈核验。",
+                "is_fallback": st is None,
+            },
+            "risk": {
+                "title": (rk or {}).get("title") or "暂无明显张力线索",
+                "detail": (rk or {}).get("detail") or "盘面未命中明显张力信号，仍需在现实中观察边界与分歧处理。",
+                "verify": (rk or {}).get("verify") or "观察分歧处理与边界约定。",
+                "is_fallback": rk is None,
+            },
+        }
+    return out
+
+
+def _role_signal_summary(result: dict) -> dict:
+    counts = {"complementary": 0, "neutral": 0, "tension": 0}
+    for d in (result.get("directions") or {}).values():
+        for s in d.get("signals") or []:
+            key = s.get("direction")
+            if key in counts:
+                counts[key] += 1
+    total = sum(counts.values())
+    if total == 0:
+        label = "暂无明显信号"
+    elif counts["complementary"] > counts["tension"]:
+        label = "互补线索偏多"
+    elif counts["tension"] > counts["complementary"]:
+        label = "张力线索偏多"
+    else:
+        label = "互补与张力并存"
+    return {**counts, "total": total, "label": label}
+
+
 def _evaluate_once(a: Chart, b: Chart, raw: dict, as_of: int, role: str, subtype: str | None) -> dict:
     sda = six_direction_scores(a)
     sdb = six_direction_scores(b)
@@ -650,7 +803,9 @@ def _evaluate_once(a: Chart, b: Chart, raw: dict, as_of: int, role: str, subtype
 
     d1 = d1_pair(a, b)
     d2 = d2_power(a, b)
-    d3 = d3_supply_demand(a, b)
+    d3 = d3_supply_demand(a, b, include_plain=True)
+    if d3.get("plain"):
+        d3["plain"] = _role_text(d3["plain"], role)
     d4 = d4_relations(a, b)
     d9a = d9a_complement(a, b, sda, sdb)
     month = month_chassis(a, b)
@@ -702,6 +857,17 @@ def _evaluate_once(a: Chart, b: Chart, raw: dict, as_of: int, role: str, subtype
     result["evidence_status"] = _evidence_status(result, _hour_missing(_extract_persons(raw)[0]) or _hour_missing(_extract_persons(raw)[1]))
     for d in result["directions"].values():
         d["evidence_status"] = result["evidence_status"]
+    result["yongshen_supply"] = _build_yongshen_supply(a, b, d3, result["tier"])
+    result["highlights"] = _role_highlights(result, result["tier"])
+    result["signal_summary"] = _role_signal_summary(result)
+    if result["tier"] == "A":
+        result["score"] = _role_tendency_score(d1, d3, month, d4, window)
+        result["score_suppressed"] = False
+        result["score_note"] = result["score"]["note"]
+    else:
+        result["score"] = None
+        result["score_suppressed"] = True
+        result["score_note"] = "B 类高敏观察不出互动倾向分；只展示双向线索与现实核验。"
     result["asymmetry"] = {"status": "pending_calibration", "note": "双向差异待案例集校准，不构成适配或短板判断"}
     if result["tier"] == "B":
         result["observations"] = copy.deepcopy(result["directions"]["BA"]["signals"])
@@ -774,6 +940,14 @@ def analyze_role(raw_input: dict) -> dict:
             "notes": [auth_note],
             "disclaimers": list(DISCLAIMERS[prof["tier"]]),
             "asymmetry": {"status": "pending_calibration", "note": "双向差异待案例集校准，不构成适配或短板判断"},
+            "score": None,
+            "score_suppressed": True,
+            "score_note": "未授权或信息不足，不出互动倾向分",
+            "yongshen_supply": {"available": False, "visible_personal": False, "quad": "—",
+                                "b_to_a": None, "a_to_b": None, "common_yongshen": [], "plain": "",
+                                "note": "未授权或信息不足，暂不展示喜用供需。"},
+            "highlights": None,
+            "signal_summary": {"complementary": 0, "neutral": 0, "tension": 0, "total": 0, "label": "暂无明显信号"},
             "authorization": {"mode": auth_mode, "a_authorized": a_auth, "b_authorized": b_auth},
             "param_registry": _role_param_registry(role),
         }
@@ -827,6 +1001,14 @@ def _analyze_role_cl3(pa: dict, pb: dict, raw: dict, as_of: int, role: str, subt
     primary = copy.deepcopy(candidates[0]["result"])
     primary["cl"] = "CL3"
     primary["meta"]["confidence"] = "CL3"
+    primary["score"] = None
+    primary["score_suppressed"] = True
+    primary["score_note"] = "时辰未知（CL3）：不出互动倾向分；补时辰后再看完整盘面。"
+    primary["yongshen_supply"] = {"available": False, "visible_personal": False,
+                                  "quad": (primary.get("relationship") or {}).get("D3", {}).get("subtype") or "—",
+                                  "b_to_a": None, "a_to_b": None, "common_yongshen": [], "plain": "",
+                                  "note": "时辰未知（CL3）：双方喜用与五行供需可能随时辰变化，补时辰后再展开。"}
+    primary["highlights"] = None
     primary["cl_reasons"].append("时辰未知（CL3）：按辰 08:00 / 午 12:00 / 戌 20:00 候选盘分别观察；候选方向不一致时结论标记为不稳定。")
     signal_sets = [c["signals"]["BA"] + c["signals"]["AB"] for c in candidates]
     if len(set(tuple(x) for x in signal_sets)) > 1:

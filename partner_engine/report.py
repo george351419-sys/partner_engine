@@ -1182,21 +1182,69 @@ def render_role_markdown(result: dict) -> str:
     title = f"{role_label}" + (f"（{subtype_label}）" if subtype_label else "")
     blocks: list[tuple[str, list[str]]] = []
 
-    # 1 角色结论：核心结论先行，性质 / 授权 / 说明降级为章末灰色引文
+    # 1 角色互动速览：先给结论 / 互动倾向分 / 喜用供需 / 对称亮点；长说明与边界压到章末灰色引文
     nature = ("传统命理视角的互动节奏假设与待核验问题，不是适配评分、成功率预测或个人评级；"
               "不评估候选人 / 服务者的能力、人品、可靠性与照料能力。" if tier == "B"
               else "传统命理视角的关系互动线索与待核验问题，不是适配评分、成功率预测或个人评级。")
-    s1 = ["- **角色**：" + title,
-          f"- **证据状态**：{_ROLE_STATUS_CN.get(result.get('evidence_status'), result.get('evidence_status', 'uncovered'))}",
-          f"- **置信度**：{result.get('cl') or '—'}"]
+    sc = result.get("score") if isinstance(result.get("score"), dict) else None
+    sup = result.get("yongshen_supply") or {}
+    s1 = ["- **角色**：" + title]
+    if tier == "A" and sc:
+        s1 += [f"- **互动倾向分**：{float(sc.get('total', 0)):.1f} / 100 ｜ {sc.get('band', '—')}",
+               f"- **一句话结论**：{sc.get('summary', '')}"]
+    elif tier == "A" and result.get("score_suppressed"):
+        s1.append("- **互动倾向分**：暂不出分（" + ("时辰未知（CL3），补时辰后再看完整盘面" if result.get("cl") == "CL3" else "信息不足") + "）")
+    elif tier == "B":
+        s1.append("- **观察定位**：B 类高敏观察 · 不出互动倾向分")
+
+    if sup.get("available"):
+        if sup.get("visible_personal"):
+            y = sup.get("yongshen") or {}
+            common = "、".join(sup.get("common_yongshen") or []) or "无交集"
+            s1 += [f"- **喜用供需**：A 喜用 {'/'.join(y.get('A') or []) or '—'} ｜ B 喜用 {'/'.join(y.get('B') or []) or '—'} ｜ 共同喜用 {common}",
+                   f"- **谁补给谁**：{sup['b_to_a']['text']}；{sup['a_to_b']['text']}（整体：{sup.get('quad', '—')}）"]
+            if sup.get("plain"):
+                s1.append(f"- **白话看供需**：{sup['plain']}")
+        else:
+            s1 += [f"- **五行供需**：{sup.get('quad', '—')}；{sup['b_to_a']['text']}；{sup['a_to_b']['text']}（B 类不展示个人喜用/忌神，仅作关系级方向线索）"]
+            if sup.get("plain"):
+                s1.append(f"- **白话看供需**：{sup['plain']}")
+    elif result.get("cl") == "CL3":
+        s1.append("- **喜用供需**：时辰未知，双方喜用与供需可能随时辰变化，补时辰后再看")
+
+    hl = result.get("highlights")
+    if tier == "A" and isinstance(hl, dict):
+        for tag in ("A", "B"):
+            item = hl.get(tag) or {}
+            if item:
+                s1.append(f"- **{tag}（{item.get('name', '')}）**：可借力点：{item['strength']['title']}；需留意：{item['risk']['title']}")
+
+    rel_preview = result.get("relationship") or {}
+    d9 = rel_preview.get("D9a") or {}
+    if d9:
+        groups = d9.get("groups") or {}
+        def _g(name):
+            items = groups.get(name) or []
+            return f"{name} {len(items)} 项" + (f"（{'、'.join(items)}）" if items else "")
+        s1.append("- **六向互补**：" + "；".join(_g(n) for n in ("互补", "缺口", "重叠")))
+
+    win = result.get("window") or {}
+    if win.get("label"):
+        s1.append(f"- **大运流年**：{win.get('label', '—')} ｜ {win.get('summary', '')}")
+    s1.append(f"- **证据状态**：{_ROLE_STATUS_CN.get(result.get('evidence_status'), result.get('evidence_status', 'uncovered'))} ｜ **置信度**：{result.get('cl') or '—'}")
+
     foot = [f"观察性质：{nature}", f"授权状态：{_role_auth_text(result.get('authorization'))}"]
+    if sc:
+        foot.append(f"互动倾向分口径：{sc.get('note', '')}")
+    elif result.get("score_note"):
+        foot.append(result["score_note"])
     for n in (result.get("notes") or []):
         foot.append(f"说明：{n}")
     s1 += ["", "> " + "｜".join(foot)]
     if tier == "B":
         s1 += ["", "> **人员选择声明**：人员选择应以资质、工作样本、履历、推荐人、试岗/试工和实际观察为准；"
                     "本报告不构成录用、辞退、托付或不托付结论，也不得作为拒绝、淘汰或不托付某人的依据。"]
-    blocks.append(("角色结论", s1))
+    blocks.append(("角色互动速览", s1))
 
     # 2 双方命盘摘要（B 类高敏观察只列姓名 / 四柱 / 日主，不展示旺衰与喜用忌神）
     if result.get("persons"):
@@ -1249,7 +1297,8 @@ def render_role_markdown(result: dict) -> str:
             item = rel.get(key)
             if not item:
                 continue
-            rel_rows.append([item.get("name", key), item.get("subtype") or item.get("label") or "—", item.get("detail", "—")])
+            rel_detail = item.get("plain") if key == "D3" and item.get("plain") else item.get("detail", "—")
+            rel_rows.append([item.get("name", key), item.get("subtype") or item.get("label") or "—", rel_detail])
         if rel_rows:
             blocks.append(("结构事实线索", _table(["模块", "标签", "盘面事实"], rel_rows)))
 

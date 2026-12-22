@@ -17,7 +17,7 @@ def _base_input(role: str, subtype: str | None = None, note: str = "示例备注
     return raw
 
 
-def test_role_peer_basic_and_no_external_score():
+def test_role_peer_basic_and_tendency_score():
     r = analyze_role(_base_input("peer"))
     assert r["ok"] is True
     assert r["mode"] == "role"
@@ -37,14 +37,54 @@ def test_role_peer_basic_and_no_external_score():
     assert len(r["evidence_ledger"]) >= 6
     assert r["disclaimers"]
 
+    sc = r["score"]
+    assert r["score_suppressed"] is False
+    assert sc["label"] == "互动倾向分" and sc["max"] == 100
+    assert 0 <= sc["total"] <= 100
+    assert sc["band"] in ("互补偏多", "略偏互补", "互补与张力并存", "张力偏多")
+    assert sc["summary"]
+    assert set(sc["breakdown"]) == {"D1", "D3", "MONTH", "D4", "WINDOW"}
+    assert sum(sc["weights"].values()) == 1.0
+    # 不暴露方向指数、字母档位、排名或内部单人口径
     payload = json.dumps(r, ensure_ascii=False)
-    # 一期对外不暴露关系指数、档位、排名或内部模块分值
     for forbidden in ("level_label", "one_sided_shortboard", "grade", "ranking", "winner"):
         assert forbidden not in payload, forbidden
-    for key in ("score", "index", "total", "breakdown"):
+    for key in ("index", "I_BA", "I_AB", "I_total"):
         assert key not in payload, key
+    sc_txt = json.dumps(sc, ensure_ascii=False)
+    assert "适配分" not in sc_txt and "成功率" not in sc_txt
     for word in ("合伙", "股权", "分红", "退出", "贵人", "强搭档", "录用", "托付"):
         assert word not in payload, word
+
+
+def test_role_yongshen_supply_and_symmetric_highlights():
+    r = analyze_role(_base_input("peer"))
+    ys = r["yongshen_supply"]
+    assert ys["available"] is True and ys["visible_personal"] is True
+    assert ys["yongshen"]["A"] == r["persons"]["A"]["yongshen"]
+    assert ys["yongshen"]["B"] == r["persons"]["B"]["yongshen"]
+    assert ys["common_yongshen"] == [e for e in ys["yongshen"]["A"] if e in ys["yongshen"]["B"]]
+    for k in ("b_to_a", "a_to_b"):
+        assert ys[k]["level"] in ("明显补给", "轻微补给", "基本中性", "轻微消耗", "明显消耗")
+        assert ys[k]["status"] in ("supply", "neutral", "drain")
+        assert "命局五行" in ys[k]["text"]
+    assert "从五行喜忌看" in ys["plain"]
+    assert "共同喜用" in ys["note"]
+    payload = json.dumps(r, ensure_ascii=False)
+    assert '"c_BA"' not in payload and '"c_AB"' not in payload
+
+    hl = r["highlights"]
+    for tag in ("A", "B"):
+        assert hl[tag]["name"] == r["persons"][tag]["name"]
+        assert hl[tag]["strength"]["title"] and hl[tag]["risk"]["title"]
+        assert isinstance(hl[tag]["strength"]["is_fallback"], bool)
+
+    md = render_role_markdown(r)
+    assert "角色互动速览" in md
+    assert "互动倾向分" in md and f"{r['score']['total']:.1f} / 100" in md
+    assert "喜用供需" in md and "共同喜用" in md and "谁补给谁" in md
+    assert "可借力点" in md and "需留意" in md
+    assert "喜用" in md and "共同喜用" in md
 
 
 def test_role_a_has_behavior_hypotheses_without_personal_verdict():
@@ -64,6 +104,10 @@ def test_role_b_subordinate_has_no_verdict_or_score():
     r = analyze_role(_base_input("subordinate"))
     assert r["ok"] is True
     assert r["tier"] == "B"
+    assert r["score"] is None and r["score_suppressed"] is True
+    assert r["yongshen_supply"]["visible_personal"] is False
+    assert r["yongshen_supply"].get("yongshen") is None
+    assert r["highlights"] is None
     public = {k: v for k, v in r.items() if k not in ("disclaimers", "param_registry", "meta", "evidence_ledger")}
     payload = json.dumps(public, ensure_ascii=False)
     for forbidden in ("适配分", "适配指数", "档位", "排名", "录用", "辞退", "托付", "优先合作"):
@@ -118,6 +162,8 @@ def test_role_cl3_hour_unknown_keeps_candidates():
     assert r["ok"] is True
     assert r["cl"] == "CL3"
     assert r["cl3_candidates"]
+    assert r["score"] is None and r["score_suppressed"] is True
+    assert r["yongshen_supply"]["available"] is False
     assert r["evidence_status"] in ("partial", "insufficient")
     for c in r["cl3_candidates"]:
         assert c["hours"]["A"] in (8, 12, 20)
