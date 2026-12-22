@@ -454,13 +454,17 @@ def test_couple_behavior_hypotheses_are_hypotheses_only():
         payload = json.dumps(bh, ensure_ascii=False)
         for word in banned:
             assert word not in payload, word
-        for work_word in ("职责", "权限", "方案讨论", "成果", "平台", "现金流", "定价", "回款", "分红"):
+        work_words = ("职责", "权限", "方案讨论", "成果", "平台", "现金流", "定价", "回款", "分红", "竞争意识")
+        for work_word in work_words:
             assert work_word not in payload, work_word
         for legacy_category in ("承载力倾向", "做事风格", "利益边界", "承诺兑现倾向", "变现倾向"):
             assert legacy_category not in payload, legacy_category
         for item in bh["items"]:
             assert item["code"] and item["category"] and item["label"]
             assert item["evidence"] and item["caution"] and item["scope"]
+            item_text = json.dumps(item, ensure_ascii=False)
+            for old_direction in ("经营与获利", "创意与输出", "决策与管理", "资源与支持", "行动与竞争", "风险与承载"):
+                assert old_direction not in item_text, old_direction
     md = render_marriage_markdown(r)
     assert "行为倾向假设" in md
 
@@ -671,13 +675,16 @@ def test_self_behavior_hypotheses_are_hypotheses_only():
     payload = json.dumps(bh, ensure_ascii=False)
     for word in banned:
         assert word not in payload, word
-    for work_word in ("职责", "权限", "方案讨论", "成果", "平台", "现金流", "定价", "回款", "分红"):
+    for work_word in ("职责", "权限", "方案讨论", "成果", "平台", "现金流", "定价", "回款", "分红", "竞争意识"):
         assert work_word not in payload, work_word
     for legacy_category in ("承载力倾向", "做事风格", "利益边界", "承诺兑现倾向", "变现倾向"):
         assert legacy_category not in payload, legacy_category
     for item in bh["items"]:
         assert item["code"] and item["category"] and item["label"]
         assert item["evidence"] and item["caution"] and item["scope"]
+        item_text = json.dumps(item, ensure_ascii=False)
+        for old_direction in ("经营与获利", "创意与输出", "决策与管理", "资源与支持", "行动与竞争", "风险与承载"):
+            assert old_direction not in item_text, old_direction
     md = render_marriage_markdown(r)
     assert "行为倾向假设" in md
 

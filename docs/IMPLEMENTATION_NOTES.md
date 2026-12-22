@@ -817,6 +817,6 @@
 - **语境收紧**：婚恋 `mode="marriage"` 下，类别名映射为“相处风格 / 承诺与回应倾向 / 关系边界 / 承压底色 / 相处方向倾向 / 现实安排倾向”；清除残留职场与合伙口径，如“方案讨论、职责、权限、成果、平台、资源受限、责任人、书面记录”等表达；承诺类线索改为“可兑现条件 / 约定落实”，六向强项核验改为“经历、现实安排、相处反馈与实际承担”。
 - **报告与示例**：`self` 行为块标题改为“我的 · 行为倾向假设”；口径声明改为相处观察、过往经历、关系反馈与独立核验；婚恋 `couple` / `self` 示例 JSON 与 Markdown 已重新生成。
 - **回归加固**：`tests/test_marriage.py` 新增 `meta.calc_versions.behavior` 版本断言、婚恋残留职场 / 合伙词扫描、旧类别名扫描；全量 **270 passed**；旧双人 digest `4289c39817d8…` 不变。
-- **示例**：couple digest `800cfcbd3ab73af6e1eb59559e4aa0a095483b1dd3956cd4a4b00a0c6f3ecdc2`；self digest `395d078f226c74f0ccad1057f541bcdd0fb48e88be0aaaa7d64c5b3477499024`。
-- **网页**：`web/build_web.py` 已重建单文件包，manifest `sha256=b59777f7037dd6d08aa507ac665f132b5c018876f1d4f867384876782e67935e`，size `910708` bytes；覆盖发布到既有 app `app_17mb35mw4g3`，release_id `7721955738034244909`，status `finished`（`zip_size_bytes=591394`）。
+- **示例**：couple digest `c1c1f22308fbc06211b05e40e33c94d94c826f7d1f89969ead22844942a8b6a5`；self digest `5efb145370654846817ceaf809bc696a37ef3171393940206759d2de3adff3da`。
+- **网页**：`web/build_web.py` 已重建单文件包，manifest `sha256=cb7ced12fbeca7fd3ca966aae588401446552f178aed0952c6be53a25a884e8a`，size `911060` bytes；覆盖发布到既有 app `app_17mb35mw4g3`，release_id `7721958310405786556`，status `finished`（`zip_size_bytes=591642`）。
 

@@ -27,6 +27,15 @@ GUANSHA_STRONG = 0.28
 BIJIE_STRONG = 0.28
 CAI_WEAK = 0.08
 
+MARRIAGE_DIRECTION_LABELS = {
+    "经营与获利": "关系经营与现实安排",
+    "创意与输出": "表达与分享",
+    "决策与管理": "主见与安排",
+    "资源与支持": "支持与照顾",
+    "行动与竞争": "主动与边界",
+    "风险与承载": "承压与稳定",
+}
+
 
 def _stem_names(chart: Chart) -> list[str]:
     names: list[str] = []
@@ -151,7 +160,8 @@ def behavior_tendencies(chart: Chart, six: dict[str, Any] | None = None, mode: s
     if yin >= YIN_STRONG:
         if yin_el in chart.jishen:
             add("BH-STYLE-CAUTIOUS-SLOW", "做事风格", "需核验",
-                "印旺为忌：决策节奏可能偏慢", "偏谨慎，推进速度需核验",
+                "印旺为忌：回应节奏可能偏慢" if marriage_mode else "印旺为忌：决策节奏可能偏慢",
+                "偏谨慎，回应速度需核验" if marriage_mode else "偏谨慎，推进速度需核验",
                 f"印星占比 {_pct(yin)} 且为忌：容易想得多、推进慢，承担与回应情况需要观察。" if marriage_mode
                 else f"印星占比 {_pct(yin)} 且为忌：容易想得多、推进慢，执行力与独立承担情况需要观察。",
                 "观察做决定和回应节奏，约定明确回应时间与落实方式。" if marriage_mode
@@ -159,23 +169,24 @@ def behavior_tendencies(chart: Chart, six: dict[str, Any] | None = None, mode: s
         else:
             add("BH-STYLE-CAUTIOUS", "做事风格", "观察",
                 "印星偏旺：思考型、节奏偏稳", "偏谨慎稳健",
-                f"印星占比 {_pct(yin)}：重视信息、学习与规则意识，决策可能偏谨慎。",
+                f"印星占比 {_pct(yin)}：重视信息、学习与规则意识，{'做决定可能偏谨慎' if marriage_mode else '决策可能偏谨慎'}。",
                 "给足信息与准备时间，同时约定明确回应节点。" if marriage_mode
                 else "给足信息与准备时间，同时约定明确交付节点。")
     if guansha >= GUANSHA_STRONG:
         add("BH-STYLE-DRIVEN", "做事风格", "观察",
-            "官杀占比偏高：规则与结果导向明显", "偏规则、推进与压力约束",
-            f"官杀占比 {_pct(guansha)}：对秩序、权责和结果要求较高，沟通方式与压力边界需要观察。",
+            "官杀占比偏高：秩序感与分寸感明显" if marriage_mode else "官杀占比偏高：规则与结果导向明显",
+            "偏秩序、分寸与边界感" if marriage_mode else "偏规则、推进与压力约束",
+            f"官杀占比 {_pct(guansha)}：对{'秩序、分寸和边界' if marriage_mode else '秩序、权责和结果'}要求较高，沟通方式与压力边界需要观察。",
             "明确自主空间、边界与分歧处理方式。" if marriage_mode else "明确决策权、自主空间与分歧处理方式。")
 
     # 利益边界 / 独立意识
     if bij >= BIJIE_STRONG or "劫财" in stem_set or len([x for x in stems if TG_CATEGORY[x] == "比劫"]) >= 2:
         add("BH-BOUNDARY-INDEPENDENT", "利益边界", "张力线索",
-            "独立意识与边界话题明显", "偏独立、竞争意识较强",
+            "独立意识与边界话题明显", "偏独立、边界感较强" if marriage_mode else "偏独立、竞争意识较强",
             f"比劫占比 {_pct(bij)}，天干比劫：{'、'.join(bijie_stems) if bijie_stems else '无'}；" +
-            ("个人空间、金钱与决策边界宜提前明确。" if marriage_mode
+            ("个人空间、金钱与相处边界宜提前明确。" if marriage_mode
              else "分工、资源与决策边界宜提前明确。"),
-            ("先写清时间、金钱、家庭决策与边界，避免只做口头承诺。" if marriage_mode
+            ("先写清时间、金钱、家庭安排与边界，避免只做口头承诺。" if marriage_mode
              else "先写清分工、资源、决策权与边界，避免只做口头均分。" if role_mode
              else "先写清出资、分工、分红、决策权与退出边界；避免只做口头均分。"))
 
@@ -194,7 +205,7 @@ def behavior_tendencies(chart: Chart, six: dict[str, Any] | None = None, mode: s
             "现实安排与金钱敏感度需要补位" if marriage_mode else "财星偏弱：成本与回款敏感度需补位",
             "现实安排与金钱敏感度偏弱" if marriage_mode else "变现与现金流敏感度偏弱",
             f"财星占比 {_pct(cai)}：对成本、回款和变现的敏感度可能一般，商业化环节需要搭档补位或引入专业角色。" if not marriage_mode
-            else f"财星占比 {_pct(cai)}：对收入、支出和储蓄安排的敏感度可能一般，日常现实安排需要另一方补位或引入专业角色。",
+            else f"财星占比 {_pct(cai)}：对收入、支出和储蓄安排的敏感度可能一般，日常现实安排需要另一方补位或借助外部建议。",
             "确认谁负责收入、支出、储蓄与家庭安排；用钱规则提前谈清。" if marriage_mode
             else "确认谁负责定价、回款与现金流；成本/分钱规则提前约定。" if role_mode
             else "确认谁负责定价、回款与现金流；合作前把分钱规则写清。")
@@ -206,8 +217,9 @@ def behavior_tendencies(chart: Chart, six: dict[str, Any] | None = None, mode: s
         top_direction = max(scores.keys(), key=lambda d: scores.get(d, 0)) if scores else ""
         if top_direction:
             level = (six.get("levels") or {}).get(top_direction, "中间")
+            direction_label = MARRIAGE_DIRECTION_LABELS.get(top_direction, top_direction) if marriage_mode else top_direction
             add("BH-CAPABILITY-DIRECTION", "能力方向倾向", "观察",
-                f"盘面六向偏「{top_direction}」", f"六向最强方向：{top_direction}（{level}）",
+                f"盘面六向偏「{direction_label}」", f"六向最强方向：{direction_label}（{level}）",
                 f"六向得分 {scores.get(top_direction, 0)}；" +
                 ("该方向只作为相处议题线索，不作现实能力评级。" if marriage_mode
                  else "该方向只作为分工议题线索，不作现实能力评级。"),
