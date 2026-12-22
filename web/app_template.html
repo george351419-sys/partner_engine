@@ -332,6 +332,42 @@ button.on{background:var(--ink); color:#fff; border-color:var(--ink)}
 .intro-foot{margin-top:11px; font-size:10.5px; color:var(--muted); line-height:1.6}
 .intro-foot b{color:var(--ink-2)}
 .intro-hero-radar{align-self:center; min-width:0}
+/* ===== 完整诊断结果 Hero：档位先行 + C/R 双量表 + 六向雷达 ===== */
+.full-hero{flex-basis:100%; --hero:#9a5f2e; --hero-soft:#f8eee2; --hero-line:#e4cbb0}
+.full-hero.lv-G1{--hero:#2e7d4f; --hero-soft:#eaf5ee; --hero-line:#b9d9c5}
+.full-hero.lv-G2{--hero:#4f7a58; --hero-soft:#edf5ef; --hero-line:#c6dccd}
+.full-hero.lv-G3{--hero:#9a5f2e; --hero-soft:#f8eee2; --hero-line:#e4cbb0}
+.full-hero.lv-G4{--hero:#b0452d; --hero-soft:#f9e9e3; --hero-line:#e4c0b6}
+.full-hero .intro-title{margin-bottom:9px}
+.full-title-note{display:inline-flex; align-items:center; font-family:inherit; font-size:11px; font-weight:600; color:var(--muted);
+  background:#fffdf8; border:1px solid var(--line-2); border-radius:999px; padding:2px 8px; margin-left:7px; vertical-align:middle}
+.full-mini-pill{display:inline-flex; align-items:center; font-size:10.5px; color:var(--muted); border:1px solid var(--line-2);
+  background:#fffdf8; border-radius:999px; padding:1px 8px}
+.full-gauges{display:flex; align-items:center; gap:15px; flex-wrap:wrap}
+.full-ring{width:96px; height:96px; background:conic-gradient(var(--ring,#9a5f2e) calc(var(--p)*1%), #e9e0d1 0)}
+.full-ring .intro-ring-inner{width:76px; height:76px}
+.full-ring .intro-ring-inner b{font-size:22px; color:var(--ring,#9a5f2e)}
+.full-ring-wrap{display:flex; flex-direction:column; align-items:center; gap:4px}
+.full-ring-cap{display:flex; align-items:center; gap:4px; flex-wrap:wrap; justify-content:center}
+.full-ring-cap .pos-pill{font-size:10.5px; padding:1px 7px; background:#fffdf8; color:var(--ring); border-color:var(--ring)}
+.full-ring-cap small{font-size:9.5px; color:var(--muted)}
+.full-gauge-side{flex:1; min-width:150px; border:1px solid var(--line-2); background:rgba(255,255,255,.64); border-radius:11px; padding:8px 10px}
+.full-matrix{font-size:11.5px; color:var(--muted); line-height:1.55}
+.full-matrix b{color:var(--ink); font-size:13px}
+.full-kv{display:flex; gap:5px; flex-wrap:wrap; margin-top:6px}
+.intro-tag{display:inline-flex; align-items:center; font-size:10.5px; border-radius:999px; padding:2px 8px; border:1px solid var(--line-2); background:#fffdf8; color:var(--ink-2)}
+.intro-tag.warn{border-color:#e3d2a4; background:#fdf7e9; color:#7a5a12}
+.full-range-grid{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px}
+.full-range-card{border:1px solid var(--line-2); background:rgba(255,255,255,.66); border-radius:10px; padding:7px 9px; min-width:0}
+.full-range-card span{display:block; font-size:10px; color:var(--muted)}
+.full-range-card b{display:block; font-size:15px; color:var(--ink); margin:2px 0; font-variant-numeric:tabular-nums}
+.full-range-card small{display:block; font-size:10px; color:var(--muted); line-height:1.45}
+.full-keypoints{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; margin-top:9px}
+.full-kp{border:1px solid var(--line-2); background:rgba(255,255,255,.64); border-radius:10px; padding:7px 9px; min-width:0}
+.full-kp span{display:block; font-size:10px; color:var(--muted); margin-bottom:2px}
+.full-kp b{display:block; font-size:11.5px; color:var(--ink-2); line-height:1.55; font-weight:600}
+.full-kp.risk{border-color:#e6d4b5; background:rgba(253,247,233,.75)}
+.full-warnings{margin-top:8px; font-size:10.5px; line-height:1.55; color:#8c2c1f; background:#fbeae6; border:1px solid #e8c1b8; border-radius:9px; padding:6px 9px}
 /* ===== 婚恋合盘结果 Hero：总分先行，子维度紧凑展示 ===== */
 .marriage-hero{grid-template-columns:1fr; flex-basis:100%; --hero:#8a5a3b; --hero-soft:#f6ece0; --hero-line:#e0c9b4; margin-bottom:10px}
 .marriage-hero .intro-score-row{align-items:center; gap:20px}
@@ -442,6 +478,12 @@ button.on{background:var(--ink); color:#fff; border-color:var(--ink)}
 @media (max-width:780px){
   .intro-hero{grid-template-columns:1fr; padding:15px 14px 14px 18px}
   .intro-hero-radar{max-width:340px; margin:0 auto; width:100%}
+  .full-gauges{gap:10px}
+  .full-ring{width:88px; height:88px}
+  .full-ring .intro-ring-inner{width:70px; height:70px}
+  .full-ring .intro-ring-inner b{font-size:20px}
+  .full-range-grid{grid-template-columns:1fr}
+  .full-keypoints{grid-template-columns:1fr}
   .marriage-dims{grid-template-columns:repeat(2,minmax(0,1fr))}
   .marriage-dims .mhd-item:last-child:nth-child(odd){grid-column:1 / -1}
   .marriage-hero .intro-score-row{gap:13px}
@@ -2411,6 +2453,181 @@ function renderIntroSummary(res){
   </div></details>`;
   box.classList.remove("hidden");
 }
+const FULL_C_COLORS = {C1:"#2e7d4f", C2:"#4f7a58", C3:"#9a7a2b", C4:"#b0452d"};
+const FULL_R_COLORS = {R1:"#2e7d4f", R2:"#7f7a32", R3:"#b06a2d", R4:"#b0452d"};
+const FULL_VERDICTS = {
+  G1:"结构与利益条件支持合伙；把必写条款落到书面协议后推进。",
+  G2:"整体具备合伙基础，但需先落实关键条款与边界条件。",
+  G3:"当前不建议按原结构直接合伙；先调整结构与治理条款，再重新评估。",
+  G4:"当前结构下不建议合伙；需调整合作结构或重新评估合作方式。"
+};
+function fullTopCDims(res){
+  const map = (res && res.c_dimensions) || {};
+  return Object.keys(map).map(k => ({
+    key:k, name:(map[k] && map[k].name) || k, score:Number((map[k] || {}).score) || 0,
+    subtype:(map[k] && map[k].subtype) || "", has:(map[k] && map[k].score !== undefined && map[k].score !== null)
+  })).filter(d => d.has).sort((a,b) => b.score - a.score || a.key.localeCompare(b.key));
+}
+function fullLowCDims(res){
+  const map = (res && res.c_dimensions) || {};
+  return ["D3","D4","D5","D9a"].map(k => ({
+    key:k, name:(map[k] && map[k].name) || k, score:Number((map[k] || {}).score) || 0,
+    has:!!(map[k] && map[k].score !== undefined && map[k].score !== null)
+  })).filter(d => d.has && d.score < 50).sort((a,b) => a.score - b.score || a.key.localeCompare(b.key));
+}
+function fullRiskContribs(res){
+  const w = (res && res.weights && res.weights.R) || {};
+  return ["D6","D7","D8"].map(k => {
+    const d = (res && res.r_dimensions && res.r_dimensions[k]) || {};
+    const score = Number(d.score) || 0, weight = Number(w[k]) || 0;
+    return {key:k, name:d.name || k, score:score, subtype:d.subtype || "", weight:weight,
+      contrib:Math.round(score * weight / 1000) / 10};
+  }).sort((a,b) => b.contrib - a.contrib || a.key.localeCompare(b.key));
+}
+function fullActionText(res, grade){
+  const g = (res && res.grading) || {}, kc = (res && res.k_capability) || {}, caps = g.caps || [];
+  const parts = [];
+  if(caps.length) parts.push("先核验 / 解除封顶项（" + caps.map(c => (c.source || "") + "→" + (c.cap || "")).join("、") + "）");
+  if(kc.level === "K3"){
+    const gaps = ((kc.buckets || {})["缺口"]) || [];
+    parts.push("先补齐能力缺口" + (gaps.length ? "（" + gaps.join("、") + "）" : "") + "或外部补位");
+  }
+  if(grade === "G3"){
+    const low = fullLowCDims(res).slice(0,2).map(d => d.name);
+    const risk = fullRiskContribs(res)[0];
+    let s = "先调整结构"; const bits = [];
+    if(low.length) bits.push("补强" + low.join("、"));
+    if(risk && risk.score >= 50) bits.push("控制" + (risk.name || risk.key) + "的 R 贡献");
+    if(bits.length) s += "：" + bits.join("，");
+    parts.push(s + "，条款落地后重评");
+  } else if(grade === "G1"){
+    parts.push("按必写条款把决策、出资、分配与退出安排落到书面协议后推进");
+  } else if(grade === "G2"){
+    parts.push("先落实必写条款与主要风险约束，确认可接受后再按有条件合伙推进");
+  } else if(grade === "G4"){
+    parts.push("当前结构下不建议合伙；先调整合作结构或降低投入，再重新评估");
+  } else {
+    parts.push("按第 10 章条款清单推进");
+  }
+  return parts.join("；") + "。";
+}
+function renderFullSummary(res){
+  const box = $("#summary"); box.innerHTML = "";
+  const cl = res.cl || "", conf = CL_INFO[cl] || {label:"—", desc:"置信度未标注"};
+  const g = res.grading || {}, kc = res.k_capability || {};
+  const cl3 = (cl === "CL3" && res.cl3_range) ? res.cl3_range : null;
+  const caps = g.caps || [];
+  const grade = cl3 ? (cl3.base_grade || g.final_grade || "—") : (g.final_grade || "—");
+  const gradeName = cl3 ? (cl3.base_name || g.final_name || "") : (g.final_name || "");
+  const lvCls = /^G[1-4]$/.test(grade) ? ("lv-" + grade) : "lv-G3";
+  const cBand = cl3 ? ((cl3.c_range || {}).bands || []).join("/") : (g.C_band || "—");
+  const rBand = cl3 ? ((cl3.r_range || {}).bands || []).join("/") : (g.R_band || "—");
+  const kCap = g.K_Cap || kc.cap || "";
+  const vCap = g.V_Cap || (caps.find(c => String(c.source || "").startsWith("V")) || {}).cap || "";
+  const triggeredV = Object.keys((res.v_constraints && res.v_constraints.items) || {})
+    .filter(k => ((res.v_constraints.items[k]) || {}).triggered);
+  const possibleV = cl3 ? Object.keys(cl3.v_uncertainty || {}).filter(k => {
+    const v = cl3.v_uncertainty[k] || {}; return v.status === "可能触发";
+  }) : [];
+  const kLevel = kc.level || "—";
+  const vLabel = vCap ? ("V 封顶 " + vCap) : (triggeredV.length ? ("V 触发 " + triggeredV.join("/")) : "V 无封顶");
+
+  let titleNote = "";
+  if(cl3){
+    const differs = cl3.ceiling_grade && cl3.ceiling_grade !== grade;
+    titleNote = differs
+      ? `<span class="full-title-note">基准档 · 上限 ${escapeHtml(cl3.ceiling_grade)} ${escapeHtml(cl3.ceiling_name || "")}</span>`
+      : `<span class="full-title-note">三候选时辰档位一致</span>`;
+  }
+
+  let gaugeHtml = "";
+  if(cl3){
+    const cr = cl3.c_range || {}, rr = cl3.r_range || {};
+    const cRangeTxt = (cr.min !== undefined && cr.max !== undefined) ? Number(cr.min).toFixed(1) + "—" + Number(cr.max).toFixed(1) : "—";
+    const rRangeTxt = (rr.min !== undefined && rr.max !== undefined) ? Number(rr.min).toFixed(1) + "—" + Number(rr.max).toFixed(1) : "—";
+    const rangeV = possibleV.length ? ("V 可能触发 " + possibleV.join("、")) : (vCap ? ("V 封顶 " + vCap) : "V 无封顶");
+    gaugeHtml = `<div class="full-range-grid">
+      <div class="full-range-card"><span>C 关系结构区间 · 越高越好</span><b>${cRangeTxt}</b><small>${escapeHtml(cBand || "—")}</small></div>
+      <div class="full-range-card"><span>R 利益风险区间 · 越低越可控</span><b>${rRangeTxt}</b><small>${escapeHtml(rBand || "—")}</small></div>
+      <div class="full-range-card"><span>K 能力覆盖 / 否决封顶</span><b>${escapeHtml(kLevel)}${kCap ? " → " + escapeHtml(kCap) : ""}</b><small>${escapeHtml(rangeV)}</small></div>
+    </div>`;
+  } else {
+    const cVal = Math.max(0, Math.min(100, Number(g.C_adj) || 0));
+    const rVal = Math.max(0, Math.min(100, Number(g.R) || 0));
+    const cCol = FULL_C_COLORS[g.C_band] || "#9a5f2e";
+    const rCol = FULL_R_COLORS[g.R_band] || "#9a5f2e";
+    const capTag = caps.length
+      ? `<span class="intro-tag warn">已封顶 ${escapeHtml(caps.map(c => c.source + " " + c.before + "→" + c.after).join("；"))}</span>`
+      : "";
+    gaugeHtml = `<div class="full-gauges">
+      <div class="full-ring-wrap">
+        <div class="intro-ring full-ring" style="--p:${cVal};--ring:${cCol}" title="C 关系结构 ${cVal.toFixed(1)} / 100"><div class="intro-ring-inner"><b>${cVal.toFixed(1)}</b><span>C 结构 / 100</span></div></div>
+        <div class="full-ring-cap"><span class="pos-pill">${escapeHtml(g.C_band || "—")}</span><small>越高越好</small></div>
+      </div>
+      <div class="full-ring-wrap">
+        <div class="intro-ring full-ring" style="--p:${rVal};--ring:${rCol}" title="R 利益风险 ${rVal.toFixed(1)} / 100"><div class="intro-ring-inner"><b>${rVal.toFixed(1)}</b><span>R 风险 / 100</span></div></div>
+        <div class="full-ring-cap"><span class="pos-pill">${escapeHtml(g.R_band || "—")}</span><small>越低越可控</small></div>
+      </div>
+      <div class="full-gauge-side">
+        <div class="full-matrix">矩阵判定 <b>${escapeHtml(g.C_band || "—")} × ${escapeHtml(g.R_band || "—")} → ${escapeHtml(g.matrix_grade || grade)}</b></div>
+        <div class="full-kv">
+          <span class="intro-tag">K ${escapeHtml(kLevel)}${kCap ? " → " + escapeHtml(kCap) : ""}</span>
+          <span class="intro-tag ${vCap || triggeredV.length ? "warn" : ""}">${escapeHtml(vLabel)}</span>
+          ${capTag}
+        </div>
+      </div>
+    </div>`;
+  }
+
+  const cDims = fullTopCDims(res);
+  const strengths = cDims.filter(d => d.score >= 55).slice(0,2);
+  const shownStrengths = strengths.length ? strengths : cDims.slice(0,1);
+  const strengthHtml = shownStrengths.length
+    ? shownStrengths.map(d => `<b>${escapeHtml(d.name)} ${d.score.toFixed(1)} · ${escapeHtml(d.subtype || "—")}</b>`).join("")
+    : "<b>—</b>";
+  const riskHtml = fullRiskContribs(res).slice(0,2).map(d =>
+    `<b>${escapeHtml(d.key)} ${escapeHtml(d.name)} ${d.score.toFixed(1)}（${escapeHtml(d.subtype || "—")}，贡献 ${d.contrib.toFixed(1)}）</b>`
+  ).join("") || "<b>—</b>";
+
+  const warnings = [];
+  if(res.symmetry && res.symmetry.is_asymmetric){
+    warnings.push(res.symmetry.alert || ("不对称提示：|C_a−C_b|=" + res.symmetry.asymmetry + " > 25，需双方分别确认"));
+  }
+  if(cl3 && possibleV.length) warnings.push("时辰未知导致否决不确定：" + possibleV.join("、") + "（按保护性判断处理）");
+  const warningsHtml = warnings.length ? `<div class="full-warnings">${warnings.map(w => escapeHtml(w)).join("；")}</div>` : "";
+
+  const matrixLine = cl3
+    ? `基准 ${grade}${cl3.ceiling_grade && cl3.ceiling_grade !== grade ? " / 上限 " + cl3.ceiling_grade : " / 候选时辰档位一致"}`
+    : `C ${g.C_band || "—"} × R ${g.R_band || "—"} → ${g.matrix_grade || grade}`;
+  const capLine = caps.length
+    ? "封顶：" + caps.map(c => c.source + " → " + c.cap + "（" + c.before + "=>" + c.after + "）").join("；")
+    : (g.K_Cap || g.V_Cap ? `K_Cap=${g.K_Cap || "无"} / V_Cap=${g.V_Cap || "无"}` : "无 K / V 封顶");
+
+  box.innerHTML = `
+  <div class="intro-hero full-hero ${lvCls}">
+    <div class="intro-hero-main">
+      <div class="intro-eyebrow"><span>完整合伙诊断</span><span class="intro-conf ${cl === "CL3" ? "cl3" : (cl === "CL4" ? "cl4" : "")}">置信 ${escapeHtml(conf.label)} · ${escapeHtml(cl || "—")}</span></div>
+      <div class="intro-title"><span class="lv-mark">${escapeHtml(grade)}</span> · ${escapeHtml(gradeName)}${titleNote}</div>
+      ${gaugeHtml}
+      <div class="intro-action"><b>优先动作：</b>${escapeHtml(fullActionText(res, grade))}</div>
+      <div class="full-keypoints">
+        <div class="full-kp"><span>可借力（C 维度较高项）</span>${strengthHtml}</div>
+        <div class="full-kp risk"><span>主要失控点（按 R 贡献）</span>${riskHtml}</div>
+      </div>
+      ${warningsHtml}
+      <div class="intro-foot"><b>${escapeHtml(conf.label)}置信 · ${escapeHtml(cl || "—")}</b>：${escapeHtml(conf.desc)}。三轴不可通约，不是成功率预测；完整口径见报告第 1 / 13 章。</div>
+    </div>
+    <div class="intro-hero-radar">${radarSummaryBox(res, "0—100 · 越外越强")}</div>
+  </div>
+  <details class="intro-details"><summary>诊断口径与边界说明</summary><div class="body">
+    <div><b>判定</b>：${escapeHtml(matrixLine)}；${escapeHtml(capLine)}。</div>
+    <div><b>一句话结论</b>：${escapeHtml(FULL_VERDICTS[grade] || "")}</div>
+    <div><b>置信度 ${escapeHtml(clShort(cl))}</b>：${escapeHtml(conf.desc)}。</div>
+    ${cl3 ? `<div><b>CL3 区间</b>：${escapeHtml(cl3.display_text || "")}；补出生时辰后可收窄区间。</div>` : ""}
+    <div><b>边界</b>：三轴不可通约，不是成功率预测；不判断事件可行性，不构成投资 / 法律意见。</div>
+  </div></details>`;
+  box.classList.remove("hidden");
+}
 const ROLE_STATUS_CN = {sufficient:"线索较充分", partial:"部分线索", insufficient:"信息不足", uncovered:"暂无足够信号"};
 function renderMarriageSummary(res){
   const box = $("#summary"); box.innerHTML = "";
@@ -2678,6 +2895,10 @@ function renderSummary(res){
   }
   if(res.mode === "intro" && res.score){
     renderIntroSummary(res);
+    return;
+  }
+  if((!res.mode || res.mode === "full") && (res.grading || res.cl3_range)){
+    renderFullSummary(res);
     return;
   }
   const g = res.grading;

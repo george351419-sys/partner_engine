@@ -277,6 +277,218 @@ def _remediation(result: dict) -> list[str]:
     return items
 
 
+_GRADE_VERDICT_LINE = {
+    "G1": "结构与利益条件支持合伙；把必写条款落到书面协议后推进。",
+    "G2": "整体具备合伙基础，但需先落实关键条款与边界条件。",
+    "G3": "当前不建议按原结构直接合伙；先调整结构与治理条款，再重新评估。",
+    "G4": "当前结构下不建议合伙；需调整合作结构或重新评估合作方式。",
+}
+
+
+def _clause_short_label(clause: dict) -> str:
+    """给条款清单一个短标签，供结论卡速览使用（全文仍在第 10 章）。"""
+    basis = str(clause.get("basis") or "")
+    text = str(clause.get("text") or "")
+    pairs = [
+        ("V2 强制缓解条件", "V2 强制缓解条件"),
+        ("V5 强制缓解条件", "平票裁决机制"),
+        ("V6 强制缓解条件", "分钱规则前置"),
+        ("V4 四条款", "补齐 V4 四项机制"),
+        ("决策事项分级", "决策分级与僵局裁决"),
+        ("出资节奏", "出资节奏与审批"),
+        ("利润分配口径", "利润分配与分红上限"),
+        ("退出触发情形", "退出估值与争议解决"),
+        ("职责边界", "职责边界与竞业保密"),
+        ("阶段复盘", "阶段复盘与压力窗口"),
+        ("信息同步与财务透明度", "信息同步与财务透明"),
+        ("合作目标、决策记录", "书面变更与留痕"),
+    ]
+    for needle, label in pairs:
+        if needle in basis or needle in text:
+            return label
+    return (clause.get("basis") or "通用条款").split("/")[-1][:12]
+
+
+def _full_summary_data(result: dict) -> dict:
+    """完整诊断开头速览：结论、双量表、抓手、失控点、优先动作与条款。"""
+    g = result.get("grading") or {}
+    cl3 = result.get("cl3_range") if result.get("cl") == "CL3" else None
+    kc = result.get("k_capability") or {}
+    v_items = (result.get("v_constraints") or {}).get("items") or {}
+    c_dims = result.get("c_dimensions") or {}
+    r_dims = result.get("r_dimensions") or {}
+    cl = result.get("cl") or "CL2"
+    cl_label = (_CL_LABEL.get(cl) or ("未知", ""))[0]
+    if cl3:
+        grade = cl3.get("base_grade") or g.get("final_grade") or "—"
+        grade_name = cl3.get("base_name") or g.get("final_name") or ""
+        cr = cl3.get("c_range") or {}
+        rr = cl3.get("r_range") or {}
+        c_text = f"{float(cr.get('min', 0)):.1f}—{float(cr.get('max', 0)):.1f}" if cr else "—"
+        r_text = f"{float(rr.get('min', 0)):.1f}—{float(rr.get('max', 0)):.1f}" if rr else "—"
+        c_band = "/".join(cr.get("bands") or []) or "—"
+        r_band = "/".join(rr.get("bands") or []) or "—"
+        matrix = f"基准 {grade}（上限 {cl3.get('ceiling_grade')}）"
+        if cl3.get("display_mode") == "same":
+            matrix += " · 三候选时辰档位一致"
+    else:
+        grade = g.get("final_grade") or "—"
+        grade_name = g.get("final_name") or ""
+        c_text = f"{float(g.get('C_adj') or 0):.1f} / 100"
+        r_text = f"{float(g.get('R') or 0):.1f} / 100"
+        c_band = g.get("C_band") or "—"
+        r_band = g.get("R_band") or "—"
+        matrix = f"{c_band} × {r_band} → {g.get('matrix_grade') or grade}"
+    grade_line = f"{grade} · {grade_name}"
+
+    caps = g.get("caps") or []
+    if caps:
+        cap_text = "；".join(f"{c.get('source')} → {c.get('cap')}（{c.get('before')}=>{c.get('after')}）" for c in caps)
+    elif g.get("K_Cap") or g.get("V_Cap"):
+        cap_text = f"K_Cap={g.get('K_Cap') or '无'} / V_Cap={g.get('V_Cap') or '无'}"
+    else:
+        cap_text = "无 K / V 封顶"
+    possible_v = []
+    if cl3:
+        possible_v = [
+            f"{vid}（{v.get('status')}，{v.get('triggered_count')}/{v.get('total')} 组合）"
+            for vid, v in (cl3.get("v_uncertainty") or {}).items()
+            if v.get("status") == "可能触发"
+        ]
+    triggered_v = [
+        f"{vid} {(v.get('name') or '').strip()}".strip()
+        for vid, v in (v_items or {}).items()
+        if v.get("triggered")
+    ]
+    if g.get("V_Cap"):
+        v_text = f"V_Cap={g.get('V_Cap')}" + ((" · " + "；".join(triggered_v[:2])) if triggered_v else "")
+    elif possible_v:
+        v_text = "可能触发 " + "、".join(possible_v[:2])
+    elif triggered_v:
+        v_text = "触发 " + "；".join(triggered_v[:2])
+    else:
+        v_text = "无"
+
+    if _k_pending(kc):
+        k_note = "能力数据待核验"
+    else:
+        k_note = f"cov={float(kc.get('cov') or 0):.1%} · q={float(kc.get('q') or 0):.1%}"
+        gaps = (kc.get("buckets") or {}).get("缺口") or []
+        if gaps:
+            k_note += " · 缺口：" + "、".join(gaps)
+    if kc.get("cap"):
+        k_note += f" · K_Cap {kc.get('cap')}"
+
+    c_sorted = sorted(
+        (
+            {"key": key, "name": d.get("name") or key, "score": float(d.get("score") or 0), "subtype": d.get("subtype") or ""}
+            for key, d in c_dims.items()
+            if d.get("score") is not None
+        ),
+        key=lambda x: (-x["score"], x["key"]),
+    )
+    strengths = [d for d in c_sorted if d["score"] >= 55][:2] or c_sorted[:1]
+    risks = []
+    for key, score, _w, contrib in _r_contributions(result):
+        d = r_dims.get(key) or {}
+        risks.append({
+            "key": key,
+            "name": d.get("name") or key,
+            "score": score,
+            "subtype": d.get("subtype") or "",
+            "contrib": contrib,
+        })
+
+    low_c_items = sorted(
+        [
+            {"key": k, "name": (c_dims.get(k) or {}).get("name") or k, "score": float((c_dims.get(k) or {}).get("score") or 0)}
+            for k in ("D3", "D4", "D5", "D9a")
+            if (c_dims.get(k) or {}).get("score") is not None and (c_dims.get(k) or {}).get("score") < 50
+        ],
+        key=lambda x: (x["score"], x["key"]),
+    )
+    low_c = [x["name"] for x in low_c_items]
+    action_parts: list[str] = []
+    if caps:
+        action_parts.append("先核验 / 解除封顶项（" + "、".join(f"{c.get('source')}→{c.get('cap')}" for c in caps) + "）")
+    if kc.get("level") == "K3":
+        gaps = (kc.get("buckets") or {}).get("缺口") or []
+        action_parts.append("先补齐能力缺口" + (f"（{'、'.join(gaps)}）" if gaps else "") + "或外部补位")
+    if grade == "G3":
+        bits = []
+        if low_c:
+            bits.append("补强" + "、".join(low_c[:2]))
+        if risks and risks[0]["score"] >= 50:
+            bits.append(f"控制{risks[0]['name']}的 R 贡献")
+        action_parts.append("先调整结构" + ("：" + "，".join(bits) if bits else "") + "，条款落地后重评")
+    elif grade == "G1":
+        action_parts.append("按必写条款把决策、出资、分配与退出安排落到书面协议后推进")
+    elif grade == "G2":
+        action_parts.append("先落实必写条款与主要风险约束，确认可接受后再按有条件合伙推进")
+    elif grade == "G4":
+        action_parts.append("当前结构下不建议合伙；先调整合作结构或降低投入，再重新评估")
+    else:
+        action_parts.append("按第 10 章条款清单推进")
+    action = "；".join(action_parts) + "。"
+
+    clauses = build_clauses(result) if g else []
+    clause_briefs = [{
+        "id": c["id"],
+        "priority": c["priority"],
+        "short": _clause_short_label(c),
+    } for c in clauses[:3]]
+
+    warnings = []
+    sym = result.get("symmetry") or {}
+    if sym.get("alert"):
+        warnings.append(str(sym["alert"]))
+    if cl3:
+        possible_v = [
+            vid for vid, v in (cl3.get("v_uncertainty") or {}).items()
+            if v.get("status") == "可能触发"
+        ]
+        if possible_v:
+            warnings.append("时辰未知导致否决不确定：" + "、".join(possible_v) + "（按保护性判断处理）")
+
+    tl = result.get("timeline") or {}
+    years = [y for y in (tl.get("years") or []) if y.get("phase") != "历史回溯"]
+    reds = [str(y.get("year")) for y in years if y.get("risk_level") == "红"]
+    sync = [str(y.get("year")) for y in years if y.get("display_class") == "同步承压"]
+    tl_parts = []
+    if reds:
+        tl_parts.append("红级年份 " + "、".join(reds[:4]) + (" 等" if len(reds) > 4 else ""))
+    else:
+        tl_parts.append("窗口内无红级年份")
+    if sync:
+        tl_parts.append("同步承压 " + "、".join(sync[:4]) + (" 等" if len(sync) > 4 else ""))
+    timeline_brief = " ｜ ".join(tl_parts)
+
+    return {
+        "grade": grade,
+        "grade_name": grade_name,
+        "grade_line": grade_line,
+        "matrix": matrix,
+        "verdict": _GRADE_VERDICT_LINE.get(grade, ""),
+        "action": action,
+        "cl": cl,
+        "cl_label": cl_label,
+        "c_text": c_text,
+        "r_text": r_text,
+        "c_band": c_band,
+        "r_band": r_band,
+        "k_level": kc.get("level") or "—",
+        "k_cap": kc.get("cap") or g.get("K_Cap") or "",
+        "k_note": k_note,
+        "cap_text": cap_text,
+        "v_text": v_text,
+        "strengths": strengths,
+        "risks": risks,
+        "clauses": clause_briefs,
+        "warnings": warnings,
+        "timeline": timeline_brief,
+    }
+
+
 def render_markdown(result: dict) -> str:
     if not result.get("ok"):
         lines = ["# 合伙合盘诊断报告",
@@ -320,65 +532,51 @@ def render_markdown(result: dict) -> str:
                   "- **下一步**：补齐凭证线索、重新核对结构描述后重跑；未澄清前不输出任何档位。",
                   "- **边界**：不判断事件可行性，不构成投资/法律意见。", ""]
         return _render_pending_and_tail(result, lines)
-    sec1_notes: list[str] = []
-    if cl3:
-        lines += [f"- **结论**：{cl3.get('display_text', '')}",
-                  f"- **区间（下限档/上限档）**：{cl3.get('base_grade')}（{cl3.get('base_name')}） — {cl3.get('ceiling_grade')}（{cl3.get('ceiling_name')}）",
-                  f"- **置信度**：CL3 时辰未知（置信度下限）"]
-        sec1_notes.append("CL3 口径：辰 08:00 / 午 12:00 / 戌 20:00 各跑完整组合，跨档时取最悲观档为基准；禁止端点拼接。")
-        sec1_notes.append("档位：G1 建议合伙｜G2 有条件合伙｜G3 建议调整结构｜G4 不建议按当前结构合作；三轴不可通约，不是成功率预测。")
-    else:
-        lines += [f"- **结论**：**{grading.get('final_grade')} · {grading.get('final_name')}**（C_adj={float(grading.get('C_adj') or 0):.1f} / R={float(grading.get('R') or 0):.1f}；矩阵档位 {grading.get('matrix_grade')}）",
-                  f"- **置信度**：{result.get('cl', 'CL1')}"]
-        sec1_notes.append("档位：G1 建议合伙｜G2 有条件合伙｜G3 建议调整结构｜G4 不建议按当前结构合作；三轴不可通约，不是成功率预测。")
-    # 关键约束
-    caps = grading.get("caps") or []
-    if caps:
-        lines.append("- **封顶记录**：" + "；".join(f"{c['source']} → {c['cap']}（{c['before']}=>{c['after']}）" for c in caps))
-    elif grading.get("K_Cap") or grading.get("V_Cap"):
-        lines.append(f"- **封顶状态**：K_Cap={grading.get('K_Cap') or '无'}，V_Cap={grading.get('V_Cap') or '无'}（序数不大于矩阵档位，不改变最终结论）")
-    else:
-        lines.append("- **封顶状态**：无 K / V 封顶")
-    if sym.get("alert"):
-        lines.append(f"- **不对称提示（强制）**：{sym['alert']}")
-    if cl3:
-        cr, rr = cl3.get("c_range"), cl3.get("r_range")
-        if cr and rr:
-            lines.append(f"- **C / R 区间（取真实候选组合 min—max，禁止端点拼接）**：C {cr.get('min')}—{cr.get('max')}（{('/'.join(cr.get('bands') or []))}）｜R {rr.get('min')}—{rr.get('max')}（{('/'.join(rr.get('bands') or []))}）")
-        possible_v = [f"{vid}（{v.get('status')}，{v.get('triggered_count')}/{v.get('total')} 组合）" for vid, v in (cl3.get("v_uncertainty") or {}).items() if v.get("status") == "可能触发"]
-        if possible_v:
-            lines.append("- **时辰未知的否决不确定性（保护性判断）**：" + "；".join(possible_v))
-    else:
-        lines.append(f"- **三轴数值（不可通约）**：C_adj={float(grading.get('C_adj') or 0):.1f}（{grading.get('C_band')}）｜R={float(grading.get('R') or 0):.1f}（{grading.get('R_band')}）｜K={kc.get('level')}（{kc.get('cap') or '不封顶'}）")
-    contribs = _r_contributions(result)
-    lines.append("- **主要失控点（按 R 贡献排序）**：" + "；".join(
-        f"{k} {(r_dims.get(k) or {}).get('subtype') or ''} {score:.1f} 分×权重 {w / 100:.0f}%（贡献 {contrib}）" for k, score, w, contrib in contribs))
+    ssum = _full_summary_data(result)
+    lines += [
+        f"> **{ssum['grade_line']}** ｜ 置信度 **{ssum['cl_label']} · {ssum['cl']}** ｜ 判定 **{ssum['matrix']}** ｜ {ssum['cap_text']}",
+        "",
+        f"**一句话结论**：{ssum['verdict']}",
+        "",
+    ]
+    if ssum["warnings"]:
+        lines += ["**关键提示**：" + "；".join(ssum["warnings"]), ""]
+    lines += ["**核心读数**", ""]
+    lines += _table(
+        ["指标", "读数", "位置 / 状态"],
+        [
+            ["C 关系结构（越高越好）", f"**{ssum['c_text']}**", ssum["c_band"]],
+            ["R 利益风险（越低越可控）", f"**{ssum['r_text']}**", ssum["r_band"]],
+            ["K 能力覆盖", f"**{ssum['k_level']}**", ssum["k_note"]],
+            ["V 否决封顶", f"**{ssum['v_text']}**", "保护性判断" if ("可能触发" in ssum["v_text"] or "触发" in ssum["v_text"]) else "未触发 / 无封顶"],
+        ],
+    )
+    lines += ["", "**关键结论**", ""]
+    strength_txt = "；".join(f"{d['name']} {d['score']:.1f}（{d['subtype']}）" for d in ssum["strengths"]) or "暂无"
+    risk_txt = "；".join(f"{d['key']} {d['name']} {d['score']:.1f}（{d['subtype']}，贡献 {d['contrib']}）" for d in ssum["risks"]) or "暂无"
+    lines.append(f"- **可借力（C 维度较高项）**：{strength_txt}")
+    lines.append(f"- **主要失控点（按 R 贡献排序）**：{risk_txt}")
     if kc.get("level") == "K3":
         miss = "、".join((kc.get("buckets") or {}).get("缺口") or []) or "高缺口能力项"
         lines.append(f"- **能力缺口（K3 强制）**：{miss} 存在缺口或覆盖不足；应外部补位（招聘/外聘/顾问）或降低该环节业务权重后重评。")
-    match_cn = _TEMPLATE_MATCH_CN.get(tmpl.get("match"), tmpl.get("match") or "—")
-    lines.append(f"- **输入摘要**：{st.get('project_name', '')}（{st.get('project_type', '')}）｜模板 {tmpl.get('template') or '未命中'}（{match_cn}）｜CL {result.get('cl')}")
-    highlights = _timeline_highlights(result)
-    if highlights:
-        lines.append("")
-        lines.append("**压力日历要点（2—4 条）**")
-        lines.append("")
-        for h in highlights:
-            lines.append(f"- {h}")
+    lines.append(f"- **优先动作**：{ssum['action']}")
+    if ssum["clauses"]:
+        lines.append("- **优先条款（详见第 10 章）**：" + " ｜ ".join(
+            f"{c['id']} {c['short']}（{c['priority']}）" for c in ssum["clauses"]))
+    if ssum["timeline"]:
+        lines.append(f"- **压力窗口**：{ssum['timeline']}")
     lines.append("")
-    # 必写条款 3-5 条摘要
-    clauses = build_clauses(result) if grading else []
-    if clauses:
-        lines += ["**必写 / 优先条款（详见第 10 章）**", ""]
-        for c in clauses[:5]:
-            lines.append(f"- {c['id']}【{c['priority']}】{c['text']}")
-        lines.append("")
-    if grading and grading.get("final_grade") != "G1":
-        lines += ["### 结构整改路径（针对当前结构安排的整改条件）", ""]
-        lines += _remediation(result)
-        lines.append("")
-    if sec1_notes:
-        lines += ["> " + " ｜ ".join(sec1_notes), ""]
+    match_cn = _TEMPLATE_MATCH_CN.get(tmpl.get("match"), tmpl.get("match") or "—")
+    foot_bits = [
+        f"输入：{st.get('project_name', '')}（{st.get('project_type', '')}）",
+        f"模板 {tmpl.get('template') or '未命中'}（{match_cn}）",
+        f"CL {ssum['cl']}",
+        f"三轴数值（不可通约）：C_adj {ssum['c_text']}（{ssum['c_band']}）｜R {ssum['r_text']}（{ssum['r_band']}）｜K {ssum['k_level']}",
+    ]
+    if cl3:
+        foot_bits.append("CL3 口径：辰 08:00 / 午 12:00 / 戌 20:00 各跑完整组合，跨档时取最悲观档为基准；禁止端点拼接")
+    foot_bits.append("档位：G1 建议合伙｜G2 有条件合伙｜G3 建议调整结构｜G4 不建议按当前结构合作；三轴不可通约，不是成功率预测")
+    lines += ["> " + " ｜ ".join(foot_bits), ""]
 
     # =====================================================================
     # 2 输入摘要与置信度
@@ -565,6 +763,9 @@ def render_markdown(result: dict) -> str:
               f"- **覆盖率 cov**：{_k_metric(kc, 'cov')}；**缺口度 q**：{_k_metric(kc, 'q')}；**互补度 comp**：{_k_metric(kc, 'comp')}；**等级**：{kc.get('level')}（K_Cap={kc.get('cap') or '无'}）",
               f"- **判定说明**：{kc.get('reason')}",
               f"- **分桶**：互补={('、'.join((kc.get('buckets') or {}).get('互补') or []) or '无')}；重叠={('、'.join((kc.get('buckets') or {}).get('重叠') or []) or '无')}；缺口={('、'.join((kc.get('buckets') or {}).get('缺口') or []) or '无')}；未计入（中间/无效/未填）={('、'.join((kc.get('buckets') or {}).get('无效或未填') or []) or '无')}"]
+    if kc.get("level") == "K3":
+        miss = "、".join((kc.get("buckets") or {}).get("缺口") or []) or "高缺口能力项"
+        lines.append(f"- **能力缺口（K3 强制）**：{miss} 存在缺口或覆盖不足；应外部补位（招聘/外聘/顾问）或降低该环节业务权重后重评。")
     uncounted = [i for i in (kc.get("items") or []) if not i.get("counted")]
     if uncounted:
         unc_txt = "、".join(f"{i['item']}（{i.get('status', '未计入')}）" for i in uncounted)
@@ -654,6 +855,13 @@ def render_markdown(result: dict) -> str:
               f"- **九态统计（分析窗口内）**：{counts_s}；**同向率**：{float(tsum.get('sync_ratio', 0)):.1%}（{tsum.get('sync_ratio_note', '仅派生描述，不参与判定')}）；**最长连续同步承压**：{tsum.get('longest_consecutive_sync_pressure', 0)} 年（{tsum.get('double_decline_note', '')}）",
               f"- **关键事件年**：{key_s}",
               f"- **口径**：{tl.get('formula_note', '状态/风险仅为流年观察，不判断事件可行性')}", ""]
+    highlights = _timeline_highlights(result)
+    if highlights:
+        lines.append("**压力日历要点（2—4 条）**")
+        lines.append("")
+        for h in highlights:
+            lines.append(f"- {h}")
+        lines.append("")
     if tl.get("years"):
         lines += _table(["年份", "区间", "流年", "A 大运/状态", "B 大运/状态", "四态展示", "九态（保留方向）", "风险分", "等级", "主要信号"],
                         [[y["year"], y.get("phase", ""), y.get("gz", ""),
@@ -675,10 +883,15 @@ def render_markdown(result: dict) -> str:
     # =====================================================================
     # 10 条款清单
     # =====================================================================
+    clauses = build_clauses(result) if grading else []
     lines += ["## 10 条款清单（编号、优先级、可协商区间）", ""]
     lines += _table(["编号", "优先级", "触发依据", "条款内容", "可协商区间"],
                     [[c["id"], c["priority"], c["basis"], c["text"], c["negotiable"]] for c in clauses])
     lines.append("")
+    if grading and grading.get("final_grade") != "G1":
+        lines += ["### 结构整改路径（针对当前结构安排的整改条件）", ""]
+        lines += _remediation(result)
+        lines.append("")
 
     # =====================================================================
     # 11 证据账本

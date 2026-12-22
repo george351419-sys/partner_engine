@@ -389,6 +389,44 @@ def test_cl3_impact_ranges_and_v_uncertainty():
     assert "否决/封顶项" in md and "保护性判断" in md
 
 
+def test_full_report_summary_is_conclusion_first_and_visual():
+    r = _run()
+    md = render_markdown(r)
+    head = md.split("## 2 输入摘要与置信度", 1)[0]
+    g = r["grading"]
+    assert "## 1 结论卡" in head
+    assert f"**{g['final_grade']} · {g['final_name']}**" in head
+    assert "**一句话结论**" in head and "**核心读数**" in head
+    assert "C 关系结构" in head and "R 利益风险" in head and "K 能力覆盖" in head and "V 否决封顶" in head
+    assert "**可借力" in head and "**主要失控点（按 R 贡献排序）**" in head and "**优先动作**" in head
+    assert "**优先条款" in head and "**压力窗口**" in head
+    assert "结构整改路径" not in head
+    assert head.count("- **") <= 6
+
+
+def test_cl3_report_summary_shows_base_ceiling_and_ranges():
+    inp = copy.deepcopy(SAMPLE)
+    inp["persons"]["person_a"]["birth"].pop("h")
+    r = analyze_partnership(inp)
+    md = render_markdown(r)
+    head = md.split("## 2 输入摘要与置信度", 1)[0]
+    assert "基准" in head and "上限" in head
+    assert "C 关系结构" in head and "R 利益风险" in head
+    assert "—" in head
+    assert "CL3 口径" in head
+
+
+def test_web_full_summary_hero_uses_radar_and_conclusion_first():
+    html = (ROOT / "web" / "app_template.html").read_text(encoding="utf-8")
+    assert "function renderFullSummary(res)" in html
+    assert "renderFullSummary(res);" in html
+    seg = html.split("function renderFullSummary(res)", 1)[1].split("const ROLE_STATUS_CN", 1)[0]
+    assert "radarSummaryBox(res" in seg
+    assert "full-ring" in seg and "full-keypoints" in seg
+    assert "优先动作" in seg and "可借力" in seg and "主要失控点" in seg
+    assert "SS_FULL_FAKE" not in html
+
+
 def test_report_conclusion_card_and_structured_ledger():
     r = _run()
     md = render_markdown(r)
