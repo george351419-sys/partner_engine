@@ -864,3 +864,14 @@
 - **回归**：新增 `test_marriage_behavior_report_handles_empty_items_and_registers_version`，扩展双人报告与 CL3 报告断言；婚恋 106 条、全量 **272 passed**；旧双人 digest `4289c39817d8…` 与 intro / role / group 示例 digest 不变。
 - **示例**：couple digest `75b185dc8d06230491742806da9892fb52778c9518e668a8b4cab852dcc0ad83`；self digest `90c0043274e65d573e87190e9d88cec703a785f1539d7f125941e511c672a130`。
 - **网页**：`web/build_web.py` 重建，manifest `sha256=b7b1fcd835fef1bdfd347963ee76d82512686ef0f0ce16aa8d3dccd5dcd19847`，size `911820` bytes；已覆盖发布到既有 app `app_17mb35mw4g3`，release_id `7722022834504092948`，status `finished`（`zip_size_bytes=592159`）。
+
+### A-106 初筛体验与可读性修订（2026-12）
+
+- **结果 hero**：`web/app_template.html` 新增 `renderIntroSummary`，移除初筛结果区“模式 / 置信度 / 边界”chip，改为等级 + 分环形 + P 分位条 + 建议 + 关键指标 + 六向雷达；“读分与边界说明”收纳为 `<details>`。角色 / 婚恋摘要的“模式 / 边界”同步降级为 `summaryMode` / `summaryNote` 小字注脚；置信度统一为 `高 / 中 / 低 / 不可用 · CLx`。
+- **参考分位**：新增 `scripts/intro_score_reference.py`（seed 20261222，N=800，1970—2000 年，10 城市，真太阳时）与生成文件 `partner_engine/intro_reference.py`；`intro._score_position` 输出 `score.position = {band, percentile, label, n, mean, sd, reference_version, note}`。样例题分 49.4 → `P40–P50`（约高于 42% 的参考组合）。
+- **对称亮点**：`intro._pair_highlights` 按 `code` 配对，缺项从 `traits / risks` 补位并标 `fallback=true`；结果新增 `highlight_pairs` 与 `shared_highlights`，Markdown 第 1 章用 A / B 双列表格渲染。
+- **六向雷达**：新增 `radarSvg / radarLegend / radarSummaryBox`，hero 与 `enhanceIntroReport` 第 5 章插入 `.radar-card`；六个方向全称展示，旁列“互补项 / 共同缺口 / 重叠项”。
+- **五行供需白话**：`d3_supply_demand(..., include_plain=True)` 输出 `plain`（明显补给 / 轻微补给 / 基本中性 / 轻微消耗 / 明显消耗 + 整体解释）；默认 `False` 不改变旧双人 JSON 与 digest。
+- **天干五合**：`D1_WUHE_SCORE=72.0`、`D1_WUHE_YONGSHEN_SCORE=82.0`、`D1_WUHE_JISHEN_SCORE=55.0`；`INTRO_MONTH_STEM_WUHE_PTS=5.0`、`INTRO_MONTH_STEM_CHONG_PTS=-4.0`。`d1_pair(include_wuhe=True)`（初筛）与 `month_chassis` 月干关系接入；`INTRO_PARAM_REGISTRY` 新增 `I-D1`、`I-REF` 并扩展 `I-MONTH`。
+- **回归**：新增 4 条初筛测试（日主五合分值、月干五合 / 相冲、对称亮点补位、分位与白话 / CL2 报告）；全量 **276 passed**；旧双人 digest `4289c39817d8…` 不变；初筛示例 digest `c3d59c6909f6…`。
+- **网页**：`web/build_web.py` 重建，manifest `sha256=7449cf2634452eccba44198705976a0c04967065c8745bb2aa2f687395b369bb`，size `932000` bytes；CDP 回归（hero、雷达、role / marriage / self 摘要）consoleErrors=0、brokenImages=0。

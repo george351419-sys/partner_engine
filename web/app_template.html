@@ -188,6 +188,8 @@ button.on{background:var(--ink); color:#fff; border-color:var(--ink)}
 .chip.g4{border-color:#e0a59b; background:#fbeae6; color:#8c2c1f}
 .chip.warn{border-color:#e0b696; background:#fdf1e5; color:#8c4a1c}
 .chip.bad{border-color:#e0a59b; background:#fbeae6; color:#8c2c1f}
+.summary-mode{flex-basis:100%; font-size:11px; color:var(--muted); letter-spacing:.4px; margin:0 0 -2px 2px}
+.summary-note{flex-basis:100%; font-size:11px; color:var(--muted); line-height:1.55; margin:0 0 2px 2px; padding-top:2px; border-top:1px dashed var(--line-2)}
 .hidden{display:none !important}
 .empty{border:1px dashed var(--line); border-radius:14px; padding:34px 24px; text-align:center; color:var(--muted); background:linear-gradient(180deg,#fffdf8,#faf6ee)}
 .empty .big{font-family:"Songti SC","Noto Serif SC","STSong",serif; font-size:18px; color:var(--ink-2); margin-bottom:8px; letter-spacing:1px}
@@ -200,6 +202,7 @@ button.on{background:var(--ink); color:#fff; border-color:var(--ink)}
 .report{border-top:1px solid var(--line-2); padding-top:6px}
 .report h1{font-family:"Songti SC","Noto Serif SC","STSong",serif; font-size:22px; letter-spacing:1px; margin:18px 0 4px}
 .report h2{font-size:16px; margin:26px 0 10px; padding-left:11px; border-left:4px solid var(--accent); line-height:1.35; letter-spacing:.5px}
+.report h3{font-size:13.5px; margin:16px 0 6px; padding-left:9px; border-left:3px solid var(--gold); color:var(--ink-2); letter-spacing:.3px}
 .report p{margin:10px 0; color:var(--ink-2)}
 .report .md-li{margin:5px 0; padding-left:2px; color:var(--ink-2)}
 .report .md-li.lvl1{margin-left:20px}
@@ -210,8 +213,9 @@ button.on{background:var(--ink); color:#fff; border-color:var(--ink)}
 .report code{background:#f1eadc; border-radius:5px; padding:1px 5px; font-size:12px; font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; color:#6b3b2a; word-break:break-all}
 .report table{width:100%; border-collapse:collapse; margin:12px 0 16px; font-size:12px; display:block; overflow-x:auto; white-space:normal}
 .report th,.report td{border:1px solid var(--line); padding:6px 8px; text-align:left; vertical-align:top}
-.report th{background:#f5efe2; font-weight:700; color:var(--ink-2); white-space:nowrap}
+.report th{background:#f3ecdd; font-weight:700; color:var(--ink-2); white-space:nowrap}
 .report tr:nth-child(even) td{background:#fcf9f2}
+.report tbody tr:hover td{background:#faf4e8}
 .report hr{border:none; border-top:1px solid var(--line); margin:22px 0}
 .report strong{color:var(--ink)}
 .json-view{background:#1e2430; color:#e9e4d8; border-radius:12px; padding:14px 16px; font-size:11.5px; line-height:1.55; overflow:auto; max-height:72vh; font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; white-space:pre}
@@ -291,6 +295,70 @@ button.on{background:var(--ink); color:#fff; border-color:var(--ink)}
 .marriage-banner b{color:#6b2f26}
 .focus-grid{display:flex; flex-wrap:wrap; gap:6px 12px; margin-top:4px}
 .focus-grid .check{margin-top:2px; font-size:12px}
+
+/* ===== 初筛结果 Hero 与六向雷达（2026-12 体验改版） ===== */
+.intro-hero{position:relative; overflow:hidden; display:grid; grid-template-columns:minmax(0,1fr) 300px; gap:16px;
+  background:linear-gradient(135deg,#fffdf8 0%,#f8f3e8 100%); border:1px solid var(--line); border-radius:18px; padding:18px 18px 16px 22px; margin:4px 0 8px}
+.intro-hero::before{content:""; position:absolute; left:0; top:0; bottom:0; width:5px; background:var(--hero,#b0452d)}
+.intro-hero.lv-A{--hero:#2e7d4f; --hero-soft:#eaf5ee; --hero-line:#b9d9c5}
+.intro-hero.lv-B{--hero:#a97c2b; --hero-soft:#faf2df; --hero-line:#e2cc9f}
+.intro-hero.lv-C{--hero:#b0452d; --hero-soft:#f9e9e3; --hero-line:#e4c0b6}
+.intro-eyebrow{display:flex; align-items:center; gap:8px; flex-wrap:wrap; font-size:11.5px; color:var(--muted); letter-spacing:.4px}
+.intro-conf{display:inline-flex; align-items:center; gap:4px; font-size:11px; font-weight:700; border-radius:999px; padding:2px 9px; background:#eef4f1; color:#236057; border:1px solid #cddfd9}
+.intro-conf.cl3{background:#fbf2df; color:#7a5a12; border-color:#e3d2a4}
+.intro-conf.cl4{background:#fbeae6; color:#8c2c1f; border-color:#e8c1b8}
+.intro-title{font-family:"Songti SC","Noto Serif SC","STSong",serif; font-size:25px; line-height:1.28; letter-spacing:.5px; margin:7px 0 13px; color:var(--ink)}
+.intro-title .lv-mark{color:var(--hero); font-size:28px; font-weight:700}
+.intro-score-row{display:flex; align-items:center; gap:18px; flex-wrap:wrap}
+.intro-ring{--p:50; width:108px; height:108px; border-radius:50%; flex:0 0 auto; display:grid; place-items:center;
+  background:conic-gradient(var(--hero) calc(var(--p)*1%), #e9e0d1 0); box-shadow:0 8px 18px rgba(58,42,22,.08)}
+.intro-ring-inner{width:86px; height:86px; border-radius:50%; background:#fffdf8; display:flex; flex-direction:column; align-items:center; justify-content:center; line-height:1.05}
+.intro-ring-inner b{font-size:25px; font-weight:800; color:var(--hero); font-variant-numeric:tabular-nums}
+.intro-ring-inner span{font-size:9.5px; color:var(--muted); margin-top:4px; letter-spacing:.2px}
+.intro-score-side{flex:1; min-width:180px}
+.intro-pos{display:flex; align-items:center; gap:7px; flex-wrap:wrap; font-size:12px; color:var(--ink-2)}
+.pos-pill{display:inline-flex; align-items:center; font-size:12px; font-weight:800; border-radius:999px; padding:2px 9px;
+  background:var(--hero-soft); color:var(--hero); border:1px solid var(--hero-line); letter-spacing:.2px}
+.intro-bar{height:7px; border-radius:999px; background:#ebe2d3; margin:10px 0 4px; overflow:hidden}
+.intro-bar i{display:block; height:100%; border-radius:inherit; background:linear-gradient(90deg,var(--hero),#d59a5a); min-width:4px}
+.intro-bar-scale{display:flex; justify-content:space-between; font-size:10px; color:var(--muted)}
+.intro-action{margin:12px 0 0; font-size:13px; line-height:1.65; color:var(--ink-2); background:rgba(255,255,255,.72); border:1px solid var(--line-2); border-radius:11px; padding:9px 11px}
+.intro-action b{color:var(--hero)}
+.intro-metrics{display:flex; gap:7px; flex-wrap:wrap; margin-top:9px}
+.intro-metric{border:1px solid var(--line-2); background:rgba(255,255,255,.64); border-radius:10px; padding:5px 9px; min-width:110px}
+.intro-metric span{display:block; font-size:10px; color:var(--muted); letter-spacing:.3px}
+.intro-metric b{font-size:12px; color:var(--ink-2)}
+.intro-metric.warn{border-color:#e3d2a4; background:#fdf7e9}
+.intro-foot{margin-top:11px; font-size:10.5px; color:var(--muted); line-height:1.6}
+.intro-foot b{color:var(--ink-2)}
+.intro-hero-radar{align-self:center; min-width:0}
+.radar-box{background:rgba(255,253,248,.78); border:1px solid var(--line-2); border-radius:13px; padding:8px 8px 5px}
+.radar-title{font-size:11px; font-weight:700; color:var(--ink-2); display:flex; justify-content:space-between; gap:6px; align-items:center; padding:0 4px 1px}
+.radar-title span{font-weight:400; color:var(--muted); font-size:10px}
+.radar-svg{display:block; width:100%; height:auto; max-width:340px; margin:0 auto; -webkit-print-color-adjust:exact; print-color-adjust:exact}
+.radar-legend{display:flex; gap:12px; justify-content:center; flex-wrap:wrap; font-size:10.5px; color:var(--ink-2); padding:0 4px 3px}
+.radar-legend i{display:inline-block; width:8px; height:8px; border-radius:2px; margin-right:4px; vertical-align:0}
+.intro-details{margin:0 0 10px; font-size:10.5px; color:var(--muted)}
+.intro-details summary{cursor:pointer; font-weight:600; color:var(--muted); padding:2px 0 2px 2px; width:max-content; max-width:100%}
+.intro-details .body{margin-top:4px; padding:8px 10px; border:1px dashed var(--line); border-radius:10px; background:#fbf7ee; line-height:1.65}
+.radar-card{display:grid; grid-template-columns:minmax(250px,330px) minmax(0,1fr); gap:16px; align-items:center; border:1px solid var(--line); border-radius:14px;
+  background:linear-gradient(180deg,#fffdf8,#fbf7ee); padding:12px 14px; margin:8px 0 14px}
+.radar-card .radar-box{border:none; background:transparent; padding:0}
+.radar-side .rd-head{font-size:12.5px; font-weight:700; color:var(--ink); margin-bottom:3px}
+.radar-side .rd-sub{font-size:11px; color:var(--muted); line-height:1.6}
+.rd-group{margin-top:8px}
+.rd-label{font-size:10.5px; color:var(--muted); font-weight:700; letter-spacing:.3px; margin-bottom:3px}
+.rd-tag{display:inline-block; font-size:11px; font-weight:600; border-radius:999px; padding:2px 8px; margin:2px 4px 2px 0; border:1px solid}
+.rd-tag.comp{background:#e6f2ee; color:#1f5c55; border-color:#bfdbd2}
+.rd-tag.gap{background:#fbf1df; color:#8a6115; border-color:#e7d1a5}
+.rd-tag.overlap{background:#f5e8e4; color:#8c3b2c; border-color:#e3c1b9}
+.rd-none{font-size:11px; color:var(--muted)}
+@media (max-width:780px){
+  .intro-hero{grid-template-columns:1fr; padding:15px 14px 14px 18px}
+  .intro-hero-radar{max-width:340px; margin:0 auto; width:100%}
+  .radar-card{grid-template-columns:1fr}
+  .radar-card .radar-box{max-width:340px; margin:0 auto; width:100%}
+}
 @media (max-width:1060px){
   .layout{grid-template-columns:1fr}
   .form-panel{max-height:none; overflow:visible}
@@ -319,7 +387,9 @@ button.on{background:var(--ink); color:#fff; border-color:var(--ink)}
   .report table{display:table; width:100%; overflow:visible; white-space:normal}
   .report th,.report td{padding:4px 5px; font-size:10.5px}
   .report h1,.report h2{break-after:avoid}
-  .report blockquote,.report tr,.ev-card{break-inside:avoid}
+  .report blockquote,.report tr,.ev-card,.radar-card{break-inside:avoid}
+  .radar-card{grid-template-columns:minmax(220px,300px) minmax(0,1fr); gap:10px}
+  .intro-details{display:none !important}
 }
 </style>
 </head>
@@ -2141,13 +2211,111 @@ function addChip(label, value, cls){
   d.innerHTML = `<div class="k">${escapeHtml(label)}</div><div class="v">${escapeHtml(String(value))}</div>`;
   $("#summary").appendChild(d);
 }
+
+function summaryMode(text){
+  const box = $("#summary"); const d = document.createElement("div");
+  d.className = "summary-mode"; d.textContent = text; box.appendChild(d);
+}
+function summaryNote(text){
+  const box = $("#summary"); const d = document.createElement("div");
+  d.className = "summary-note"; d.textContent = text; box.appendChild(d);
+}
+
+const CL_INFO = {
+  CL1:{label:"高", desc:"出生时间与地点精确，且不受节气 / 时辰边界影响"},
+  CL2:{label:"中", desc:"出生时间精确，但出生地按城市推定或接近时辰边界；核心结论可用，边界敏感项需复核"},
+  CL3:{label:"低", desc:"出生时辰未知，按候选时辰给区间或保守端；涉时柱结论需补时辰后再看"},
+  CL4:{label:"不可用", desc:"关键出生信息缺失或冲突，暂不出报告"}
+};
+function clShort(cl){ const i = CL_INFO[cl]; return i ? (i.label + " · " + cl) : (cl || "—"); }
+const SIX_DIRS = ["经营与获利","创意与输出","决策与管理","资源与支持","行动与竞争","风险与承载"];
+function radarSvg(res){
+  const A = (res && res.persons && res.persons.A && res.persons.A.six_directions && res.persons.A.six_directions.scores) || {};
+  const B = (res && res.persons && res.persons.B && res.persons.B.six_directions && res.persons.B.six_directions.scores) || {};
+  const nameA = (res && res.persons && res.persons.A && res.persons.A.name) || "A";
+  const nameB = (res && res.persons && res.persons.B && res.persons.B.name) || "B";
+  const W = 340, H = 288, cx = 170, cy = 144, R = 88;
+  const pt = (r, i) => { const a = -Math.PI / 2 + i * Math.PI * 2 / 6; return [cx + r * Math.cos(a), cy + r * Math.sin(a)]; };
+  const poly = (r) => SIX_DIRS.map((_, i) => pt(r, i).map(v => v.toFixed(1)).join(",")).join(" ");
+  let g = "";
+  [25, 50, 75, 100].forEach(lv => { g += `<polygon points="${poly(R * lv / 100)}" fill="${lv === 100 ? "rgba(255,253,248,.55)" : "none"}" stroke="#d8ccb9" stroke-width="1"/>`; });
+  SIX_DIRS.forEach((d, i) => { const [x, y] = pt(R, i); g += `<line x1="${cx}" y1="${cy}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" stroke="#ddd1bf" stroke-width="1"/>`; });
+  SIX_DIRS.forEach((d, i) => {
+    const [x, y] = pt(R + 25, i);
+    const anchor = x > cx + 10 ? "start" : (x < cx - 10 ? "end" : "middle");
+    const dy = i === 0 ? "-2" : (i === 3 ? "9" : "4");
+    g += `<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="${anchor}" dy="${dy}" font-size="11.5" fill="#4e5868" font-weight="600">${escapeHtml(d)}</text>`;
+  });
+  const series = (scores, color, fill, nm) => {
+    const vals = SIX_DIRS.map(d => Math.max(0, Math.min(100, Number(scores[d]) || 0)));
+    const pts = SIX_DIRS.map((_, i) => pt(R * vals[i] / 100, i).map(v => v.toFixed(1)).join(",")).join(" ");
+    let h = `<polygon points="${pts}" fill="${fill}" stroke="${color}" stroke-width="2" stroke-linejoin="round"/>`;
+    SIX_DIRS.forEach((d, i) => {
+      const [x, y] = pt(R * vals[i] / 100, i);
+      h += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="2.6" fill="${color}"><title>${escapeHtml(nm)} · ${escapeHtml(d)} ${vals[i].toFixed(0)}</title></circle>`;
+    });
+    return h;
+  };
+  return `<svg class="radar-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="六向互补雷达图：${escapeHtml(nameA)} 对比 ${escapeHtml(nameB)}">${g}${series(A, "#1f5c55", "rgba(31,92,85,.16)", nameA)}${series(B, "#b0452d", "rgba(176,69,45,.13)", nameB)}</svg>`;
+}
+function radarLegend(res){
+  const na = (res && res.persons && res.persons.A && res.persons.A.name) || "A";
+  const nb = (res && res.persons && res.persons.B && res.persons.B.name) || "B";
+  return `<div class="radar-legend"><span><i style="background:#1f5c55"></i>A · ${escapeHtml(na)}</span><span><i style="background:#b0452d"></i>B · ${escapeHtml(nb)}</span></div>`;
+}
+function radarSummaryBox(res, note){
+  return `<div class="radar-box"><div class="radar-title">六向互补<span>${escapeHtml(note || "0—100 · 越外越强")}</span></div>${radarSvg(res)}${radarLegend(res)}</div>`;
+}
+function renderIntroSummary(res){
+  const box = $("#summary"); box.innerHTML = "";
+  const sc = res.score || {}, lv = sc.level || "C", total = Number(sc.total) || 0;
+  const cl = res.cl || "", conf = CL_INFO[cl] || {label:"—", desc:"置信度未标注"};
+  const pos = sc.position || {};
+  const pctRaw = Number(pos.percentile);
+  const pct = Number.isFinite(pctRaw) ? Math.max(0, Math.min(100, pctRaw)) : Math.max(0, Math.min(100, total));
+  const posTxt = [pos.band || "—", pos.label || ""].filter(Boolean).join(" · ");
+  const cl3 = res.cl3_range;
+  const win = res.window || {}, mon = res.month_chassis || {};
+  const winTxt = win.label ? `${win.label} ${Number(win.score).toFixed(1)}` : "";
+  const monTxt = mon.subtype ? `${mon.subtype} ${Number(mon.score).toFixed(1)}` : "";
+  const metrics = [
+    winTxt ? `<div class="intro-metric"><span>大运流年</span><b>${escapeHtml(winTxt)}</b></div>` : "",
+    monTxt ? `<div class="intro-metric"><span>月令底盘</span><b>${escapeHtml(monTxt)}</b></div>` : "",
+    cl3 ? `<div class="intro-metric warn"><span>时辰未知区间（基准 ${total.toFixed(1)}）</span><b>${Number(cl3.min).toFixed(1)}—${Number(cl3.max).toFixed(1)}</b></div>` : ""
+  ].join("");
+  box.innerHTML = `
+  <div class="intro-hero lv-${escapeHtml(lv)}">
+    <div class="intro-hero-main">
+      <div class="intro-eyebrow"><span>初识期八字初筛</span><span class="intro-conf ${cl === "CL3" ? "cl3" : (cl === "CL4" ? "cl4" : "")}">置信 ${escapeHtml(conf.label)} · ${escapeHtml(cl || "—")}</span></div>
+      <div class="intro-title"><span class="lv-mark">${escapeHtml(lv)}</span> · ${escapeHtml(sc.title || "")}</div>
+      <div class="intro-score-row">
+        <div class="intro-ring" style="--p:${Math.max(0, Math.min(100, total))}" title="双人盘面倾向分 ${total.toFixed(1)} / 100"><div class="intro-ring-inner"><b>${total.toFixed(1)}</b><span>盘面倾向分 / 100</span></div></div>
+        <div class="intro-score-side">
+          <div class="intro-pos"><span class="pos-pill">${escapeHtml(posTxt)}</span><span>约高于 ${pct.toFixed(0)}% 的参考组合</span></div>
+          <div class="intro-bar" title="参考分位 P${pct.toFixed(0)}"><i style="width:${pct}%"></i></div>
+          <div class="intro-bar-scale"><span>P0 低</span><span>参考中位 P50</span><span>P100 高</span></div>
+        </div>
+      </div>
+      <div class="intro-action"><b>建议：</b>${escapeHtml(sc.action || "")}</div>
+      ${metrics ? `<div class="intro-metrics">${metrics}</div>` : ""}
+      <div class="intro-foot"><b>${escapeHtml(conf.label)}置信 ${escapeHtml(cl || "—")}</b>：${escapeHtml(conf.desc)}。参考水位来自固定种子样本（N=${escapeHtml(String(pos.n || "—"))}），不是成功率或人群统计。</div>
+    </div>
+    <div class="intro-hero-radar">${radarSummaryBox(res, "0—100 · 越外越强")}</div>
+  </div>
+  <details class="intro-details"><summary>读分与边界说明</summary><div class="body">
+    <div><b>模式</b>：初识期八字初筛（intro）· 仅比较双方盘面的互补 / 张力信号。</div>
+    <div><b>置信度 ${escapeHtml(clShort(cl))}</b>：${escapeHtml(conf.desc)}。</div>
+    ${cl3 ? `<div><b>时辰未知区间</b>：${Number(cl3.min).toFixed(1)}—${Number(cl3.max).toFixed(1)}（候选时辰保守端 ${total.toFixed(1)}；补时辰后可收窄）。</div>` : ""}
+    <div><b>边界</b>：不是合作成功率，不是任何一方的个人评分；不评级、不排名、不淘汰备选。</div>
+    <div><b>参考水位</b>：P0—P100 来自 N=${escapeHtml(String(pos.n || "—"))} 组随机构造样本（${escapeHtml(pos.reference_version || "—")}），属于工程参照，不是人群统计。</div>
+  </div></details>`;
+  box.classList.remove("hidden");
+}
 const ROLE_STATUS_CN = {sufficient:"线索较充分", partial:"部分线索", insufficient:"信息不足", uncovered:"暂无足够信号"};
 function renderSummary(res){
   const box = $("#summary"); box.innerHTML = ""; box.classList.remove("hidden");
   if(!res.ok){
-    if(res.mode === "intro") addChip("模式", "初识期八字初筛", "");
-    if(res.mode === "role") addChip("模式", "角色关系观察", "");
-    if(res.mode === "marriage") addChip("模式", res.entry === "self" ? "我的婚姻底色 · 单人" : "婚恋合盘 · 双人", "");
+    summaryMode(res.mode === "intro" ? "初识期八字初筛" : (res.mode === "role" ? "角色关系观察" : (res.mode === "marriage" ? (res.entry === "self" ? "我的婚姻底色 · 单人" : "婚恋合盘 · 双人") : "关系诊断")));
     addChip("状态", "拒出报告", "bad");
     addChip("代码", res.code || "CL4", "bad");
     if((res.mode === "intro" || res.mode === "role" || res.mode === "marriage") && res.reason) addChip("原因", res.reason, "bad");
@@ -2156,10 +2324,10 @@ function renderSummary(res){
   if(res.mode === "marriage"){
     const isSelf = res.entry === "self";
     const unknownHour = res.cl === "CL3";
-    addChip("模式", isSelf ? "我的婚姻底色 · 单人" : "婚恋合盘 · 双人五维观察", "");
+    summaryMode(isSelf ? "我的婚姻底色 · 单人" : "婚恋合盘 · 双人五维观察");
     if(res.stage_label) addChip("关系阶段", res.stage_label, "");
     if(res.rel_type_label) addChip("关系类型", res.rel_type_label, "");
-    if(res.cl) addChip("置信度", res.cl, unknownHour ? "warn" : "");
+    if(res.cl) addChip("置信度", clShort(res.cl), unknownHour ? "warn" : "");
     if(res.cl3_supplement_diff && res.cl3_supplement_diff.summary) addChip("补时辰变化", res.cl3_supplement_diff.summary, "warn");
     if(isSelf){
       const prof = res.self_profile || {};
@@ -2175,7 +2343,7 @@ function renderSummary(res){
         }
       }
       if(unknownHour) addChip("状态", "CL3 时辰未知 · 仅展示夫妻宫已知线索", "warn");
-      addChip("边界", "单人模式 · 无总分 · 不打分不排名", "");
+      summaryNote("单人模式 · 无总分 · 不打分不排名");
     } else {
       const dims = res.dimensions || {};
       ["DAY","SUPPLY","TONE","FRICTION","MONTH_STRUCT"].forEach(k => {
@@ -2200,16 +2368,16 @@ function renderSummary(res){
         addChip("未来 5 年议题", "未开启（可勾选“开启大运 / 未来 5 年议题观察”）", "");
       }
       if(unknownHour) addChip("状态", "CL3 时辰未知 · 不出综合指数", "warn");
-      addChip("边界", "主报告不出总分 / A/B/C 档 · 非成功率 · 不判断去留", "");
+      summaryNote("主报告不出总分 / A/B/C 档 · 非成功率 · 不判断去留");
     }
     return;
   }
   if(res.mode === "role"){
-    addChip("模式", "角色关系观察", "");
+    summaryMode("角色关系观察");
     addChip("角色", res.role_label || "—", "");
     if(res.subtype_label) addChip("子类型", res.subtype_label, "");
     addChip("类别", res.tier === "B" ? "边界核验型 · B 类" : "双向观察型 · A 类", res.tier === "B" ? "warn" : "");
-    if(res.cl) addChip("置信度", res.cl, res.cl === "CL3" ? "warn" : "");
+    if(res.cl) addChip("置信度", clShort(res.cl), res.cl === "CL3" ? "warn" : "");
     addChip("证据状态", ROLE_STATUS_CN[res.evidence_status] || res.evidence_status || "—", res.evidence_status === "insufficient" ? "warn" : "");
     if(res.evidence_status === "insufficient" && Array.isArray(res.notes) && res.notes.length){
       addChip("信息提示", res.notes.join("；"), "warn");
@@ -2231,36 +2399,20 @@ function renderSummary(res){
           d.evidence_status === "uncovered" || d.evidence_status === "insufficient" ? "warn" : "");
       }
     });
-    addChip("边界", "不出适配分 · 不出档位 · 不排名", "");
+    summaryNote("不出适配分 · 不出档位 · 不排名");
     return;
   }
   if(res.status === "待澄清"){
     addChip("状态", "待澄清 · 不出档位", "warn");
-    addChip("置信度", res.cl || "—", "");
+    addChip("置信度", clShort(res.cl), "");
     return;
   }
   if(res.mode === "intro" && res.score){
-    const sc = res.score, lvlCls = sc.level === "A" ? "g1" : (sc.level === "B" ? "g2" : "g3");
-    addChip("模式", "初识期八字初筛", "");
-    addChip("置信度", res.cl || "—", "");
-    if(res.cl3_range){
-      const rng = res.cl3_range;
-      addChip("区间分", rng.min.toFixed(1) + "—" + rng.max.toFixed(1), "warn");
-      if(rng.unknown_names && rng.unknown_names.length) addChip("时辰未知", rng.unknown_names.join("、") + "（候选时辰区间）", "warn");
-      addChip("基准（保守端）", rng.base_level + " · " + rng.base_level_name, rng.base_level === "A" ? "g1" : (rng.base_level === "B" ? "g2" : "g3"));
-      if(!rng.same_level) addChip("上限档（参考）", rng.ceiling_level + " · " + rng.ceiling_level_name, rng.ceiling_level === "A" ? "g1" : (rng.ceiling_level === "B" ? "g2" : "g3"));
-    } else {
-      addChip("双人盘面倾向分", sc.total.toFixed(1) + " / 100", lvlCls);
-    }
-    addChip("初筛倾向", sc.level + " · " + sc.title, lvlCls);
-    if(res.cl3_range) addChip("基准分", sc.total.toFixed(1), "");
-    if(res.window) addChip("大运流年", res.window.label + " " + Number(res.window.score).toFixed(1), res.window.score >= 62 ? "g1" : (res.window.score <= 38 ? "g3" : ""));
-    if(res.month_chassis) addChip("月令底盘", res.month_chassis.subtype + " " + Number(res.month_chassis.score).toFixed(1), res.month_chassis.score >= 65 ? "g1" : (res.month_chassis.score <= 35 ? "g3" : ""));
-    addChip("边界", "非成功率 · 不评级 · 不排名", "");
+    renderIntroSummary(res);
     return;
   }
   const g = res.grading;
-  if(res.cl) addChip("置信度", res.cl, "");
+  if(res.cl) addChip("置信度", clShort(res.cl), "");
   if(res.cl3_range){
     const rng = res.cl3_range;
     if(rng.display_mode === "same"){
@@ -2436,8 +2588,29 @@ function renderEvidenceLedger(ledger){
     <div class="ev-filters" role="group" aria-label="按证据类别筛选">${filters}</div>
     <div class="ev-list">${items}</div>`;
 }
+function enhanceIntroReport(reportEl, res){
+  if(!res || !res.ok || res.mode !== "intro") return;
+  const h2 = Array.from(reportEl.querySelectorAll("h2")).find(h => h.textContent.includes("双人结构匹配"));
+  if(!h2) return;
+  const groups = ((res.relationship || {}).D9a || {}).groups || {};
+  const tag = (cls, arr) => (arr && arr.length)
+    ? arr.map(x => `<span class="rd-tag ${cls}">${escapeHtml(x)}</span>`).join("")
+    : `<span class="rd-none">无</span>`;
+  const wrap = document.createElement("div");
+  wrap.className = "radar-card";
+  wrap.innerHTML = `${radarSummaryBox(res, "0—100 · 越外越强")}
+    <div class="radar-side">
+      <div class="rd-head">六向雷达怎么读</div>
+      <div class="rd-sub">六个方向依次是经营与获利、创意与输出、决策与管理、资源与支持、行动与竞争、风险与承载；线越靠外代表该方向盘面信号越强（0—100）。</div>
+      <div class="rd-group"><div class="rd-label">互补项 · 一方强、一方可借力</div>${tag("comp", groups["互补"])}</div>
+      <div class="rd-group"><div class="rd-label">共同缺口 · 两人都偏弱，需现实补位</div>${tag("gap", groups["缺口"])}</div>
+      <div class="rd-group"><div class="rd-label">重叠项 · 方向同质或都偏强</div>${tag("overlap", groups["重叠"])}</div>
+    </div>`;
+  h2.insertAdjacentElement("afterend", wrap);
+}
 function enhanceReport(reportEl, res){
   if(res && res.mode === "role") return;
+  if(res && res.mode === "intro") enhanceIntroReport(reportEl, res);
   const ledger = res && res.evidence_ledger;
   if(!Array.isArray(ledger) || !ledger.length) return;
   const h2 = Array.from(reportEl.querySelectorAll("h2")).find(h => h.textContent.includes("证据账本") || h.textContent.includes("依据账本"));

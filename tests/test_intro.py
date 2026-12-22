@@ -5,7 +5,7 @@ from __future__ import annotations
 import copy
 import json
 
-from partner_engine.intro import analyze_intro, _single_profile, month_chassis, DISCLAIMERS
+from partner_engine.intro import analyze_intro, _single_profile, month_chassis, _pair_highlights, DISCLAIMERS
 from partner_engine.report import render_intro_markdown
 from partner_engine.six_directions import six_direction_scores
 
@@ -462,3 +462,62 @@ def test_intro_report_uses_intro_consent_label():
     md = render_intro_markdown(analyze_intro(_sample_input()))
     assert "初筛前确认记录" in md
     assert "生成前确认记录" not in md
+
+
+def test_d1_wuhe_scoring(make_chart):
+    from partner_engine.dimensions_c import d1_pair
+    a = make_chart("A", ["甲子", "乙丑", "甲午", "丙寅"], ["木"], ["金"])
+    b_neu = make_chart("B", ["甲子", "乙丑", "己未", "丙寅"], ["水"], ["火"])   # 克方木为中性
+    b_use = make_chart("B", ["甲子", "乙丑", "己未", "丙寅"], ["木"], ["火"])
+    b_ji = make_chart("B", ["甲子", "乙丑", "己未", "丙寅"], ["水"], ["木"])
+    legacy = d1_pair(a, b_neu)
+    assert legacy["subtype"] == "相克" and legacy["score"] == 70.0 and "wuhe" not in legacy
+    m = d1_pair(a, b_neu, include_wuhe=True)
+    assert m["subtype"] == "五合" and m["wuhe"] is True and m["score"] == 72.0
+    assert "甲己合土" in m["detail"] and "合中带克" in m["detail"]
+    assert d1_pair(a, b_use, include_wuhe=True)["score"] == 82.0
+    assert d1_pair(a, b_ji, include_wuhe=True)["score"] == 55.0
+
+
+def test_month_chassis_handles_stem_wuhe_and_chong(make_chart):
+    a = make_chart("A", ["庚午", "甲寅", "甲子", "丙寅"], ["木", "水"], ["金", "火"])
+    b_he = make_chart("B", ["辛酉", "己亥", "乙亥", "己卯"], ["木", "水"], ["金", "火"])
+    m = month_chassis(a, b_he)
+    assert m["month_stem_relation"] == "五合"
+    assert m["month_stem_relation_points"] == 5.0
+    assert "甲己" in m["month_stem_relation_note"] and "不直接作吉论" in m["month_stem_relation_note"]
+    assert "月干关系 五合（+5）" in m["detail"] and "月干关系：五合" in m["plain"]
+    b_chong = make_chart("B", ["辛酉", "庚亥", "乙亥", "己卯"], ["木", "水"], ["金", "火"])
+    m2 = month_chassis(a, b_chong)
+    assert m2["month_stem_relation"] == "相冲"
+    assert m2["month_stem_relation_points"] == -4.0
+
+
+def test_highlights_are_symmetric_with_fallback():
+    pa = {"name": "A", "strengths": [],
+          "traits": [{"code": "T-A", "kind": "trait", "title": "节奏偏稳", "detail": "做事稳。后续说明"}],
+          "risks": []}
+    pb = {"name": "B", "strengths": [
+        {"code": "S-GEJU", "kind": "strength", "title": "格局成格", "detail": "承载力较强。后续说明"},
+        {"code": "S-BAL", "kind": "strength", "title": "旺衰中和", "detail": "节奏稳定。后续说明"}],
+          "traits": [], "risks": []}
+    pairs = _pair_highlights(pa, pb)
+    assert len(pairs) == 2
+    assert pairs[0]["a"]["fallback"] is True and pairs[0]["b"]["fallback"] is False
+    assert pairs[0]["a"]["title"] == "节奏偏稳"
+    assert all(p["a"]["name"] == "A" and p["b"]["name"] == "B" for p in pairs)
+
+
+def test_intro_score_position_and_plain_language():
+    r = analyze_intro(_sample_input())
+    pos = r["score"]["position"]
+    assert pos["band"].startswith("P") and "–P" in pos["band"]
+    assert pos["n"] == 800 and pos["reference_version"] == "intro-ref-2026.1"
+    assert 0 <= pos["percentile"] <= 100
+    assert "补给" in r["score"]["breakdown"]["D3"]["detail"] or "中性" in r["score"]["breakdown"]["D3"]["detail"]
+    assert "Index=" not in r["score"]["breakdown"]["D3"]["detail"]
+    md = render_intro_markdown(r)
+    assert "**中 · CL2**" in md and "读表说明" in md
+    assert "盘面亮点 / 可借力点（双方对照）" in md
+    assert "天干五合检查" in md
+    assert "参考水位 **P" in md

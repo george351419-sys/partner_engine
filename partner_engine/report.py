@@ -884,6 +884,19 @@ def _intro_profile_lines(tag: str, p: dict) -> list[str]:
     return lines
 
 
+_CL_LABEL = {
+    "CL1": ("高", "出生时间与地点精确，且不在节气 / 时辰边界附近"),
+    "CL2": ("中", "时间精确但接近时辰边界，或出生地按城市推定；核心结论可用，边界敏感项需复核"),
+    "CL3": ("低", "出生时辰未知；按候选时辰给区间或保守端，涉时柱结论需补时辰后再看"),
+    "CL4": ("不可用", "关键出生信息缺失或冲突，暂不出具报告"),
+}
+
+
+def _cl_display(cl: str) -> str:
+    label, meaning = _CL_LABEL.get(cl, ("未知", "置信度未标注"))
+    return f"**{label} · {cl or '—'}**（{meaning}）"
+
+
 def render_intro_markdown(result: dict) -> str:
     """初筛模式 Markdown 报告：轻量、可读、带行动建议与现实核验清单。"""
     meta = result.get("meta") or {}
@@ -913,14 +926,26 @@ def render_intro_markdown(result: dict) -> str:
 
     # 1 初筛结论
     lines += ["## 1 初筛结论", ""]
-    lines += [f"- **初筛倾向**：**{sc['level']} · {sc['title']}**（双人盘面倾向分 {sc['total']} / 100）",
+    pos = sc.get("position") or {}
+    pos_txt = ""
+    if pos.get("band") and pos.get("percentile") is not None:
+        pos_txt = f"；参考水位 **{pos['band']}**（{pos.get('label', '')}，约高于 {pos['percentile']:.0f}% 的参考组合）"
+    lines += [f"- **初筛倾向**：**{sc['level']} · {sc['title']}**（双人盘面倾向分 {sc['total']} / 100{pos_txt}）",
               f"- **行动层**：{sc['level_name']}",
-              f"- **建议**：{sc['action']}",
-              f"- **边界**：倾向分只比较这组两人在八字盘面上的互补 / 张力信号，**不是合作成功率，也不是任何一方的个人评分**；不排名、不淘汰备选。",
-              f"- **置信度**：{result.get('cl', '—')}"]
+              f"- **建议**：{sc['action']}"]
     if cl3:
         lines.append(f"- **时辰未知区间（CL3）**：{cl3['display_text']}；以下盘面亮点 / 风险 / 双人维度均按保守端候选时辰盘面展示")
-    if result.get("highlights"):
+    pairs = result.get("highlight_pairs") or []
+    if pairs:
+        def _cell(x: dict) -> str:
+            tag = "（非强项）" if x.get("fallback") else ""
+            return f"{tag}**{x['title']}** — {x['detail']}"
+        lines += ["", "**盘面亮点 / 可借力点（双方对照）**", ""]
+        lines += _table([f"A · {pa['name']}", f"B · {pb['name']}"],
+                        [[_cell(hp["a"]), _cell(hp["b"])] for hp in pairs])
+        for h in (result.get("shared_highlights") or []):
+            lines.append(f"- {h}")
+    elif result.get("highlights"):
         lines += ["", "**盘面亮点 / 可借力点**", ""]
         for h in result["highlights"]:
             lines.append(f"- {h}")
@@ -933,7 +958,11 @@ def render_intro_markdown(result: dict) -> str:
                     [[v["name"], f"{v['score']:.1f}", f"{v['weight']:.0%}" if v["weight"] else "不计分",
                       f"{v['contribution']:.2f}" if v["weight"] else "—", v["detail"]]
                      for v in sc["breakdown"].values()])
-    lines.append("")
+    lines += [
+        "",
+        f"> **读表说明**：置信度 {_cl_display(result.get('cl', ''))}。倾向分只比较这组两人在八字盘面上的互补 / 张力信号，**不是合作成功率，也不是任何一方的个人评分**；不排名、不淘汰备选。参考水位来自固定种子的随机构造样本（N={pos.get('n', '—')}），是工程参照，不是人群统计。",
+        "",
+    ]
 
     # 2 双方命盘摘要
     lines += ["## 2 双方命盘摘要", ""]
@@ -972,15 +1001,17 @@ def render_intro_markdown(result: dict) -> str:
     # 4 月令协作底盘
     lines += ["## 4 月令协作底盘（合伙核心）", "",
               f"- **结论**：**{month['subtype']}**（{month['score']:.1f} 分）",
-              f"- **盘面事实**：{month['detail']}",
+              f"- **通俗解读**：{month.get('plain') or month['detail']}",
+              f"- **天干五合检查**：{month.get('month_stem_relation_note') or f'月干关系为「{month.get("month_stem_relation", "无")}」，无五合（五合代表默契 / 绑定与牵制并存的信号，不直接判吉）；日主关系 D1 已检查日主五合（合中带克，保留喜忌方向）。'}",
               f"- **月干十神**：B 月干对 A 为 {month['month_stem_tg']['B月干对A']}；A 月干对 B 为 {month['month_stem_tg']['A月干对B']}",
+              f"- **计算明细**：{month['detail']}",
               f"- **口径说明**：{month['note']}", ""]
 
     # 5 双人结构匹配
     lines += ["## 5 双人结构匹配（日主 / 五行 / 六向 / 刑冲）", ""]
     lines += _table(["维度", "结论", "得分", "盘面事实"],
                     [[rel["D1"]["name"], rel["D1"]["subtype"], f"{rel['D1']['score']:.1f}", rel["D1"]["detail"]],
-                     [rel["D3"]["name"], rel["D3"]["subtype"], f"{rel['D3']['score']:.1f}", rel["D3"]["detail"]],
+                     [rel["D3"]["name"], rel["D3"]["subtype"], f"{rel['D3']['score']:.1f}", rel["D3"].get("plain") or rel["D3"]["detail"]],
                      [rel["D9a"]["name"], rel["D9a"]["subtype"], f"{rel['D9a']['score']:.1f}", rel["D9a"]["detail"]],
                      [rel["D4"]["name"], rel["D4"]["subtype"], f"{rel['D4']['score']:.1f}", rel["D4"]["detail"]],
                      [rel["D2"]["name"] + "（仅角色标签）", rel["D2"]["subtype"], "不计分", rel["D2"]["detail"]]])

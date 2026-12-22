@@ -6,7 +6,7 @@
 ![group](https://img.shields.io/badge/group--M0-3%E2%80%948%20partners-0ea5e9)
 ![marriage](https://img.shields.io/badge/marriage--2.0-spec%20v1.4-7c3aed)
 ![python](https://img.shields.io/badge/Python-3.10%2B-0f766e)
-![tests](https://img.shields.io/badge/tests-272%20passed-16a34a)
+![tests](https://img.shields.io/badge/tests-276%20passed-16a34a)
 ![local-first](https://img.shields.io/badge/privacy-local--first-475569)
 
 `partner_engine` 是一套**确定性规则引擎**：以中国传统命理中的干支、十神、旺衰、喜用、大运流年作为结构化语言，叠加现代产品化的治理条款、能力证据、双向视角与不确定性分级，用于观察合伙关系、初识期搭档、职场角色互动与亲密关系。
@@ -134,7 +134,7 @@
 | 模式 | 面向场景 | 核心输出 | 评分与档位 | CLI / 入口 |
 |---|---|---|---|---|
 | **完整合伙诊断** | 已有合作意向或正在合伙，愿意补充结构、治理、能力与时间轴信息 | 五维结构、C/R/K/V/P/G 计算链、未来三年压力日历、双视角六类对比、15 行四类证据账本、13 章 Markdown 报告 | 输出 G1—G4 档位与完整封顶解释 | `analyze` / `engine.analyze_partnership` |
-| **初识期八字初筛** | 刚认识潜在搭档、同时比较多个备选，只需要轻量盘面预览 | 月令协作底盘、单人盘行为倾向假设、未来 3 年大运流年窗口、六类双视角、10 章轻量报告 | 输出双人盘面倾向分（0—100）与 A/B/C 行动提示；不输出个人分、不排名 | `intro` / `intro.analyze_intro` |
+| **初识期八字初筛** | 刚认识潜在搭档、同时比较多个备选，只需要轻量盘面预览 | 月令协作底盘、单人盘行为倾向假设、未来 3 年大运流年窗口、六向雷达、对称亮点、参考分位水位、10 章轻量报告 | 输出双人盘面倾向分（0—100）与 A/B/C 行动提示；不输出个人分、不排名 | `intro` / `intro.analyze_intro` |
 | **角色化关系观察** | 平级 / 领导 / 导师 / 下属 / 保姆育儿嫂等具体角色互动 | 双向线索、行为倾向假设（A 类）、关系假设、证据状态、现实核验清单；B 类只做互动假设与核验，不评价候选人 | 不输出 0—100 关系指数、档位、名次或人员选择结论 | `role` / `role_engine.analyze_role` |
 | **婚恋合盘 / 我的婚姻底色** | 双人合盘（`couple`）或单人自我观察（`self`） | 五维结构观察、双方/单人相处倾向假设、关系观察卡、未来 5 年关系议题观察、证据账本；`self` 看夫妻宫十神、十神结构、伴侣星线索与个人议题 | **主报告不出总分与 A/B/C 档**；仅内部调试字段保留 `internal_index`；`self` 无总分、不排名；行为线索不判定人品、忠诚度、能力或可靠性 | `marriage` / `marriage_engine.analyze_marriage` |
 | **多人合伙（群组 M0）** | 3 人及以上商业合伙人，需要看有向关系、群体结构、角色覆盖与股东会治理 | L1 个体（含行为倾向假设）/ L2 双人有向 / L3 群体涌现 / L4 股东会联盟沙盘 / L5 现实能力与留一敏感性；CL3 候选门控；证据账本与 Markdown 报告 | **不输出团队总分、成员排名、淘汰建议、自动 CEO 推荐或成败概率**；引擎支持 3—8 人，产品 M0 建议 3—5 人 | `group` / `group_engine.analyze_group_partnership` |
@@ -539,7 +539,7 @@ $$
 
 当前版本 `0.7.8`：
 
-- 全量 **272 passed**：双人引擎与规则 125 条 + 婚恋规格测试 106 条 + 群组 M0 `tests/test_group.py` 41 条；
+- 全量 **276 passed**：双人引擎、初筛与规则 129 条（其中初筛 34 条）+ 婚恋规格测试 106 条 + 群组 M0 `tests/test_group.py` 41 条；
 - 旧双人引擎 `0.7.8`、旧示例输出与 digest `4289c39817d8…` 逐字节保持兼容；
 - 分支覆盖率（婚恋基线）：`marriage_dimensions.py` 93% / `marriage_engine.py` 91% / `marriage_profiles.py` 100% / `report.py` 90%；
 - 覆盖规格硬验收向量、五维公式、CL3 门控与 12 时辰不变性、非法输入拒出、确定性 digest、报告禁用词、群组有向网络 / 跨盘候选边界 / 精确联盟枚举 / CL3 超限降级 / 留一敏感性等；
@@ -681,7 +681,8 @@ partner_engine/
 │   ├── grading.py                # C 惩罚链、档位矩阵、K/V 封顶
 │   ├── l1_gates.py               # L1 标签
 │   ├── engine.py                 # analyze_partnership 编排
-│   ├── intro.py                  # 初识期八字初筛 intro-1.2
+│   ├── intro.py                  # 初识期八字初筛 intro-1.2（2026-12 体验修订）
+│   ├── intro_reference.py        # 倾向分参考分位表（N=800，固定种子，由 scripts/intro_score_reference.py 生成）
 │   ├── role_profiles.py          # 角色配置与 B 类边界
 │   ├── role_engine.py            # 角色化关系观察 role-1.0
 │   ├── marriage_profiles.py      # 婚恋配置、规则/参数登记、文案库
@@ -730,7 +731,7 @@ partner_engine/
 - 当前引擎版本：`0.7.8`
 - 婚恋算法：`marriage-2.0`（规格 `v1.4`）
 - 完整合伙诊断：规格 `v1.7` / PRD `v3.3` / 规则 `1.7.0`
-- 初筛：`intro-1.2`
+- 初筛：`intro-1.2`（2026-12 体验与可读性修订：置信度中文化、参考分位 P0—P100、对称亮点、六向雷达、日主 / 月干五合纳入初筛）
 - 角色观察：`role-1.0`
 - 行为倾向假设：`behavior-0.1`
 - 多人合伙群组 M0：`group-0.1.0` / Schema `group-0.1`（引擎版本仍为 `0.7.8` 以保持旧契约兼容）
@@ -741,7 +742,7 @@ partner_engine/
 | 示例 | 结果 | 说明 |
 |---|---|---|
 | 完整合伙诊断 | G3 / CL2 | `examples/sample_output.json` |
-| 初筛 | C / CL2，倾向分 49.4 | `examples/sample_intro_output.json` |
+| 初筛 | C / CL2，倾向分 49.4（P40—P50） | `examples/sample_intro_output.json`，digest `c3d59c6909f6…` |
 | 角色平级观察 | CL2 / 线索较充分 | `examples/sample_role_output.json` |
 | 婚恋合盘 `couple` | CL2 / 内部指数 54.2（不展示总分） | digest `75b185dc8d06…` |
 | 我的婚姻底色 `self` | CL2 / 无总分 | digest `90c0043274e6…` |

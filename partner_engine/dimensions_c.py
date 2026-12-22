@@ -6,7 +6,7 @@ from . import constants as K
 from .bazi_adapter import Chart, compute_shares
 from .ten_gods import (
     HIDDEN_STEMS, STEM_ELEMENT, BRANCH_ELEMENT, SHENG, KE, KE_BY, ELEMENTS,
-    dm_relation, branch_relation, stem_relation, tg_cat,
+    dm_relation, branch_relation, stem_relation, tg_cat, GAN_WUHE,
 )
 from .six_directions import six_direction_scores, DIRECTIONS
 
@@ -18,10 +18,13 @@ def _r1(x: float) -> float:
 # ---------------------------------------------------------------------------
 # D1 日主关系
 # ---------------------------------------------------------------------------
-def d1_pair(a: Chart, b: Chart, *, neutral_separate: bool = False) -> dict:
+def d1_pair(a: Chart, b: Chart, *, neutral_separate: bool = False, include_wuhe: bool = False) -> dict:
     ga, gb = a.day_gan, b.day_gan
     ea, eb = a.day_element, b.day_element
     rel = dm_relation(ga, gb)
+    wuhe = bool(include_wuhe and ga != gb and frozenset((ga, gb)) in GAN_WUHE)
+    wuhe_el = {"甲己": "土", "乙庚": "金", "丙辛": "水", "丁壬": "木", "戊癸": "火"}.get("".join(
+        x for x in "甲乙丙丁戊己庚辛壬癸" if x in (ga, gb)), "")
     if rel == "同气":
         sub = "同气_比肩" if ga == gb else "同气_劫财"
         s = K.D1_SCORES[sub]
@@ -31,27 +34,33 @@ def d1_pair(a: Chart, b: Chart, *, neutral_separate: bool = False) -> dict:
         s = K.D1_SCORES["相生"]
         desc = f"相生（{ga}→{gb}）" if rel == "a生b" else f"相生（{gb}→{ga}）"
     else:
-        sub = "相克"
+        sub = "五合" if wuhe else "相克"
         if rel == "a克b":       # A 克 B，B 为被克方，克方 A
             victim, controller = b, a
-            desc = f"相克（{ga}克{gb}，{gb}为被克方）"
+            desc = (f"日主五合（{ga}{gb}合{wuhe_el}，合中带克；{gb}为被克方）" if wuhe
+                    else f"相克（{ga}克{gb}，{gb}为被克方）")
         else:
             victim, controller = a, b
-            desc = f"相克（{gb}克{ga}，{ga}为被克方）"
+            desc = (f"日主五合（{gb}{ga}合{wuhe_el}，合中带克；{ga}为被克方）" if wuhe
+                    else f"相克（{gb}克{ga}，{ga}为被克方）")
         ce = controller.day_element
         if ce in victim.yongshen:
-            s = K.D1_KE_YONGSHEN_SCORE
+            s = K.D1_WUHE_YONGSHEN_SCORE if wuhe else K.D1_KE_YONGSHEN_SCORE
             desc += f"；被克方以克方{ce}为用神"
         elif neutral_separate and ce in victim.neutral:
             # 群组口径：中性单列，不并入忌神；旧双人调用保持 default False 兼容
-            s = K.D1_SCORES["相克"]
+            s = K.D1_WUHE_SCORE if wuhe else K.D1_SCORES["相克"]
             desc += f"；被克方以克方{ce}为中性（单列，不并入忌神）"
         elif ce in victim.jishen:
-            s = K.D1_KE_JISHEN_SCORE
+            s = K.D1_WUHE_JISHEN_SCORE if wuhe else K.D1_KE_JISHEN_SCORE
             desc += f"；被克方以克方{ce}为忌神"
         else:
-            s = K.D1_SCORES["相克"]
-    return {"key": "D1", "name": "日主关系", "score": _r1(s), "subtype": sub, "detail": desc, "label": "日主"}
+            s = K.D1_WUHE_SCORE if wuhe else K.D1_SCORES["相克"]
+    out = {"key": "D1", "name": "日主关系", "score": _r1(s), "subtype": sub,
+           "detail": desc, "label": "日主"}
+    if include_wuhe:
+        out["wuhe"] = wuhe
+    return out
 
 
 # ---------------------------------------------------------------------------
@@ -154,7 +163,7 @@ def element_contributions(src: Chart, dst: Chart) -> list[dict]:
     ]
 
 
-def d3_supply_demand(a: Chart, b: Chart) -> dict:
+def d3_supply_demand(a: Chart, b: Chart, *, include_plain: bool = False) -> dict:
     def contribution(src: Chart, dst: Chart) -> tuple[float, float]:
         chars = _chart_char_weights(src)
         total = sum(w for _, _, w in chars) or 1.0
@@ -182,12 +191,33 @@ def d3_supply_demand(a: Chart, b: Chart) -> dict:
         quad = "单方得利（A 旺 B）"
     else:
         quad = "中性"
-    return {
+    def feed_phrase(v: float, src: str, dst: str) -> str:
+        if v > 0.15:
+            return f"{src} 的五行对 {dst} 是明显补给"
+        if v > eps:
+            return f"{src} 的五行对 {dst} 是轻微补给"
+        if v < -0.15:
+            return f"{src} 的五行对 {dst} 是明显消耗"
+        if v < -eps:
+            return f"{src} 的五行对 {dst} 是轻微消耗"
+        return f"{src} 的五行对 {dst} 基本中性"
+    quad_plain = {
+        "互旺": "双方盘面都更容易落在对方喜用上，协作时互相省力。",
+        "互耗": "双方盘面都更容易落在对方忌神上，协作更费劲，需要更清晰的边界与机制。",
+        "单方得利（B 旺 A）": "整体看，B 的盘面对 A 更有补益，A 更容易从 B 获得支持；反向补给偏弱，注意投入与权责对等。",
+        "单方得利（A 旺 B）": "整体看，A 的盘面对 B 更有补益，B 更容易从 A 获得支持；反向补给偏弱，注意投入与权责对等。",
+        "中性": "整体互补 / 消耗幅度都不大，关系更依赖现实能力、分工与规则。",
+    }.get(quad, "")
+    plain = f"从五行喜忌看，{feed_phrase(c_ba, 'B', 'A')}，{feed_phrase(c_ab, 'A', 'B')}。{quad_plain}"
+    out = {
         "key": "D3", "name": "五行供需", "score": _r1(score), "subtype": quad,
         "c_BA": round(c_ba, 4), "c_AB": round(c_ab, 4), "index": round(index, 4),
         "detail": f"c(B→A)={c_ba:+.3f}，c(A→B)={c_ab:+.3f}，Index={index:+.2f}，供需象限：{quad}",
         "label": quad,
     }
+    if include_plain:
+        out["plain"] = plain
+    return out
 
 
 # ---------------------------------------------------------------------------

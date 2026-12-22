@@ -24,7 +24,7 @@ from .dimensions_c import d1_pair, d2_power, d3_supply_demand, d4_relations, d9a
 from .six_directions import six_direction_scores, DIRECTIONS
 from .ten_gods import (
     STEM_ELEMENT, BRANCH_ELEMENT, HIDDEN_STEMS, SHENG, SHENG_BY, KE,
-    ten_god, TG_CATEGORY, branch_relation,
+    ten_god, TG_CATEGORY, branch_relation, stem_relation,
 )
 from .timeline import _year_ganzhi, _dayun_for, _f, _state
 
@@ -406,7 +406,7 @@ def _deling(c: Chart) -> bool:
 
 
 def month_chassis(a: Chart, b: Chart) -> dict:
-    """D5′ 月令协作底盘：月支藏干互益 + 月支关系 + 月干互益 + 得令。"""
+    """D5′ 月令协作底盘：月支藏干互益 + 月支关系 + 月干五合/相冲 + 月干喜忌互益 + 得令。"""
     s_ba = _pillar_to_other(b, a, 1)   # B 月支对 A 的净贡献
     s_ab = _pillar_to_other(a, b, 1)
     base = 50.0 + 25.0 * (s_ab + s_ba)
@@ -414,6 +414,15 @@ def month_chassis(a: Chart, b: Chart) -> dict:
     ma, mb = a.pillars[1], b.pillars[1]
     rel_name, rel_raw = branch_relation(ma["zhi"], mb["zhi"])
     rel_pts = K.INTRO_MONTH_REL_PTS.get(rel_name, 0.0)
+    stem_rel = stem_relation(ma["gan"], mb["gan"])[0]
+    stem_rel_pts = {"五合": K.INTRO_MONTH_STEM_WUHE_PTS,
+                    "相冲": K.INTRO_MONTH_STEM_CHONG_PTS}.get(stem_rel, 0.0)
+    if stem_rel == "五合":
+        stem_rel_note = f"月干五合（{ma['gan']}{mb['gan']}）：传统上代表默契、吸引力与绑定倾向，合中带克、也带牵制；未判合化成功，不直接作吉论。"
+    elif stem_rel == "相冲":
+        stem_rel_note = f"月干相冲（{ma['gan']}×{mb['gan']}）：工作节奏与资源环境更容易直接碰撞，需明确协作规则。"
+    else:
+        stem_rel_note = ""
 
     stem_pts = 0.0
     stem_notes = []
@@ -428,7 +437,7 @@ def month_chassis(a: Chart, b: Chart) -> dict:
     dl_a, dl_b = _deling(a), _deling(b)
     dl_pts = K.INTRO_MONTH_DELING_PTS * (int(dl_a) + int(dl_b))
 
-    score = max(0.0, min(100.0, base + rel_pts + stem_pts + dl_pts))
+    score = max(0.0, min(100.0, base + rel_pts + stem_rel_pts + stem_pts + dl_pts))
     if score >= 65:
         label = "月令互补"
     elif score <= 35:
@@ -443,17 +452,26 @@ def month_chassis(a: Chart, b: Chart) -> dict:
         f"月柱：A {ma['gan']}{ma['zhi']} × B {mb['gan']}{mb['zhi']}；"
         f"月支藏干净贡献 A→B {s_ab:+.2f}、B→A {s_ba:+.2f}（基 {base:.1f}）；"
         f"月支关系 {rel_name}（{rel_pts:+g}）；"
+        f"月干关系 {stem_rel}（{stem_rel_pts:+g}）；"
         f"{'；'.join(stem_notes) if stem_notes else '月干互益无喜忌命中（0）'}；"
         f"得令：A {'是' if dl_a else '否'} / B {'是' if dl_b else '否'}（+{dl_pts:g}）→ {score:.1f}"
+    )
+    plain = (
+        f"月支关系：{rel_name}；月干关系：{stem_rel}"
+        + (f"（{ma['gan']}{mb['gan']}五合）" if stem_rel == "五合" else "")
+        + f"；得令：A{'是' if dl_a else '否'} / B{'是' if dl_b else '否'}。"
+        + (stem_rel_note or ("月干喜忌互益：" + "；".join(stem_notes) if stem_notes else "月干无五合，喜忌互益未命中。"))
     )
     return {
         "key": "D5m", "name": "月令协作底盘", "score": _r(score), "subtype": label, "label": label,
         "s_AB": round(s_ab, 4), "s_BA": round(s_ba, 4),
         "month_branch_relation": rel_name, "month_branch_points": rel_pts,
+        "month_stem_relation": stem_rel, "month_stem_relation_points": stem_rel_pts,
+        "month_stem_relation_note": stem_rel_note,
         "stem_points": stem_pts, "deling": {"A": dl_a, "B": dl_b}, "deling_points": dl_pts,
         "month_stem_tg": {"B月干对A": tg_ab, "A月干对B": tg_ba},
         "A_month": ma["gan"] + ma["zhi"], "B_month": mb["gan"] + mb["zhi"],
-        "detail": detail,
+        "detail": detail, "plain": plain,
         "rule_id": "I-MONTH", "rule_version": K.INTRO_VERSION,
         "note": "合伙看月令/月柱（事业底盘、资源环境），不使用日支（日支属合婚视角）；公式为初筛工程口径。",
     }
@@ -748,6 +766,90 @@ def _action_steps(tier: str, pa: dict, pb: dict, score_total: float) -> list[str
     return steps
 
 
+
+def _score_position(total: float) -> dict:
+    """倾向分在参考分位表中的相对水位（仅用于读分，不是成功率或人群统计）。"""
+    try:
+        from .intro_reference import INTRO_SCORE_REFERENCE as ref
+    except Exception:
+        ref = None
+    if not ref:
+        return {"band": "—", "percentile": None, "label": "参考分布未加载",
+                "reference_version": "", "note": "参考分位表缺失"}
+    q = ref["quantiles"]
+    pts = [(float(q[f"P{p}"]), float(p)) for p in range(0, 101, 10)]
+    if total <= pts[0][0]:
+        pct = 0.0
+    elif total >= pts[-1][0]:
+        pct = 100.0
+    else:
+        pct = 100.0
+        for (s0, p0), (s1, p1) in zip(pts, pts[1:]):
+            if s0 <= total <= s1:
+                pct = p0 if s1 == s0 else p0 + (p1 - p0) * (total - s0) / (s1 - s0)
+                break
+    pct = round(pct, 1)
+    lo = min(90, int(pct // 10) * 10)
+    hi = lo + 10
+    if pct >= 80:
+        label = "相对靠前"
+    elif pct >= 60:
+        label = "中等偏上"
+    elif pct >= 40:
+        label = "中等"
+    elif pct >= 20:
+        label = "中等偏下"
+    else:
+        label = "相对靠后"
+    return {
+        "band": f"P{lo}–P{hi}", "percentile": pct, "label": label,
+        "reference_version": ref.get("version", ""), "n": ref.get("n"),
+        "mean": ref.get("mean"), "sd": ref.get("sd"),
+        "note": "参考分位来自固定种子的随机命盘组合（工程参照，不是人群统计、不是成功率）",
+    }
+
+
+def _pair_highlights(pa: dict, pb: dict) -> list[dict]:
+    """把双方亮点按「同一个位置并列」配对；一方缺项时用非强项/核验项补齐，保证左右对称。"""
+    def item(prof, sig, fallback=False):
+        return {
+            "name": prof["name"], "title": sig["title"],
+            "detail": sig["detail"].split("。")[0] + "。",
+            "kind": sig.get("kind", "strength"), "fallback": fallback,
+        }
+
+    def fallback(prof, used):
+        for pool in (prof.get("traits") or [], prof.get("risks") or []):
+            for sig in pool:
+                if sig.get("code") not in used:
+                    used.add(sig.get("code"))
+                    return item(prof, sig, True)
+        return {"name": prof["name"], "title": "暂无强优势项", "detail": "需靠现实履历、可举证成果与试合作核验。",
+                "kind": "none", "fallback": True}
+
+    a_list, b_list = list(pa.get("strengths") or []), list(pb.get("strengths") or [])
+    used_a = {s.get("code") for s in a_list}
+    used_b = {s.get("code") for s in b_list}
+    pairs, paired_a, paired_b = [], set(), set()
+    for i, sa in enumerate(a_list):
+        for j, sb in enumerate(b_list):
+            if j in paired_b:
+                continue
+            if sa.get("code") == sb.get("code"):
+                pairs.append({"a": item(pa, sa), "b": item(pb, sb)})
+                paired_a.add(i); paired_b.add(j)
+                break
+    rest_a = [s for i, s in enumerate(a_list) if i not in paired_a]
+    rest_b = [s for j, s in enumerate(b_list) if j not in paired_b]
+    for sa, sb in zip(rest_a, rest_b):
+        pairs.append({"a": item(pa, sa), "b": item(pb, sb)})
+    for sa in rest_a[len(rest_b):]:
+        pairs.append({"a": item(pa, sa), "b": fallback(pb, used_b)})
+    for sb in rest_b[len(rest_a):]:
+        pairs.append({"a": fallback(pa, used_a), "b": item(pb, sb)})
+    return pairs
+
+
 def _evaluate_intro_once(a: Chart, b: Chart, raw: dict, as_of: int) -> dict:
     sda = six_direction_scores(a)
     sdb = six_direction_scores(b)
@@ -759,9 +861,9 @@ def _evaluate_intro_once(a: Chart, b: Chart, raw: dict, as_of: int) -> dict:
     carry_a = pa.pop("carry_score")
     carry_b = pb.pop("carry_score")
 
-    d1 = d1_pair(a, b)
+    d1 = d1_pair(a, b, include_wuhe=True)
     d2 = d2_power(a, b)
-    d3 = d3_supply_demand(a, b)
+    d3 = d3_supply_demand(a, b, include_plain=True)
     d4 = d4_relations(a, b)
     d9a = d9a_complement(a, b, sda, sdb)
     month = month_chassis(a, b)
@@ -770,9 +872,9 @@ def _evaluate_intro_once(a: Chart, b: Chart, raw: dict, as_of: int) -> dict:
     self_avg = _r((carry_a + carry_b) / 2.0)
     raw_parts = {
         "D9a": (d9a["score"], d9a["detail"]),
-        "D3": (d3["score"], d3["detail"]),
+        "D3": (d3["score"], d3.get("plain") or d3["detail"]),
         "WINDOW": (window["score"], f"{window['label']}：{window['summary']}"),
-        "MONTH": (month["score"], month["detail"]),
+        "MONTH": (month["score"], month.get("plain") or month["detail"]),
         "SELF": (self_avg, f"双方单人盘承载力均值 {self_avg}（仅作双人倾向分模块，不输出任何一方的个人分）"),
         "D1": (d1["score"], d1["detail"]),
         "D4": (d4["score"], d4["detail"]),
@@ -792,15 +894,20 @@ def _evaluate_intro_once(a: Chart, b: Chart, raw: dict, as_of: int) -> dict:
     total = _r(total)
     code, title, tier = _level_of(total)
 
-    # 亮点
+    # 亮点（双方对称配对；一方缺项用非强项/核验项补齐）
+    highlight_pairs = _pair_highlights(pa, pb)
     highlights: list[str] = []
-    for prof in (pa, pb):
-        for s in prof["strengths"]:
-            highlights.append(f"{prof['name']}：{s['title']} — {s['detail'].split('。')[0]}。")
+    for hp in highlight_pairs:
+        def _fmt(x):
+            tag = "（非强项）" if x.get("fallback") else ""
+            return f"{x['name']}：{tag}{x['title']} — {x['detail']}"
+        highlights.append(f"{_fmt(hp['a'])} ｜ {_fmt(hp['b'])}")
+    shared_highlights: list[str] = []
     if d9a.get("complement"):
-        highlights.append("六向互补项：" + "、".join(d9a["complement"]) + "（可作为分工依据）。")
+        shared_highlights.append("六向互补项：" + "、".join(d9a["complement"]) + "（可作为分工依据）。")
     if window["score"] >= 62:
-        highlights.append(f"大运流年窗口偏顺：{window['summary']}")
+        shared_highlights.append(f"大运流年窗口偏顺：{window['summary']}")
+    highlights.extend(shared_highlights)
     # 风险摘要
     cautions: list[str] = []
     for prof in (pa, pb):
@@ -868,8 +975,11 @@ def _evaluate_intro_once(a: Chart, b: Chart, raw: dict, as_of: int) -> dict:
             "breakdown": breakdown,
             "weights": dict(K.INTRO_WEIGHTS),
             "note": "倾向分只比较“这组两人在八字盘面上的互补/张力信号”，不是合作成功率，也不是任何一方的个人评分。",
+            "position": _score_position(total),
         },
         "highlights": highlights,
+        "highlight_pairs": highlight_pairs,
+        "shared_highlights": shared_highlights,
         "cautions": cautions,
         "relationship": rel,
         "month_chassis": month,
