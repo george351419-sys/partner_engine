@@ -1370,7 +1370,7 @@ def _marriage_behavior_lines(p: dict, tag: str) -> list[str]:
         return []
     lines = [f"### {tag} · 行为倾向假设", "",
              f"- 概要：{bh.get('summary', '—')}",
-             "- 口径：命理线索，不做人品、忠诚度、现实能力或可靠性结论；现实判断以相处观察、过往经历、关系反馈与独立核验为准。", ""]
+             "- 口径：" + (bh.get("disclaimer") or "传统命理视角的相处倾向假设，不证明人品、忠诚度、现实能力或可靠性；现实判断以相处观察、过往经历、关系反馈与独立核验为准。"), ""]
     for item in bh["items"]:
         lines.append(f"- **{item['category']}｜{item['label']}**：{item['evidence']} → 核验：{item['caution']}")
     lines.append("")

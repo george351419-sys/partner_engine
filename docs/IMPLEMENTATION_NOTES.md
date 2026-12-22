@@ -837,3 +837,12 @@
 - **回归加固**：`tests/test_marriage.py` 增加“承压底色、长期兑现”禁词与 `BH-GEJU-*` 类别必须为“关系底色”断言；全量 **270 passed**；旧双人 digest `4289c398…` 不变，intro / role / group 示例 digest 不变。
 - **示例**：couple digest `e8d361a74b8cbb00ce4a81a2cd4532a3d3168c6dee1f1fda6328d766a5f7baa1`；self digest `b6b97f11b2ab35f0e5a8ec28665995583cd6f95a50d580433b46019c787fbb14`。
 - **网页**：`web/build_web.py` 已重建单文件包，manifest `sha256=d6156e37d586596c48767e905d51803b77ccc5e8e61b0c00827eeb55691952cd`，size `911204` bytes；覆盖发布到既有 app `app_17mb35mw4g3`，release_id `7721960664680909766`，status `finished`（`zip_size_bytes=591744`）。
+
+### A-103 婚恋行为倾向六轮自查（元数据/报告口径统一、分支回归与计数纠错）
+
+- **元数据标签**：婚恋 `meta.calc_versions.behavior.label` 由“行为倾向假设”改为“相处倾向假设”，与婚恋 `scope/disclaimer` 口径一致；版本仍 `behavior-0.1`。
+- **报告口径单源化**：`_marriage_behavior_lines` 直接读取行为对象 `disclaimer` 作为“口径”行，不再硬编码另一套文案，避免报告与 JSON 漂移。
+- **剩余措辞关系化**：婚恋承诺类标签改为“承诺落实需核验 / 结合日常表现核验 / 超出实际能做到的条件”；印旺为忌条目改为“回应偏慢”；非婚恋模式保持原输出。
+- **新增分支回归**：`test_marriage_behavior_branch_wording_is_relationship_context` 覆盖 `BH-GEJU-BROKEN / BH-STYLE-CAUTIOUS-SLOW / BH-COMMITMENT-CHECK` 等样例未触发的婚恋分支；婚恋测试 105 条，全量 **271 passed**；README 测试计数同步纠错为 271（双人引擎与规则 125 + 婚恋 105 + 群组 41）。
+- **示例**：couple digest `030823ec8bf4c8da1b7cddb374a803387bd14c94483f53fa628ea97e43f0dec7`；self digest `f89dbd3327f89d16c30556ca1306bd3659a08c90284c7eaadb5d6127e7ee7eca`。
+- **网页**：`web/build_web.py` 已重建单文件包，manifest `sha256=6000b86e7326a75060a30b827b49261a34b905c5f16ece1a59479c1bc6e9cead`，size `911368` bytes；覆盖发布到既有 app `app_17mb35mw4g3`，release_id `7722007593116421110`，status `finished`（`zip_size_bytes=591875`）。

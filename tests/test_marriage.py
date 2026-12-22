@@ -25,6 +25,7 @@ from partner_engine.marriage_dimensions import (
     rule_allowed_in_cl3, spouse_palace, stem_relation_v2, supply_dimension_v2,
     ten_god_stance, tone_dimension_v2,
 )
+from partner_engine.behavior_profile import behavior_tendencies
 from partner_engine.marriage_engine import analyze_marriage, marriage_cl3_diff
 from partner_engine.marriage_profiles import (
     BANNED_WORDS, DISCLAIMERS, MARRIAGE_PARAM_REGISTRY, MARRIAGE_RULE_REGISTRY,
@@ -447,6 +448,7 @@ def test_couple_behavior_hypotheses_are_hypotheses_only():
               "出资", "分红", "退出", "回款", "定价", "现金流", "商业化", "违约")
     r = analyze_marriage(_couple_input())
     assert r["meta"]["calc_versions"]["behavior"]["version"] == "behavior-0.1"
+    assert r["meta"]["calc_versions"]["behavior"]["label"] == "相处倾向假设"
     for tag in ("A", "B"):
         bh = r["persons"][tag]["behavior"]
         assert bh["version"] == "behavior-0.1"
@@ -457,7 +459,7 @@ def test_couple_behavior_hypotheses_are_hypotheses_only():
         work_words = ("职责", "权限", "方案讨论", "成果", "平台", "现金流", "定价", "回款", "分红", "竞争意识")
         for work_word in work_words:
             assert work_word not in payload, work_word
-        for not_marriage in ("信用", "履约", "得分", "六向", "承压底色", "长期兑现"):
+        for not_marriage in ("信用", "履约", "得分", "六向", "承压底色", "长期兑现", "承诺兑现", "推进慢", "对照记录"):
             assert not_marriage not in payload, not_marriage
         assert "相处倾向" in bh["scope"] and "忠诚度" in bh["scope"]
         assert "相处观察" in bh["disclaimer"]
@@ -475,6 +477,7 @@ def test_couple_behavior_hypotheses_are_hypotheses_only():
                 assert old_direction not in item_text, old_direction
     md = render_marriage_markdown(r)
     assert "行为倾向假设" in md
+    assert "传统命理视角的相处倾向假设" in md
 
 
 def test_future_observation_default_closed_and_opt_in():
@@ -677,6 +680,7 @@ def test_self_behavior_hypotheses_are_hypotheses_only():
               "出资", "分红", "退出", "回款", "定价", "现金流", "商业化", "违约")
     r = analyze_marriage(_self_input())
     assert r["meta"]["calc_versions"]["behavior"]["version"] == "behavior-0.1"
+    assert r["meta"]["calc_versions"]["behavior"]["label"] == "相处倾向假设"
     bh = r["self_profile"]["behavior"]
     assert bh["version"] == "behavior-0.1"
     assert isinstance(bh["items"], list)
@@ -685,7 +689,7 @@ def test_self_behavior_hypotheses_are_hypotheses_only():
         assert word not in payload, word
     for work_word in ("职责", "权限", "方案讨论", "成果", "平台", "现金流", "定价", "回款", "分红", "竞争意识"):
         assert work_word not in payload, work_word
-    for not_marriage in ("信用", "履约", "得分", "六向", "承压底色", "长期兑现"):
+    for not_marriage in ("信用", "履约", "得分", "六向", "承压底色", "长期兑现", "承诺兑现", "推进慢", "对照记录"):
         assert not_marriage not in payload, not_marriage
     assert "相处倾向" in bh["scope"] and "忠诚度" in bh["scope"]
     assert "相处观察" in bh["disclaimer"]
@@ -703,6 +707,36 @@ def test_self_behavior_hypotheses_are_hypotheses_only():
             assert old_direction not in item_text, old_direction
     md = render_marriage_markdown(r)
     assert "行为倾向假设" in md
+    assert "传统命理视角的相处倾向假设" in md
+
+
+def test_marriage_behavior_branch_wording_is_relationship_context():
+    ch = _chart(
+        shares={"比劫": 0.10, "食伤": 0.05, "财": 0.05, "官杀": 0.10, "印": 0.70},
+        upstream={"geju": "测试格", "ge_status": "真破格", "clean_level": ""},
+        tag="身弱无根",
+    )
+    bh = behavior_tendencies(ch, None, mode="marriage")
+    payload = json.dumps(bh, ensure_ascii=False)
+    codes = {item["code"] for item in bh["items"]}
+    assert {"BH-GEJU-BROKEN", "BH-STYLE-CAUTIOUS-SLOW", "BH-CAI-WEAK"}.issubset(codes)
+    for word in ("信用", "履约", "得分", "六向", "承压底色", "长期兑现", "承诺兑现", "推进慢", "对照记录"):
+        assert word not in payload, word
+    assert "长期稳定与承诺落实需核验" in payload
+    assert "回应偏慢" in payload
+
+    ch2 = _chart(
+        shares={"比劫": 0.10, "食伤": 0.60, "财": 0.10, "官杀": 0.10, "印": 0.10},
+        upstream={"geju": "", "ge_status": "", "clean_level": ""},
+        tag="中和",
+    )
+    bh2 = behavior_tendencies(ch2, None, mode="marriage")
+    payload2 = json.dumps(bh2, ensure_ascii=False)
+    assert "BH-COMMITMENT-CHECK" in {item["code"] for item in bh2["items"]}
+    assert "承诺落实需核验" in payload2
+    assert "结合日常表现核验" in payload2
+    for word in ("承诺兑现", "对照记录", "实际可兑现条件", "交付能力"):
+        assert word not in payload2, word
 
 
 def test_self_star_disabled_same_or_missing_sex():

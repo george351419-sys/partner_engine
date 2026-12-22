@@ -3,6 +3,8 @@
 
 本模块只把十神、旺衰、格局与六向结构转成可核验的行为倾向线索，
 用于辅助观察做事风格、承诺兑现、利益边界、承压状态与能力方向。
+婚恋模式（mode="marriage"）切换为相处语境：相处风格、承诺与回应、
+关系边界、承压状态、现实安排与相处方向，不套用商业口径。
 
 边界：
 - 不输出人品、信用、忠诚度、现实能力或可靠性的确定性结论；
@@ -164,7 +166,7 @@ def behavior_tendencies(chart: Chart, six: dict[str, Any] | None = None, mode: s
             add("BH-STYLE-CAUTIOUS-SLOW", "做事风格", "需核验",
                 "印旺为忌：回应节奏可能偏慢" if marriage_mode else "印旺为忌：决策节奏可能偏慢",
                 "偏谨慎，回应速度需核验" if marriage_mode else "偏谨慎，推进速度需核验",
-                f"印星占比 {_pct(yin)} 且为忌：容易想得多、推进慢，承担与回应情况需要观察。" if marriage_mode
+                f"印星占比 {_pct(yin)} 且为忌：容易想得多、回应偏慢，承担与回应情况需要观察。" if marriage_mode
                 else f"印星占比 {_pct(yin)} 且为忌：容易想得多、推进慢，执行力与独立承担情况需要观察。",
                 "观察做决定和回应节奏，约定明确回应时间与落实方式。" if marriage_mode
                 else "观察做决定和交付的速度，约定明确截止时间与责任人。")
@@ -195,8 +197,9 @@ def behavior_tendencies(chart: Chart, six: dict[str, Any] | None = None, mode: s
     # 承诺兑现倾向
     if shishang >= SHISHANG_STRONG and yin < WEAK:
         add("BH-COMMITMENT-CHECK", "承诺兑现倾向", "需核验",
-            "愿景表达强，承诺兑现需核验", "承诺与回应需要对照记录核验",
-            (f"食伤占比 {_pct(shishang)}、印星仅 {_pct(yin)}：想法多、表达强，容易出现承诺超出实际可兑现条件的情况；不代表一定失约。" if marriage_mode
+            ("愿景表达强，承诺落实需核验" if marriage_mode else "愿景表达强，承诺兑现需核验"),
+            ("承诺与回应需要结合日常表现核验" if marriage_mode else "承诺与回应需要对照记录核验"),
+            (f"食伤占比 {_pct(shishang)}、印星仅 {_pct(yin)}：想法多、表达强，容易出现承诺超出实际能做到的条件的情况；不代表一定失约。" if marriage_mode
              else f"食伤占比 {_pct(shishang)}、印星仅 {_pct(yin)}：想法多、表达强，容易出现承诺超出实际交付能力的情况；不代表一定失约。"),
             "把承诺落到日常相处与节点安排；核验近 3 年稳定回应、关系反馈与约定落实。" if marriage_mode
             else "把承诺写进里程碑与违约条款；核验近 3 年交付记录、客户反馈与回款。")

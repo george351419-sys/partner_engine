@@ -6,7 +6,7 @@
 ![group](https://img.shields.io/badge/group--M0-3%E2%80%948%20partners-0ea5e9)
 ![marriage](https://img.shields.io/badge/marriage--2.0-spec%20v1.4-7c3aed)
 ![python](https://img.shields.io/badge/Python-3.10%2B-0f766e)
-![tests](https://img.shields.io/badge/tests-270%20passed-16a34a)
+![tests](https://img.shields.io/badge/tests-271%20passed-16a34a)
 ![local-first](https://img.shields.io/badge/privacy-local--first-475569)
 
 `partner_engine` 是一套**确定性规则引擎**：以中国传统命理中的干支、十神、旺衰、喜用、大运流年作为结构化语言，叠加现代产品化的治理条款、能力证据、双向视角与不确定性分级，用于观察合伙关系、初识期搭档、职场角色互动与亲密关系。
@@ -539,7 +539,7 @@ $$
 
 当前版本 `0.7.8`：
 
-- 全量 **270 passed**：原有 227 条（含婚恋规格测试 104 条）+ 群组 M0 `tests/test_group.py` 41 条；
+- 全量 **271 passed**：双人引擎与规则 125 条 + 婚恋规格测试 105 条 + 群组 M0 `tests/test_group.py` 41 条；
 - 旧双人引擎 `0.7.8`、旧示例输出与 digest `4289c39817d8…` 逐字节保持兼容；
 - 分支覆盖率（婚恋基线）：`marriage_dimensions.py` 93% / `marriage_engine.py` 91% / `marriage_profiles.py` 100% / `report.py` 90%；
 - 覆盖规格硬验收向量、五维公式、CL3 门控与 12 时辰不变性、非法输入拒出、确定性 digest、报告禁用词、群组有向网络 / 跨盘候选边界 / 精确联盟枚举 / CL3 超限降级 / 留一敏感性等；
@@ -714,7 +714,7 @@ partner_engine/
 │   └── CHANGELOG.md
 ├── examples/                     # 各模式示例输入 / 输出 / 报告（含 sample_group_*）
 ├── scripts/weight_sensitivity_audit.py
-├── tests/                        # 规则单测 + 引擎集成测试（270 条）
+├── tests/                        # 规则单测 + 引擎集成测试（271 条）
 ├── vendor/bazixiyong/            # 上游 bazi_core（固定 commit）
 └── web/
     ├── app_template.html         # 前端模板
@@ -743,8 +743,8 @@ partner_engine/
 | 完整合伙诊断 | G3 / CL2 | `examples/sample_output.json` |
 | 初筛 | C / CL2，倾向分 49.4 | `examples/sample_intro_output.json` |
 | 角色平级观察 | CL2 / 线索较充分 | `examples/sample_role_output.json` |
-| 婚恋合盘 `couple` | CL2 / 内部指数 54.2（不展示总分） | digest `e8d361a74b8c…` |
-| 我的婚姻底色 `self` | CL2 / 无总分 | digest `b6b97f11b2ab…` |
+| 婚恋合盘 `couple` | CL2 / 内部指数 54.2（不展示总分） | digest `030823ec8bf4…` |
+| 我的婚姻底色 `self` | CL2 / 无总分 | digest `f89dbd3327f8…` |
 | 多人合伙群组 `group` | 3 人 / CL2 / 2 条治理规则 / 17 条证据 | `examples/sample_group_output.json`，digest `05425052529c…` |
 
 详细演进记录见 [`docs/CHANGELOG.md`](docs/CHANGELOG.md)。

@@ -7,7 +7,7 @@
   "cl_reasons": [
     "出生地按城市「上海」中心经度 121.47°E 估算真太阳时（城市推定，CL2）"
   ],
-  "digest_sha256": "2ee9529e415a664b518ef8005470bd142adf60f718637835ac4cfef591aab19b",
+  "digest_sha256": "b91bc25cd9657a7c6e00c90bfd981febcd7f494be51fec2ea8b36a610dd4928f",
   "dimensions": {},
   "disclaimers": [
     "本报告是传统文化视角下的婚恋关系观察，不是科学预测，也不构成心理、法律或婚姻决策建议。",
@@ -452,7 +452,7 @@
     "as_of_year": 2026,
     "calc_versions": {
       "behavior": {
-        "label": "行为倾向假设",
+        "label": "相处倾向假设",
         "source": "partner_engine",
         "version": "behavior-0.1"
       },

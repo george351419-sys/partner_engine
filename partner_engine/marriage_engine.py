@@ -111,7 +111,7 @@ def _base_meta(raw: dict, as_of_year: int, entry: str) -> dict:
         "input_snapshot": copy.deepcopy(raw),
         "calc_versions": {
             **{k: copy.deepcopy(K.CALC_VERSIONS[k]) for k in ("pillars", "wangshuai", "dayun", "dimensions", "marriage")},
-            "behavior": {"label": "行为倾向假设", "source": "partner_engine", "version": BEHAVIOR_VERSION},
+            "behavior": {"label": "相处倾向假设", "source": "partner_engine", "version": BEHAVIOR_VERSION},
         },
     }
 
