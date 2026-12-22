@@ -244,7 +244,7 @@
     ],
     "status": "ok"
   },
-  "digest_sha256": "b431a38d8684f080dd391cc6d3825a1cdea48d2a4f762b195ee6f128ad4ce476",
+  "digest_sha256": "4e2d452a6ea825cc2c5fc2a3ec7050f3592259a5b8e849fc0cf9fcd196a0f156",
   "emergence": {
     "branch_patterns": {
       "excluded_single_person_count": 0,
@@ -820,7 +820,7 @@
   "evaluation_status": "evaluated",
   "evidence_ledger": [
     {
-      "calc_version": "0.8.1/group-0.1.0",
+      "calc_version": "0.8.2/group-0.1.0",
       "claim": "成员 A 个体命盘画像",
       "claim_id": "E-L1-A",
       "claim_text": "成员 A 个体命盘画像",
@@ -851,7 +851,7 @@
       "rule_version": "group-0.1.0"
     },
     {
-      "calc_version": "0.8.1/group-0.1.0",
+      "calc_version": "0.8.2/group-0.1.0",
       "claim": "成员 B 个体命盘画像",
       "claim_id": "E-L1-B",
       "claim_text": "成员 B 个体命盘画像",
@@ -882,7 +882,7 @@
       "rule_version": "group-0.1.0"
     },
     {
-      "calc_version": "0.8.1/group-0.1.0",
+      "calc_version": "0.8.2/group-0.1.0",
       "claim": "成员 C 个体命盘画像",
       "claim_id": "E-L1-C",
       "claim_text": "成员 C 个体命盘画像",
@@ -913,7 +913,7 @@
       "rule_version": "group-0.1.0"
     },
     {
-      "calc_version": "0.8.1/group-0.1.0",
+      "calc_version": "0.8.2/group-0.1.0",
       "claim": "双人关系 A~B：有向十神/五行 + D1/D2/D5/D9a + 关系全量枚举",
       "claim_id": "E-L2-1",
       "claim_text": "双人关系 A~B：有向十神/五行 + D1/D2/D5/D9a + 关系全量枚举",
@@ -947,7 +947,7 @@
       "rule_version": "group-0.1.0"
     },
     {
-      "calc_version": "0.8.1/group-0.1.0",
+      "calc_version": "0.8.2/group-0.1.0",
       "claim": "双人关系 A~C：有向十神/五行 + D1/D2/D5/D9a + 关系全量枚举",
       "claim_id": "E-L2-2",
       "claim_text": "双人关系 A~C：有向十神/五行 + D1/D2/D5/D9a + 关系全量枚举",
@@ -981,7 +981,7 @@
       "rule_version": "group-0.1.0"
     },
     {
-      "calc_version": "0.8.1/group-0.1.0",
+      "calc_version": "0.8.2/group-0.1.0",
       "claim": "双人关系 B~C：有向十神/五行 + D1/D2/D5/D9a + 关系全量枚举",
       "claim_id": "E-L2-3",
       "claim_text": "双人关系 B~C：有向十神/五行 + D1/D2/D5/D9a + 关系全量枚举",
@@ -1015,7 +1015,7 @@
       "rule_version": "group-0.1.0"
     },
     {
-      "calc_version": "0.8.1/group-0.1.0",
+      "calc_version": "0.8.2/group-0.1.0",
       "claim": "群体五行分布画像",
       "claim_id": "E-L3-ELEM",
       "claim_text": "群体五行分布画像",
@@ -1044,7 +1044,7 @@
       "rule_version": "group-0.1.0"
     },
     {
-      "calc_version": "0.8.1/group-0.1.0",
+      "calc_version": "0.8.2/group-0.1.0",
       "claim": "群体十神功能画像",
       "claim_id": "E-L3-TG",
       "claim_text": "群体十神功能画像",
@@ -1073,7 +1073,7 @@
       "rule_version": "group-0.1.0"
     },
     {
-      "calc_version": "0.8.1/group-0.1.0",
+      "calc_version": "0.8.2/group-0.1.0",
       "claim": "六向盘面候选覆盖",
       "claim_id": "E-L3-ROLE",
       "claim_text": "六向盘面候选覆盖",
@@ -1102,7 +1102,7 @@
       "rule_version": "group-0.1.0"
     },
     {
-      "calc_version": "0.8.1/group-0.1.0",
+      "calc_version": "0.8.2/group-0.1.0",
       "claim": "跨盘三支共现候选：跨盘三支共现（三合候选；未判成化） ['亥', '卯', '未']",
       "claim_id": "E-L3-PAT-1",
       "claim_text": "跨盘三支共现候选：跨盘三支共现（三合候选；未判成化） ['亥', '卯', '未']",
@@ -1134,7 +1134,7 @@
       "rule_version": "group-0.1.0"
     },
     {
-      "calc_version": "0.8.1/group-0.1.0",
+      "calc_version": "0.8.2/group-0.1.0",
       "claim": "摩擦网络与探索性 friction_cut",
       "claim_id": "E-L3-FRIC",
       "claim_text": "摩擦网络与探索性 friction_cut",
@@ -1163,7 +1163,7 @@
       "rule_version": "group-0.1.0"
     },
     {
-      "calc_version": "0.8.1/group-0.1.0",
+      "calc_version": "0.8.2/group-0.1.0",
       "claim": "股东会表决「普通经营」：MWC / 阻断联盟 / 否决玩家",
       "claim_id": "E-L4-1",
       "claim_text": "股东会表决「普通经营」：MWC / 阻断联盟 / 否决玩家",
@@ -1192,7 +1192,7 @@
       "rule_version": "group-0.1.0"
     },
     {
-      "calc_version": "0.8.1/group-0.1.0",
+      "calc_version": "0.8.2/group-0.1.0",
       "claim": "股东会表决「重大事项」：MWC / 阻断联盟 / 否决玩家",
       "claim_id": "E-L4-2",
       "claim_text": "股东会表决「重大事项」：MWC / 阻断联盟 / 否决玩家",
@@ -1221,7 +1221,7 @@
       "rule_version": "group-0.1.0"
     },
     {
-      "calc_version": "0.8.1/group-0.1.0",
+      "calc_version": "0.8.2/group-0.1.0",
       "claim": "现实能力矩阵（逐项证据状态）",
       "claim_id": "E-L5-CAP",
       "claim_text": "现实能力矩阵（逐项证据状态）",
@@ -1250,7 +1250,7 @@
       "rule_version": "group-0.1.0"
     },
     {
-      "calc_version": "0.8.1/group-0.1.0",
+      "calc_version": "0.8.2/group-0.1.0",
       "claim": "留一敏感性：单点依赖与治理退出",
       "claim_id": "E-SENS",
       "claim_text": "留一敏感性：单点依赖与治理退出",
@@ -1279,7 +1279,7 @@
       "rule_version": "group-0.1.0"
     },
     {
-      "calc_version": "0.8.1/group-0.1.0",
+      "calc_version": "0.8.2/group-0.1.0",
       "claim": "board_seats 仅记录展示；M0 不计算董事会席位与董事会表决",
       "claim_id": "E-WARN-1",
       "claim_text": "board_seats 仅记录展示；M0 不计算董事会席位与董事会表决",
@@ -1308,7 +1308,7 @@
       "rule_version": "group-0.1.0"
     },
     {
-      "calc_version": "0.8.1/group-0.1.0",
+      "calc_version": "0.8.2/group-0.1.0",
       "claim": "产品边界：命理只提供传统视角的关系假设",
       "claim_id": "E-BOUNDARY",
       "claim_text": "产品边界：命理只提供传统视角的关系假设",
@@ -2438,7 +2438,7 @@
       }
     },
     "disclaimer": "八字、十神、五行、冲合刑害与跨盘结构均属传统命理视角的关系假设，不是经过科学验证的商业能力或成功概率；商业决策必须以现实能力、合同、治理机制与法律意见为依据。",
-    "engine_version": "0.8.1",
+    "engine_version": "0.8.2",
     "governance_notes": "示例数据，仅用于演示群组引擎输出结构；不构成法律意见。",
     "group_rule_version": "group-0.1.0",
     "hour_unknown_members": [],

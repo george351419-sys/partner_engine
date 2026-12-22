@@ -543,24 +543,29 @@ def _couple_ledger(result: dict, only_independent: bool = False) -> list[dict]:
         elif key == "MONTH_STRUCT":
             sig_ids += ["SIG-MONTH"]
         sig_ids = _dedupe(sig_ids) or [signal_prefix]
+        zone = d.get("zone_label")
+        direction_label = d.get("label") or d.get("subtype") or "—"
+        public_label = f"{direction_label} · {zone}" if zone else direction_label
         out.append(_ledger_entry(
             fact_eid, d["rule_id"], fact_claim, fact_text, rule_text,
-            f"{d['name']} = {_score_txt(d)}（{d['label']}）；只描述结构线索。", hyp_advice, snaps,
+            f"{d['name']} = {_score_txt(d)}（{public_label}）；只描述结构线索。", hyp_advice, snaps,
             layer="calculation", claim_type="rule_trigger", certainty_scope=scope,
             limitations=limitations, contradicting_signals=contra, evidence_status=ev_status,
             source_signal_ids=sig_ids,
             hour_dependency=hour_dep,
             impact={"score": d["score"], "dimension": d["name"]}))
         out.append(_ledger_entry(
-            hyp_eid, d["rule_id"], f"{d['name']}互动假设：{d['label']}", fact_text, rule_text,
+            hyp_eid, d["rule_id"], f"{d['name']}互动假设：{public_label}", fact_text, rule_text,
             hyp_text, hyp_advice, snaps, layer="hypothesis", claim_type=hyp_type,
             certainty_scope=scope, limitations=limitations, contradicting_signals=contra,
             evidence_status=ev_status, source_signal_ids=[f"{signal_prefix}-H"], hour_dependency=hour_dep))
 
     day = dims.get("DAY") or {}
+    day_zone = day.get("zone_label")
+    day_public = f"{day.get('label', '—')} · {day_zone}" if day_zone else day.get("label", "—")
     add_pair(
         "DAY", "E-M-DAY-TRIGGER", "E-M-DAY-H", "interaction_hypothesis",
-        f"夫妻宫互动：{day.get('label', '—')}（{_score_txt(day)}）",
+        f"夫妻宫互动：{day_public}（{_score_txt(day)}）",
         f"日支 {day.get('chars', '—')}：{day.get('detail', '—')}",
         "DAY = clamp(50 + clamp(Σ地支结构分量, −22, +22), 0, 100)；不读喜忌；完整三合 / 三刑不计日支分",
         "传统框架下，合类可作黏合线索，冲刑害破可作边界与沟通议题线索；多重关系并存时不能只取单边结论。",
@@ -570,9 +575,11 @@ def _couple_ledger(result: dict, only_independent: bool = False) -> list[dict]:
         "SIG-DAY",
     )
     tone = dims.get("TONE") or {}
+    tone_zone = tone.get("zone_label")
+    tone_public = f"{tone.get('stem_relation', '—')} · {tone_zone}" if tone_zone else tone.get("stem_relation", "—")
     add_pair(
         "TONE", "E-M-TONE-TRIGGER", "E-M-TONE-H", "rule_interpretation",
-        f"日主互动：{tone.get('stem_relation', '—')}·{tone.get('zone_label', '—')}（{_score_txt(tone)}）",
+        f"日主互动：{tone_public}（{_score_txt(tone)}）",
         tone.get("detail", "—"),
         "TONE = 50 + stem_offset(stem_rel(A.day_gan, B.day_gan))；可配置天干相冲开关",
         "结构类型、传统解释方向与产品内部赋值三者分离；78 / 70 / 60 / 42 / 36 为产品内部排序值，不是传统理论分或统计。",
@@ -582,9 +589,11 @@ def _couple_ledger(result: dict, only_independent: bool = False) -> list[dict]:
         "SIG-TONE",
     )
     sup = dims.get("SUPPLY") or {}
+    sup_zone = sup.get("zone_label")
+    sup_public = f"{sup.get('subtype', '—')} · {sup_zone}" if sup_zone else sup.get("subtype", "—")
     add_pair(
         "SUPPLY", "E-M-SUPPLY-TRIGGER", "E-M-SUPPLY-H", "interaction_hypothesis",
-        f"五行供需：{sup.get('subtype', '—')}（{_score_txt(sup)}）",
+        f"五行供需：{sup_public}（{_score_txt(sup)}）",
         sup.get("detail", "—"),
         "W=bazixiyong climate_energy_raw 归一（ΣW=1）；P∈{+1,0,−1}（喜用/中性/忌神）；先看目标方喜用，再看来源方在该组五行上相对每行 20% 基准的净超额；SUPPLY=50+50×(c_AB+c_BA)/2",
         "供需象限表示盘面五行对彼此喜用 / 忌神的净贡献方向；c 为正不等于现实一定受益，需核对付出是否被看见。",
@@ -594,9 +603,11 @@ def _couple_ledger(result: dict, only_independent: bool = False) -> list[dict]:
         "SIG-SUPPLY",
     )
     fr = dims.get("FRICTION") or {}
+    fr_zone = fr.get("zone_label")
+    fr_public = f"{fr.get('label', '—')} · {fr_zone}" if fr_zone else fr.get("label", "—")
     add_pair(
         "FRICTION", "E-M-FRICTION-TRIGGER", "E-M-FRICTION-H", "interaction_hypothesis",
-        f"外围摩擦：{fr.get('label', '—')}（{_score_txt(fr)}）",
+        f"外围摩擦：{fr_public}（{_score_txt(fr)}）",
         fr.get("detail", "—"),
         "FRICTION = clamp(50 + 0.50×年×年 offset + 0.50×时×时 offset, 0, 100)；无喜忌修正",
         "外围摩擦只描述年×年（原生家庭、成长背景）与时×时（未来规划、私人空间）两组同类柱相配；日干×日干归 TONE、日支×日支归 DAY，月×月单列月柱互助，不重复计分；日×月 / 月×日交叉无直接经典依据，已移除。",
@@ -606,9 +617,11 @@ def _couple_ledger(result: dict, only_independent: bool = False) -> list[dict]:
         "SIG-FR",
     )
     month = dims.get("MONTH_STRUCT") or {}
+    month_zone = month.get("zone_label")
+    month_public = f"{month.get('label', '—')} · {month_zone}" if month_zone else month.get("label", "—")
     add_pair(
         "MONTH_STRUCT", "E-M-MONTH-TRIGGER", "E-M-MONTH-H", "interaction_hypothesis",
-        f"月柱互助：{month.get('label', '—')}（{_score_txt(month)}）",
+        f"月柱互助：{month_public}（{_score_txt(month)}）",
         month.get("detail", "—"),
         "MONTH_STRUCT = 0.7×月支结构分 + 0.3×月干结构分；月×月直接相配，不读喜忌 / 得令",
         "月柱×月柱是传统四柱合婚的同类柱相配；现代转译为事业节奏、资源协作与家庭生活安排的互助线索，不代表现实事业能力、收入或必然旺夫 / 旺妻。",
@@ -1047,6 +1060,8 @@ def _mask_cl3_dimension_numbers(result: dict) -> None:
         if not isinstance(d, dict) or not d.get("available"):
             continue
         d["score"] = None
+        d.pop("zone_key", None)
+        d.pop("zone_label", None)
         for k in ("offset", "raw_offset", "stem_offset", "month_branch_score", "month_stem_score"):
             d.pop(k, None)
         if isinstance(d.get("relations"), list):

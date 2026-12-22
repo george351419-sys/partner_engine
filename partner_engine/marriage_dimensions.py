@@ -333,7 +333,7 @@ def supply_dimension_v2(a: Chart, b: Chart) -> dict:
         "c_AB": round(c_ab, 4), "c_BA": round(c_ba, 4), "S": round(s, 4),
         "views": {"A_to_B": view_ab, "B_to_A": view_ba},
         "detail": f"c(A→B)={c_ab:+.3f}，c(B→A)={c_ba:+.3f}，S={s:+.3f}，象限：{quad}",
-        "formula": "W=目标方成熟五行能量占比（climate_energy_raw 归一，ΣW=1）；P∈{+1,0,−1}（喜用/中性/忌神）；以每行 20% 为中性基准，c(X→Y)=(W_X,喜用−W_X,忌神−基准差) 归一化；SUPPLY=50+50×(c_AB+c_BA)/2",
+        "formula": "W=来源方成熟五行能量占比（climate_energy_raw 归一，ΣW=1）；目标方 P∈{+1,0,−1}（喜用/中性/忌神）；以每行 20% 为中性基准，c(X→Y)=(W_X,喜用−W_X,忌神−基准差) 归一化；SUPPLY=50+50×(c_AB+c_BA)/2",
         "contradicting_signals": contra,
         "rule_id": "M-SUPPLY-01", "rule_version": MARRIAGE_VERSION,
     }
@@ -390,8 +390,19 @@ def friction_dimension_v2(a: Chart, b: Chart, chong_enabled: bool = True) -> dic
             "offset": pair_o, "score": _r1(pair_score), "relations": rels,
         })
     score = _clamp(50.0 + weighted_shift, 0.0, 100.0)
-    zone_key, label = score_zone(score, "structure")
+    zone_key, zone_label = score_zone(score, "structure")
     detail = "；".join(f"{p['pair']} {p['offset']:+g}（权重 {p['weight']:.0%}）" for p in pairs)
+    pair_signs = [rel["offset"] for p in pairs for rel in p["relations"]]
+    pos = [x for x in pair_signs if x > 0]
+    neg = [x for x in pair_signs if x < 0]
+    if pos and neg:
+        rel_label = "合与磨并存"
+    elif pos:
+        rel_label = "合类信号为主"
+    elif neg:
+        rel_label = "冲刑类信号为主"
+    else:
+        rel_label = "无明显合冲"
     contra = []
     for p in pairs:
         pos = [r for r in p["relations"] if r["offset"] > 0]
@@ -401,7 +412,7 @@ def friction_dimension_v2(a: Chart, b: Chart, chong_enabled: bool = True) -> dic
                            "summary": f"{p['pair']} 同时有合类与冲刑类关系", "offset": p["offset"]})
     return {
         "key": "FRICTION", "name": "外围摩擦", "score": _r1(score),
-        "label": label, "subtype": label, "zone_key": zone_key, "zone_label": label,
+        "label": rel_label, "subtype": rel_label, "zone_key": zone_key, "zone_label": zone_label,
         "pairs": pairs, "weighted_shift": round(weighted_shift, 4),
         "detail": detail,
         "formula": "FRICTION = clamp(50 + 0.50×o(年,年) + 0.50×o(时,时), 0, 100)",
@@ -421,7 +432,18 @@ def month_struct_dimension_v2(a: Chart, b: Chart, chong_enabled: bool = True) ->
     branch_score = _clamp(br["score"], 0.0, 100.0)
     stem_score = _clamp(sr["score"], 0.0, 100.0)
     score = 0.7 * branch_score + 0.3 * stem_score
-    zone_key, label = score_zone(score, "structure")
+    zone_key, zone_label = score_zone(score, "structure")
+    month_signs = [br["offset"], sr["offset"]]
+    pos = [x for x in month_signs if x > 0]
+    neg = [x for x in month_signs if x < 0]
+    if pos and neg:
+        rel_label = "合与磨并存"
+    elif pos:
+        rel_label = "合类信号为主"
+    elif neg:
+        rel_label = "冲刑类信号为主"
+    else:
+        rel_label = "无明显合冲"
     contra = []
     pos_b = [r for r in br["relations"] if r["offset"] > 0]
     neg_b = [r for r in br["relations"] if r["offset"] < 0]
@@ -436,7 +458,7 @@ def month_struct_dimension_v2(a: Chart, b: Chart, chong_enabled: bool = True) ->
                        "summary": "月干与月支结构净方向相反", "offset": round(score - 50.0, 4)})
     return {
         "key": "MONTH_STRUCT", "name": "月柱互助（事业与生活）", "score": _r1(score),
-        "label": label, "subtype": label, "zone_key": zone_key, "zone_label": label,
+        "label": rel_label, "subtype": rel_label, "zone_key": zone_key, "zone_label": zone_label,
         "month_pillars": {"A": f"{ma['gan']}{ma['zhi']}", "B": f"{mb['gan']}{mb['zhi']}"},
         "month_branch_score": _r1(branch_score), "month_stem_score": _r1(stem_score),
         "month_branch_relations": br["relations"], "month_stem_relation": sr["type"],

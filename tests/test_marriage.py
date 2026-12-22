@@ -858,6 +858,28 @@ def test_v21_zone_labels_and_band_partitions():
     assert "78 / 70 / 60 / 42 / 36" in md and "78 / 70 / 60 / 50 / 40" not in md
 
 
+def test_v21_friction_month_separate_relation_label_and_zone():
+    """外围摩擦 / 月柱互助同时保留关系方向标签与分区标签；报告第 6、7 章同步。"""
+    r = analyze_marriage(_couple_input())
+    for key in ("FRICTION", "MONTH_STRUCT"):
+        d = r["dimensions"][key]
+        assert d["label"] in {"合类信号为主", "冲刑类信号为主", "合与磨并存", "无明显合冲"}, (key, d["label"])
+        assert d["zone_key"] and d["zone_label"], key
+    md = render_marriage_markdown(r)
+    chapter3 = md.split("## 3 日主互动基调（TONE）")[1].split("## 4 夫妻宫互动")[0]
+    assert "分区" in chapter3
+    chapter6 = md.split("## 6 外围摩擦")[1].split("## 7 月柱互助")[0]
+    chapter7 = md.split("## 7 月柱互助")[1].split("## 8 各自的婚姻底色")[0]
+    assert "分区" in chapter6 and "分区" in chapter7
+    supply = r["dimensions"]["SUPPLY"]
+    assert "来源方成熟五行能量" in supply["formula"] and "目标方 P" in supply["formula"]
+    claims = {e["id"]: e["claim"] for e in r["evidence_ledger"]}
+    for trigger_id, dim_key in (("E-M-DAY-TRIGGER", "DAY"), ("E-M-SUPPLY-TRIGGER", "SUPPLY"),
+                                ("E-M-FRICTION-TRIGGER", "FRICTION"), ("E-M-MONTH-TRIGGER", "MONTH_STRUCT")):
+        zone = r["dimensions"][dim_key]["zone_label"]
+        assert zone in claims[trigger_id], (trigger_id, claims[trigger_id])
+
+
 def test_couple_report_sections_and_no_banned_words():
     r = analyze_marriage(_couple_input())
     md = render_marriage_markdown(r)
@@ -916,6 +938,7 @@ def test_cl3_static_gate_and_12_hour_invariance():
         d = r["dimensions"][k]
         assert d["available"] is True
         assert not ({"offset", "raw_offset", "stem_offset", "month_branch_score", "month_stem_score"} & set(d))
+        assert "zone_key" not in d and "zone_label" not in d
         assert all("offset" not in x for x in (d.get("relations") or []) + (d.get("month_branch_relations") or []))
     assert r["persons"]["B"]["pillars"][3] == "时柱未知"
     assert r["persons"]["B"]["wangshuai_tag"] is None and r["persons"]["B"]["yongshen"] == [] and r["persons"]["B"]["jishen"] == []
@@ -930,6 +953,15 @@ def test_cl3_static_gate_and_12_hour_invariance():
     assert set(r["cl3"]["suppressed_fields"]) >= {"SUPPLY 五行供需", "FRICTION 外围摩擦", "关系议题观察"}
     # 账本只保留 hour_dependency == none
     assert r["evidence_ledger"] and all(e["hour_dependency"] == "none" for e in r["evidence_ledger"])
+    trigger_claims = [e["claim"] for e in r["evidence_ledger"] if e["id"].startswith("E-M-") and "TRIGGER" in e["id"]]
+    assert trigger_claims and not any("· —" in c for c in trigger_claims)
+    assert not any(
+        (label or "") in c
+        for k in ("DAY", "TONE", "MONTH_STRUCT")
+        for c in trigger_claims
+        for label in [r["dimensions"][k].get("zone_label")]
+        if label
+    )
     # 不展示任何候选分数
     md = render_marriage_markdown(r)
     assert "时辰未知（CL3）" in md and "不展示候选分数" in md
@@ -1017,14 +1049,14 @@ def test_self_evidence_ledger_and_question_types():
 # 13. 版本 / 参数 / CL4 / 拒出 / CLI
 # ---------------------------------------------------------------------------
 def test_versions_and_registry():
-    assert partner_engine.__version__ == "0.8.1"
-    assert K.ENGINE_VERSION == "0.8.1"
+    assert partner_engine.__version__ == "0.8.2"
+    assert K.ENGINE_VERSION == "0.8.2"
     assert K.MARRIAGE_VERSION == "marriage-2.1" == partner_engine.MARRIAGE_VERSION
     assert K.MARRIAGE_SPEC_VERSION == "v1.5"
     assert len(MARRIAGE_PARAM_REGISTRY) == 15
     assert len(DISCLAIMERS) == 6
     r = analyze_marriage(_cl1_couple_input())
-    assert r["meta"]["engine_version"] == "0.8.1" and r["meta"]["marriage_version"] == "marriage-2.1"
+    assert r["meta"]["engine_version"] == "0.8.2" and r["meta"]["marriage_version"] == "marriage-2.1"
     assert r["meta"]["marriage_spec_version"] == "v1.5"
     assert len(r["param_registry"]) == 15 and len(r["disclaimers"]) == 6
     assert len(r["rule_registry"]) == len(MARRIAGE_RULE_REGISTRY) == 21

@@ -1,7 +1,7 @@
-# 实现说明与假设清单（v0.7.8）
+# 实现说明与假设清单（v0.8.2）
 
-对应规格：`docs/spec_v1.7.md`（规则引擎规格 v1.7）／`docs/prd_v3.3.md`（评审简版 v3.3）／`docs/intro_mode_design.md`（intro-1.2）／`docs/role_mode_design.md`（role-1.0）／`docs/marriage_mode_design.md`（marriage-1.0）。
-代码版本：`partner_engine 0.7.8`，`RULE_VERSION 1.7.0`（完整诊断不变），初筛口径 `intro-1.2`，角色 `role-1.0`，婚恋 `marriage-2.0`（算法规格 `v1.4`）。
+对应规格：`docs/spec_v1.7.md`（规则引擎规格 v1.7）／`docs/prd_v3.3.md`（评审简版 v3.3）／`docs/intro_mode_design.md`（intro-1.2）／`docs/role_mode_design.md`（role-1.0）／`docs/marriage_mode_design.md`（marriage-2.1）。
+代码版本：`partner_engine 0.8.2`，`RULE_VERSION 1.8.0`（完整诊断不变），初筛口径 `intro-1.2`，角色 `role-1.0`，婚恋 `marriage-2.1`（算法规格 `v1.5`）。
 
 本文件把"规格定值"与"规格空白／待定，由本实现自定"的地方分开列清楚。**标记为「自定／待校准」的都不是产品定稿**，评审后可改 `partner_engine/constants.py` 或对应函数，不影响架构。
 
@@ -1011,7 +1011,7 @@
 ### A-120 婚恋 marriage-2.1：信息量重估权重 + TONE 细分 + 维度/总分分区（2026-12-22）
 
 - **问题诊断**：用户追问“分数集中在 50 左右是否初始值造成、去掉初始值能否提高区分度”。N=3000 固定种子模拟确认：`S=50+Σw_i d_i` 去掉 50 只是平移，sd 不变（旧 5 维加权 sd≈4.9—5.0）；±22 截断只使 sd 4.92→5.10、排序相关 0.993；旧五维统计均值 DAY 48.66 / SUPPLY 51.38 / TONE 62.15 / FRICTION 58.95 / MONTH_STRUCT 53.13，SD 10.26 / 11.92 / 10.96 / 8.85 / 7.86，两两相关最大 |r|≈0.028、`R²_on_others` 均 <0.001；旧权重总分方差贡献 DAY 37.8% / SUPPLY 34.4% / TONE 18.6% / FRICTION 6.8% / MONTH_STRUCT 2.3%，45—58 单档覆盖 74.7%。结论：集中来自权重与规则分区，不是初始值。
-- **权重与 TONE**：`MARRIAGE_WEIGHTS` 改为 DAY .20 / SUPPLY .23 / TONE .26 / FRICTION .17 / MONTH_STRUCT .14（按 TONE 细分后 SD 13.7 / 11.9 / 10.3 / 8.8 / 7.9 取整，五维近独立）；B 方案 .20×5，C 方案 .24/.28/.22/.15/.11；边界：无真实关系结果标签，权重只按盘面信息量分配，不是预测效度校准。TONE 相克 50→42、相冲 40→36（关闭天干相冲时归相克 42），TONE 均值 62.15→60.08、SD 10.96→13.69；`M-W` / `M-TONE-01` / `M-STEM-CHONG` 同步。
+- **权重与 TONE**：`MARRIAGE_WEIGHTS` 改为 DAY .20 / SUPPLY .23 / TONE .26 / FRICTION .17 / MONTH_STRUCT .14（五维近独立；v0.8.2 复算校正后实测 SD 为 TONE 13.7 / SUPPLY 11.9 / DAY 10.3 / FRICTION 9.9 / MONTH_STRUCT 8.2，权重按离散度方向取整并做 1% 工程平衡）；B 方案 .20×5，C 方案 .24/.28/.22/.15/.11；边界：无真实关系结果标签，权重只按盘面信息量分配，不是预测效度校准。TONE 相克 50→42、相冲 40→36（关闭天干相冲时归相克 42），TONE 均值 62.15→60.08、SD 10.96→13.69；`M-W` / `M-TONE-01` / `M-STEM-CHONG` 同步。
 - **分区细化**：`marriage_dimensions.py` 新增 `ZONE_KIND_BY_DIM` / `ZONE_THRESHOLDS` / `ZONE_LABELS` / `score_zone`；结构维与 SUPPLY 阈值 65/55/45/35，TONE 65/55/45/40；五维结果均新增 `zone_key / zone_label`（保留旧 `label/subtype`）；`marriage_engine.py` 新增 `SCORE_BANDS` 7 档（62/58/55/52/49/45）并重写 `_score_band`；观察卡月柱正负向改读 `zone_key`，证据账本 TONE 文案改 78/70/60/42/36；参数登记新增 `M-ZONE-01`（共 15 项）。
 - **报告 / 前端**：`report.py` 第 3/4/5 章结论加入分区标签、相对强项/优先磨合改用 `zone_label`、第 12 章输出当前五维权重；版本与口径文字全部同步 0.8.0 / marriage-2.1 / v1.5；`web/app_template.html` 婚恋五维卡短标签改显示 `zone_label`，title 同时保留原 `label` 与分区。
 - **参考表与文档**：`scripts/scoring_references.py` 仅重生婚恋表 `marriage-ref-2026.4`（N=800，mean 54.28 / sd 5.30 / min 40.2 / max 69.2；P10 47.39 / P20 49.78 / P30 51.5 / P40 52.9 / P50 54.3 / P60 55.74 / P70 57.2 / P80 59.0 / P90 61.0）；`scripts/weight_sensitivity_audit.py` 重跑（N=2000，seed 20261221）：A/B Spearman 0.9797、A/C 0.9805，翻转率 4.20% / 4.40%，单维平均贡献最高 28.45%，全部通过；README / `docs/marriage_mode_design.md` §18 / CHANGELOG 同步。
@@ -1025,3 +1025,11 @@
 - **修复**：审计结论改为从 `MARRIAGE_WEIGHT_PLANS["A"]` 动态拼接 `20/23/26/17/14`，审计报告 C 方案改称“结构/供需优先”；`M-W` 改为“最大相关系数≈0.03”；`M-DAY-01` 清理为“六合+20 / 半合+12 / 拱合+4 / 同支0 / 六冲−20 / 六害−12 / 相破−8 / 子卯刑−16 / 局部刑−10 / 自刑−12，多项并存累加”；`M-TONE-01` basis 改 v1.5；README 七档定位按实测累计占比改 P93+/P74—P93/P54—P74/P33—P54/P16—P33/P4—P16/后 4%，补充七档占比 7.1/18.9/19.6/21.5/17.3/12.1/3.5。
 - **验证**：新增 `test_v21_parameter_registry_wording_clean`；全量 **290 passed**（婚恋 109 条）。重生成全部示例：完整 `ef45e97ba652639fa4444d492f69bac7f80b5754951b91d9f53665f6034155dc`、初筛 `6313c99f54f96b4d3032e8222232989350919f08e04f71b4be81e4f60e02abab`、角色 `7453ded0a2c6f3637153a2190cdf3dde960f741e7ed2c248da0caca055a462c7`、婚恋 couple `c3a71f0d8f8aa4fc25ea3564bbf379b98db0032f888c35e8ee62f2d9da172c21`、婚恋 self `d22c1e43a66b6ad899e970804815ed47e5d0cc36be228cea151b122ea04c666b`、群组 `b431a38d8684f080dd391cc6d3825a1cdea48d2a4f762b195ee6f128ad4ce476`。
 - **网页与发布**：`web/build_web.py` 重建，manifest `sha256=1b2542c0d5059a0519bf4b144d5b94d488656bfa263ec95e83b3949a8bd95ea6`，size `999664` bytes；CDP 桌面 / 移动端注入真实完整 / 婚恋 / 角色结果：`bad=false`、`overflow=0`、`clippedHidden=0`、consoleErrors=0、brokenImages=0，版本显示 v0.8.1 / marriage-2.1 / v1.5；已覆盖发布到既有 app `app_17mb35mw4g3`，release_id `7722124635794771228`，status `finished`（`zip_size_bytes=630318`）。
+
+
+### A-122 v0.8.2 三轮自查：CL3 分区屏蔽 + 关系方向与分区标签分离 + 供需口径校正（2026-12-22）
+
+- **发现的错漏**：① CL3 只屏蔽维度分值与偏移，仍保留 `zone_key / zone_label`；分区标签由分值派生，属于内部精度信息，时辰未知时不应展示；② FRICTION 与 MONTH_STRUCT 原先把 `label` 直接写成分区标签，丢失“合类 / 冲刑 / 并存”的关系方向；证据账本 claim 只保留关系方向、未同步分区标签，TONE 在 CL3 下还会留下“· —”占位；③ SUPPLY 公式仍写“目标方成熟五行能量”，方向应为“来源方能量、目标方喜忌”；④ N=3000 复算后旧文档残留 FRICTION SD 8.8 / MONTH 7.9，应为 9.9 / 8.2；⑤ 实现说明顶部版本头仍停留在 v0.7.8 / marriage-1.0，部分旧规格条目未标明继承关系。
+- **修复**：`_mask_cl3_dimension_numbers` 对 DAY / TONE / MONTH_STRUCT 同步删除分区字段；FRICTION / MONTH_STRUCT 拆分为 `label/subtype` 关系方向与 `zone_label` 分区，报告第 6、7 章改为“关系方向 · 分区（分数）”；DAY / SUPPLY / FRICTION / MONTH_STRUCT 账本 claim 同步带上分区，TONE 账本统一为“日干关系 · 分区（分数）”，CL3 无分区时只保留日干关系；SUPPLY 公式与参数登记改为“来源方 W、目标方 P”；权重说明改为“按离散度方向取整并做 1% 工程平衡”；初筛 Hero 参考水位补用约数 P 口径；文档版本头与继承标注同步。
+- **验证**：新增 CL3 分区屏蔽、外围 / 月柱双标签与供需方向回归；全量 **291 passed**（婚恋 110 条）。重生成全部示例：完整 `0894cc70bc6a01043024c9ac349e6a83f8b54dfdf2d70861888906e40698365f`、初筛 `b1f76aef5f61ea51cc42f1f52e99bd6794020e1b2a304fd8b439b1f088b2d38a`、角色 `35c33bdc3c0a2b53673df695b8128bdb52ba0905c498852f6863e294ce5673dc`、婚恋 couple `a0b0814abf4f1f3b2c8ca99fc8b4fb9d88b4f660d873bdbbd93ed30c1a484733`、婚恋 self `b7bc24c72039b46c2712604d92c66011d2bca3e1a64abec39869a06d9c30cdc0`、群组 `4e2d452a6ea825cc2c5fc2a3ec7050f3592259a5b8e849fc0cf9fcd196a0f156`。
+- **网页与发布**：`web/build_web.py` 重建，manifest `sha256=7bce721d5e5ad2daf55bc9a0f8db268afbf74d83c56c4266984f4006d89cd6df`，size `1000159` bytes；CDP 桌面 1440×813 / 移动端 500×757 注入真实婚恋示例：`undefined/NaN=0`、`overflow=0`、consoleErrors=0、brokenImages=0，版本显示 v0.8.2 / marriage-2.1 / v1.5；已覆盖发布到既有 app `app_17mb35mw4g3`，release_id `7722134731386768379`，status `finished`（`zip_size_bytes=630584`）。

@@ -1977,7 +1977,7 @@ def _render_marriage_couple(result: dict) -> str:
             lines += [f"- **结论（定性）**：{tone['stem_relation']}（{tone.get('chars', '—')}）——CL3 仅展示日干结构关系，不展示内部数值。",
                       f"- **公式**：{tone['formula']}"]
         else:
-            lines += [f"- **结论**：{tone['stem_relation']} · {tone.get('zone_label', '—')}（{tone['score']:.1f}）——{tone['detail']}",
+            lines += [f"- **结论**：{tone['stem_relation']} · 分区 {tone.get('zone_label', '—')}（{tone['score']:.1f}）——{tone['detail']}",
                       f"- **公式**：{tone['formula']}"]
         lines += ["- **三层区分**：结构类型 = 五合 / 相生 / 同气 / 相克 / 相冲；传统解释方向由 L2 假设表达；78 / 70 / 60 / 42 / 36 是产品内部排序值（相克与中性分离、相冲更强），不是传统理论分或统计。",
                   f"- **天干相冲开关**：{'开启' if tone.get('chong_enabled') else '关闭（四组归相克）'}",
@@ -2066,7 +2066,7 @@ def _render_marriage_couple(result: dict) -> str:
     if not fr.get("available") or cl3:
         lines += ["> 时辰未知：外围摩擦含时×时柱对，本报告暂不评估；补时辰后再看。", ""]
     else:
-        lines += [f"- **结论**：{fr['label']}（{fr['score']:.1f}）",
+        lines += [f"- **结论**：{fr['label']} · 分区 {fr.get('zone_label', '—')}（{fr['score']:.1f}）",
                   f"- **公式**：{fr['formula']}",
                   "- **范围**：只算年×年（50%）与时×时（50%）两组同类柱相配；日干×日干归入第 3 章日主互动基调（TONE）、日支×日支归入第 4 章夫妻宫互动（DAY），月×月归入第 7 章月柱互助（MONTH_STRUCT），不重复计分；日×月 / 月×日交叉无直接经典依据，已移除。",
                   f"- **边界**：{fr['note']}", ""]
@@ -2091,7 +2091,7 @@ def _render_marriage_couple(result: dict) -> str:
                   "- **解释范围**：月柱×月柱用于观察事业节奏、资源协作与家庭生活安排能否互相接上；属盘面结构假设，不代表现实事业能力、收入、晋升或必然旺夫 / 旺妻。", ""]
     else:
         mb_list = "、".join(f"{r['type']}（{r['offset']:+g}）" for r in (month.get("month_branch_relations") or []))
-        lines += [f"- **结论**：{month['label']}（{month['score']:.1f}）",
+        lines += [f"- **结论**：{month['label']} · 分区 {month.get('zone_label', '—')}（{month['score']:.1f}）",
                   f"- **公式**：{month['formula']}",
                   f"- **盘面事实**：{month['detail']}",
                   f"- **月支完整关系清单**：{mb_list or '无明显关系'}；**月干关系**：{month.get('month_stem_relation', '—')}",
