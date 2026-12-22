@@ -187,7 +187,7 @@ def _evaluate_once(a: Chart, b: Chart, raw: dict, as_of_year: int) -> dict:
     c_scores = {
         "D1": d1_pair(a, b),
         "D2": d2_power(a, b),
-        "D3": d3_supply_demand(a, b),
+        "D3": d3_supply_demand(a, b, include_plain=True),
         "D4": d4_relations(a, b),
         "D5": d5_day_branch(a, b),
         "D9a": d9a_complement(a, b, sda, sdb),

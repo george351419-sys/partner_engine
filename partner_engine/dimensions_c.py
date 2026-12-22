@@ -131,52 +131,130 @@ def chart_char_weights(chart: Chart) -> list[tuple[str, str, float]]:
     return _chart_char_weights(chart)
 
 
-def chart_element_stance(chart: Chart, element: str) -> str:
-    """逐元素喜忌立场（中性单列，不被并入忌神）。
+ELEMENT_BASELINE = 0.2  # 五行均匀分布的中性基准：每行 20%
 
-    旧 D3/D5 仍沿用 Chart.jishen（含 neutral）的历史口径；群组新规则用本函数。
+
+def chart_element_shares(chart: Chart) -> dict[str, float]:
+    """五行能量占比（和=1）。
+
+    优先读取适配层写入的上游成熟结果 `wangshuai.climate_energy_raw` 归一化占比；
+    仅在旧缓存 / 测试手工 Chart 没有该字段时，回退到历史位置权重 + 藏干折重（legacy）。
     """
-    if element in chart.yongshen:
+    raw = getattr(chart, "element_shares", None) or {}
+    vals: dict[str, float] = {}
+    for e in ELEMENTS:
+        try:
+            vals[e] = max(0.0, float(raw.get(e, 0.0) or 0.0))
+        except (TypeError, ValueError):
+            vals[e] = 0.0
+    total = sum(vals.values())
+    if total > 0:
+        return {e: vals[e] / total for e in ELEMENTS}
+    chars = _chart_char_weights(chart)
+    total = sum(w for _, _, w in chars) or 1.0
+    acc = {e: 0.0 for e in ELEMENTS}
+    for _, el, w in chars:
+        if el in acc:
+            acc[el] += w
+    return {e: acc[e] / total for e in ELEMENTS}
+
+
+def chart_element_share_source(chart: Chart) -> str:
+    raw = getattr(chart, "element_shares", None) or {}
+    try:
+        total = sum(max(0.0, float(raw.get(e, 0.0) or 0.0)) for e in ELEMENTS)
+    except (TypeError, ValueError):
+        total = 0.0
+    return "upstream_climate_energy" if total > 0 else "legacy_char_weights"
+
+
+def chart_element_stance(chart: Chart, element: str) -> str:
+    """逐元素喜忌立场（喜用 / 忌神 / 中性 / 未列；中性不再并入忌神）。"""
+    if element in (chart.yongshen or []):
         return "喜用"
-    if element in chart.neutral:
-        return "中性"
-    if element in chart.jishen:
+    if element in (chart.jishen or []):
         return "忌神"
+    if element in (chart.neutral or []) or element in ELEMENTS:
+        return "中性"
     return "未列"
 
 
 def element_contributions(src: Chart, dst: Chart) -> list[dict]:
-    """src 五行相对 dst 的逐元素供给明细（不压成单值）。"""
-    chars = _chart_char_weights(src)
-    total = sum(w for _, _, w in chars) or 1.0
-    by_el = {el: 0.0 for el in ELEMENTS}
-    for _, el, w in chars:
-        if el in by_el:
-            by_el[el] += w
+    """src 的成熟五行能量占比相对 dst 的逐元素立场明细（不压成单值）。"""
+    shares = chart_element_shares(src)
     return [
         {
             "element": el,
-            "source_share": round(by_el[el] / total, 4),
+            "source_share": round(shares[el], 4),
             "target_stance": chart_element_stance(dst, el),
         }
         for el in ELEMENTS
     ]
 
 
-def d3_supply_demand(a: Chart, b: Chart, *, include_plain: bool = False) -> dict:
-    def contribution(src: Chart, dst: Chart) -> tuple[float, float]:
-        chars = _chart_char_weights(src)
-        total = sum(w for _, _, w in chars) or 1.0
-        acc = 0.0
-        for _, el, w in chars:
-            if el in dst.yongshen:
-                acc += w
-            elif el in dst.jishen:
-                acc -= w
-        return acc / total, total
+def supply_component(weights: dict[str, float], target: Chart, *,
+                     source_name: str = "", target_name: str = "") -> dict:
+    """目标方视角的五行供需净分量 c(X→Y) ∈ [-1, 1]。
 
-    c_ba, tot_b = contribution(b, a)   # B 对 A 的净贡献（B 的五行在 A 喜忌中的加权）
-    c_ab, tot_a = contribution(a, b)
+    口径：先取目标方喜用 / 忌神；再看来源方成熟五行能量在该组五行上的占比
+    相对「每行 20%」中性基准是偏多还是偏少。中性五行不进入加减。
+    """
+    y = [e for e in ELEMENTS if e in set(getattr(target, "yongshen", None) or [])]
+    j = [e for e in ELEMENTS if e in set(getattr(target, "jishen", None) or [])]
+    overlap = set(y) & set(j)
+    if overlap:
+        raise ValueError(f"配置错误 CL4：喜用与忌神重叠 {sorted(overlap)}")
+    yset, jset = set(y), set(j)
+    w = {e: max(0.0, float(weights.get(e, 0.0) or 0.0)) for e in ELEMENTS}
+    total = sum(w.values()) or 1.0
+    w = {e: w[e] / total for e in ELEMENTS}
+    wy = sum(w[e] for e in yset)
+    wj = sum(w[e] for e in jset)
+    base_y, base_j = ELEMENT_BASELINE * len(y), ELEMENT_BASELINE * len(j)
+    offset = base_y - base_j
+    raw = wy - wj - offset
+    if raw >= 0:
+        scale = 1.0 - offset
+    else:
+        # 无真正忌神时，最负端是「来源方完全不含目标方喜用五行」
+        scale = (1.0 + offset) if j else base_y
+    c = max(-1.0, min(1.0, raw / scale)) if scale > 1e-12 else 0.0
+    return {
+        "source_name": source_name,
+        "target_name": target_name or getattr(target, "name", ""),
+        "yongshen": y,
+        "jishen": j,
+        "favored_share": round(wy, 4),
+        "favored_baseline": round(base_y, 4),
+        "favored_excess": round(wy - base_y, 4),
+        "jishen_share": round(wj, 4),
+        "jishen_baseline": round(base_j, 4),
+        "jishen_excess": round(wj - base_j, 4),
+        "c": round(c, 4),
+        "elements": [
+            {
+                "element": e,
+                "source_share": round(w[e], 4),
+                "baseline_share": ELEMENT_BASELINE,
+                "excess": round(w[e] - ELEMENT_BASELINE, 4),
+                "target_stance": ("喜用" if e in yset else ("忌神" if e in jset else "中性")),
+            }
+            for e in ELEMENTS
+        ],
+    }
+
+
+def _stance_energies(target: Chart) -> tuple[list[str], list[str]]:
+    y = [e for e in ELEMENTS if e in set(getattr(target, "yongshen", None) or [])]
+    j = [e for e in ELEMENTS if e in set(getattr(target, "jishen", None) or [])]
+    return y, j
+
+
+def d3_supply_demand(a: Chart, b: Chart, *, include_plain: bool = False) -> dict:
+    wa, wb = chart_element_shares(a), chart_element_shares(b)
+    view_ba = supply_component(wb, a, source_name="B", target_name="A")   # B 对 A
+    view_ab = supply_component(wa, b, source_name="A", target_name="B")   # A 对 B
+    c_ba, c_ab = view_ba["c"], view_ab["c"]
     index = 10.0 * (c_ba + c_ab) / 2.0
     raw = 50.0 + 5.0 * index
     score = max(0.0, min(100.0, raw))
@@ -191,16 +269,34 @@ def d3_supply_demand(a: Chart, b: Chart, *, include_plain: bool = False) -> dict
         quad = "单方得利（A 旺 B）"
     else:
         quad = "中性"
+
     def feed_phrase(v: float, src: str, dst: str) -> str:
-        if v > 0.15:
+        if v > 0.35:
             return f"{src} 的五行对 {dst} 是明显补给"
         if v > eps:
             return f"{src} 的五行对 {dst} 是轻微补给"
-        if v < -0.15:
+        if v < -0.35:
             return f"{src} 的五行对 {dst} 是明显消耗"
         if v < -eps:
             return f"{src} 的五行对 {dst} 是轻微消耗"
         return f"{src} 的五行对 {dst} 基本中性"
+
+    def view_phrase(view: dict, src: str, dst: str) -> str:
+        ys = "、".join(view["yongshen"]) or "—"
+        share = round(view["favored_share"] * 100)
+        base = round(view["favored_baseline"] * 100)
+        diff = round(view["favored_excess"] * 100)
+        tilt = "持平"
+        if diff > 0:
+            tilt = f"偏多 {diff} 个百分点"
+        elif diff < 0:
+            tilt = f"偏少 {abs(diff)} 个百分点"
+        txt = f"{dst} 喜用 {ys}，{src} 在该组五行上合计 {share}%（中性基准 {base}%，{tilt}）→ {feed_phrase(view['c'], src, dst)}"
+        if view["jishen"]:
+            js = "、".join(view["jishen"])
+            txt += f"；忌神 {js} 合计 {round(view['jishen_share'] * 100)}%（基准 {round(view['jishen_baseline'] * 100)}%）"
+        return txt
+
     quad_plain = {
         "互旺": "双方盘面都更容易落在对方喜用上，协作时互相省力。",
         "互耗": "双方盘面都更容易落在对方忌神上，协作更费劲，需要更清晰的边界与机制。",
@@ -208,11 +304,17 @@ def d3_supply_demand(a: Chart, b: Chart, *, include_plain: bool = False) -> dict
         "单方得利（A 旺 B）": "整体看，A 的盘面对 B 更有补益，B 更容易从 A 获得支持；反向补给偏弱，注意投入与权责对等。",
         "中性": "整体互补 / 消耗幅度都不大，关系更依赖现实能力、分工与规则。",
     }.get(quad, "")
-    plain = f"从五行喜忌看，{feed_phrase(c_ba, 'B', 'A')}，{feed_phrase(c_ab, 'A', 'B')}。{quad_plain}"
+    plain = f"从五行喜忌看（以各自喜用对照对方成熟五行能量，中性基准每行 20%）：{view_phrase(view_ba, 'B', 'A')}；{view_phrase(view_ab, 'A', 'B')}。{quad_plain}"
     out = {
         "key": "D3", "name": "五行供需", "score": _r1(score), "subtype": quad,
         "c_BA": round(c_ba, 4), "c_AB": round(c_ab, 4), "index": round(index, 4),
         "detail": f"c(B→A)={c_ba:+.3f}，c(A→B)={c_ab:+.3f}，Index={index:+.2f}，供需象限：{quad}",
+        "formula": "W 取 bazixiyong 气候能量（climate_energy_raw）归一化；P 为目标方喜用 +1 / 忌神 −1 / 中性 0；按相对每行 20% 中性基准的净超额计算 c(X→Y)；D3=50+50×(c_BA+c_AB)/2",
+        "views": {"A_to_B": view_ab, "B_to_A": view_ba},
+        "element_source": {
+            "A": chart_element_share_source(a),
+            "B": chart_element_share_source(b),
+        },
         "label": quad,
     }
     if include_plain:

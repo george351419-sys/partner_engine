@@ -6,10 +6,13 @@
   1. 把引擎输入（person）翻译为 analyze_birth 的入参；
   2. 把 bazi_core 输出归一为 Chart 数据类（不做二次命理判断）；
   3. 用 lunar_python 补大运（bazi_core 不含大运）。
-喜用口径（见 IMPLEMENTATION_NOTES A-01/A-02）：
-  yongshen = xiyong_wangshuai.favored
-  jishen   = xiyong_wangshuai.disliked ∪ xiyong_wangshuai.neutral
-  primary_wuxings 取 final_xiyong.primary_wuxings（启发式，仅用于时间轴 +2 档与主用展示）
+喜用口径（A-115 起，与上游成熟结论一致）：
+  yongshen = final_xiyong.favored（三派方向融合；仅当缺失时回退 xiyong_wangshuai.favored）
+  jishen   = final_xiyong.disliked（真正的反向/回避意见；不再把 neutral 并入忌神）
+  neutral  = 五行全集扣除 yongshen / jishen；上游 final_xiyong.neutral 与 favored 可重叠，不能直接当忌神
+  primary_wuxings 取 final_xiyong.primary_wuxings（仅用于时间轴 +2 档与主用展示）
+五行能量口径：
+  element_shares 取 wangshuai.climate_energy_raw 归一化（与上游 direction_fusion.climate_proxy.shares 同源）
 """
 from __future__ import annotations
 
@@ -27,7 +30,7 @@ if str(_VENDOR) not in sys.path:
 from bazi_core.paipan import analyze_birth  # noqa: E402
 
 from . import constants as K  # noqa: E402
-from .ten_gods import CATEGORIES, HIDDEN_STEMS, STEM_ELEMENT, tg_cat, ELEMENT_STEMS, STEM_YINYANG  # noqa: E402
+from .ten_gods import CATEGORIES, ELEMENTS, HIDDEN_STEMS, STEM_ELEMENT, tg_cat, ELEMENT_STEMS, STEM_YINYANG  # noqa: E402
 
 STEM_WEIGHTS_SHARE = (1.0, 0.6, 0.3)  # 十神占比用：本气 1.0 / 中气 0.6 / 余气 0.3
 CANDIDATE_HOURS = (8, 12, 20)  # 时辰未知：辰 / 午 / 戌（IMPLEMENTATION_NOTES A-03）
@@ -174,6 +177,15 @@ def resolve_birth_location(birth: dict) -> tuple[float | None, str | None, str |
     return None, None, None
 
 
+def _uniq_elements(seq: Any) -> list[str]:
+    """保序去重，只保留合法五行字符。"""
+    out: list[str] = []
+    for e in seq or []:
+        if e in ELEMENTS and e not in out:
+            out.append(e)
+    return out
+
+
 class RefuseAnalysis(Exception):
     """CL4 等情形：拒出报告。"""
 
@@ -206,6 +218,9 @@ class Chart:
     as_of_year: int
     upstream: dict = field(default_factory=dict)
     warnings: list[str] = field(default_factory=list)
+    element_shares: dict[str, float] = field(default_factory=dict)   # 上游气候/旺衰五行能量归一化占比（和=1）
+    element_energy_raw: dict[str, float] = field(default_factory=dict)  # 上游 climate_energy_raw 原值
+    element_share_source: str = ""                                  # upstream_climate_energy / legacy_char_weights
 
     # ---- 便捷属性 ----
     @property
@@ -479,16 +494,25 @@ def build_chart(person: dict, as_of_year: int = 2026, hour_override: int | None 
     day_element = STEM_ELEMENT[day_gan]
     xw = raw.get("xiyong_wangshuai") or {}
     fx = raw.get("final_xiyong") or {}
-    favored = list(xw.get("favored") or [])
-    disliked = list(xw.get("disliked") or [])
-    neutral = list(xw.get("neutral") or [])
-    if not favored:
-        # 极端兜底：上游未给 favored
-        favored = list(fx.get("favored") or [])
-    yongshen = [e for e in favored]
-    jishen = [e for e in disliked] + [e for e in neutral if e not in disliked]
+    fused_favored = _uniq_elements(fx.get("favored"))
+    fused_disliked = _uniq_elements(fx.get("disliked"))
+    ws_favored = _uniq_elements(xw.get("favored"))
+    ws_disliked = _uniq_elements(xw.get("disliked"))
+    if fused_favored:
+        yongshen = fused_favored
+        jishen = [e for e in fused_disliked if e not in yongshen]
+    else:
+        # 极端兜底：上游未给 final_xiyong.favored 时，才退回单一旺衰维度
+        yongshen = ws_favored
+        jishen = [e for e in ws_disliked if e not in yongshen]
     if not yongshen:
         raise RefuseAnalysis("CL4", f"{name}：上游未给出喜用五行")
+    neutral = [e for e in ELEMENTS if e not in yongshen and e not in jishen]
+
+    ws = raw.get("wangshuai") or {}
+    energy_raw = {e: float(ws.get("climate_energy_raw", {}).get(e) or 0.0) for e in ELEMENTS}
+    energy_total = sum(v for v in energy_raw.values() if v > 0)
+    element_shares = ({e: energy_raw[e] / energy_total for e in ELEMENTS} if energy_total > 0 else {})
 
     shares = compute_shares(pillars, day_gan)
 
@@ -542,7 +566,13 @@ def build_chart(person: dict, as_of_year: int = 2026, hour_override: int | None 
         "ge_note": (raw.get("geju") or {}).get("ge_note"),
         "tiaohou": (raw.get("tiaohou") or {}).get("summary") if isinstance(raw.get("tiaohou"), dict) else None,
         "xiyong_wangshuai": {k: xw.get(k) for k in ("favored", "disliked", "neutral", "category", "principle", "strength_of_preference")},
-        "final_xiyong": {k: fx.get(k) for k in ("favored", "primary_wuxings", "primary_gan", "decision_status", "decision_scope")},
+        "final_xiyong": {k: fx.get(k) for k in (
+            "favored", "disliked", "avoid", "caution", "unselected", "neutral",
+            "primary_wuxings", "primary_gan", "decision_status", "decision_scope",
+            "effective_source", "disliked_source", "disliked_scope", "note",
+        )},
+        "element_energy_raw": energy_raw,
+        "element_shares": {e: round(element_shares.get(e, 0.0), 6) for e in ELEMENTS},
         "paipan_meta": {k: pm.get(k) for k in ("八字", "日主", "性别", "公历", "原始公历", "农历", "真太阳时校正分钟", "夏令时回拨", "时辰来源", "节气参考公历", "time_convention") if k in pm},
     }
 
@@ -578,6 +608,9 @@ def build_chart(person: dict, as_of_year: int = 2026, hour_override: int | None 
         as_of_year=as_of_year,
         upstream=upstream,
         warnings=list(raw.get("paipan_warnings") or []),
+        element_shares=element_shares,
+        element_energy_raw=energy_raw,
+        element_share_source="upstream_climate_energy" if element_shares else "",
     )
 
 

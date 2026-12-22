@@ -581,7 +581,7 @@ def _couple_ledger(result: dict, only_independent: bool = False) -> list[dict]:
         "SUPPLY", "E-M-SUPPLY-TRIGGER", "E-M-SUPPLY-H", "interaction_hypothesis",
         f"五行供需：{sup.get('subtype', '—')}（{_score_txt(sup)}）",
         sup.get("detail", "—"),
-        "W 按位置权重与藏干 0.6/0.3/0.1 归一（ΣW=1）；P∈{+1,0,−1}；c(X→Y)=ΣW_X,e×P_Y,e；SUPPLY=50+50×(c_AB+c_BA)/2",
+        "W=bazixiyong climate_energy_raw 归一（ΣW=1）；P∈{+1,0,−1}（喜用/中性/忌神）；先看目标方喜用，再看来源方在该组五行上相对每行 20% 基准的净超额；SUPPLY=50+50×(c_AB+c_BA)/2",
         "供需象限表示盘面五行对彼此喜用 / 忌神的净贡献方向；c 为正不等于现实一定受益，需核对付出是否被看见。",
         "互补强的部分多交换支持；单向或消耗时把压力点与补给方式说出来。",
         "full_chart_supply", "full",

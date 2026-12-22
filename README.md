@@ -2,7 +2,7 @@
 
 **把关系里“说不清的感觉”，拆成可解释、可追溯、可复算、可核验的结构信号。**
 
-![version](https://img.shields.io/badge/version-0.7.8-2563eb)
+![version](https://img.shields.io/badge/version-0.7.9-2563eb)
 ![group](https://img.shields.io/badge/group--M0-3%E2%80%948%20partners-0ea5e9)
 ![marriage](https://img.shields.io/badge/marriage--2.0-spec%20v1.4-7c3aed)
 ![python](https://img.shields.io/badge/Python-3.10%2B-0f766e)
@@ -139,7 +139,7 @@
 | **婚恋合盘 / 我的婚姻底色** | 双人合盘（`couple`）或单人自我观察（`self`） | 合盘倾向分（双人，含参考分位）、五维结构观察、双方/单人相处倾向假设、关系观察卡、未来 5 年关系议题观察、证据账本；`self` 看夫妻宫十神、十神结构、伴侣星线索与个人议题 | 双人展示 0—100「合盘倾向分」作初筛比较，**不设 A/B/C 档**，不是成功率；`self` 无总分、不排名；行为线索不判定人品、忠诚度、能力或可靠性 | `marriage` / `marriage_engine.analyze_marriage` |
 | **多人合伙（群组 M0）** | 3 人及以上商业合伙人，需要看有向关系、群体结构、角色覆盖与股东会治理 | L1 个体（含行为倾向假设）/ L2 双人有向 / L3 群体涌现 / L4 股东会联盟沙盘 / L5 现实能力与留一敏感性；CL3 候选门控；证据账本与 Markdown 报告 | **不输出团队总分、成员排名、淘汰建议、自动 CEO 推荐或成败概率**；引擎支持 3—8 人，产品 M0 建议 3—5 人 | `group` / `group_engine.analyze_group_partnership` |
 
-> 所有模式共享同一套排盘、旺衰、喜用与置信度底座：`bazi_core`（vendored，固定 upstream commit）+ `lunar_python` 大运推算。群组 M0 使用独立入口与独立规则版本 `group-0.1.0`；双人引擎版本号仍为 `0.7.8`，各模式结果 digest 由自身规则与公开字段决定。
+> 所有模式共享同一套排盘、旺衰、喜用与置信度底座：`bazi_core`（vendored，固定 upstream commit）+ `lunar_python` 大运推算。群组 M0 使用独立入口与独立规则版本 `group-0.1.0`；双人引擎版本号仍为 `0.7.9`，各模式结果 digest 由自身规则与公开字段决定。
 
 ---
 
@@ -211,7 +211,7 @@
 |---|---:|---|
 | D1 日主关系 | 10% | 同气、相生、相克；被克方喜忌决定约束是否“成器” |
 | D2 十神权力结构 | 16% | 共生、金字塔、依附、散沙、双头五型 |
-| D3 五行供需 | 30% | 位置加权 + 藏干权重，计算双方净贡献 |
+| D3 五行供需 | 30% | bazixiyong 成熟喜用 + 气候能量；先看目标方喜用，再看对方在该组五行上相对 20% 中性基准偏多/偏少 |
 | D4 关系互动 | 14% | 合冲刑害、互动模式 |
 | D5 日支互补 | 4% | 夫妻/搭档底盘互补 |
 | D9a 六向互补 | 26% | 经营、创意、决策、资源、行动、风险六向 |
@@ -284,7 +284,7 @@ JSON 中 `score` 输出 `{label, total, max, band, summary, breakdown, weights, 
 | 维度 | 权重 | 考察对象 | 是否读喜用/忌神 | 是否依赖时辰 |
 |---|---:|---|---|---|
 | **DAY 夫妻宫互动** | 30% | 双方日支关系（六合、半合、拱合、六冲、六害、相破、刑、自刑等全量识别） | 否 | 否 |
-| **SUPPLY 五行供需** | 25% | 双方五行权重对对方喜忌的净贡献 | **是（唯一读取喜忌的维度）** | 是（依赖完整四柱） |
+| **SUPPLY 五行供需** | 25% | 目标方 `final_xiyong` 喜用/忌神 × 对方 `climate_energy_raw` 五行能量（相对每行 20% 中性基准） | **是（唯一读取喜忌的维度）** | 是（依赖完整四柱） |
 | **TONE 日主互动基调** | 20% | 双方日干的天干关系 | 否 | 否 |
 | **FRICTION 全盘摩擦** | 15% | 年×年、时×时、日×月、月×日四组柱对 | 否 | 是（时×时） |
 | **MONTH_STRUCT 月柱结构** | 10% | 月支结构 70% + 月干结构 30% | 否 | 否 |
@@ -316,29 +316,22 @@ $$
 
 #### SUPPLY：五行供需
 
-这是五维中**唯一读取旺衰喜用**的维度，用来回答“谁更容易滋养谁、谁更容易消耗谁”。
+这是五维中**唯一读取喜用 / 忌神**的维度，回答“目标方需要什么五行、对方盘面在这组五行上是否偏多”，不再另写一套位置权重占比。
 
-**位置权重：**
+- **喜用 / 忌神**：取 bazixiyong 三派融合 `final_xiyong.favored / disliked`；其余五行为中性，**中性不再并入忌神**（`final_xiyong.caution` 与 favored 可重叠，只作慎用提示，不直接当忌神）。
+- **来源方五行能量**：取上游 `wangshuai.climate_energy_raw` 归一化得到 $W_X(e)$（ΣW=1）；与 `direction_fusion.climate_proxy.shares` 同源。仅旧缓存 / 测试手工 Chart 无该字段时，才回退旧的位置权重 + 藏干 0.6/0.3/0.1。
+- **中性基准**：五行均分时每行 20%，因此目标方 $Y$ 的喜用合计基准为 $0.2|Y|$，忌神合计基准为 $0.2|J|$。
 
-| 位置 | 年干 | 年支 | 月干 | 月支 | 日干 | 日支 | 时干 | 时支 |
-|---|---:|---:|---:|---:|---:|---:|---:|---:|
-| 权重 | 0.5 | 0.6 | 0.7 | 1.0 | 0.7 | 0.8 | 0.5 | 0.6 |
-
-藏干按本气 / 中气 / 余气折入权重 `0.6 / 0.3 / 0.1`，归一化得到每个人的五行权重分布 $W_X(e)$。对另一方定义喜忌偏好：
+设目标方 $Y$ 的喜用集合为 $F$、忌神集合为 $J$，来源方为 $X$，先算净超额：
 
 $$
-P_Y(e)=
-\begin{cases}
-+1 & e \in \text{喜用}_Y\\
--1 & e \in \text{忌神}_Y\\
-0 & \text{其他}
-\end{cases}
+\text{raw}(X\to Y)=\big(W_X(F)-0.2|F|\big)-\big(W_X(J)-0.2|J|\big)
 $$
 
-净贡献与合分：
+再按可达到的正 / 负端归一化到 $[-1,1]$：正端用 $1-0.2(|F|-|J|)$；负端有真正忌神时用 $1+0.2(|F|-|J|)$，无忌神时用 $0.2|F|$（即来源方完全不含目标方喜用五行对应 $-1$）。
 
 $$
-c(X\to Y)=\sum_e W_X(e)\,P_Y(e)
+c(X\to Y)=\operatorname{clamp}\left(\frac{\text{raw}(X\to Y)}{\text{scale}},\ -1,\ +1\right)
 $$
 
 $$
@@ -347,6 +340,8 @@ S=\frac{c(A\to B)+c(B\to A)}{2},\qquad
 $$
 
 以 $\varepsilon=0.03$ 划分象限：双向互益 / 双向消耗 / 单方得利（A 旺 B 或 B 旺 A）/ 中性；若两个方向符号相反，同时记录为反向信号（`contradicting_signals`）。
+
+输出保留 `views.A_to_B / views.B_to_A` 目标方视角明细（目标方喜用 / 忌神、来源方在喜用上的合计占比、20% 基准、超额百分点、逐行能量占比与立场）；报告第 5 章不再只列双方五行占比与 $P$ 公式，而是按“A 的视角（B→A） / B 的视角（A→B）”展开，再附原始能量占比。
 
 #### TONE：日主互动基调
 
@@ -461,7 +456,7 @@ $$
 
 ### 3. 贯穿五层的约束
 
-- **规则版本**：群组规则 `group-0.1.0`，Schema `group-0.1`，与双人引擎 v0.7.8 / 规则 1.7.0 分开登记；
+- **规则版本**：群组规则 `group-0.1.0`，Schema `group-0.1`，与双人引擎 v0.7.9 / 规则 1.8.0 分开登记；
 - **输入约束**：`project_type` 缺省 P1（非法值拒出）；`as_of_year` 须为 1900—2200 的整数；`capability` 每项 score 须为 1—5 的整数（允许字符串整数/整值浮点），非法/NaN/Infinity/越界直接拒出；成员缺 `timezone` 时按 Asia/Shanghai 处理并写入输入提醒；
 - **可信度 CL**：出生日期非法、时区不支持（M0 仅中国标准时 UTC+8）、时区/日期格式错误 → CL4 拒出；未知时辰走 CL3 候选网格（来自 `candidate_hours_for`，不硬编码 `3^m`；组合数按实际可排盘候选重算），全候选一致才保留稳定结论，不做候选平均；候选数超过 `GROUP_CL3_COMBO_LIMIT=500` 时只运行非时辰依赖规则（治理/能力/基础成员信息），其余标记 `not_evaluated`；CL3 比较覆盖 D9a 内部逐人六向与 legacy D3 参考，防止嵌套不稳定值残留；
 - **现实字段类型**：`actual_role` / `capability_note` / `notes` 限字符串，`verified_skills` 限字符串数组，`full_time` 限可解析布尔；`governance_notes` 为可选字符串，保留至 `meta` 与 L4 报告，不参与命盘或治理计算；`board_seats` 仅记录展示，M0 不计算董事会表决；
@@ -537,9 +532,9 @@ $$
 
 ### 4. 测试与质量
 
-当前版本 `0.7.8`：
+当前版本 `0.7.9`：
 
-- 全量 **288 passed**：双人引擎 / 规则 / 初筛 105 条（引擎 45 + 规则 26 + 初筛 34）+ 角色关系观察 34 条 + 婚恋规格测试 108 条 + 群组 M0 `tests/test_group.py` 41 条；角色示例（peer CL2，互动倾向分 49.6，参考 P40–P50）digest `b3ba6d058e9b…`；
+- 全量 **289 passed**：双人引擎 / 规则 / 初筛 106 条（引擎 46 + 规则 26 + 初筛 34）+ 角色关系观察 34 条 + 婚恋规格测试 108 条 + 群组 M0 `tests/test_group.py` 41 条；角色示例（peer CL2，互动倾向分 65.7，参考 P50–P60）digest `35bf60f26f03…`；
 - 各模式顶部总结得分统一展示参考分位 Pxx–Pxx（工程参照：固定种子 N=800 随机样本，不是人群统计或成功率；完整诊断 C / R 在示例业务配置下生成、R 按越低越可控折算）；输出新增 `score.position` / `grading.C_position` / `grading.R_position` 与 CL3 区间分位，完整 / 婚恋 / 角色的结果 digest 因此更新；
 - 分支覆盖率（婚恋基线）：`marriage_dimensions.py` 93% / `marriage_engine.py` 91% / `marriage_profiles.py` 100% / `report.py` 90%；
 - 覆盖规格硬验收向量、五维公式、CL3 门控与 12 时辰不变性、非法输入拒出、确定性 digest、报告禁用词、群组有向网络 / 跨盘候选边界 / 精确联盟枚举 / CL3 超限降级 / 留一敏感性等；
@@ -732,25 +727,25 @@ partner_engine/
 
 ## 十、文档与版本
 
-- 当前引擎版本：`0.7.8`
+- 当前引擎版本：`0.7.9`
 - 婚恋算法：`marriage-2.0`（规格 `v1.4`）
-- 完整合伙诊断：规格 `v1.7` / PRD `v3.3` / 规则 `1.7.0`
+- 完整合伙诊断：规格 `v1.7` / PRD `v3.3` / 规则 `1.8.0`
 - 初筛：`intro-1.2`（2026-12 体验与可读性修订：置信度中文化、参考分位 P0—P100、对称亮点、六向雷达、日主 / 月干五合纳入初筛）
 - 角色观察：`role-1.0`
 - 行为倾向假设：`behavior-0.1`
-- 多人合伙群组 M0：`group-0.1.0` / Schema `group-0.1`（引擎版本仍为 `0.7.8` 以保持旧契约兼容）
+- 多人合伙群组 M0：`group-0.1.0` / Schema `group-0.1`（引擎版本随主包 `0.7.9` 登记）
 - 上游：`bazixiyong` commit `25c165490491f072d651b139e4f585db4ab09091`
 
-**示例输出摘要（v0.7.8）：**
+**示例输出摘要（v0.7.9）：**
 
 | 示例 | 结果 | 说明 |
 |---|---|---|
-| 完整合伙诊断 | G3 / CL2，C 43.0（参考 P30–P40）/ R 39.9（参考 P90–P100） | `examples/sample_output.json`，digest `f0bcfd495249…` |
-| 初筛 | C / CL2，倾向分 49.4（P40—P50） | `examples/sample_intro_output.json`，digest `c3d59c6909f6…` |
-| 角色平级观察 | CL2 / 线索较充分，互动倾向分 49.6（参考 P40–P50） | `examples/sample_role_output.json`，digest `b3ba6d058e9b…` |
-| 婚恋合盘 `couple` | CL2 / 合盘倾向分 54.2（互补与张力并存，参考 P50–P60） | digest `122034f19d4e…` |
-| 我的婚姻底色 `self` | CL2 / 无总分 | digest `e6cb5b8a897e…` |
-| 多人合伙群组 `group` | 3 人 / CL2 / 2 条治理规则 / 17 条证据 | `examples/sample_group_output.json`，digest `b7264a55c993…` |
+| 完整合伙诊断 | G2 / CL2，C 50.1（参考 P40–P50）/ R 39.9（参考 P80–P90） | `examples/sample_output.json`，digest `d0bb6c1b3c82…` |
+| 初筛 | B / CL2，倾向分 60.5（P50–P60） | `examples/sample_intro_output.json`，digest `3d624c284932…` |
+| 角色平级观察 | CL2 / 线索较充分，互动倾向分 65.7（参考 P50–P60） | `examples/sample_role_output.json`，digest `35bf60f26f03…` |
+| 婚恋合盘 `couple` | CL2 / 合盘倾向分 57.5（互补与张力并存，参考 P70–P80） | digest `72ba2c42907c…` |
+| 我的婚姻底色 `self` | CL2 / 无总分 | digest `2eef6bb4dc3f…` |
+| 多人合伙群组 `group` | 3 人 / CL2 / 2 条治理规则 / 17 条证据 | `examples/sample_group_output.json`，digest `22fff28c1411…` |
 
 详细演进记录见 [`docs/CHANGELOG.md`](docs/CHANGELOG.md)。
 

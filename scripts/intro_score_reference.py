@@ -63,7 +63,7 @@ def build() -> dict:
 
     quantiles = {f"P{p}": pct(p) for p in range(0, 101, 10)}
     return {
-        "version": "intro-ref-2026.1",
+        "version": "intro-ref-2026.2",
         "seed": SEED,
         "n": N,
         "sample": "1970—2000 年出生、随机日期/时辰/性别/城市（10 城）、真太阳时开启；固定种子随机配对",

@@ -6,9 +6,9 @@
 """
 from __future__ import annotations
 
-ENGINE_VERSION = "0.7.8"
+ENGINE_VERSION = "0.7.9"
 SPEC_VERSION = "v1.7"
-RULE_VERSION = "1.7.0"
+RULE_VERSION = "1.8.0"
 INTRO_VERSION = "intro-1.2"
 ROLE_VERSION = "role-1.0"
 MARRIAGE_VERSION = "marriage-2.0"
@@ -357,8 +357,8 @@ PARAM_REGISTRY = [
      "basis": "D3 低于 50 时的分段线性惩罚斜率，v1.5/v1.6 工程默认 0.8",
      "evidence_level": "经验假设（未校准）", "sensitivity": "中：0.6/0.8/1.0 对照观察档位翻转率（14.5）",
      "calibration_status": "未校准（备选 0.6/1.0）", "status": "生效，待 14.5 敏感性对照"},
-    {"id": "P-D3-W", "name": "D3 供需权重与位置权重", "value": "年/月/日/时 1.0/1.2/1.5/0.8；藏干 0.6/0.3/0.1",
-     "basis": "规格 7.6 位置权重与藏干权重；月柱得令权重最高",
+    {"id": "P-D3-W", "name": "D3 五行能量与供需口径", "value": "五行能量取 bazixiyong `wangshuai.climate_energy_raw` 归一化（旧 Chart 回退年/月/日/时 1.0/1.2/1.5/0.8 + 藏干 0.6/0.3/0.1）；喜用/忌神取 `final_xiyong`（neutral 不并入忌神）；先看目标方喜用，再看来源方在喜用/忌神上相对每行 20% 基准的净超额",
+     "basis": "复用成熟仓库 bazixiyong（commit 25c16549）的三派融合喜用与气候能量；不再另写简化五行占比",
      "evidence_level": "规格定值", "sensitivity": "中：改变位置权重会改变 D3 供需差",
      "calibration_status": "规格定值（冻结）", "status": "规格定值"},
     {"id": "P-D9A", "name": "D9a 互补分权重", "value": "0.65×互补度 + 0.35×(100−缺口度)；强≥65 弱≤49",
@@ -537,7 +537,7 @@ ROLE_PARAM_REGISTRY = [
     {"id": "R-SCORE", "name": "互动倾向分（A / B 类）", "value": "D1 日主关系 20% + D3 五行供需 25% + 月令互动 25% + D4 刑冲合害 15% + 大运流年窗口 15%；0—100，仅作盘面初筛参考，不设 A/B/C 档，不排名；B 类不生成个人画像或人员选择结论；CL3 与未授权不出分",
      "basis": "复用双人确定性模块的工程权重，未经案例分布校准；不纳入任何单人画像分；B 类仅作关系级初筛阅读", "evidence_level": "工程近似",
      "sensitivity": "中：用于初筛阅读顺序，不替代现实核验", "calibration_status": "未校准", "status": "生效（role-1.0 体验修订，A / B 类）"},
-    {"id": "R-SUPPLY", "name": "喜用供需口径", "value": "按双方各自喜用/忌神加权对方命局五行，得到 B→A 与 A→B 的补给/消耗方向；A / B 类均展示双方个人喜用、忌神与共同喜用；B 类仅作关系级供需阅读，不生成个人画像或人员选择结论",
+    {"id": "R-SUPPLY", "name": "喜用供需口径", "value": "先看目标方 final_xiyong 喜用/忌神，再看来源方 climate_energy_raw 归一五行能量在该组五行上相对每行 20% 中性基准偏多/偏少；A / B 类均展示双方个人喜用、忌神与共同喜用；B 类仅作关系级供需阅读，不生成个人画像或人员选择结论",
      "basis": "D3 五行供需既有规则；共同喜用只做阅读提示，不等同于互相补给", "evidence_level": "工程口径",
      "sensitivity": "中：依赖完整四柱与真太阳时", "calibration_status": "工程口径", "status": "生效（role-1.0 体验修订）"},
     {"id": "R-CL3", "name": "时辰未知处理", "value": "辰 08 / 午 12 / 戌 20 候选盘分别观察；方向一致给共同结论，冲突标注不稳定，部分命中标注条件性信号；不出互动倾向分",
@@ -546,7 +546,7 @@ ROLE_PARAM_REGISTRY = [
 ]
 
 # ---------------------------------------------------------------------------
-# 群组多人合伙模式（M0）——独立于 0.7.8 双人引擎
+# 群组多人合伙模式（M0）——独立于双人引擎的群组规则
 # ---------------------------------------------------------------------------
 GROUP_SCHEMA_VERSION = "group-0.1"
 GROUP_RULE_VERSION = "group-0.1.0"

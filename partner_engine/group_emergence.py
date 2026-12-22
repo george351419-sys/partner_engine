@@ -14,7 +14,7 @@ from itertools import combinations
 
 from . import constants as K
 from .branch_patterns import scan_cross_member_patterns
-from .dimensions_c import chart_char_weights, chart_element_stance
+from .dimensions_c import chart_element_shares, chart_element_stance
 from .six_directions import DIRECTIONS
 from .ten_gods import CATEGORIES, ELEMENTS, TG_CATEGORY
 
@@ -25,13 +25,7 @@ def element_profile(profiles: dict[str, dict], charts: dict) -> dict:
     ids = sorted(profiles.keys())
     supply: dict[str, dict[str, float]] = {}
     for mid in ids:
-        chars = chart_char_weights(charts[mid])
-        total = sum(w for _, _, w in chars) or 1.0
-        acc = {el: 0.0 for el in ELEMENTS}
-        for _, el, w in chars:
-            if el in acc:
-                acc[el] += w
-        supply[mid] = {el: acc[el] / total for el in ELEMENTS}
+        supply[mid] = chart_element_shares(charts[mid])
     elements_out = []
     for el in ELEMENTS:
         vals = [supply[mid][el] for mid in ids]

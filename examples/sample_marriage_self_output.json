@@ -7,7 +7,7 @@
   "cl_reasons": [
     "出生地按城市「上海」中心经度 121.47°E 估算真太阳时（城市推定，CL2）"
   ],
-  "digest_sha256": "e6cb5b8a897e88d496cb0d7c80dfeadc5ed70d209ab9c48df8864ad7f68118bf",
+  "digest_sha256": "2eef6bb4dc3ff17119fc1d492f84a635ff618a9bfb53dd61c2c4d9b43adca38b",
   "dimensions": {},
   "disclaimers": [
     "本报告是传统文化视角下的婚恋关系观察，不是科学预测，也不构成心理、法律或婚姻决策建议。",
@@ -51,7 +51,8 @@
           "wangshuai": "中和偏弱",
           "yongshen": [
             "火",
-            "土"
+            "木",
+            "金"
           ]
         },
         "as_of_year": 2026,
@@ -101,7 +102,8 @@
           "wangshuai": "中和偏弱",
           "yongshen": [
             "火",
-            "土"
+            "木",
+            "金"
           ]
         },
         "as_of_year": 2026,
@@ -151,7 +153,8 @@
           "wangshuai": "中和偏弱",
           "yongshen": [
             "火",
-            "土"
+            "木",
+            "金"
           ]
         },
         "as_of_year": 2026,
@@ -201,7 +204,8 @@
           "wangshuai": "中和偏弱",
           "yongshen": [
             "火",
-            "土"
+            "木",
+            "金"
           ]
         },
         "as_of_year": 2026,
@@ -251,7 +255,8 @@
           "wangshuai": "中和偏弱",
           "yongshen": [
             "火",
-            "土"
+            "木",
+            "金"
           ]
         },
         "as_of_year": 2026,
@@ -301,7 +306,8 @@
           "wangshuai": "中和偏弱",
           "yongshen": [
             "火",
-            "土"
+            "木",
+            "金"
           ]
         },
         "as_of_year": 2026,
@@ -351,7 +357,8 @@
           "wangshuai": "中和偏弱",
           "yongshen": [
             "火",
-            "土"
+            "木",
+            "金"
           ]
         },
         "as_of_year": 2026,
@@ -401,7 +408,8 @@
           "wangshuai": "中和偏弱",
           "yongshen": [
             "火",
-            "土"
+            "木",
+            "金"
           ]
         },
         "as_of_year": 2026,
@@ -464,7 +472,7 @@
       "dimensions": {
         "label": "D1—D9a 与 D6—D8",
         "source": "partner_engine",
-        "version": "0.7.8"
+        "version": "0.7.9"
       },
       "marriage": {
         "label": "婚恋合盘（双人合盘 / 我的婚姻底色）",
@@ -482,7 +490,7 @@
         "version": "bazixiyong@vendor"
       }
     },
-    "engine_version": "0.7.8",
+    "engine_version": "0.7.9",
     "entry": "self",
     "input_digest_sha256": "be719f8f66861679eec4f40b52c7f7a07fbfd7f41d89a6226d75a3fa0777d89f",
     "input_snapshot": {
@@ -528,7 +536,7 @@
     "marriage_spec_version": "v1.4",
     "marriage_version": "marriage-2.0",
     "mode": "marriage",
-    "rule_version": "1.7.0",
+    "rule_version": "1.8.0",
     "spec_version": "v1.7"
   },
   "mode": "marriage",
@@ -575,11 +583,11 @@
       "value": "全量识别六合+20 / 半合+12 / 拱合+4 / 同支0 / 六冲−20 / 六合等多项并存；六害−12 / 相破−8 / 子卯刑−16 / 局部刑−10 / 自刑−12；Σ后单对截断 ±22；DAY=clamp(50+offset,0,100)"
     },
     {
-      "basis": "v1.4 §3.4；唯一读取喜用 / 忌神的维度",
+      "basis": "v1.4 §3.4；唯一读取喜用 / 忌神的维度；v0.7.9 起切换成熟模块口径",
       "calibration_status": "待复算评审",
       "id": "M-SUPPLY-01",
       "name": "五行供需",
-      "value": "W=位置权重与藏干 0.6/0.3/0.1 折入后按盘归一（ΣW=1）；P∈{+1,0,−1}；c(X→Y)=ΣW_X,e×P_Y,e；SUPPLY=50+50×(c_AB+c_BA)/2；eps=0.03"
+      "value": "W=bazixiyong climate_energy_raw 归一五行能量（ΣW=1）；喜用/忌神取 final_xiyong（neutral 不并入忌神）；先看目标方喜用，再看来源方在喜用/忌神上相对每行 20% 基准的净超额，归一为 c∈[−1,1]；SUPPLY=50+50×(c_AB+c_BA)/2；eps=0.03"
     },
     {
       "basis": "v1.4 §3.1/3.5；产品内部赋值，非传统理论分或经验统计",
@@ -688,29 +696,25 @@
       "day_master_label": "己土",
       "day_pillar": "己卯",
       "element_shares": {
-        "土": 0.3855,
-        "木": 0.2048,
-        "水": 0.2731,
-        "火": 0.0361,
-        "金": 0.1004
+        "土": 0.4035,
+        "木": 0.2336,
+        "水": 0.1942,
+        "火": 0.0358,
+        "金": 0.1327
       },
       "element_top": [
         {
           "element": "土",
-          "share": 0.3855
+          "share": 0.4035
         },
         {
-          "element": "水",
-          "share": 0.2731
+          "element": "木",
+          "share": 0.2336
         }
       ],
       "hour_assumed": null,
       "hour_unknown": false,
-      "jishen": [
-        "金",
-        "水",
-        "木"
-      ],
+      "jishen": [],
       "name": "苏禾",
       "pillars": [
         "戊辰",
@@ -820,7 +824,8 @@
       "wangshuai_tag": "中和偏弱",
       "yongshen": [
         "火",
-        "土"
+        "木",
+        "金"
       ]
     }
   },
@@ -1265,11 +1270,11 @@
     "element_top": [
       {
         "element": "土",
-        "share": 0.3855
+        "share": 0.4035
       },
       {
-        "element": "水",
-        "share": 0.2731
+        "element": "木",
+        "share": 0.2336
       }
     ],
     "keywords": [

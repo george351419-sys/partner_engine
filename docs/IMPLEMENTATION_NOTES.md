@@ -32,9 +32,9 @@
 
 ### A-01 排盘与喜用口径（规格要求，非假设）
 - 排盘、旺衰、格局、调候、喜用全部来自 `vendor/bazixiyong/bazi_core`（上游 commit `25c16549…`），本仓库不改其算法；`UPSTREAM.txt` 记录来源。
-- **喜用**：`yongshen = xiyong_wangshuai.favored`。
-- **忌神**：`jishen = xiyong_wangshuai.disliked ∪ xiyong_wangshuai.neutral`（上游三分互斥且合计五行全集，实测中和区也会把"非扶抑方向"放进 neutral，因此并入忌神侧，作为"不利/非用"处理）。
-- **主用**：`final_xiyong.primary_wuxings`（上游方向融合启发式）；v0.3 起仅用于时间轴 `f()` 的 +2 档，且**必须在 `yongshen` 内才生效**（见 A-31）；V1 不再使用主用，改按完整 `yongshen` 集合。`final_xiyong.favored` 与 `caution` 常重叠，**不**直接当忌神。
+- **喜用**：`yongshen = final_xiyong.favored`（三派方向融合；仅当缺失时回退 `xiyong_wangshuai.favored`）。A-115 起切换，不再使用单一旺衰层 preferred。
+- **忌神**：`jishen = final_xiyong.disliked`（真正的反向 / 回避意见）；`neutral = 五行全集 − yongshen − jishen`。不再把 `xiyong_wangshuai.neutral` 或 `final_xiyong.caution` 并入忌神（上游明确 neutral 是慎用意见、不是全局忌神，`caution` 与 favored 可重叠）。
+- **主用**：`final_xiyong.primary_wuxings`（上游方向融合启发式）；v0.3 起仅用于时间轴 `f()` 的 +2 档，且**必须在 `yongshen` 内才生效**（见 A-31）；V1 不再使用主用，改按完整 `yongshen` 集合。
 - 上游未直接给出 D3 的"位置权重"和十神占比：十神占比由本仓库自算（见 A-02）。
 
 ### A-02 十神五类占比（自定）
@@ -62,11 +62,13 @@
 - 分类：双方官杀占比 ≥ 0.28 → 双头；否则双方财占比 ≥ 0.28 → 共生；否则按日主关系：相克→金字塔、相生→依附、同气→散沙。
 - 输出附治理建议原文（见 `D2_GOVERNANCE`）。
 
-### A-06 D3 五行供需（规格 7.4）
-- 位置权重：年干 0.5、年支 0.6、月干 0.7、月支 1.0、日干 0.7、日支 0.8、时干 0.5、时支 0.6；藏干按 0.6/0.3/0.1 乘入。
-- `c(B→A) = Σ(B 的字符权重 ×（五行∈A yongshen 取 +1，∈A jishen 取 −1）) / B 的字符总权重`；同理 `c(A→B)`。
+### A-06 D3 五行供需（规格 7.4；A-115 口径修订）
+- 来源方五行能量 `W`：优先 `wangshuai.climate_energy_raw` 归一化（ΣW=1，与 `direction_fusion.climate_proxy.shares` 同源）；旧 Chart / 测试手工 Chart 无 `element_shares` 时才回退旧位置权重 + 藏干 0.6/0.3/0.1。
+- 目标方喜忌：`final_xiyong.favored / disliked`；中性五行不计入加减（不再把 neutral 当忌神）。
+- 中性基准：每行 20%。目标方喜用集合 F、忌神集合 J，则 `raw = (W(F) − 0.2|F|) − (W(J) − 0.2|J|)`；正端 scale = `1 − 0.2(|F|−|J|)`；负端有 J 时 scale = `1 + 0.2(|F|−|J|)`，无 J 时 scale = `0.2|F|`；`c = clamp(raw/scale, −1, 1)`。
 - `Index = 10 × (c_BA + c_AB)/2`，`D3 = 50 + 5×Index = 50 + 25×(c_BA + c_AB)`，clamp 0—100。
-- 象限（规格只给名称）：双方 c>0.03 互旺；双方 c<−0.03 互耗；仅一方 >0.03 记"单方得利（该方旺对方）"；其余中性。
+- 象限：双方 c>0.03 互旺；双方 c<−0.03 互耗；仅一方 >0.03 记"单方得利（该方旺对方）"；其余中性。
+- 输出新增 `views.A_to_B / views.B_to_A`（目标方喜用、来源方喜用/忌神合计、20% 基准、超额百分点、逐行能量与立场）、`formula`、`element_source`；`plain` 按“先看目标方喜用，再看对方在该组五行上偏多/偏少”生成。
 - 惩罚链（10.5/10.6）：`C_pen = C_weighted − k × max(0, 50 − D3)`，默认 `k=0.8`（可配 0.6/1.0）。
 
 ### A-07 D4 刑冲合害（规格 7.5 给表；细则自定）
@@ -958,3 +960,15 @@
 - **测试与示例**：新增 `test_full_percentile_positions_on_top_scores_and_reports`、`test_full_cl3_percentile_range_on_grading_summary`、`test_web_role_summary_shows_reference_percentile`，并扩展完整 / 角色 / 婚恋 / Web 回归断言（P 档位、方向、N=800、报告第 1 章与 Hero 字段）；全量 **288 passed**。重生成 `examples/sample_output.json` / `sample_report.md`（完整 digest `f0bcfd49524942f62babbd54ee4d44cae80dea277afe6ddee1a021fb5de9dd32`，C 43.0 → P30–P40、R 39.9 → P90–P100）、`sample_role_output.json` / `sample_role_report.md`（digest `b3ba6d058e9bbe02fd0bb83474f8faf119baeeab5ab2055fc748e56a7d5bca71`，49.6 → P40–P50）、`sample_marriage_couple_output.json` / `sample_marriage_couple_report.md`（digest `122034f19d4ea79a042f3189360910789631a0fab626256bac9edaf50b3a46f0`，54.2 → P50–P60）；婚恋 self / 初筛 / 群组 digest 不变。
 - **网页与发布**：`web/build_web.py` 重建，manifest `sha256=b19dc045c2c31b36062883dc2a94b69d2ca7fe17d55bcdcfd1aada1fdf7bc9c9`，size `990311` bytes；`shot.py` CDP 桌面 1440×900 / 移动端 390×844 注入真实结果（完整、完整 CL3、婚恋 couple、角色 peer、角色 subordinate）：`refPill=1`（婚恋 / 角色 / 角色 B）、完整 `hasCPos/hasRPos/hasRDir=true`、CL3 区间卡 `3` 且有 `参考 P`、`bad=false`、`overflow=0`、scriptSyntax/markupIntegrity PASS、consoleErrors=0、brokenImages=0；已覆盖发布到既有 app `app_17mb35mw4g3`，release_id `7722076430033472737`，status `finished`（`zip_size_bytes=624033`）。
 
+
+### A-115 五行供需改用 bazixiyong 成熟喜用与气候能量（目标方喜用优先 + 20% 中性基准）（2026-12-22）
+
+- **背景与核查**：用户质疑“五行供需”未复用成熟仓库 `bazixiyong`，且应先看目标方喜用、再看来源方在该组五行上是否偏多，而非直接比较双方五个五行占比。核查确认仓库内 `vendor/bazixiyong` 为上游 commit `25c165490491f072d651b139e4f585db4ab09091`；上游无独立“五行供需”模块，但成熟能力包含三派方向融合 `final_xiyong` 与气候旺衰能量 `wangshuai.climate_energy_raw`（与 `direction_fusion.climate_proxy.shares` 同源）。旧实现偏差：适配层用 `xiyong_wangshuai.favored` 单层，并把 `neutral` 并入忌神；五行占比用自写位置权重 / 藏干公式，未用上游气候能量；供需公式没有“相对各五行 20% 中性基准”的偏多 / 偏少口径。
+- **抽样核对**：随机 60 盘 `final_xiyong.favored` 无缺失、无空集，favored 与 disliked 无交集；favored 3 个 52 盘、2 个 8 盘；59/60 盘与 `xiyong_wangshuai.favored` 不同；`final_xiyong.neutral` 与 favored 可重叠（不能整体当忌神）；启发式路径 `disliked` 常为空，严格回退例才给出真正忌神。
+- **适配层**：`Chart.yongshen = final_xiyong.favored`、`Chart.jishen = final_xiyong.disliked`、`Chart.neutral = 五行全集 − yongshen − jishen`；仅当 `final_xiyong.favored` 缺失才回退 `xiyong_wangshuai`。新增 `Chart.element_shares`（`wangshuai.climate_energy_raw` 归一化，Σ=1）、`element_energy_raw`、`element_share_source`。
+- **共享供需公式**：`dimensions_c.supply_component(weights, target)`：目标方喜用集合 F、忌神集合 J，来源方 W；`base_y = 0.2|F|`、`base_j = 0.2|J|`、`offset = base_y − base_j`、`raw = (W(F) − W(J)) − offset`；`raw ≥ 0` 时 `scale = 1 − offset`，`raw < 0` 时 `scale = 1 + offset`（J 为空时 `scale = base_y`）；`c = clamp(raw/scale, −1, 1)`。中性五行不进入加减。另输出 `favored_share / favored_baseline / favored_excess / jishen_share / jishen_baseline / jishen_excess` 与逐元素 `elements[]`（来源占比、20% 基准、超额、目标方立场）。
+- **模块接入**：① `d3_supply_demand` 以 `c_AB` = A→B（目标 B）、`c_BA` = B→A（目标 A），`score = 50 + 50×(c_AB+c_BA)/2`，象限 eps=0.03 不变，新增 `formula`、`views.A_to_B / B_to_A`、`element_source`，`plain` 白话按“目标方喜用 → 来源方合计 X%（基准 Y%，偏多/偏少 N 个百分点）”输出；补给措辞阈值 `|c|>0.35` 明显、`>0.03` 轻微，角色 `_supply_level` 同步 0.35。② 婚恋 `supply_dimension_v2`、角色 `_build_yongshen_supply`、群组 `element_contributions / element_profile / _element_supply` 全部切到成熟占比与目标视角。③ 完整报告第 6 章、婚恋报告第 5 章改为“先列目标方喜用、来源方合计与基准差 + 逐元素表”，原始双方能量占比仅作末行参考；角色喜用供需文案改为“目标方喜用 → 来源方合计 %（基准 %，偏多/偏少 pp）”。
+- **版本与参考表**：`ENGINE_VERSION / __version__ = 0.7.9`，`RULE_VERSION = 1.8.0`；参考表统一重生成为 `2026.2`（seed 20261222，N=800）：`intro-ref-2026.2`（mean 59.67 / sd 6.18 / P50 59.9）、`marriage-ref-2026.2`（mean 54.08 / sd 4.98 / P50 54.2）、`role-ref-2026.2`（mean 64.33 / sd 7.17 / P50 65.2）、`full-ref-2026.2`（C mean 49.56 / sd 10.20 / P50 51.21；R mean 52.11 / sd 14.03 / P50 49.43）。全局喜用切换后角色 / 初筛均分上移，但象限与 P 分位在新分布内仍相对可比，P 分位不是人群统计。
+- **测试与示例**：新增 `test_supply_uses_mature_bazixiyong_and_target_first_baseline`（断言样例 A `yongshen=['木','火','土']`、旧旺衰 favored 为 `['土','金']`、`jishen=[]`、`neutral=['金','水']`、`element_share_source='upstream_climate_energy'`、A 土占比 0.28、D3 `c_AB=.2625 / c_BA=.1825 / score=61.1`，并用合成分布验证均分 20%→c=0、喜用集中→c=.5、完全不含喜用→c=−1）；同步更新完整 / 角色 / 婚恋 / 初筛 / 群组预期。全量 **289 passed**（引擎 46 / 规则 26 / 初筛 34 / 角色 34 / 婚恋 108 / 群组 41）。
+- **新示例摘要**：完整 `sample_output.json` digest `d0bb6c1b3c82…`（G2 / C_adj 50.1 C3 参考 P40–P50 / R 39.9 R1 参考 P80–P90 / D3 61.1 互旺）；初筛 digest `3d624c284932…`（60.5 / B 档 / P50–P60）；角色 digest `35bf60f26f03…`（65.7 / 略偏互补 / P50–P60）；婚恋 couple digest `72ba2c42907c…`（57.5 / 互补与张力并存 / P70–P80）；婚恋 self digest `2eef6bb4dc3f…`；群组 digest `22fff28c1411…`。所有示例 JSON / Markdown 均已重生成。
+- **网页与发布**：`web/build_web.py` 重建，manifest `sha256=2cf5dcbe174d25b8cf2caf246f5d3fe5634f80dccd0a3aa8f3075ed4d831dac8`，size `995921` bytes；CDP 桌面 1440 注入完整 / 角色 / 婚恋 / 初筛真实结果：`bad=false`、`overflow=0`、consoleErrors=0、brokenImages=0，角色喜用供需标题显示“先看目标方喜用 / 忌神，再看对方在该组五行上相对 20% 基准偏多 / 偏少”；已覆盖发布到既有 app `app_17mb35mw4g3`，release_id `7722081340174798057`，status `finished`（`zip_size_bytes=628221`）。

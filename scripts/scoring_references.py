@@ -88,7 +88,7 @@ def build_marriage() -> dict:
         res = analyze_marriage(raw)
         vals.append(float(res["score"]["total"]))
     return _pack(
-        "marriage-ref-2026.1", vals,
+        "marriage-ref-2026.2", vals,
         "1970—2000 年出生、随机日期/时辰/性别/城市（10 城）、真太阳时开启；固定种子随机配对；dating / 关系类型不限定 / 开启未来 5 年议题",
         K.MARRIAGE_VERSION,
     )
@@ -107,7 +107,7 @@ def build_role() -> dict:
         res = analyze_role(raw)
         vals.append(float(res["score"]["total"]))
     return _pack(
-        "role-ref-2026.1", vals,
+        "role-ref-2026.2", vals,
         "1970—2000 年出生、随机日期/时辰/性别/城市（10 城）、真太阳时开启；固定种子随机配对；A 类评分公式（role=peer 样本，各角色共用同一评分公式）",
         K.ROLE_VERSION,
     )
@@ -129,8 +129,8 @@ def build_full() -> tuple[dict, dict]:
     sample = ("1970—2000 年出生、随机日期/时辰/性别/城市（10 城）、真太阳时开启；固定种子随机配对；"
               "业务配置固定为示例模板（P1 / 现金为主 / 分红 / 示例治理与能力）")
     return (
-        _pack("full-ref-2026.1", c_vals, sample, K.RULE_VERSION),
-        _pack("full-ref-2026.1", r_vals, sample, K.RULE_VERSION),
+        _pack("full-ref-2026.2", c_vals, sample, K.RULE_VERSION),
+        _pack("full-ref-2026.2", r_vals, sample, K.RULE_VERSION),
     )
 
 

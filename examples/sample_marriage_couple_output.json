@@ -18,7 +18,7 @@
     "A：距节气边界 19.8 小时（≤24）：年柱/月柱双解提示，建议复核交节时刻",
     "B：出生地按城市「上海」中心经度 121.47°E 估算真太阳时（城市推定，CL2）"
   ],
-  "digest_sha256": "122034f19d4ea79a042f3189360910789631a0fab626256bac9edaf50b3a46f0",
+  "digest_sha256": "72ba2c42907c9ef8bbaea9fc3ca1aab69b738add01d8a600818a95ff573e1c92",
   "dimensions": {
     "DAY": {
       "available": true,
@@ -240,46 +240,160 @@
     "SUPPLY": {
       "P_A": {
         "土": 1,
-        "木": -1,
-        "水": -1,
-        "火": -1,
-        "金": 1
+        "木": 1,
+        "水": 0,
+        "火": 1,
+        "金": 0
       },
       "P_B": {
-        "土": 1,
-        "木": -1,
-        "水": -1,
+        "土": 0,
+        "木": 1,
+        "水": 0,
         "火": 1,
-        "金": -1
+        "金": 1
       },
-      "S": -0.0439,
+      "S": 0.2225,
       "W_A": {
-        "土": 0.3028,
-        "木": 0.1315,
-        "水": 0.0199,
-        "火": 0.1673,
-        "金": 0.3785
+        "土": 0.28,
+        "木": 0.195,
+        "水": 0.015,
+        "火": 0.21,
+        "金": 0.3
       },
       "W_B": {
-        "土": 0.3855,
-        "木": 0.2048,
-        "水": 0.2731,
-        "火": 0.0361,
-        "金": 0.1004
+        "土": 0.4035,
+        "木": 0.2336,
+        "水": 0.1942,
+        "火": 0.0358,
+        "金": 0.1327
+      },
+      "W_source": {
+        "A": "upstream_climate_energy",
+        "B": "upstream_climate_energy"
       },
       "available": true,
-      "c_AB": -0.0598,
-      "c_BA": -0.0281,
+      "c_AB": 0.2625,
+      "c_BA": 0.1825,
       "contradicting_signals": [],
-      "detail": "c(A→B)=-0.060，c(B→A)=-0.028，S=-0.044，象限：中性",
-      "formula": "W=归一化五行权重；P∈{+1,0,−1}；c(X→Y)=ΣW_X,e×P_Y,e；SUPPLY=50+50×(c_AB+c_BA)/2",
+      "detail": "c(A→B)=+0.263，c(B→A)=+0.182，S=+0.223，象限：双向互益",
+      "formula": "W=目标方成熟五行能量占比（climate_energy_raw 归一，ΣW=1）；P∈{+1,0,−1}（喜用/中性/忌神）；以每行 20% 为中性基准，c(X→Y)=(W_X,喜用−W_X,忌神−基准差) 归一化；SUPPLY=50+50×(c_AB+c_BA)/2",
       "key": "SUPPLY",
-      "label": "中性",
+      "label": "双向互益",
       "name": "五行供需",
       "rule_id": "M-SUPPLY-01",
       "rule_version": "marriage-2.0",
-      "score": 47.8,
-      "subtype": "中性",
+      "score": 61.1,
+      "subtype": "双向互益",
+      "views": {
+        "A_to_B": {
+          "c": 0.2625,
+          "elements": [
+            {
+              "baseline_share": 0.2,
+              "element": "木",
+              "excess": -0.005,
+              "source_share": 0.195,
+              "target_stance": "喜用"
+            },
+            {
+              "baseline_share": 0.2,
+              "element": "火",
+              "excess": 0.01,
+              "source_share": 0.21,
+              "target_stance": "喜用"
+            },
+            {
+              "baseline_share": 0.2,
+              "element": "土",
+              "excess": 0.08,
+              "source_share": 0.28,
+              "target_stance": "中性"
+            },
+            {
+              "baseline_share": 0.2,
+              "element": "金",
+              "excess": 0.1,
+              "source_share": 0.3,
+              "target_stance": "喜用"
+            },
+            {
+              "baseline_share": 0.2,
+              "element": "水",
+              "excess": -0.185,
+              "source_share": 0.015,
+              "target_stance": "中性"
+            }
+          ],
+          "favored_baseline": 0.6,
+          "favored_excess": 0.105,
+          "favored_share": 0.705,
+          "jishen": [],
+          "jishen_baseline": 0.0,
+          "jishen_excess": 0.0,
+          "jishen_share": 0,
+          "source_name": "A",
+          "target_name": "B",
+          "yongshen": [
+            "木",
+            "火",
+            "金"
+          ]
+        },
+        "B_to_A": {
+          "c": 0.1825,
+          "elements": [
+            {
+              "baseline_share": 0.2,
+              "element": "木",
+              "excess": 0.0336,
+              "source_share": 0.2336,
+              "target_stance": "喜用"
+            },
+            {
+              "baseline_share": 0.2,
+              "element": "火",
+              "excess": -0.1642,
+              "source_share": 0.0358,
+              "target_stance": "喜用"
+            },
+            {
+              "baseline_share": 0.2,
+              "element": "土",
+              "excess": 0.2035,
+              "source_share": 0.4035,
+              "target_stance": "喜用"
+            },
+            {
+              "baseline_share": 0.2,
+              "element": "金",
+              "excess": -0.0673,
+              "source_share": 0.1327,
+              "target_stance": "中性"
+            },
+            {
+              "baseline_share": 0.2,
+              "element": "水",
+              "excess": -0.0058,
+              "source_share": 0.1942,
+              "target_stance": "中性"
+            }
+          ],
+          "favored_baseline": 0.6,
+          "favored_excess": 0.073,
+          "favored_share": 0.673,
+          "jishen": [],
+          "jishen_baseline": 0.0,
+          "jishen_excess": 0.0,
+          "jishen_share": 0,
+          "source_name": "B",
+          "target_name": "A",
+          "yongshen": [
+            "木",
+            "火",
+            "土"
+          ]
+        }
+      },
       "weight": 0.25
     },
     "TONE": {
@@ -316,39 +430,39 @@
   "elements": {
     "A": {
       "shares": {
-        "土": 0.3028,
-        "木": 0.1315,
-        "水": 0.0199,
-        "火": 0.1673,
-        "金": 0.3785
+        "土": 0.28,
+        "木": 0.195,
+        "水": 0.015,
+        "火": 0.21,
+        "金": 0.3
       },
       "top": [
         {
           "element": "金",
-          "share": 0.3785
+          "share": 0.3
         },
         {
           "element": "土",
-          "share": 0.3028
+          "share": 0.28
         }
       ]
     },
     "B": {
       "shares": {
-        "土": 0.3855,
-        "木": 0.2048,
-        "水": 0.2731,
-        "火": 0.0361,
-        "金": 0.1004
+        "土": 0.4035,
+        "木": 0.2336,
+        "水": 0.1942,
+        "火": 0.0358,
+        "金": 0.1327
       },
       "top": [
         {
           "element": "土",
-          "share": 0.3855
+          "share": 0.4035
         },
         {
-          "element": "水",
-          "share": 0.2731
+          "element": "木",
+          "share": 0.2336
         }
       ]
     }
@@ -386,8 +500,9 @@
           ],
           "wangshuai": "身弱无根",
           "yongshen": [
-            "土",
-            "金"
+            "木",
+            "火",
+            "土"
           ]
         },
         "B": {
@@ -403,7 +518,8 @@
           "wangshuai": "中和偏弱",
           "yongshen": [
             "火",
-            "土"
+            "木",
+            "金"
           ]
         },
         "as_of_year": 2026,
@@ -456,8 +572,9 @@
           ],
           "wangshuai": "身弱无根",
           "yongshen": [
-            "土",
-            "金"
+            "木",
+            "火",
+            "土"
           ]
         },
         "B": {
@@ -473,7 +590,8 @@
           "wangshuai": "中和偏弱",
           "yongshen": [
             "火",
-            "土"
+            "木",
+            "金"
           ]
         },
         "as_of_year": 2026,
@@ -527,8 +645,9 @@
           ],
           "wangshuai": "身弱无根",
           "yongshen": [
-            "土",
-            "金"
+            "木",
+            "火",
+            "土"
           ]
         },
         "B": {
@@ -544,7 +663,8 @@
           "wangshuai": "中和偏弱",
           "yongshen": [
             "火",
-            "土"
+            "木",
+            "金"
           ]
         },
         "as_of_year": 2026,
@@ -594,8 +714,9 @@
           ],
           "wangshuai": "身弱无根",
           "yongshen": [
-            "土",
-            "金"
+            "木",
+            "火",
+            "土"
           ]
         },
         "B": {
@@ -611,7 +732,8 @@
           "wangshuai": "中和偏弱",
           "yongshen": [
             "火",
-            "土"
+            "木",
+            "金"
           ]
         },
         "as_of_year": 2026,
@@ -665,8 +787,9 @@
           ],
           "wangshuai": "身弱无根",
           "yongshen": [
-            "土",
-            "金"
+            "木",
+            "火",
+            "土"
           ]
         },
         "B": {
@@ -682,7 +805,8 @@
           "wangshuai": "中和偏弱",
           "yongshen": [
             "火",
-            "土"
+            "木",
+            "金"
           ]
         },
         "as_of_year": 2026,
@@ -732,8 +856,9 @@
           ],
           "wangshuai": "身弱无根",
           "yongshen": [
-            "土",
-            "金"
+            "木",
+            "火",
+            "土"
           ]
         },
         "B": {
@@ -749,7 +874,8 @@
           "wangshuai": "中和偏弱",
           "yongshen": [
             "火",
-            "土"
+            "木",
+            "金"
           ]
         },
         "as_of_year": 2026,
@@ -773,22 +899,22 @@
     },
     {
       "certainty_scope": "full_chart_supply",
-      "claim": "五行供需：中性（47.8）",
+      "claim": "五行供需：双向互益（61.1）",
       "claim_type": "rule_trigger",
       "contradicting_signals": [],
       "evidence_status": "complete_rule_trace",
       "four": {
         "advice": "互补强的部分多交换支持；单向或消耗时把压力点与补给方式说出来。",
-        "interpretation": "五行供需 = 47.8（中性）；只描述结构线索。",
-        "panmian": "c(A→B)=-0.060，c(B→A)=-0.028，S=-0.044，象限：中性",
-        "rule": "W 按位置权重与藏干 0.6/0.3/0.1 归一（ΣW=1）；P∈{+1,0,−1}；c(X→Y)=ΣW_X,e×P_Y,e；SUPPLY=50+50×(c_AB+c_BA)/2"
+        "interpretation": "五行供需 = 61.1（双向互益）；只描述结构线索。",
+        "panmian": "c(A→B)=+0.263，c(B→A)=+0.182，S=+0.223，象限：双向互益",
+        "rule": "W=bazixiyong climate_energy_raw 归一（ΣW=1）；P∈{+1,0,−1}（喜用/中性/忌神）；先看目标方喜用，再看来源方在该组五行上相对每行 20% 基准的净超额；SUPPLY=50+50×(c_AB+c_BA)/2"
       },
       "hour_dependency": "full",
       "hour_independent": false,
       "id": "E-M-SUPPLY-TRIGGER",
       "impact": {
         "dimension": "五行供需",
-        "score": 47.8
+        "score": 61.1
       },
       "input_snapshot": {
         "A": {
@@ -803,8 +929,9 @@
           ],
           "wangshuai": "身弱无根",
           "yongshen": [
-            "土",
-            "金"
+            "木",
+            "火",
+            "土"
           ]
         },
         "B": {
@@ -820,7 +947,8 @@
           "wangshuai": "中和偏弱",
           "yongshen": [
             "火",
-            "土"
+            "木",
+            "金"
           ]
         },
         "as_of_year": 2026,
@@ -845,15 +973,15 @@
     },
     {
       "certainty_scope": "full_chart_supply",
-      "claim": "五行供需互动假设：中性",
+      "claim": "五行供需互动假设：双向互益",
       "claim_type": "interaction_hypothesis",
       "contradicting_signals": [],
       "evidence_status": "complete_rule_trace",
       "four": {
         "advice": "互补强的部分多交换支持；单向或消耗时把压力点与补给方式说出来。",
         "interpretation": "供需象限表示盘面五行对彼此喜用 / 忌神的净贡献方向；c 为正不等于现实一定受益，需核对付出是否被看见。",
-        "panmian": "c(A→B)=-0.060，c(B→A)=-0.028，S=-0.044，象限：中性",
-        "rule": "W 按位置权重与藏干 0.6/0.3/0.1 归一（ΣW=1）；P∈{+1,0,−1}；c(X→Y)=ΣW_X,e×P_Y,e；SUPPLY=50+50×(c_AB+c_BA)/2"
+        "panmian": "c(A→B)=+0.263，c(B→A)=+0.182，S=+0.223，象限：双向互益",
+        "rule": "W=bazixiyong climate_energy_raw 归一（ΣW=1）；P∈{+1,0,−1}（喜用/中性/忌神）；先看目标方喜用，再看来源方在该组五行上相对每行 20% 基准的净超额；SUPPLY=50+50×(c_AB+c_BA)/2"
       },
       "hour_dependency": "full",
       "hour_independent": false,
@@ -871,8 +999,9 @@
           ],
           "wangshuai": "身弱无根",
           "yongshen": [
-            "土",
-            "金"
+            "木",
+            "火",
+            "土"
           ]
         },
         "B": {
@@ -888,7 +1017,8 @@
           "wangshuai": "中和偏弱",
           "yongshen": [
             "火",
-            "土"
+            "木",
+            "金"
           ]
         },
         "as_of_year": 2026,
@@ -949,8 +1079,9 @@
           ],
           "wangshuai": "身弱无根",
           "yongshen": [
-            "土",
-            "金"
+            "木",
+            "火",
+            "土"
           ]
         },
         "B": {
@@ -966,7 +1097,8 @@
           "wangshuai": "中和偏弱",
           "yongshen": [
             "火",
-            "土"
+            "木",
+            "金"
           ]
         },
         "as_of_year": 2026,
@@ -1026,8 +1158,9 @@
           ],
           "wangshuai": "身弱无根",
           "yongshen": [
-            "土",
-            "金"
+            "木",
+            "火",
+            "土"
           ]
         },
         "B": {
@@ -1043,7 +1176,8 @@
           "wangshuai": "中和偏弱",
           "yongshen": [
             "火",
-            "土"
+            "木",
+            "金"
           ]
         },
         "as_of_year": 2026,
@@ -1097,8 +1231,9 @@
           ],
           "wangshuai": "身弱无根",
           "yongshen": [
-            "土",
-            "金"
+            "木",
+            "火",
+            "土"
           ]
         },
         "B": {
@@ -1114,7 +1249,8 @@
           "wangshuai": "中和偏弱",
           "yongshen": [
             "火",
-            "土"
+            "木",
+            "金"
           ]
         },
         "as_of_year": 2026,
@@ -1164,8 +1300,9 @@
           ],
           "wangshuai": "身弱无根",
           "yongshen": [
-            "土",
-            "金"
+            "木",
+            "火",
+            "土"
           ]
         },
         "B": {
@@ -1181,7 +1318,8 @@
           "wangshuai": "中和偏弱",
           "yongshen": [
             "火",
-            "土"
+            "木",
+            "金"
           ]
         },
         "as_of_year": 2026,
@@ -1234,8 +1372,9 @@
           ],
           "wangshuai": "身弱无根",
           "yongshen": [
-            "土",
-            "金"
+            "木",
+            "火",
+            "土"
           ]
         },
         "B": {
@@ -1251,7 +1390,8 @@
           "wangshuai": "中和偏弱",
           "yongshen": [
             "火",
-            "土"
+            "木",
+            "金"
           ]
         },
         "as_of_year": 2026,
@@ -1301,8 +1441,9 @@
           ],
           "wangshuai": "身弱无根",
           "yongshen": [
-            "土",
-            "金"
+            "木",
+            "火",
+            "土"
           ]
         },
         "B": {
@@ -1318,7 +1459,8 @@
           "wangshuai": "中和偏弱",
           "yongshen": [
             "火",
-            "土"
+            "木",
+            "金"
           ]
         },
         "as_of_year": 2026,
@@ -1370,8 +1512,9 @@
           ],
           "wangshuai": "身弱无根",
           "yongshen": [
-            "土",
-            "金"
+            "木",
+            "火",
+            "土"
           ]
         },
         "B": {
@@ -1387,7 +1530,8 @@
           "wangshuai": "中和偏弱",
           "yongshen": [
             "火",
-            "土"
+            "木",
+            "金"
           ]
         },
         "as_of_year": 2026,
@@ -1440,8 +1584,9 @@
           ],
           "wangshuai": "身弱无根",
           "yongshen": [
-            "土",
-            "金"
+            "木",
+            "火",
+            "土"
           ]
         },
         "B": {
@@ -1457,7 +1602,8 @@
           "wangshuai": "中和偏弱",
           "yongshen": [
             "火",
-            "土"
+            "木",
+            "金"
           ]
         },
         "as_of_year": 2026,
@@ -1507,8 +1653,9 @@
           ],
           "wangshuai": "身弱无根",
           "yongshen": [
-            "土",
-            "金"
+            "木",
+            "火",
+            "土"
           ]
         },
         "B": {
@@ -1524,7 +1671,8 @@
           "wangshuai": "中和偏弱",
           "yongshen": [
             "火",
-            "土"
+            "木",
+            "金"
           ]
         },
         "as_of_year": 2026,
@@ -1574,8 +1722,9 @@
           ],
           "wangshuai": "身弱无根",
           "yongshen": [
-            "土",
-            "金"
+            "木",
+            "火",
+            "土"
           ]
         },
         "B": {
@@ -1591,7 +1740,8 @@
           "wangshuai": "中和偏弱",
           "yongshen": [
             "火",
-            "土"
+            "木",
+            "金"
           ]
         },
         "as_of_year": 2026,
@@ -1641,8 +1791,9 @@
           ],
           "wangshuai": "身弱无根",
           "yongshen": [
-            "土",
-            "金"
+            "木",
+            "火",
+            "土"
           ]
         },
         "B": {
@@ -1658,7 +1809,8 @@
           "wangshuai": "中和偏弱",
           "yongshen": [
             "火",
-            "土"
+            "木",
+            "金"
           ]
         },
         "as_of_year": 2026,
@@ -1706,8 +1858,8 @@
   "future_enabled": true,
   "highlights": [
     "日主关系为「相生」：互动基调上有支持或同频线索（传统框架下的观察假设）。",
-    "全盘柱对「年柱×年柱」偏合（+20）：在「原生家庭、成长背景与长辈意见」上有可借力的默契线索。",
-    "林川 夫妻宫本气 正官：明确承诺与秩序（亲密关系需求假设）。"
+    "五行供需偏互益（双向互益）：c(A→B) +0.26 / c(B→A) +0.18。",
+    "全盘柱对「年柱×年柱」偏合（+20）：在「原生家庭、成长背景与长辈意见」上有可借力的默契线索。"
   ],
   "internal_index": {
     "breakdown": {
@@ -1733,10 +1885,10 @@
         "weight": 0.1
       },
       "SUPPLY": {
-        "contribution": 11.95,
+        "contribution": 15.28,
         "key": "SUPPLY",
         "name": "五行供需",
-        "score": 47.8,
+        "score": 61.1,
         "weight": 0.25
       },
       "TONE": {
@@ -1751,7 +1903,7 @@
     "plan": "A",
     "rule_id": "M-W",
     "rule_version": "marriage-2.0",
-    "total": 54.2,
+    "total": 57.5,
     "weights": {
       "DAY": 0.3,
       "FRICTION": 0.15,
@@ -1776,7 +1928,7 @@
       "dimensions": {
         "label": "D1—D9a 与 D6—D8",
         "source": "partner_engine",
-        "version": "0.7.8"
+        "version": "0.7.9"
       },
       "marriage": {
         "label": "婚恋合盘（双人合盘 / 我的婚姻底色）",
@@ -1794,7 +1946,7 @@
         "version": "bazixiyong@vendor"
       }
     },
-    "engine_version": "0.7.8",
+    "engine_version": "0.7.9",
     "entry": "couple",
     "input_digest_sha256": "65dbd98e7fd478f99aab86af7fb3498a565f31a0b7bc9edf44c22bb0e4a2d893",
     "input_snapshot": {
@@ -1854,7 +2006,7 @@
     "marriage_spec_version": "v1.4",
     "marriage_version": "marriage-2.0",
     "mode": "marriage",
-    "rule_version": "1.7.0",
+    "rule_version": "1.8.0",
     "spec_version": "v1.7"
   },
   "mode": "marriage",
@@ -1867,8 +2019,8 @@
   "observation_card": {
     "complementary": [
       "日主关系为「相生」：互动基调上有支持或同频线索（传统框架下的观察假设）。",
-      "全盘柱对「年柱×年柱」偏合（+20）：在「原生家庭、成长背景与长辈意见」上有可借力的默契线索。",
-      "林川 夫妻宫本气 正官：明确承诺与秩序（亲密关系需求假设）。"
+      "五行供需偏互益（双向互益）：c(A→B) +0.26 / c(B→A) +0.18。",
+      "全盘柱对「年柱×年柱」偏合（+20）：在「原生家庭、成长背景与长辈意见」上有可借力的默契线索。"
     ],
     "limited": false,
     "limited_text": "",
@@ -1905,11 +2057,11 @@
       "value": "全量识别六合+20 / 半合+12 / 拱合+4 / 同支0 / 六冲−20 / 六合等多项并存；六害−12 / 相破−8 / 子卯刑−16 / 局部刑−10 / 自刑−12；Σ后单对截断 ±22；DAY=clamp(50+offset,0,100)"
     },
     {
-      "basis": "v1.4 §3.4；唯一读取喜用 / 忌神的维度",
+      "basis": "v1.4 §3.4；唯一读取喜用 / 忌神的维度；v0.7.9 起切换成熟模块口径",
       "calibration_status": "待复算评审",
       "id": "M-SUPPLY-01",
       "name": "五行供需",
-      "value": "W=位置权重与藏干 0.6/0.3/0.1 折入后按盘归一（ΣW=1）；P∈{+1,0,−1}；c(X→Y)=ΣW_X,e×P_Y,e；SUPPLY=50+50×(c_AB+c_BA)/2；eps=0.03"
+      "value": "W=bazixiyong climate_energy_raw 归一五行能量（ΣW=1）；喜用/忌神取 final_xiyong（neutral 不并入忌神）；先看目标方喜用，再看来源方在喜用/忌神上相对每行 20% 基准的净超额，归一为 c∈[−1,1]；SUPPLY=50+50×(c_AB+c_BA)/2；eps=0.03"
     },
     {
       "basis": "v1.4 §3.1/3.5；产品内部赋值，非传统理论分或经验统计",
@@ -2079,29 +2231,25 @@
       "day_master_label": "庚金",
       "day_pillar": "庚午",
       "element_shares": {
-        "土": 0.3028,
-        "木": 0.1315,
-        "水": 0.0199,
-        "火": 0.1673,
-        "金": 0.3785
+        "土": 0.28,
+        "木": 0.195,
+        "水": 0.015,
+        "火": 0.21,
+        "金": 0.3
       },
       "element_top": [
         {
           "element": "金",
-          "share": 0.3785
+          "share": 0.3
         },
         {
           "element": "土",
-          "share": 0.3028
+          "share": 0.28
         }
       ],
       "hour_assumed": null,
       "hour_unknown": false,
-      "jishen": [
-        "水",
-        "木",
-        "火"
-      ],
+      "jishen": [],
       "name": "林川",
       "pillars": [
         "庚午",
@@ -2200,8 +2348,9 @@
       },
       "wangshuai_tag": "身弱无根",
       "yongshen": [
-        "土",
-        "金"
+        "木",
+        "火",
+        "土"
       ]
     },
     "B": {
@@ -2281,29 +2430,25 @@
       "day_master_label": "己土",
       "day_pillar": "己卯",
       "element_shares": {
-        "土": 0.3855,
-        "木": 0.2048,
-        "水": 0.2731,
-        "火": 0.0361,
-        "金": 0.1004
+        "土": 0.4035,
+        "木": 0.2336,
+        "水": 0.1942,
+        "火": 0.0358,
+        "金": 0.1327
       },
       "element_top": [
         {
           "element": "土",
-          "share": 0.3855
+          "share": 0.4035
         },
         {
-          "element": "水",
-          "share": 0.2731
+          "element": "木",
+          "share": 0.2336
         }
       ],
       "hour_assumed": null,
       "hour_unknown": false,
-      "jishen": [
-        "金",
-        "水",
-        "木"
-      ],
+      "jishen": [],
       "name": "苏禾",
       "pillars": [
         "戊辰",
@@ -2413,7 +2558,8 @@
       "wangshuai_tag": "中和偏弱",
       "yongshen": [
         "火",
-        "土"
+        "木",
+        "金"
       ]
     }
   },
@@ -2655,46 +2801,160 @@
     "SUPPLY": {
       "P_A": {
         "土": 1,
-        "木": -1,
-        "水": -1,
-        "火": -1,
-        "金": 1
+        "木": 1,
+        "水": 0,
+        "火": 1,
+        "金": 0
       },
       "P_B": {
-        "土": 1,
-        "木": -1,
-        "水": -1,
+        "土": 0,
+        "木": 1,
+        "水": 0,
         "火": 1,
-        "金": -1
+        "金": 1
       },
-      "S": -0.0439,
+      "S": 0.2225,
       "W_A": {
-        "土": 0.3028,
-        "木": 0.1315,
-        "水": 0.0199,
-        "火": 0.1673,
-        "金": 0.3785
+        "土": 0.28,
+        "木": 0.195,
+        "水": 0.015,
+        "火": 0.21,
+        "金": 0.3
       },
       "W_B": {
-        "土": 0.3855,
-        "木": 0.2048,
-        "水": 0.2731,
-        "火": 0.0361,
-        "金": 0.1004
+        "土": 0.4035,
+        "木": 0.2336,
+        "水": 0.1942,
+        "火": 0.0358,
+        "金": 0.1327
+      },
+      "W_source": {
+        "A": "upstream_climate_energy",
+        "B": "upstream_climate_energy"
       },
       "available": true,
-      "c_AB": -0.0598,
-      "c_BA": -0.0281,
+      "c_AB": 0.2625,
+      "c_BA": 0.1825,
       "contradicting_signals": [],
-      "detail": "c(A→B)=-0.060，c(B→A)=-0.028，S=-0.044，象限：中性",
-      "formula": "W=归一化五行权重；P∈{+1,0,−1}；c(X→Y)=ΣW_X,e×P_Y,e；SUPPLY=50+50×(c_AB+c_BA)/2",
+      "detail": "c(A→B)=+0.263，c(B→A)=+0.182，S=+0.223，象限：双向互益",
+      "formula": "W=目标方成熟五行能量占比（climate_energy_raw 归一，ΣW=1）；P∈{+1,0,−1}（喜用/中性/忌神）；以每行 20% 为中性基准，c(X→Y)=(W_X,喜用−W_X,忌神−基准差) 归一化；SUPPLY=50+50×(c_AB+c_BA)/2",
       "key": "SUPPLY",
-      "label": "中性",
+      "label": "双向互益",
       "name": "五行供需",
       "rule_id": "M-SUPPLY-01",
       "rule_version": "marriage-2.0",
-      "score": 47.8,
-      "subtype": "中性",
+      "score": 61.1,
+      "subtype": "双向互益",
+      "views": {
+        "A_to_B": {
+          "c": 0.2625,
+          "elements": [
+            {
+              "baseline_share": 0.2,
+              "element": "木",
+              "excess": -0.005,
+              "source_share": 0.195,
+              "target_stance": "喜用"
+            },
+            {
+              "baseline_share": 0.2,
+              "element": "火",
+              "excess": 0.01,
+              "source_share": 0.21,
+              "target_stance": "喜用"
+            },
+            {
+              "baseline_share": 0.2,
+              "element": "土",
+              "excess": 0.08,
+              "source_share": 0.28,
+              "target_stance": "中性"
+            },
+            {
+              "baseline_share": 0.2,
+              "element": "金",
+              "excess": 0.1,
+              "source_share": 0.3,
+              "target_stance": "喜用"
+            },
+            {
+              "baseline_share": 0.2,
+              "element": "水",
+              "excess": -0.185,
+              "source_share": 0.015,
+              "target_stance": "中性"
+            }
+          ],
+          "favored_baseline": 0.6,
+          "favored_excess": 0.105,
+          "favored_share": 0.705,
+          "jishen": [],
+          "jishen_baseline": 0.0,
+          "jishen_excess": 0.0,
+          "jishen_share": 0,
+          "source_name": "A",
+          "target_name": "B",
+          "yongshen": [
+            "木",
+            "火",
+            "金"
+          ]
+        },
+        "B_to_A": {
+          "c": 0.1825,
+          "elements": [
+            {
+              "baseline_share": 0.2,
+              "element": "木",
+              "excess": 0.0336,
+              "source_share": 0.2336,
+              "target_stance": "喜用"
+            },
+            {
+              "baseline_share": 0.2,
+              "element": "火",
+              "excess": -0.1642,
+              "source_share": 0.0358,
+              "target_stance": "喜用"
+            },
+            {
+              "baseline_share": 0.2,
+              "element": "土",
+              "excess": 0.2035,
+              "source_share": 0.4035,
+              "target_stance": "喜用"
+            },
+            {
+              "baseline_share": 0.2,
+              "element": "金",
+              "excess": -0.0673,
+              "source_share": 0.1327,
+              "target_stance": "中性"
+            },
+            {
+              "baseline_share": 0.2,
+              "element": "水",
+              "excess": -0.0058,
+              "source_share": 0.1942,
+              "target_stance": "中性"
+            }
+          ],
+          "favored_baseline": 0.6,
+          "favored_excess": 0.073,
+          "favored_share": 0.673,
+          "jishen": [],
+          "jishen_baseline": 0.0,
+          "jishen_excess": 0.0,
+          "jishen_share": 0,
+          "source_name": "B",
+          "target_name": "A",
+          "yongshen": [
+            "木",
+            "火",
+            "土"
+          ]
+        }
+      },
       "weight": 0.25
     },
     "TONE": {
@@ -3207,10 +3467,10 @@
         "weight": 0.1
       },
       "SUPPLY": {
-        "contribution": 11.95,
+        "contribution": 15.28,
         "key": "SUPPLY",
         "name": "五行供需",
-        "score": 47.8,
+        "score": 61.1,
         "weight": 0.25
       },
       "TONE": {
@@ -3226,19 +3486,19 @@
     "note": "按五维盘面结构加权的 0—100 初筛参考分，便于初期筛选与横向比较；不是婚姻成功率，也不是任何一方的个人评分。",
     "plan": "A",
     "position": {
-      "band": "P50–P60",
+      "band": "P70–P80",
       "direction": "higher_better",
-      "label": "中等",
-      "mean": 53.37,
+      "label": "中等偏上",
+      "mean": 54.08,
       "n": 800,
       "note": "参考分位来自固定种子的随机构造样本（工程参照，不是人群统计，也不作结果预测）",
-      "percentile": 55.7,
-      "raw_percentile": 55.7,
-      "reference_version": "marriage-ref-2026.1",
-      "sd": 5.28
+      "percentile": 76.6,
+      "raw_percentile": 76.6,
+      "reference_version": "marriage-ref-2026.2",
+      "sd": 4.98
     },
     "summary": "盘面互补与张力同时存在，初筛先看具体维度，不急着定论。",
-    "total": 54.2,
+    "total": 57.5,
     "weights": {
       "DAY": 0.3,
       "FRICTION": 0.15,

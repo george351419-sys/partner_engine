@@ -75,7 +75,7 @@ def profile_from_chart(member: dict, chart: Chart, *, hour_override: int | None 
             "day_element": chart.day_element,
             "yongshen": list(chart.yongshen),
             "neutral": list(chart.neutral),
-            # 保留上游 jishen 口径（disliked ∪ neutral），群组新规则请用 jishen_excluding_neutral / chart_element_stance
+            # 喜用 / 忌神已取上游 final_xiyong（neutral 为剩余五行，不再并入忌神）
             "jishen": list(chart.jishen),
             "jishen_excluding_neutral": jishen_excl_neutral,
             "primary_wuxings": list(chart.primary_wuxings),
@@ -99,15 +99,10 @@ def profile_from_chart(member: dict, chart: Chart, *, hour_override: int | None 
 
 
 def _element_supply(chart: Chart) -> dict:
-    from .dimensions_c import chart_char_weights
+    from .dimensions_c import chart_element_shares
     from .ten_gods import ELEMENTS
-    chars = chart_char_weights(chart)
-    total = sum(w for _, _, w in chars) or 1.0
-    acc = {e: 0.0 for e in ELEMENTS}
-    for _, el, w in chars:
-        if el in acc:
-            acc[el] += w
-    return {e: round(acc[e] / total, 4) for e in ELEMENTS}
+    shares = chart_element_shares(chart)
+    return {e: round(shares[e], 4) for e in ELEMENTS}
 
 
 def profile_stability_fields(profile: dict) -> dict:

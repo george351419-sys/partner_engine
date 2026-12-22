@@ -692,11 +692,11 @@ def _role_tendency_score(d1: dict, d3: dict, month: dict, d4: dict, window: dict
 
 
 def _supply_level(c: float) -> tuple[str, str]:
-    if c > 0.15:
+    if c > 0.35:
         return "supply", "明显补给"
     if c > 0.03:
         return "supply", "轻微补给"
-    if c < -0.15:
+    if c < -0.35:
         return "drain", "明显消耗"
     if c < -0.03:
         return "drain", "轻微消耗"
@@ -704,7 +704,7 @@ def _supply_level(c: float) -> tuple[str, str]:
 
 
 def _build_yongshen_supply(a: Chart, b: Chart, d3: dict, tier: str, cl3: bool = False) -> dict:
-    """喜用供需：按各自喜用/忌神加权对方命局五行；A / B 类均展示双方个人喜用 / 忌神。"""
+    """喜用供需：先看目标方喜用/忌神，再看来源方五行能量相对 20% 中性基准偏多/偏少；A / B 类均展示双方个人喜用 / 忌神。"""
     quad = d3.get("subtype") or d3.get("label") or "—"
     if cl3:
         return {
@@ -721,16 +721,29 @@ def _build_yongshen_supply(a: Chart, b: Chart, d3: dict, tier: str, cl3: bool = 
     name_b = b.name or "B"
     st_ba, lv_ba = _supply_level(float(d3.get("c_BA") or 0.0))
     st_ab, lv_ab = _supply_level(float(d3.get("c_AB") or 0.0))
+    views = d3.get("views") or {}
+    def _view_text(view: dict, src: str, dst: str, level: str) -> str:
+        if not view:
+            return f"{src} 的命局五行对 {dst}：{level}"
+        ys = "、".join(view.get("yongshen") or []) or "—"
+        share = round(float(view.get("favored_share") or 0.0) * 100)
+        base = round(float(view.get("favored_baseline") or 0.0) * 100)
+        diff = round(float(view.get("favored_excess") or 0.0) * 100)
+        tilt = f"偏多 {diff} 个百分点" if diff > 0 else (f"偏少 {abs(diff)} 个百分点" if diff < 0 else "持平")
+        return f"{dst} 喜用 {ys}，{src} 在该组五行上合计 {share}%（中性基准 {base}%，{tilt}）→ {level}"
     out: dict = {
         "available": True,
         "quad": quad,
         "b_to_a": {"from": "B", "to": "A", "status": st_ba, "level": lv_ba,
-                   "text": f"{name_b} 的命局五行对 {name_a}：{lv_ba}"},
+                   "text": _view_text(views.get("B_to_A") or {}, name_b, name_a, lv_ba),
+                   "view": views.get("B_to_A")},
         "a_to_b": {"from": "A", "to": "B", "status": st_ab, "level": lv_ab,
-                   "text": f"{name_a} 的命局五行对 {name_b}：{lv_ab}"},
+                   "text": _view_text(views.get("A_to_B") or {}, name_a, name_b, lv_ab),
+                   "view": views.get("A_to_B")},
         "plain": d3.get("plain") or "",
-        "note": ("供需按各自喜用/忌神加权对方命局五行：看的是对方命局五行是否落在你的喜用/忌神上，"
-                 "而不是对方喜用本身能否补你；共同喜用只说明双方都需要这类五行，不等于互相补给。"),
+        "note": ("供需口径：先看目标方喜用/忌神，再看来源方 bazixiyong 成熟五行能量（climate_energy_raw 归一）"
+                 "在该组五行上相对每行 20% 中性基准是否偏多；不是直接比双方五行占比，也不是对方喜用本身能否补你；"
+                 "共同喜用只说明双方都需要这类五行，不等于互相补给。"),
     }
     if tier in ("A", "B"):
         a_y, b_y = list(a.yongshen or []), list(b.yongshen or [])

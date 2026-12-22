@@ -15,7 +15,7 @@ import math
 
 from . import constants as K
 from .bazi_adapter import Chart
-from .dimensions_c import _chart_char_weights
+from .dimensions_c import chart_element_share_source, chart_element_shares, supply_component
 from .marriage_profiles import (
     CAI_WEAK_SIGNAL, CAI_WEAK_THRESHOLD, MARRIAGE_VERSION, SHARE_SIGNALS,
     SPOUSE_PALACE_TEN_GOD, TEN_GOD_STANCE,
@@ -238,11 +238,8 @@ def day_dimension_v2(a: Chart, b: Chart) -> dict:
 # D3 / SUPPLY：五行供需（唯一读取喜忌的维度）
 # ---------------------------------------------------------------------------
 def _elements_weights(c: Chart) -> dict:
-    acc = {e: 0.0 for e in ("木", "火", "土", "金", "水")}
-    for _, el, w in _chart_char_weights(c):
-        acc[el] += w
-    total = sum(acc.values()) or 1.0
-    return {e: acc[e] / total for e in acc}
+    """成熟五行能量占比：优先取上游 climate_energy_raw 归一化，旧 Chart 回退 legacy 权重。"""
+    return chart_element_shares(c)
 
 
 def _preference_map(c: Chart) -> dict:
@@ -256,8 +253,9 @@ def _preference_map(c: Chart) -> dict:
 def supply_dimension_v2(a: Chart, b: Chart) -> dict:
     wa, wb = _elements_weights(a), _elements_weights(b)
     pa, pb = _preference_map(a), _preference_map(b)
-    c_ab = sum(wa[e] * pb[e] for e in wa)   # A 对 B 的净贡献
-    c_ba = sum(wb[e] * pa[e] for e in wb)   # B 对 A 的净贡献
+    view_ab = supply_component(wa, b, source_name="A", target_name="B")
+    view_ba = supply_component(wb, a, source_name="B", target_name="A")
+    c_ab, c_ba = view_ab["c"], view_ba["c"]
     s = (c_ab + c_ba) / 2.0
     score = _clamp(50.0 + 50.0 * s, 0.0, 100.0)
     eps = SUPPLY_EPS
@@ -285,10 +283,12 @@ def supply_dimension_v2(a: Chart, b: Chart) -> dict:
         "label": quad, "subtype": quad,
         "W_A": {e: round(v, 4) for e, v in wa.items()},
         "W_B": {e: round(v, 4) for e, v in wb.items()},
+        "W_source": {"A": chart_element_share_source(a), "B": chart_element_share_source(b)},
         "P_A": pa, "P_B": pb,
         "c_AB": round(c_ab, 4), "c_BA": round(c_ba, 4), "S": round(s, 4),
+        "views": {"A_to_B": view_ab, "B_to_A": view_ba},
         "detail": f"c(A→B)={c_ab:+.3f}，c(B→A)={c_ba:+.3f}，S={s:+.3f}，象限：{quad}",
-        "formula": "W=归一化五行权重；P∈{+1,0,−1}；c(X→Y)=ΣW_X,e×P_Y,e；SUPPLY=50+50×(c_AB+c_BA)/2",
+        "formula": "W=目标方成熟五行能量占比（climate_energy_raw 归一，ΣW=1）；P∈{+1,0,−1}（喜用/中性/忌神）；以每行 20% 为中性基准，c(X→Y)=(W_X,喜用−W_X,忌神−基准差) 归一化；SUPPLY=50+50×(c_AB+c_BA)/2",
         "contradicting_signals": contra,
         "rule_id": "M-SUPPLY-01", "rule_version": MARRIAGE_VERSION,
     }

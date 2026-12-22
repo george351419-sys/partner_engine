@@ -32,8 +32,9 @@ def test_sample_runs_and_is_deterministic():
     # 四柱来自 bazixiyong
     assert r1["persons"]["A"]["pillars"] == ["庚午", "庚辰", "庚午", "己卯"]
     assert r1["persons"]["A"]["wangshuai_tag"] == "身弱无根"
-    assert r1["persons"]["A"]["yongshen"] == ["土", "金"]
-    assert r1["persons"]["A"]["jishen"] == ["水", "木", "火"]
+    assert r1["persons"]["A"]["yongshen"] == ["木", "火", "土"]
+    assert r1["persons"]["A"]["jishen"] == []
+    assert r1["persons"]["B"]["yongshen"] == ["火", "木", "金"]
     # 大运来自 lunar_python
     assert any(d["ganzhi"] == "甲申" and d["start_year"] == 2020 for d in r1["persons"]["A"]["da_yun"])
 
@@ -42,13 +43,13 @@ def test_full_percentile_positions_on_top_scores_and_reports():
     r = _run()
     g = r["grading"]
     cp, rp = g["C_position"], g["R_position"]
-    assert cp["band"] == "P30–P40" and cp["direction"] == "higher_better" and cp["n"] == 800
-    assert cp["reference_version"] == "full-ref-2026.1"
-    assert rp["band"] == "P90–P100" and rp["direction"] == "lower_better"
+    assert cp["band"] == "P40–P50" and cp["direction"] == "higher_better" and cp["n"] == 800
+    assert cp["reference_version"] == "full-ref-2026.2"
+    assert rp["band"] == "P80–P90" and rp["direction"] == "lower_better"
     assert rp["raw_percentile"] < 20 and rp["percentile"] > 80  # R 按越低越可控折算
     md = render_markdown(r)
     head = md.split("## 2 输入摘要与置信度", 1)[0]
-    assert "参考 P30–P40" in head and "参考 P90–P100" in head
+    assert "参考 P40–P50" in head and "参考 P80–P90" in head
     assert "R 按越低越可控折算" in head
 
 
@@ -630,8 +631,8 @@ def test_report_l1_labels_render_correct_fields():
     r = _run()
     md = render_markdown(r)
     assert "None" not in md
-    assert "L1-01 合伙基因强" in md
-    assert "L1 盘面标签：—" not in md
+    assert "L1-08 管理与风控型" in md
+    assert "L1 盘面标签：L1-08 管理与风控型" in md
 
 
 def test_report_humanizes_technical_values_and_avoids_duplicate_prefixes():
@@ -667,7 +668,8 @@ def test_report_k1_uncounted_and_cl3_humanized():
     r3 = analyze_partnership(inp)
     md3 = render_markdown(r3)
     assert "{'A'" not in md3 and "V1 V1" not in md3
-    assert "CL3 展示口径" in md3 and "A 20:00、B 20:00" in md3
+    base_h = r3["cl3_range"]["base_case_hours"]
+    assert "CL3 展示口径" in md3 and f"A {base_h['A']}:00、B {base_h['B']}:00" in md3
     assert "基准候选组合" in md3
     assert r3["cl3_range"]["v_uncertainty"]["V1"]["name"] != "V1"
 
@@ -696,7 +698,45 @@ def test_report_window_and_input_time_and_remediation():
     assert "九态统计（分析窗口内）" in md
     assert "展示保留一位小数" in md and "展示保留一步小数" not in md
     assert "未计入（中间/无效/未填）=财务管理" in md
-    assert "当前 G3（建议调整结构）：C_adj=43.0（C4） / R=39.9（R1），尚未满足 G2（有条件合伙）" in md
+    assert "当前 G2（有条件合伙）：C_adj=50.1（C3） / R=39.9（R1），尚未满足 G1（建议合伙）" in md
     assert "未随输入提供" in md  # CLI 未带 consent
     ek = [e for e in r["evidence_ledger"] if e["id"] == "E-K"][0]
     assert "K1 能力覆盖达标，无需因能力项触发外部补位" in ek["four"]["advice"]
+
+
+def test_supply_uses_mature_bazixiyong_and_target_first_baseline():
+    """A-115：五行供需必须读 bazixiyong 成熟喜用/气候能量，并以目标方喜用相对 20% 基准判断偏多。"""
+    from types import SimpleNamespace
+    from partner_engine.bazi_adapter import build_chart
+    from partner_engine.dimensions_c import chart_element_shares, chart_element_stance, d3_supply_demand, supply_component
+
+    raw = copy.deepcopy(SAMPLE)
+    a = build_chart(raw["persons"]["person_a"], as_of_year=2026)
+    b = build_chart(raw["persons"]["person_b"], as_of_year=2026)
+    # 喜用取 final_xiyong 三派融合，而非单一旺衰层；neutral 不再并入忌神
+    assert a.yongshen == ["木", "火", "土"]
+    assert a.upstream["xiyong_wangshuai"]["favored"] == ["土", "金"]
+    assert a.jishen == [] and a.neutral == ["金", "水"]
+    assert a.element_share_source == "upstream_climate_energy"
+    assert round(chart_element_shares(a)["土"], 4) == 0.28
+    assert chart_element_stance(a, "木") == "喜用"
+    assert chart_element_stance(a, "金") == "中性"
+
+    d3 = d3_supply_demand(a, b, include_plain=True)
+    assert d3["c_AB"] == 0.2625 and d3["c_BA"] == 0.1825 and d3["score"] == 61.1
+    view = d3["views"]["B_to_A"]
+    assert view["yongshen"] == ["木", "火", "土"]
+    assert view["favored_share"] == 0.673 and view["favored_baseline"] == 0.6
+    assert "A 喜用 木、火、土" in d3["plain"] and "中性基准 60%" in d3["plain"]
+
+    # 20% 中性基准：均分 = 0；喜用集中 = 正；完全不含喜用 = −1
+    target = SimpleNamespace(name="T", yongshen=["木", "火", "土"], jishen=[])
+    equal = {"木": 0.2, "火": 0.2, "土": 0.2, "金": 0.2, "水": 0.2}
+    assert supply_component(equal, target)["c"] == 0
+    concentrated = {"木": 0.4, "火": 0.2, "土": 0.2, "金": 0.1, "水": 0.1}
+    assert supply_component(concentrated, target)["c"] == 0.5
+    none = {"木": 0.0, "火": 0.0, "土": 0.0, "金": 0.5, "水": 0.5}
+    assert supply_component(none, target)["c"] == -1
+    target_ji = SimpleNamespace(name="T2", yongshen=["木"], jishen=["金"])
+    mixed = {"木": 0.2, "火": 0.2, "土": 0.2, "金": 0.4, "水": 0.0}
+    assert supply_component(mixed, target_ji)["c"] == -0.2

@@ -512,7 +512,7 @@ def test_intro_score_position_and_plain_language():
     r = analyze_intro(_sample_input())
     pos = r["score"]["position"]
     assert pos["band"].startswith("P") and "–P" in pos["band"]
-    assert pos["n"] == 800 and pos["reference_version"] == "intro-ref-2026.1"
+    assert pos["n"] == 800 and pos["reference_version"] == "intro-ref-2026.2"
     assert 0 <= pos["percentile"] <= 100
     assert "补给" in r["score"]["breakdown"]["D3"]["detail"] or "中性" in r["score"]["breakdown"]["D3"]["detail"]
     assert "Index=" not in r["score"]["breakdown"]["D3"]["detail"]

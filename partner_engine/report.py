@@ -742,7 +742,24 @@ def render_markdown(result: dict) -> str:
                      for k in ("D1", "D2", "D3", "D4", "D5", "D9a") if k in c_dims])
     lines.append("")
     d3, d9 = c_dims.get("D3") or {}, c_dims.get("D9a") or {}
-    lines.append(f"- **D3 五行供需**：c(B→A)={d3.get('c_BA'):+.4f}；c(A→B)={d3.get('c_AB'):+.4f}；Index={d3.get('index'):+.4f}；D3={d3.get('score')}（<50 触发 D3 惩罚）")
+    lines.append(f"- **D3 五行供需**：{d3.get('subtype', '—')}｜{d3.get('score')} 分｜c(B→A)={d3.get('c_BA'):+.4f}；c(A→B)={d3.get('c_AB'):+.4f}；Index={d3.get('index'):+.4f}（<50 触发 D3 惩罚）")
+    if d3.get("plain"):
+        lines.append(f"  - 解读：{d3['plain']}")
+    if d3.get("formula"):
+        lines.append(f"  - 口径：{d3['formula']}")
+    views = d3.get("views") or {}
+    for key, src, dst in (("B_to_A", "B", "A"), ("A_to_B", "A", "B")):
+        v = views.get(key) or {}
+        if v:
+            ytxt = "、".join(v.get("yongshen") or []) or "—"
+            diff = round(float(v.get("favored_excess") or 0.0) * 100)
+            tilt = f"偏多 {diff} 个百分点" if diff > 0 else (f"偏少 {abs(diff)} 个百分点" if diff < 0 else "持平")
+            jtxt = ""
+            if v.get("jishen"):
+                jdiff = round(float(v.get("jishen_excess") or 0.0) * 100)
+                jt = f"偏多 {jdiff} 个百分点" if jdiff > 0 else (f"偏少 {abs(jdiff)} 个百分点" if jdiff < 0 else "持平")
+                jtxt = f"；忌神 {'、'.join(v['jishen'])} 合计 {round(float(v.get('jishen_share') or 0)*100)}%（基准 {round(float(v.get('jishen_baseline') or 0)*100)}%，{jt}）"
+            lines.append(f"  - **{dst} 视角（{src}→{dst}）**：{dst} 喜用 {ytxt}；{src} 在该组五行上合计 {round(float(v.get('favored_share') or 0)*100)}%（中性基准 {round(float(v.get('favored_baseline') or 0)*100)}%，{tilt}）{jtxt}；c={float(v.get('c') or 0):+.4f}")
     lines.append(f"- **D9a 六向互补**：互补 {len(d9.get('complement') or [])} 项（{'、'.join(d9.get('complement') or []) or '无'}）；缺口 {len(d9.get('gap') or [])} 项（{'、'.join(d9.get('gap') or []) or '无'}）；重叠 {len(d9.get('overlap') or [])} 项（{'、'.join(d9.get('overlap') or []) or '无'}）")
     lines.append("")
     # 五维结构
@@ -2022,9 +2039,26 @@ def _render_marriage_couple(result: dict) -> str:
                   f"- **公式**：{supply['formula']}",
                   f"- **盘面事实**：c(A→B)={supply['c_AB']:+.4f}（A 对 B），c(B→A)={supply['c_BA']:+.4f}（B 对 A），S={supply['S']:+.4f}。",
                   "- **范围**：W ∈ [0,1] 且 ΣW=1；P ∈ {+1,0,−1}；c ∈ [−1,+1]；SUPPLY ∈ [0,100]。",
-                  f"- **A 五行权重**：" + "、".join(f"{e} {v:.2f}" for e, v in supply["W_A"].items()),
-                  f"- **B 五行权重**：" + "、".join(f"{e} {v:.2f}" for e, v in supply["W_B"].items()),
-                  "- **结论边界**：五行供需是本模型唯一读取喜用 / 忌神的维度；c 为归一化结构量，不代表现实事件概率。"]
+                  "- **计算顺序**：先看目标方喜用 / 忌神是什么，再看来源方成熟五行能量（bazixiyong `wangshuai.climate_energy_raw` 归一化）在该组五行上相对每行 20% 中性基准是偏多还是偏少；中性五行不加减。"]
+        views = supply.get("views") or {}
+        for key, src, dst in (("B_to_A", "B", "A"), ("A_to_B", "A", "B")):
+            v = views.get(key) or {}
+            if not v:
+                continue
+            ytxt = "、".join(v.get("yongshen") or []) or "—"
+            diff = round(float(v.get("favored_excess") or 0.0) * 100)
+            tilt = f"偏多 {diff} 个百分点" if diff > 0 else (f"偏少 {abs(diff)} 个百分点" if diff < 0 else "持平")
+            lines.append(f"- **{dst} 的供需视角（{src}→{dst}）**：{dst} 喜用 {ytxt}；{src} 在该组五行上合计 {round(float(v.get('favored_share') or 0)*100)}%（中性基准 {round(float(v.get('favored_baseline') or 0)*100)}%，{tilt}）；c({src}→{dst})={float(v.get('c') or 0):+.4f}")
+            if v.get("jishen"):
+                jdiff = round(float(v.get("jishen_excess") or 0.0) * 100)
+                jt = f"偏多 {jdiff} 个百分点" if jdiff > 0 else (f"偏少 {abs(jdiff)} 个百分点" if jdiff < 0 else "持平")
+                lines.append(f"  - {src} 在 {dst} 忌神（{'、'.join(v['jishen'])}）上合计 {round(float(v.get('jishen_share') or 0)*100)}%（基准 {round(float(v.get('jishen_baseline') or 0)*100)}%，{jt}）")
+            rows = [[row["element"], f"{row['source_share']*100:.1f}%", row["target_stance"], f"{row['excess']*100:+.1f}pp"]
+                    for row in (v.get("elements") or [])]
+            lines += [""] + _table(["五行", f"{src} 能量占比", f"相对 {dst} 的立场", "相对 20% 基准"], rows) + [""]
+        lines.append("- **原始能量占比（成熟模块 climate_energy_raw 归一）**：A " + "、".join(f"{e} {v:.2f}" for e, v in supply["W_A"].items())
+                     + "；B " + "、".join(f"{e} {v:.2f}" for e, v in supply["W_B"].items()))
+        lines += ["- **结论边界**：五行供需是本模型唯一读取喜用 / 忌神的维度；c 为归一化结构量，不代表现实事件概率。"]
         lines += _contra_lines(supply) + [""]
 
     # 6 全盘摩擦

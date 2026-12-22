@@ -244,7 +244,7 @@
     ],
     "status": "ok"
   },
-  "digest_sha256": "b7264a55c993ae669a0b6264f64197690cc3a46bfc87ea224ff7305491f9a2cd",
+  "digest_sha256": "22fff28c1411a13885042ba79691ee8121e615ffec92ff49e52bc45f00388250",
   "emergence": {
     "branch_patterns": {
       "excluded_single_person_count": 0,
@@ -294,8 +294,8 @@
           "evidence_grade": "low",
           "label": "跨盘三支共现（三合候选；未判成化）",
           "member_stances": {
-            "A": "中性",
-            "B": "中性"
+            "A": "喜用",
+            "B": "喜用"
           },
           "members": [
             "A",
@@ -314,14 +314,115 @@
         {
           "element": "木",
           "member_stance": {
-            "A": "中性",
+            "A": "喜用",
+            "B": "喜用",
+            "C": "喜用"
+          },
+          "member_supply": {
+            "A": 0.195,
+            "B": 0.2336,
+            "C": 0.085
+          },
+          "stance_counts": {
+            "中性": 0,
+            "喜用": 3,
+            "忌神": 0,
+            "未列": 0
+          },
+          "stance_members": {
+            "中性": [],
+            "喜用": [
+              "A",
+              "B",
+              "C"
+            ],
+            "忌神": [],
+            "未列": []
+          },
+          "supply_max": 0.2336,
+          "supply_mean_aux": 0.1712,
+          "supply_min": 0.085,
+          "supply_spread": 0.1486
+        },
+        {
+          "element": "火",
+          "member_stance": {
+            "A": "喜用",
+            "B": "喜用",
+            "C": "中性"
+          },
+          "member_supply": {
+            "A": 0.21,
+            "B": 0.0358,
+            "C": 0.105
+          },
+          "stance_counts": {
+            "中性": 1,
+            "喜用": 2,
+            "忌神": 0,
+            "未列": 0
+          },
+          "stance_members": {
+            "中性": [
+              "C"
+            ],
+            "喜用": [
+              "A",
+              "B"
+            ],
+            "忌神": [],
+            "未列": []
+          },
+          "supply_max": 0.21,
+          "supply_mean_aux": 0.1169,
+          "supply_min": 0.0358,
+          "supply_spread": 0.1742
+        },
+        {
+          "element": "土",
+          "member_stance": {
+            "A": "喜用",
             "B": "中性",
             "C": "喜用"
           },
           "member_supply": {
-            "A": 0.1315,
-            "B": 0.2048,
-            "C": 0.0679
+            "A": 0.28,
+            "B": 0.4035,
+            "C": 0.515
+          },
+          "stance_counts": {
+            "中性": 1,
+            "喜用": 2,
+            "忌神": 0,
+            "未列": 0
+          },
+          "stance_members": {
+            "中性": [
+              "B"
+            ],
+            "喜用": [
+              "A",
+              "C"
+            ],
+            "忌神": [],
+            "未列": []
+          },
+          "supply_max": 0.515,
+          "supply_mean_aux": 0.3995,
+          "supply_min": 0.28,
+          "supply_spread": 0.235
+        },
+        {
+          "element": "金",
+          "member_stance": {
+            "A": "中性",
+            "B": "喜用",
+            "C": "中性"
+          },
+          "member_supply": {
+            "A": 0.3,
+            "B": 0.1327,
+            "C": 0.1167
           },
           "stance_counts": {
             "中性": 2,
@@ -332,121 +433,18 @@
           "stance_members": {
             "中性": [
               "A",
-              "B"
+              "C"
             ],
             "喜用": [
-              "C"
+              "B"
             ],
             "忌神": [],
             "未列": []
           },
-          "supply_max": 0.2048,
-          "supply_mean_aux": 0.1347,
-          "supply_min": 0.0679,
-          "supply_spread": 0.1369
-        },
-        {
-          "element": "火",
-          "member_stance": {
-            "A": "中性",
-            "B": "喜用",
-            "C": "喜用"
-          },
-          "member_supply": {
-            "A": 0.1673,
-            "B": 0.0361,
-            "C": 0.1132
-          },
-          "stance_counts": {
-            "中性": 1,
-            "喜用": 2,
-            "忌神": 0,
-            "未列": 0
-          },
-          "stance_members": {
-            "中性": [
-              "A"
-            ],
-            "喜用": [
-              "B",
-              "C"
-            ],
-            "忌神": [],
-            "未列": []
-          },
-          "supply_max": 0.1673,
-          "supply_mean_aux": 0.1056,
-          "supply_min": 0.0361,
-          "supply_spread": 0.1312
-        },
-        {
-          "element": "土",
-          "member_stance": {
-            "A": "喜用",
-            "B": "喜用",
-            "C": "忌神"
-          },
-          "member_supply": {
-            "A": 0.3028,
-            "B": 0.3855,
-            "C": 0.5094
-          },
-          "stance_counts": {
-            "中性": 0,
-            "喜用": 2,
-            "忌神": 1,
-            "未列": 0
-          },
-          "stance_members": {
-            "中性": [],
-            "喜用": [
-              "A",
-              "B"
-            ],
-            "忌神": [
-              "C"
-            ],
-            "未列": []
-          },
-          "supply_max": 0.5094,
-          "supply_mean_aux": 0.3993,
-          "supply_min": 0.3028,
-          "supply_spread": 0.2066
-        },
-        {
-          "element": "金",
-          "member_stance": {
-            "A": "喜用",
-            "B": "中性",
-            "C": "忌神"
-          },
-          "member_supply": {
-            "A": 0.3785,
-            "B": 0.1004,
-            "C": 0.1472
-          },
-          "stance_counts": {
-            "中性": 1,
-            "喜用": 1,
-            "忌神": 1,
-            "未列": 0
-          },
-          "stance_members": {
-            "中性": [
-              "B"
-            ],
-            "喜用": [
-              "A"
-            ],
-            "忌神": [
-              "C"
-            ],
-            "未列": []
-          },
-          "supply_max": 0.3785,
-          "supply_mean_aux": 0.2087,
-          "supply_min": 0.1004,
-          "supply_spread": 0.2781
+          "supply_max": 0.3,
+          "supply_mean_aux": 0.1831,
+          "supply_min": 0.1167,
+          "supply_spread": 0.1833
         },
         {
           "element": "水",
@@ -456,9 +454,9 @@
             "C": "喜用"
           },
           "member_supply": {
-            "A": 0.0199,
-            "B": 0.2731,
-            "C": 0.1623
+            "A": 0.015,
+            "B": 0.1942,
+            "C": 0.1783
           },
           "stance_counts": {
             "中性": 2,
@@ -477,10 +475,10 @@
             "忌神": [],
             "未列": []
           },
-          "supply_max": 0.2731,
-          "supply_mean_aux": 0.1518,
-          "supply_min": 0.0199,
-          "supply_spread": 0.2532
+          "supply_max": 0.1942,
+          "supply_mean_aux": 0.1292,
+          "supply_min": 0.015,
+          "supply_spread": 0.1792
         }
       ],
       "member_ids": [
@@ -822,7 +820,7 @@
   "evaluation_status": "evaluated",
   "evidence_ledger": [
     {
-      "calc_version": "0.7.8/group-0.1.0",
+      "calc_version": "0.7.9/group-0.1.0",
       "claim": "成员 A 个体命盘画像",
       "claim_id": "E-L1-A",
       "claim_text": "成员 A 个体命盘画像",
@@ -832,7 +830,7 @@
       "four": {
         "advice": "以现实履历、作品、试岗和绩效核验能力；不以命盘给个人评级。",
         "interpretation": "个体命盘独立分析，中性单列；命盘结构仅作传统关系假设。",
-        "panmian": "member=A 四柱 庚午 庚辰 庚午 己卯；日主 庚；喜用 土/金；中性 水/木/火；忌神(不含中性) ",
+        "panmian": "member=A 四柱 庚午 庚辰 庚午 己卯；日主 庚；喜用 木/火/土；中性 金/水；忌神(不含中性) ",
         "rule": "build_chart(require_sex=False, skip_dayun=True) + chart_element_stance（中性单列）"
       },
       "id": "E-L1-A",
@@ -853,7 +851,7 @@
       "rule_version": "group-0.1.0"
     },
     {
-      "calc_version": "0.7.8/group-0.1.0",
+      "calc_version": "0.7.9/group-0.1.0",
       "claim": "成员 B 个体命盘画像",
       "claim_id": "E-L1-B",
       "claim_text": "成员 B 个体命盘画像",
@@ -863,7 +861,7 @@
       "four": {
         "advice": "以现实履历、作品、试岗和绩效核验能力；不以命盘给个人评级。",
         "interpretation": "个体命盘独立分析，中性单列；命盘结构仅作传统关系假设。",
-        "panmian": "member=B 四柱 戊辰 癸亥 己卯 辛未；日主 己；喜用 火/土；中性 金/水/木；忌神(不含中性) ",
+        "panmian": "member=B 四柱 戊辰 癸亥 己卯 辛未；日主 己；喜用 火/木/金；中性 土/水；忌神(不含中性) ",
         "rule": "build_chart(require_sex=False, skip_dayun=True) + chart_element_stance（中性单列）"
       },
       "id": "E-L1-B",
@@ -884,7 +882,7 @@
       "rule_version": "group-0.1.0"
     },
     {
-      "calc_version": "0.7.8/group-0.1.0",
+      "calc_version": "0.7.9/group-0.1.0",
       "claim": "成员 C 个体命盘画像",
       "claim_id": "E-L1-C",
       "claim_text": "成员 C 个体命盘画像",
@@ -894,7 +892,7 @@
       "four": {
         "advice": "以现实履历、作品、试岗和绩效核验能力；不以命盘给个人评级。",
         "interpretation": "个体命盘独立分析，中性单列；命盘结构仅作传统关系假设。",
-        "panmian": "member=C 四柱 戊辰 戊午 辛丑 壬辰；日主 辛；喜用 水/木/火；中性 ；忌神(不含中性) 土/金",
+        "panmian": "member=C 四柱 戊辰 戊午 辛丑 壬辰；日主 辛；喜用 土/水/木；中性 火/金；忌神(不含中性) ",
         "rule": "build_chart(require_sex=False, skip_dayun=True) + chart_element_stance（中性单列）"
       },
       "id": "E-L1-C",
@@ -915,7 +913,7 @@
       "rule_version": "group-0.1.0"
     },
     {
-      "calc_version": "0.7.8/group-0.1.0",
+      "calc_version": "0.7.9/group-0.1.0",
       "claim": "双人关系 A~B：有向十神/五行 + D1/D2/D5/D9a + 关系全量枚举",
       "claim_id": "E-L2-1",
       "claim_text": "双人关系 A~B：有向十神/五行 + D1/D2/D5/D9a + 关系全量枚举",
@@ -949,7 +947,7 @@
       "rule_version": "group-0.1.0"
     },
     {
-      "calc_version": "0.7.8/group-0.1.0",
+      "calc_version": "0.7.9/group-0.1.0",
       "claim": "双人关系 A~C：有向十神/五行 + D1/D2/D5/D9a + 关系全量枚举",
       "claim_id": "E-L2-2",
       "claim_text": "双人关系 A~C：有向十神/五行 + D1/D2/D5/D9a + 关系全量枚举",
@@ -983,7 +981,7 @@
       "rule_version": "group-0.1.0"
     },
     {
-      "calc_version": "0.7.8/group-0.1.0",
+      "calc_version": "0.7.9/group-0.1.0",
       "claim": "双人关系 B~C：有向十神/五行 + D1/D2/D5/D9a + 关系全量枚举",
       "claim_id": "E-L2-3",
       "claim_text": "双人关系 B~C：有向十神/五行 + D1/D2/D5/D9a + 关系全量枚举",
@@ -1017,7 +1015,7 @@
       "rule_version": "group-0.1.0"
     },
     {
-      "calc_version": "0.7.8/group-0.1.0",
+      "calc_version": "0.7.9/group-0.1.0",
       "claim": "群体五行分布画像",
       "claim_id": "E-L3-ELEM",
       "claim_text": "群体五行分布画像",
@@ -1025,7 +1023,7 @@
       "four": {
         "advice": "把五行差异当作访谈问题，不作为资源分配依据。",
         "interpretation": "五行分布展示成员差异，不等同团队拥有某元素能力或可转移资源。",
-        "panmian": "木 喜用1/中性2/忌神0；火 喜用2/中性1/忌神0；土 喜用2/中性0/忌神1；金 喜用1/中性1/忌神1；水 喜用1/中性2/忌神0",
+        "panmian": "木 喜用3/中性0/忌神0；火 喜用2/中性1/忌神0；土 喜用2/中性1/忌神0；金 喜用1/中性2/忌神0；水 喜用1/中性2/忌神0",
         "rule": "逐成员 supply_share + target_stance；中性单列；不输出单一 A(i→j) 值"
       },
       "id": "E-L3-ELEM",
@@ -1046,7 +1044,7 @@
       "rule_version": "group-0.1.0"
     },
     {
-      "calc_version": "0.7.8/group-0.1.0",
+      "calc_version": "0.7.9/group-0.1.0",
       "claim": "群体十神功能画像",
       "claim_id": "E-L3-TG",
       "claim_text": "群体十神功能画像",
@@ -1075,7 +1073,7 @@
       "rule_version": "group-0.1.0"
     },
     {
-      "calc_version": "0.7.8/group-0.1.0",
+      "calc_version": "0.7.9/group-0.1.0",
       "claim": "六向盘面候选覆盖",
       "claim_id": "E-L3-ROLE",
       "claim_text": "六向盘面候选覆盖",
@@ -1104,7 +1102,7 @@
       "rule_version": "group-0.1.0"
     },
     {
-      "calc_version": "0.7.8/group-0.1.0",
+      "calc_version": "0.7.9/group-0.1.0",
       "claim": "跨盘三支共现候选：跨盘三支共现（三合候选；未判成化） ['亥', '卯', '未']",
       "claim_id": "E-L3-PAT-1",
       "claim_text": "跨盘三支共现候选：跨盘三支共现（三合候选；未判成化） ['亥', '卯', '未']",
@@ -1136,7 +1134,7 @@
       "rule_version": "group-0.1.0"
     },
     {
-      "calc_version": "0.7.8/group-0.1.0",
+      "calc_version": "0.7.9/group-0.1.0",
       "claim": "摩擦网络与探索性 friction_cut",
       "claim_id": "E-L3-FRIC",
       "claim_text": "摩擦网络与探索性 friction_cut",
@@ -1165,7 +1163,7 @@
       "rule_version": "group-0.1.0"
     },
     {
-      "calc_version": "0.7.8/group-0.1.0",
+      "calc_version": "0.7.9/group-0.1.0",
       "claim": "股东会表决「普通经营」：MWC / 阻断联盟 / 否决玩家",
       "claim_id": "E-L4-1",
       "claim_text": "股东会表决「普通经营」：MWC / 阻断联盟 / 否决玩家",
@@ -1194,7 +1192,7 @@
       "rule_version": "group-0.1.0"
     },
     {
-      "calc_version": "0.7.8/group-0.1.0",
+      "calc_version": "0.7.9/group-0.1.0",
       "claim": "股东会表决「重大事项」：MWC / 阻断联盟 / 否决玩家",
       "claim_id": "E-L4-2",
       "claim_text": "股东会表决「重大事项」：MWC / 阻断联盟 / 否决玩家",
@@ -1223,7 +1221,7 @@
       "rule_version": "group-0.1.0"
     },
     {
-      "calc_version": "0.7.8/group-0.1.0",
+      "calc_version": "0.7.9/group-0.1.0",
       "claim": "现实能力矩阵（逐项证据状态）",
       "claim_id": "E-L5-CAP",
       "claim_text": "现实能力矩阵（逐项证据状态）",
@@ -1252,7 +1250,7 @@
       "rule_version": "group-0.1.0"
     },
     {
-      "calc_version": "0.7.8/group-0.1.0",
+      "calc_version": "0.7.9/group-0.1.0",
       "claim": "留一敏感性：单点依赖与治理退出",
       "claim_id": "E-SENS",
       "claim_text": "留一敏感性：单点依赖与治理退出",
@@ -1281,7 +1279,7 @@
       "rule_version": "group-0.1.0"
     },
     {
-      "calc_version": "0.7.8/group-0.1.0",
+      "calc_version": "0.7.9/group-0.1.0",
       "claim": "board_seats 仅记录展示；M0 不计算董事会席位与董事会表决",
       "claim_id": "E-WARN-1",
       "claim_text": "board_seats 仅记录展示；M0 不计算董事会席位与董事会表决",
@@ -1310,7 +1308,7 @@
       "rule_version": "group-0.1.0"
     },
     {
-      "calc_version": "0.7.8/group-0.1.0",
+      "calc_version": "0.7.9/group-0.1.0",
       "claim": "产品边界：命理只提供传统视角的关系假设",
       "claim_id": "E-BOUNDARY",
       "claim_text": "产品边界：命理只提供传统视角的关系假设",
@@ -1635,30 +1633,25 @@
         "day_master": "庚",
         "element_stance": {
           "土": "喜用",
-          "木": "中性",
+          "木": "喜用",
           "水": "中性",
-          "火": "中性",
-          "金": "喜用"
+          "火": "喜用",
+          "金": "中性"
         },
         "element_supply": {
-          "土": 0.3028,
-          "木": 0.1315,
-          "水": 0.0199,
-          "火": 0.1673,
-          "金": 0.3785
+          "土": 0.28,
+          "木": 0.195,
+          "水": 0.015,
+          "火": 0.21,
+          "金": 0.3
         },
         "is_strong": false,
         "is_weak": true,
-        "jishen": [
-          "水",
-          "木",
-          "火"
-        ],
+        "jishen": [],
         "jishen_excluding_neutral": [],
         "neutral": [
-          "水",
-          "木",
-          "火"
+          "金",
+          "水"
         ],
         "pillars": [
           {
@@ -1697,18 +1690,53 @@
         },
         "upstream": {
           "clean_level": "清纯",
+          "element_energy_raw": {
+            "土": 168.0,
+            "木": 117.0,
+            "水": 9.0,
+            "火": 126.0,
+            "金": 180.0
+          },
+          "element_shares": {
+            "土": 0.28,
+            "木": 0.195,
+            "水": 0.015,
+            "火": 0.21,
+            "金": 0.3
+          },
           "engine_version": "season_v3+direction_v7+geju_v2+tiaohou_v2",
           "final_xiyong": {
+            "avoid": null,
+            "caution": [
+              "土",
+              "木",
+              "火",
+              "水"
+            ],
             "decision_scope": "季节交集方向融合（工程启发式）",
             "decision_status": "heuristic",
+            "disliked": [],
+            "disliked_scope": "reviewed_avoid_only",
+            "disliked_source": "direction_fusion_heuristic",
+            "effective_source": "direction_fusion_heuristic",
             "favored": [
               "木",
               "火",
               "土"
             ],
+            "neutral": [
+              "土",
+              "木",
+              "火",
+              "水"
+            ],
+            "note": "季节与交集启发式方向结论；严格路线仲裁仍独立保留，不表示剂量和药效已验证。",
             "primary_gan": "甲",
             "primary_wuxings": [
               "木"
+            ],
+            "unselected": [
+              "金"
             ]
           },
           "ge_note": "逆用，格神有力、相神到位、无有力忌神 → 成格",
@@ -1748,8 +1776,9 @@
         "wangshuai_tag": "身弱无根",
         "warnings": [],
         "yongshen": [
-          "土",
-          "金"
+          "木",
+          "火",
+          "土"
         ]
       },
       "cl": "CL2",
@@ -1885,31 +1914,26 @@
         "day_element": "土",
         "day_master": "己",
         "element_stance": {
-          "土": "喜用",
-          "木": "中性",
+          "土": "中性",
+          "木": "喜用",
           "水": "中性",
           "火": "喜用",
-          "金": "中性"
+          "金": "喜用"
         },
         "element_supply": {
-          "土": 0.3855,
-          "木": 0.2048,
-          "水": 0.2731,
-          "火": 0.0361,
-          "金": 0.1004
+          "土": 0.4035,
+          "木": 0.2336,
+          "水": 0.1942,
+          "火": 0.0358,
+          "金": 0.1327
         },
         "is_strong": false,
         "is_weak": true,
-        "jishen": [
-          "金",
-          "水",
-          "木"
-        ],
+        "jishen": [],
         "jishen_excluding_neutral": [],
         "neutral": [
-          "金",
-          "水",
-          "木"
+          "土",
+          "水"
         ],
         "pillars": [
           {
@@ -1948,18 +1972,51 @@
         },
         "upstream": {
           "clean_level": "清纯",
+          "element_energy_raw": {
+            "土": 182.4,
+            "木": 105.6,
+            "水": 87.80000000000001,
+            "火": 16.2,
+            "金": 60.0
+          },
+          "element_shares": {
+            "土": 0.40354,
+            "木": 0.233628,
+            "水": 0.194248,
+            "火": 0.035841,
+            "金": 0.132743
+          },
           "engine_version": "season_v3+direction_v7+geju_v2+tiaohou_v2",
           "final_xiyong": {
+            "avoid": null,
+            "caution": [
+              "木",
+              "金",
+              "水"
+            ],
             "decision_scope": "季节交集方向融合（工程启发式）",
             "decision_status": "heuristic",
+            "disliked": [],
+            "disliked_scope": "reviewed_avoid_only",
+            "disliked_source": "direction_fusion_heuristic",
+            "effective_source": "direction_fusion_heuristic",
             "favored": [
               "火",
               "木",
               "金"
             ],
+            "neutral": [
+              "木",
+              "金",
+              "水"
+            ],
+            "note": "季节与交集启发式方向结论；严格路线仲裁仍独立保留，不表示剂量和药效已验证。",
             "primary_gan": "丙",
             "primary_wuxings": [
               "火"
+            ],
+            "unselected": [
+              "土"
             ]
           },
           "ge_note": "顺用，格神有力、相神到位、无有力忌神 → 成格",
@@ -2000,7 +2057,8 @@
         "warnings": [],
         "yongshen": [
           "火",
-          "土"
+          "木",
+          "金"
         ]
       },
       "cl": "CL2",
@@ -2087,13 +2145,13 @@
           },
           {
             "category": "做事风格",
-            "caution": "观察做决定和交付的速度，约定明确截止时间与责任人。",
-            "code": "BH-STYLE-CAUTIOUS-SLOW",
-            "evidence": "印星占比 54% 且为忌：容易想得多、推进慢，执行力与独立承担情况需要观察。",
-            "label": "印旺为忌：决策节奏可能偏慢",
-            "level": "需核验",
+            "caution": "给足信息与准备时间，同时约定明确交付节点。",
+            "code": "BH-STYLE-CAUTIOUS",
+            "evidence": "印星占比 54%：重视信息、学习与规则意识，决策可能偏谨慎。",
+            "label": "印星偏旺：思考型、节奏偏稳",
+            "level": "观察",
             "scope": "传统命理视角的行为倾向假设，不证明人品、信用、现实能力或可靠性",
-            "tendency": "偏谨慎，推进速度需核验"
+            "tendency": "偏谨慎稳健"
           },
           {
             "category": "能力方向倾向",
@@ -2144,30 +2202,27 @@
         "day_element": "金",
         "day_master": "辛",
         "element_stance": {
-          "土": "忌神",
+          "土": "喜用",
           "木": "喜用",
           "水": "喜用",
-          "火": "喜用",
-          "金": "忌神"
+          "火": "中性",
+          "金": "中性"
         },
         "element_supply": {
-          "土": 0.5094,
-          "木": 0.0679,
-          "水": 0.1623,
-          "火": 0.1132,
-          "金": 0.1472
+          "土": 0.515,
+          "木": 0.085,
+          "水": 0.1783,
+          "火": 0.105,
+          "金": 0.1167
         },
         "is_strong": true,
         "is_weak": false,
-        "jishen": [
-          "土",
+        "jishen": [],
+        "jishen_excluding_neutral": [],
+        "neutral": [
+          "火",
           "金"
         ],
-        "jishen_excluding_neutral": [
-          "土",
-          "金"
-        ],
-        "neutral": [],
         "pillars": [
           {
             "gan": "戊",
@@ -2205,18 +2260,49 @@
         },
         "upstream": {
           "clean_level": "清纯",
+          "element_energy_raw": {
+            "土": 309.0,
+            "木": 51.0,
+            "水": 107.0,
+            "火": 63.0,
+            "金": 70.0
+          },
+          "element_shares": {
+            "土": 0.515,
+            "木": 0.085,
+            "水": 0.178333,
+            "火": 0.105,
+            "金": 0.116667
+          },
           "engine_version": "season_v3+direction_v7+geju_v2+tiaohou_v2",
           "final_xiyong": {
+            "avoid": null,
+            "caution": [
+              "土",
+              "金"
+            ],
             "decision_scope": "季节交集方向融合（工程启发式）",
             "decision_status": "heuristic",
+            "disliked": [],
+            "disliked_scope": "reviewed_avoid_only",
+            "disliked_source": "direction_fusion_heuristic",
+            "effective_source": "direction_fusion_heuristic",
             "favored": [
               "土",
               "水",
               "木"
             ],
+            "neutral": [
+              "土",
+              "金"
+            ],
+            "note": "季节与交集启发式方向结论；严格路线仲裁仍独立保留，不表示剂量和药效已验证。",
             "primary_gan": "壬",
             "primary_wuxings": [
               "土"
+            ],
+            "unselected": [
+              "火"
             ]
           },
           "ge_note": "杀印相生，格神有力、相神到位、无有力忌神 → 成格",
@@ -2256,9 +2342,9 @@
         "wangshuai_tag": "身旺",
         "warnings": [],
         "yongshen": [
+          "土",
           "水",
-          "木",
-          "火"
+          "木"
         ]
       },
       "cl": "CL2",
@@ -2352,7 +2438,7 @@
       }
     },
     "disclaimer": "八字、十神、五行、冲合刑害与跨盘结构均属传统命理视角的关系假设，不是经过科学验证的商业能力或成功概率；商业决策必须以现实能力、合同、治理机制与法律意见为依据。",
-    "engine_version": "0.7.8",
+    "engine_version": "0.7.9",
     "governance_notes": "示例数据，仅用于演示群组引擎输出结构；不构成法律意见。",
     "group_rule_version": "group-0.1.0",
     "hour_unknown_members": [],
@@ -2393,31 +2479,31 @@
       "directed": {
         "i_to_j": {
           "day_branch_net_note": "source 日支藏干相对 target 日主净利（沿用旧 D5 符号口径，仅作关系象义）",
-          "day_branch_net_to_target": 1.0,
+          "day_branch_net_to_target": 0.6667,
           "element_support": [
             {
               "element": "木",
-              "source_share": 0.1315,
-              "target_stance": "中性"
+              "source_share": 0.195,
+              "target_stance": "喜用"
             },
             {
               "element": "火",
-              "source_share": 0.1673,
+              "source_share": 0.21,
               "target_stance": "喜用"
             },
             {
               "element": "土",
-              "source_share": 0.3028,
-              "target_stance": "喜用"
-            },
-            {
-              "element": "金",
-              "source_share": 0.3785,
+              "source_share": 0.28,
               "target_stance": "中性"
             },
             {
+              "element": "金",
+              "source_share": 0.3,
+              "target_stance": "喜用"
+            },
+            {
               "element": "水",
-              "source_share": 0.0199,
+              "source_share": 0.015,
               "target_stance": "中性"
             }
           ],
@@ -2463,31 +2549,31 @@
         },
         "j_to_i": {
           "day_branch_net_note": "source 日支藏干相对 target 日主净利（沿用旧 D5 符号口径，仅作关系象义）",
-          "day_branch_net_to_target": -1.0,
+          "day_branch_net_to_target": 1.0,
           "element_support": [
             {
               "element": "木",
-              "source_share": 0.2048,
-              "target_stance": "中性"
+              "source_share": 0.2336,
+              "target_stance": "喜用"
             },
             {
               "element": "火",
-              "source_share": 0.0361,
-              "target_stance": "中性"
+              "source_share": 0.0358,
+              "target_stance": "喜用"
             },
             {
               "element": "土",
-              "source_share": 0.3855,
+              "source_share": 0.4035,
               "target_stance": "喜用"
             },
             {
               "element": "金",
-              "source_share": 0.1004,
-              "target_stance": "喜用"
+              "source_share": 0.1327,
+              "target_stance": "中性"
             },
             {
               "element": "水",
-              "source_share": 0.2731,
+              "source_share": 0.1942,
               "target_stance": "中性"
             }
           ],
@@ -2533,11 +2619,11 @@
         }
       },
       "legacy_d3_reference": {
-        "c_AB": -0.0598,
-        "c_BA": -0.0281,
+        "c_AB": 0.2625,
+        "c_BA": 0.1825,
         "note": "旧 D3 单一参考值（含 neutral 并入忌神的历史口径）；群组主结论使用 directed.element_support 逐元素明细",
-        "score": 47.8,
-        "subtype": "中性"
+        "score": 61.1,
+        "subtype": "互旺"
       },
       "members": {
         "i": "A",
@@ -3077,15 +3163,15 @@
           "subtype": "双头"
         },
         "d5": {
-          "detail": "A日支藏干对B日主净利 +1.00，B日支藏干对A日主净利 -1.00",
+          "detail": "A日支藏干对B日主净利 +0.67，B日支藏干对A日主净利 +1.00",
           "key": "D5",
-          "label": "中性",
+          "label": "日支相济",
           "name": "日支十神",
           "note": "D5 公式（50+25×(s_AB+s_BA)）为 v0.1 自定，规格未给公式",
-          "s_AB": 1.0,
-          "s_BA": -1.0,
-          "score": 50.0,
-          "subtype": "中性"
+          "s_AB": 0.6667,
+          "s_BA": 1.0,
+          "score": 91.7,
+          "subtype": "日支相济"
         },
         "d9a": {
           "A": {
@@ -3223,27 +3309,27 @@
           "element_support": [
             {
               "element": "木",
-              "source_share": 0.1315,
+              "source_share": 0.195,
               "target_stance": "喜用"
             },
             {
               "element": "火",
-              "source_share": 0.1673,
-              "target_stance": "喜用"
+              "source_share": 0.21,
+              "target_stance": "中性"
             },
             {
               "element": "土",
-              "source_share": 0.3028,
-              "target_stance": "忌神"
+              "source_share": 0.28,
+              "target_stance": "喜用"
             },
             {
               "element": "金",
-              "source_share": 0.3785,
-              "target_stance": "忌神"
+              "source_share": 0.3,
+              "target_stance": "中性"
             },
             {
               "element": "水",
-              "source_share": 0.0199,
+              "source_share": 0.015,
               "target_stance": "喜用"
             }
           ],
@@ -3289,31 +3375,31 @@
         },
         "j_to_i": {
           "day_branch_net_note": "source 日支藏干相对 target 日主净利（沿用旧 D5 符号口径，仅作关系象义）",
-          "day_branch_net_to_target": 0.4,
+          "day_branch_net_to_target": 0.6,
           "element_support": [
             {
               "element": "木",
-              "source_share": 0.0679,
-              "target_stance": "中性"
+              "source_share": 0.085,
+              "target_stance": "喜用"
             },
             {
               "element": "火",
-              "source_share": 0.1132,
-              "target_stance": "中性"
+              "source_share": 0.105,
+              "target_stance": "喜用"
             },
             {
               "element": "土",
-              "source_share": 0.5094,
+              "source_share": 0.515,
               "target_stance": "喜用"
             },
             {
               "element": "金",
-              "source_share": 0.1472,
-              "target_stance": "喜用"
+              "source_share": 0.1167,
+              "target_stance": "中性"
             },
             {
               "element": "水",
-              "source_share": 0.1623,
+              "source_share": 0.1783,
               "target_stance": "中性"
             }
           ],
@@ -3359,10 +3445,10 @@
         }
       },
       "legacy_d3_reference": {
-        "c_AB": -0.3625,
-        "c_BA": 0.3132,
+        "c_AB": -0.1833,
+        "c_BA": 0.2625,
         "note": "旧 D3 单一参考值（含 neutral 并入忌神的历史口径）；群组主结论使用 directed.element_support 逐元素明细",
-        "score": 48.8,
+        "score": 52.0,
         "subtype": "单方得利（B 旺 A）"
       },
       "members": {
@@ -3942,14 +4028,14 @@
           "subtype": "散沙"
         },
         "d5": {
-          "detail": "A日支藏干对B日主净利 +0.33，B日支藏干对A日主净利 +0.40",
+          "detail": "A日支藏干对B日主净利 +0.33，B日支藏干对A日主净利 +0.60",
           "key": "D5",
           "label": "日支相济",
           "name": "日支十神",
           "note": "D5 公式（50+25×(s_AB+s_BA)）为 v0.1 自定，规格未给公式",
           "s_AB": 0.3333,
-          "s_BA": 0.4,
-          "score": 68.3,
+          "s_BA": 0.6,
+          "score": 73.3,
           "subtype": "日支相济"
         },
         "d9a": {
@@ -4089,27 +4175,27 @@
           "element_support": [
             {
               "element": "木",
-              "source_share": 0.2048,
+              "source_share": 0.2336,
               "target_stance": "喜用"
             },
             {
               "element": "火",
-              "source_share": 0.0361,
-              "target_stance": "喜用"
+              "source_share": 0.0358,
+              "target_stance": "中性"
             },
             {
               "element": "土",
-              "source_share": 0.3855,
-              "target_stance": "忌神"
+              "source_share": 0.4035,
+              "target_stance": "喜用"
             },
             {
               "element": "金",
-              "source_share": 0.1004,
-              "target_stance": "忌神"
+              "source_share": 0.1327,
+              "target_stance": "中性"
             },
             {
               "element": "水",
-              "source_share": 0.2731,
+              "source_share": 0.1942,
               "target_stance": "喜用"
             }
           ],
@@ -4155,31 +4241,31 @@
         },
         "j_to_i": {
           "day_branch_net_note": "source 日支藏干相对 target 日主净利（沿用旧 D5 符号口径，仅作关系象义）",
-          "day_branch_net_to_target": 0.2,
+          "day_branch_net_to_target": 0.1,
           "element_support": [
             {
               "element": "木",
-              "source_share": 0.0679,
-              "target_stance": "中性"
+              "source_share": 0.085,
+              "target_stance": "喜用"
             },
             {
               "element": "火",
-              "source_share": 0.1132,
+              "source_share": 0.105,
               "target_stance": "喜用"
             },
             {
               "element": "土",
-              "source_share": 0.5094,
-              "target_stance": "喜用"
-            },
-            {
-              "element": "金",
-              "source_share": 0.1472,
+              "source_share": 0.515,
               "target_stance": "中性"
             },
             {
+              "element": "金",
+              "source_share": 0.1167,
+              "target_stance": "喜用"
+            },
+            {
               "element": "水",
-              "source_share": 0.1623,
+              "source_share": 0.1783,
               "target_stance": "中性"
             }
           ],
@@ -4225,11 +4311,11 @@
         }
       },
       "legacy_d3_reference": {
-        "c_AB": 0.0281,
-        "c_BA": 0.2453,
+        "c_AB": 0.5785,
+        "c_BA": -0.4889,
         "note": "旧 D3 单一参考值（含 neutral 并入忌神的历史口径）；群组主结论使用 directed.element_support 逐元素明细",
-        "score": 56.8,
-        "subtype": "单方得利（B 旺 A）"
+        "score": 52.2,
+        "subtype": "单方得利（A 旺 B）"
       },
       "members": {
         "i": "B",
@@ -4696,14 +4782,14 @@
           "subtype": "依附"
         },
         "d5": {
-          "detail": "A日支藏干对B日主净利 +1.00，B日支藏干对A日主净利 +0.20",
+          "detail": "A日支藏干对B日主净利 +1.00，B日支藏干对A日主净利 +0.10",
           "key": "D5",
           "label": "日支相济",
           "name": "日支十神",
           "note": "D5 公式（50+25×(s_AB+s_BA)）为 v0.1 自定，规格未给公式",
           "s_AB": 1.0,
-          "s_BA": 0.2,
-          "score": 80.0,
+          "s_BA": 0.1,
+          "score": 77.5,
           "subtype": "日支相济"
         },
         "d9a": {

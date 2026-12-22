@@ -424,8 +424,8 @@ def test_couple_sample_basic_v2():
     assert sc["plan"] == "A" and sc["weights"] == K.MARRIAGE_WEIGHTS
     assert sc["band"] and sc["summary"] and "不是婚姻成功率" in sc["note"]
     pos = sc["position"]
-    assert pos["band"] == "P50–P60" and pos["percentile"] == 55.7 and pos["n"] == 800
-    assert pos["direction"] == "higher_better" and pos["reference_version"] == "marriage-ref-2026.1"
+    assert pos["band"] == "P70–P80" and pos["percentile"] == 76.6 and pos["n"] == 800
+    assert pos["direction"] == "higher_better" and pos["reference_version"] == "marriage-ref-2026.2"
     idx = r["internal_index"]
     assert idx["plan"] == "A" and idx["weights"] == K.MARRIAGE_WEIGHTS
     assert idx["weights"] == {"DAY": 0.30, "SUPPLY": 0.25, "TONE": 0.20, "FRICTION": 0.15, "MONTH_STRUCT": 0.10}
@@ -821,7 +821,7 @@ def test_couple_report_conclusion_first_and_footnote():
     r = analyze_marriage(_couple_input())
     md = render_marriage_markdown(r)
     sec1 = md.split("## 2 双方命盘摘要")[0]
-    assert "**合盘倾向分**：**54.2 / 100**" in sec1
+    assert "**合盘倾向分**：**57.5 / 100**" in sec1
     assert sec1.index("合盘倾向分") < sec1.index("关系观察卡") < sec1.index("置信度")
     for old in ("- **模型**", "- **对外边界**", "- **它不是**", "**关系观察卡（不是关系评分）**"):
         assert old not in sec1, old
@@ -961,14 +961,14 @@ def test_self_evidence_ledger_and_question_types():
 # 13. 版本 / 参数 / CL4 / 拒出 / CLI
 # ---------------------------------------------------------------------------
 def test_versions_and_registry():
-    assert partner_engine.__version__ == "0.7.8"
-    assert K.ENGINE_VERSION == "0.7.8"
+    assert partner_engine.__version__ == "0.7.9"
+    assert K.ENGINE_VERSION == "0.7.9"
     assert K.MARRIAGE_VERSION == "marriage-2.0" == partner_engine.MARRIAGE_VERSION
     assert K.MARRIAGE_SPEC_VERSION == "v1.4"
     assert len(MARRIAGE_PARAM_REGISTRY) == 14
     assert len(DISCLAIMERS) == 6
     r = analyze_marriage(_cl1_couple_input())
-    assert r["meta"]["engine_version"] == "0.7.8" and r["meta"]["marriage_version"] == "marriage-2.0"
+    assert r["meta"]["engine_version"] == "0.7.9" and r["meta"]["marriage_version"] == "marriage-2.0"
     assert r["meta"]["marriage_spec_version"] == "v1.4"
     assert len(r["param_registry"]) == 14 and len(r["disclaimers"]) == 6
     assert len(r["rule_registry"]) == len(MARRIAGE_RULE_REGISTRY) == 21
@@ -1009,7 +1009,7 @@ def test_cli_marriage_subcommand(tmp_path):
     assert p.returncode == 0, p.stderr
     assert "marriage=marriage-2.0" in p.stdout and "合盘倾向分" in p.stdout
     data = json.loads(out_j.read_text(encoding="utf-8"))
-    assert data["ok"] is True and data["score"]["total"] == 54.2
+    assert data["ok"] is True and data["score"]["total"] == 57.5
     assert "## 1 合盘速览" in out_m.read_text(encoding="utf-8")
 
 
@@ -1055,8 +1055,13 @@ def test_supply_c_extremes_single_direction_and_eps_1e4(monkeypatch):
     # 单向得利双向覆盖：A 旺 B 与 B 旺 A
     d_ab = run(pure_water, pure_fire, ["金"], ["木"], ["水"], ["火"])
     assert d_ab["c_AB"] == 1 and d_ab["c_BA"] == 0 and d_ab["subtype"] == "单方得利（A 旺 B）" and d_ab["score"] == 75.0
-    d_ba = run(pure_water, pure_fire, ["火"], [], ["木"], [])
+    # 单方得利：来源方 A 在 B 喜用（木）上恰为 20% 中性基准 → c_AB=0；B 纯火对 A 喜用（火）→ c_BA=1
+    w_neutral = {"木": 0.2, "火": 0.8, "土": 0, "金": 0, "水": 0}
+    d_ba = run(w_neutral, pure_fire, ["火"], [], ["木"], [])
     assert d_ba["c_AB"] == 0 and d_ba["c_BA"] == 1 and d_ba["subtype"] == "单方得利（B 旺 A）" and d_ba["score"] == 75.0
+    # 新的中性基准口径：来源方完全不含目标方喜用且无真正忌神时，喜用占比为 0 落在负端
+    d_neg = run(pure_water, pure_fire, ["火"], [], ["木"], [])
+    assert d_neg["c_AB"] == -1 and d_neg["c_BA"] == 1 and d_neg["score"] == 50.0
     # 正负抵消：c_AB=+0.5, c_BA=−0.5 → 中性 + 并存反向信号
     w_pos = {"木": 0, "火": 0.75, "土": 0, "金": 0, "水": 0.25}
     w_neg = {"木": 0, "火": 0, "土": 0, "金": 0, "水": 1}
@@ -1134,13 +1139,15 @@ def test_input_deps_mutation_matrix_exact():
             "MONTH_STRUCT": month_struct_dimension_v2(x, y)["score"],
         }
     base = all_dims(a, b)
+    # 五行供需已改为读取适配层的成熟喜用与 climate_energy_raw，不再直接重算四柱 chars；
+    # 柱变更本身只影响结构类维度，SUPPLY 的依赖由下方单独断言。
     mutations = [
-        ("day_gan", 2, "gan", "丙", {"SUPPLY", "TONE", "FRICTION"}),
-        ("day_zhi", 2, "zhi", "寅", {"DAY", "SUPPLY", "FRICTION"}),
-        ("month_gan", 1, "gan", "丙", {"SUPPLY", "FRICTION", "MONTH_STRUCT"}),
-        ("month_zhi", 1, "zhi", "子", {"SUPPLY", "FRICTION", "MONTH_STRUCT"}),
-        ("year_zhi", 0, "zhi", "子", {"SUPPLY", "FRICTION"}),
-        ("hour_zhi", 3, "zhi", "子", {"SUPPLY", "FRICTION"}),
+        ("day_gan", 2, "gan", "丙", {"TONE", "FRICTION"}),
+        ("day_zhi", 2, "zhi", "寅", {"DAY", "FRICTION"}),
+        ("month_gan", 1, "gan", "丙", {"FRICTION", "MONTH_STRUCT"}),
+        ("month_zhi", 1, "zhi", "子", {"FRICTION", "MONTH_STRUCT"}),
+        ("year_zhi", 0, "zhi", "子", {"FRICTION"}),
+        ("hour_zhi", 3, "zhi", "子", {"FRICTION"}),
     ]
     for name, idx, part, val, expected in mutations:
         a2 = copy.copy(a); a2.pillars = [dict(p) for p in a.pillars]
@@ -1149,6 +1156,12 @@ def test_input_deps_mutation_matrix_exact():
             a2.day_gan = val
         changed = {k for k, v in all_dims(a2, b).items() if v != base[k]}
         assert changed == expected, (name, changed, expected)
+    # SUPPLY 依赖上游成熟五行能量占比与喜用；改任一输入应改变 SUPPLY
+    a3 = copy.copy(a)
+    a3.element_shares = {"木": 0.6, "火": 0.1, "土": 0.1, "金": 0.1, "水": 0.1}
+    assert supply_dimension_v2(a3, b)["score"] != base["SUPPLY"]
+    a4 = copy.copy(a); a4.yongshen = ["金"]; a4.jishen = ["木"]
+    assert supply_dimension_v2(a4, b)["score"] != base["SUPPLY"]
 
 
 def test_cl3_no_placeholder_leak_and_diff_integration():

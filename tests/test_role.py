@@ -45,7 +45,7 @@ def test_role_peer_basic_and_tendency_score():
     assert sc["summary"]
     pos = sc["position"]
     assert pos["band"].startswith("P") and pos["n"] == 800 and pos["direction"] == "higher_better"
-    assert pos["reference_version"] == "role-ref-2026.1"
+    assert pos["reference_version"] == "role-ref-2026.2"
     assert set(sc["breakdown"]) == {"D1", "D3", "MONTH", "D4", "WINDOW"}
     assert sum(sc["weights"].values()) == 1.0
     # 不暴露方向指数、字母档位、排名或内部单人口径
@@ -70,7 +70,7 @@ def test_role_yongshen_supply_and_symmetric_highlights():
     for k in ("b_to_a", "a_to_b"):
         assert ys[k]["level"] in ("明显补给", "轻微补给", "基本中性", "轻微消耗", "明显消耗")
         assert ys[k]["status"] in ("supply", "neutral", "drain")
-        assert "命局五行" in ys[k]["text"]
+        assert "在该组五行上合计" in ys[k]["text"] and "中性基准" in ys[k]["text"]
     assert "从五行喜忌看" in ys["plain"]
     assert "共同喜用" in ys["note"]
     payload = json.dumps(r, ensure_ascii=False)
@@ -107,9 +107,9 @@ def test_role_b_subordinate_has_score_and_personal_yongshen_without_profile_or_r
     r = analyze_role(_base_input("subordinate"))
     assert r["ok"] is True
     assert r["tier"] == "B"
-    assert r["score"]["total"] == 49.6
-    assert r["score"]["band"] == "互补与张力并存"
-    assert r["score"]["position"]["band"] == "P40–P50" and r["score"]["position"]["n"] == 800
+    assert r["score"]["total"] == 65.7
+    assert r["score"]["band"] == "略偏互补"
+    assert r["score"]["position"]["band"] == "P50–P60" and r["score"]["position"]["n"] == 800
     assert r["score_suppressed"] is False
     ys = r["yongshen_supply"]
     assert ys["available"] is True and ys["visible_personal"] is True
@@ -126,7 +126,7 @@ def test_role_b_subordinate_has_score_and_personal_yongshen_without_profile_or_r
     for forbidden in ("适配分", "适配指数", "档位", "排名", "录用", "辞退", "托付", "优先合作"):
         assert forbidden not in payload, forbidden
     for p in r["persons"].values():
-        assert p.get("yongshen") and p.get("jishen")
+        assert p.get("yongshen") and isinstance(p.get("jishen"), list)
         assert "profile" not in p and "behavior" not in p
     assert r["verification_checklist"]
     joined = "；".join(r["verification_checklist"])
@@ -136,7 +136,7 @@ def test_role_b_subordinate_has_score_and_personal_yongshen_without_profile_or_r
     head = md.split("## 2")[0]
     assert "B 喜用" in head and "B 忌神" in head and "A 喜用" in head and "A 忌神" in head
     assert "展示个人喜用 / 忌神，不生成个人画像" in head
-    assert "参考 P40–P50" in head
+    assert "参考 P50–P60" in head
 
 
 def test_role_nanny_childcare_subtype_checklist_is_split():
@@ -177,7 +177,7 @@ def test_role_b_relationship_summary_is_conclusion_first_and_relation_level():
     for role, subtype in (("subordinate", None), ("nanny", "childcare")):
         r = analyze_role(_base_input(role, subtype))
         assert r["ok"] is True and r["tier"] == "B"
-        assert r["score"]["total"] == 49.6 and r["score_suppressed"] is False
+        assert r["score"]["total"] == 65.7 and r["score_suppressed"] is False
         assert r["action_advice"]["items"]
         sig = r["signal_summary"]
         assert sig["one_liner"] and ("张力" in sig["one_liner"] or "互补" in sig["one_liner"])
@@ -186,7 +186,7 @@ def test_role_b_relationship_summary_is_conclusion_first_and_relation_level():
         assert "不做个人画像评价" in rh["note"]
         md = render_role_markdown(r)
         head = md.split("## 2")[0]
-        assert "**互动倾向分**" in head and "49.6 / 100" in head
+        assert "**互动倾向分**" in head and "65.7 / 100" in head
         assert "**一句话结论**" in head and "**观察定位**" in head
         assert head.index("**互动倾向分**") < head.index("**一句话结论**") < head.index("**观察定位**")
         assert "**可借力处**" in head and "**需提前说清**" in head
@@ -470,7 +470,7 @@ def test_role_b_tier_persons_keep_yongshen_jishen_but_hide_profile_and_wangshuai
         for tag in ("A", "B"):
             p = r["persons"][tag]
             assert set(p.keys()) <= allowed
-            assert p.get("yongshen") and p.get("jishen")
+            assert p.get("yongshen") and isinstance(p.get("jishen"), list)
             assert p["yongshen"] == r["yongshen_supply"]["yongshen"][tag]
             assert p["jishen"] == r["yongshen_supply"]["jishen"][tag]
             for dropped in ("wangshuai_tag", "ten_god_shares", "da_yun", "profile", "behavior", "six_directions"):
