@@ -18,7 +18,7 @@
     "A：距节气边界 19.8 小时（≤24）：年柱/月柱双解提示，建议复核交节时刻",
     "B：出生地按城市「上海」中心经度 121.47°E 估算真太阳时（城市推定，CL2）"
   ],
-  "digest_sha256": "b90121a0fdec4bac6a6dfe01270b4452b345927c3dbdbd8713ccb8bd5d6684cb",
+  "digest_sha256": "c3a71f0d8f8aa4fc25ea3564bbf379b98db0032f888c35e8ee62f2d9da172c21",
   "dimensions": {
     "DAY": {
       "available": true,
@@ -1853,7 +1853,7 @@
       "dimensions": {
         "label": "D1—D9a 与 D6—D8",
         "source": "partner_engine",
-        "version": "0.8.0"
+        "version": "0.8.1"
       },
       "marriage": {
         "label": "婚恋合盘（双人合盘 / 我的婚姻底色）",
@@ -1871,7 +1871,7 @@
         "version": "bazixiyong@vendor"
       }
     },
-    "engine_version": "0.8.0",
+    "engine_version": "0.8.1",
     "entry": "couple",
     "input_digest_sha256": "65dbd98e7fd478f99aab86af7fb3498a565f31a0b7bc9edf44c22bb0e4a2d893",
     "input_snapshot": {
@@ -1972,14 +1972,14 @@
       "calibration_status": "已按信息量重估，仍待真实效标复核",
       "id": "M-W",
       "name": "五维权重（合盘倾向分）",
-      "value": "v2.1 信息量重估后 A 基线：DAY 20% / SUPPLY 23% / TONE 26% / FRICTION 17% / MONTH_STRUCT 14%；B 均衡 20/20/20/20/20 与 C 结构/供需优先 24/28/22/15/11 仅登记用于敏感性审计；依据 N=3000 随机盘五维近独立（最大 |r|≈0.03），按各维实测 SD 等比取整（TONE 13.7 / SUPPLY 11.9 / DAY 10.3 / FRICTION 8.8 / MONTH_STRUCT 7.9）"
+      "value": "v2.1 信息量重估后 A 基线：DAY 20% / SUPPLY 23% / TONE 26% / FRICTION 17% / MONTH_STRUCT 14%；B 均衡 20/20/20/20/20 与 C 结构/供需优先 24/28/22/15/11 仅登记用于敏感性审计；依据 N=3000 随机盘五维近独立（最大相关系数≈0.03），按各维实测 SD 等比取整（TONE 13.7 / SUPPLY 11.9 / DAY 10.3 / FRICTION 8.8 / MONTH_STRUCT 7.9）"
     },
     {
       "basis": "v1.4 §3.2—3.3；不再使用固定优先级；完整三合 / 三刑仅跨盘叙事不计分",
       "calibration_status": "待复算评审",
       "id": "M-DAY-01",
       "name": "夫妻宫互动（日支结构关系）",
-      "value": "全量识别六合+20 / 半合+12 / 拱合+4 / 同支0 / 六冲−20 / 六合等多项并存；六害−12 / 相破−8 / 子卯刑−16 / 局部刑−10 / 自刑−12；Σ后单对截断 ±22；DAY=clamp(50+offset,0,100)"
+      "value": "全量识别六合+20 / 半合+12 / 拱合+4 / 同支0 / 六冲−20 / 六害−12 / 相破−8 / 子卯刑−16 / 局部刑−10 / 自刑−12，多项并存累加；Σ后单对截断 ±22；DAY=clamp(50+offset,0,100)"
     },
     {
       "basis": "v1.4 §3.4；唯一读取喜用 / 忌神的维度；v0.7.9 起切换成熟模块口径",
@@ -1989,7 +1989,7 @@
       "value": "W=bazixiyong climate_energy_raw 归一五行能量（ΣW=1）；喜用/忌神取 final_xiyong（neutral 不并入忌神）；先看目标方喜用，再看来源方在喜用/忌神上相对每行 20% 基准的净超额，归一为 c∈[−1,1]；SUPPLY=50+50×(c_AB+c_BA)/2；eps=0.03"
     },
     {
-      "basis": "v1.4 §3.1/3.5；产品内部赋值，非传统理论分或经验统计",
+      "basis": "v1.5 §3.1/3.5（继承 v1.4 章节）；产品内部赋值，非传统理论分或经验统计",
       "calibration_status": "待复算评审",
       "id": "M-TONE-01",
       "name": "日主互动基调",

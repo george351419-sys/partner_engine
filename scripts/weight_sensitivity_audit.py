@@ -167,7 +167,8 @@ def run_audit(n: int = 2000, seed: int = SEED) -> dict:
         "thresholds": thresholds, "checks": checks,
         "weights_frozen": weights_frozen,
         "conclusion": (
-            "全部建议门槛通过：可按方案 A（30/25/20/15/10）作为基线权重进入冻结评审。"
+            "全部建议门槛通过：可按方案 A（" + "/".join(f"{round(plans['A'][k] * 100):d}" for k in DIMS)
+            + "）作为基线权重进入冻结评审。"
             if weights_frozen else
             "存在门槛未通过：按规格 v1.5 §3.8 不得冻结权重，只能继续作为试运行参数。"
         ),
@@ -185,7 +186,7 @@ def to_markdown(res: dict) -> str:
     L.append("")
     L.append(f"- 规格：{res['spec']}")
     L.append(f"- 样本：{res['n']} 例合法四柱（固定随机种子 `{res['seed']}`；脚本 `{res['script']}`；1960—2005 公历合法日期 + 随机时辰）")
-    L.append(f"- 权重方案：A 信息量基线 `{res['plans']['A']}`；B 均衡 `{res['plans']['B']}`；C 供需优先 `{res['plans']['C']}`")
+    L.append(f"- 权重方案：A 信息量基线 `{res['plans']['A']}`；B 均衡 `{res['plans']['B']}`；C 结构/供需优先 `{res['plans']['C']}`")
     L.append("")
     L.append("## 1. 指标结果")
     L.append("")

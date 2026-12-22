@@ -1017,14 +1017,14 @@ def test_self_evidence_ledger_and_question_types():
 # 13. 版本 / 参数 / CL4 / 拒出 / CLI
 # ---------------------------------------------------------------------------
 def test_versions_and_registry():
-    assert partner_engine.__version__ == "0.8.0"
-    assert K.ENGINE_VERSION == "0.8.0"
+    assert partner_engine.__version__ == "0.8.1"
+    assert K.ENGINE_VERSION == "0.8.1"
     assert K.MARRIAGE_VERSION == "marriage-2.1" == partner_engine.MARRIAGE_VERSION
     assert K.MARRIAGE_SPEC_VERSION == "v1.5"
     assert len(MARRIAGE_PARAM_REGISTRY) == 15
     assert len(DISCLAIMERS) == 6
     r = analyze_marriage(_cl1_couple_input())
-    assert r["meta"]["engine_version"] == "0.8.0" and r["meta"]["marriage_version"] == "marriage-2.1"
+    assert r["meta"]["engine_version"] == "0.8.1" and r["meta"]["marriage_version"] == "marriage-2.1"
     assert r["meta"]["marriage_spec_version"] == "v1.5"
     assert len(r["param_registry"]) == 15 and len(r["disclaimers"]) == 6
     assert len(r["rule_registry"]) == len(MARRIAGE_RULE_REGISTRY) == 21
@@ -1494,4 +1494,14 @@ def test_marriage_report_shows_readable_input_summary():
     sec2s = md_s.split("## 2 我的命盘摘要", 1)[1].split("## 3 ", 1)[0]
     assert "### 输入摘要" in sec2s and "**A · 苏禾（女）**：" in sec2s
     assert "**B · " not in sec2s
+
+def test_v21_parameter_registry_wording_clean():
+    """A-121：参数登记避免 markdown 表格转义与旧版本文案残留。"""
+    reg = {x["id"]: x for x in MARRIAGE_PARAM_REGISTRY}
+    assert "|" not in reg["M-W"]["value"] and "最大相关系数≈0.03" in reg["M-W"]["value"]
+    assert "DAY 20% / SUPPLY 23% / TONE 26% / FRICTION 17% / MONTH_STRUCT 14%" in reg["M-W"]["value"]
+    assert "相克 42 / 相冲 36" in reg["M-TONE-01"]["value"]
+    assert "v1.5" in reg["M-TONE-01"]["basis"]
+    assert "相克（42）" in reg["M-STEM-CHONG"]["value"]
+    assert "六合+20 / 半合+12 / 拱合+4 / 同支0 / 六冲−20 / 六害−12" in reg["M-DAY-01"]["value"]
 
