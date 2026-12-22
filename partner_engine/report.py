@@ -1621,7 +1621,7 @@ def render_role_markdown(result: dict) -> str:
 
 
 # ===========================================================================
-# 婚恋合盘模式（marriage-2.0，规格 v1.4）报告：双人合盘 couple / 我的婚姻底色 self
+# 婚恋合盘模式（marriage-2.1，规格 v1.5）报告：双人合盘 couple / 我的婚姻底色 self
 # ===========================================================================
 from .marriage_profiles import (  # noqa: E402
     FOCUS_LABELS, MARRIAGE_PARAM_REGISTRY, MARRIAGE_RULE_REGISTRY, STAGE_ADVICE,
@@ -1851,7 +1851,7 @@ def _marriage_focus_line(result: dict) -> str | None:
 
 
 def render_marriage_markdown(result: dict) -> str:
-    """婚恋合盘 Markdown：marriage-2.0（双人展示合盘倾向分，不设 A/B/C 档）。"""
+    """婚恋合盘 Markdown：marriage-2.1（双人展示合盘倾向分，不设 A/B/C 档）。"""
     if not result.get("ok"):
         reason_txt = str(result.get("reason", ""))
         return "\n".join([
@@ -1897,9 +1897,9 @@ def _marriage_dim_pair_line(result: dict) -> str | None:
     hi = max(avail, key=lambda x: float(x[1]["score"]))
     lo = min(avail, key=lambda x: float(x[1]["score"]))
     if hi[0] == lo[0]:
-        return f"- **相对强项**：{hi[1].get('name', hi[0])} {float(hi[1]['score']):.1f}（{hi[1].get('label', '—')}）"
-    return (f"- **相对强项**：{hi[1].get('name', hi[0])} {float(hi[1]['score']):.1f}（{hi[1].get('label', '—')}）"
-            f"｜**优先磨合**：{lo[1].get('name', lo[0])} {float(lo[1]['score']):.1f}（{lo[1].get('label', '—')}）")
+        return f"- **相对强项**：{hi[1].get('name', hi[0])} {float(hi[1]['score']):.1f}（{hi[1].get('zone_label') or hi[1].get('label', '—')}）"
+    return (f"- **相对强项**：{hi[1].get('name', hi[0])} {float(hi[1]['score']):.1f}（{hi[1].get('zone_label') or hi[1].get('label', '—')}）"
+            f"｜**优先磨合**：{lo[1].get('name', lo[0])} {float(lo[1]['score']):.1f}（{lo[1].get('zone_label') or lo[1].get('label', '—')}）")
 
 
 def _marriage_cl_brief(cl: str) -> str:
@@ -1945,7 +1945,7 @@ def _render_marriage_couple(result: dict) -> str:
     lines.append("")
     lines += _card_lines(result)
     lines += _marriage_diff_lines(result)
-    foot = ["marriage-2.0 · 五维盘面结构观察", f"置信度 {_marriage_cl_brief(result.get('cl', ''))}",
+    foot = [f"{meta.get('marriage_version', 'marriage-2.1')} · 五维盘面结构观察", f"置信度 {_marriage_cl_brief(result.get('cl', ''))}",
             f"关系阶段：{result.get('stage_label', '—')}", f"关系类型：{result.get('rel_type_label', '—')}"]
     focus_line = _marriage_focus_line(result)
     if focus_line:
@@ -1977,9 +1977,9 @@ def _render_marriage_couple(result: dict) -> str:
             lines += [f"- **结论（定性）**：{tone['stem_relation']}（{tone.get('chars', '—')}）——CL3 仅展示日干结构关系，不展示内部数值。",
                       f"- **公式**：{tone['formula']}"]
         else:
-            lines += [f"- **结论**：{tone['stem_relation']}（{tone['score']:.1f}）——{tone['detail']}",
+            lines += [f"- **结论**：{tone['stem_relation']} · {tone.get('zone_label', '—')}（{tone['score']:.1f}）——{tone['detail']}",
                       f"- **公式**：{tone['formula']}"]
-        lines += ["- **三层区分**：结构类型 = 五合 / 相生 / 同气 / 相克 / 相冲；传统解释方向由 L2 假设表达；78 / 70 / 60 / 50 / 40 是产品内部排序值，不是传统理论分或统计。",
+        lines += ["- **三层区分**：结构类型 = 五合 / 相生 / 同气 / 相克 / 相冲；传统解释方向由 L2 假设表达；78 / 70 / 60 / 42 / 36 是产品内部排序值（相克与中性分离、相冲更强），不是传统理论分或统计。",
                   f"- **天干相冲开关**：{'开启' if tone.get('chong_enabled') else '关闭（四组归相克）'}",
                   f"- **双向十神**：{stance.get('detail', '—')}",
                   f"  - A 看 B：{stance.get('A_sees_B', {}).get('ten_god', '—')}（{stance.get('A_sees_B', {}).get('keyword', '—')}）",
@@ -1995,7 +1995,7 @@ def _render_marriage_couple(result: dict) -> str:
             lines += [f"- **结论（定性）**：{day['label']}——日支 {day['detail']}（CL3 不展示内部数值）",
                       f"- **公式**：{day['formula']}"]
         else:
-            lines += [f"- **结论**：{day['label']}（{day['score']:.1f}）——日支 {day['detail']}",
+            lines += [f"- **结论**：{day['label']} · 分区 {day.get('zone_label', '—')}（{day['score']:.1f}）——日支 {day['detail']}",
                       f"- **公式**：{day['formula']}"]
         lines += ["- **规则**：先穷举全部关系；完整三合 / 三刑需要三支齐全，只在跨盘结构叙事中检测，不进入 DAY 分。"]
         if day.get("relations"):
@@ -2035,7 +2035,7 @@ def _render_marriage_couple(result: dict) -> str:
     if not supply.get("available") or cl3:
         lines += ["> 时辰未知：五行供需需要完整四柱与喜用 / 忌神，本报告暂不评估；补时辰后再看。", ""]
     else:
-        lines += [f"- **结论**：{supply['subtype']}（{supply['score']:.1f}）",
+        lines += [f"- **结论**：{supply['subtype']} · 分区 {supply.get('zone_label', '—')}（{supply['score']:.1f}）",
                   f"- **公式**：{supply['formula']}",
                   f"- **盘面事实**：c(A→B)={supply['c_AB']:+.4f}（A 对 B），c(B→A)={supply['c_BA']:+.4f}（B 对 A），S={supply['S']:+.4f}。",
                   "- **范围**：W ∈ [0,1] 且 ΣW=1；P ∈ {+1,0,−1}；c ∈ [−1,+1]；SUPPLY ∈ [0,100]。",
@@ -2159,6 +2159,11 @@ def _render_marriage_couple(result: dict) -> str:
 
     # 12 方法与边界
     lines += ["## 12 方法与边界", ""]
+    if score.get("weights"):
+        w_names = {"DAY": "夫妻宫", "SUPPLY": "五行供需", "TONE": "日主互动",
+                   "FRICTION": "外围摩擦", "MONTH_STRUCT": "月柱互助"}
+        lines.append("- **五维权重**：" + " / ".join(
+            f"{w_names.get(k, k)} {float(v):.0%}" for k, v in score["weights"].items()))
     for d in (result.get("disclaimers") or []):
         lines.append(f"- {d}")
     if result.get("cl_reasons"):

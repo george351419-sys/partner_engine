@@ -545,7 +545,7 @@ button.on{background:var(--ink); color:#fff; border-color:var(--ink)}
     <div class="seal">合</div>
     <div>
       <h1>关系诊断工作台</h1>
-      <p>完整诊断 PRD v3.3 × 规格 v1.7 ｜ 初识期初筛 intro-1.2 ｜ 角色观察 role-1.0 ｜ 婚恋合盘 marriage-2.0（算法规格 v1.4）｜ 排盘 · 旺衰 · 喜用：bazixiyong ｜ 规则引擎 v0.7.13</p>
+      <p>完整诊断 PRD v3.3 × 规格 v1.7 ｜ 初识期初筛 intro-1.2 ｜ 角色观察 role-1.0 ｜ 婚恋合盘 marriage-2.1（算法规格 v1.5）｜ 排盘 · 旺衰 · 喜用：bazixiyong ｜ 规则引擎 v0.8.0</p>
     </div>
   </div>
   <div class="engine-status" id="engineStatus">
@@ -1109,7 +1109,7 @@ button.on{background:var(--ink); color:#fff; border-color:var(--ink)}
   <b>角色观察模式边界</b>：A / B 类均给出 0—100 盘面互动倾向分（初筛参考，不设 A/B/C 档，不是适配率或个人能力评价）与双方喜用 / 忌神供需；B 类不生成个人画像，不做排名或人员选择结论。下属 / 保姆人员选择以资质、履历、背调、试岗 / 试工等现实核验为准。<br>
   <b>婚恋合盘模式边界</b>：双人五维盘面结构 + 观察卡 + 未来 5 年议题观察，展示 0—100「合盘倾向分」作为初筛比较参考（不设 A/B/C 档），不是成功率、不判断去留；“我的婚姻底色”为单人模式，不打分、不排名。时辰未知（CL3）不出合盘倾向分，仅展示不依赖时柱的线索。不评价人品、忠诚度或外貌；合盘倾向分可用于初筛比较，但不构成排名或淘汰结论。如关系中存在暴力、威胁、跟踪、经济控制或严重心理困扰，请优先联系亲友、专业机构或报警。<br>
   <b>隐私与最少信息观察模式</b>：姓名 / 出生城市 / 时辰均可为空；最少信息导出会隐藏姓名、出生日期与城市，并删除现实备注；出生输入不写入 URL / hash / 日志；记录本仅手动保存（默认不自动保存 B），一键清空会清理记录本、当前表单、页面结果与已登记临时键（不清 Pyodide 静态运行时缓存）；计算运行时（Pyodide）由 jsDelivr CDN 加载，不参与个人出生数据上传；页面已启用 CSP 白名单，仅允许加载与连接 jsDelivr 静态资源。<br>
-  <b>实现</b>：规则引擎 v0.7.13（完整诊断 RULE_VERSION 1.8.0 ｜ 初筛 intro-1.2 ｜ 角色观察 role-1.0 ｜ 婚恋合盘 marriage-2.0 / 算法规格 v1.4）｜排盘 · 旺衰 · 喜用来自 bazixiyong（commit 25c16549…），大运由 lunar_python 推排｜参数登记与校准状态见报告第 12 章。
+  <b>实现</b>：规则引擎 v0.8.0（完整诊断 RULE_VERSION 1.8.0 ｜ 初筛 intro-1.2 ｜ 角色观察 role-1.0 ｜ 婚恋合盘 marriage-2.1 / 算法规格 v1.5）｜排盘 · 旺衰 · 喜用来自 bazixiyong（commit 25c16549…），大运由 lunar_python 推排｜参数登记与校准状态见报告第 12 章。
 </footer>
 
 <!-- 本地 Python 源码包（base64 zip：partner_engine + bazi_core + lunar_python），由 build_web.py 生成 -->
@@ -1174,7 +1174,7 @@ const state = { pyodide:null, ready:false, loading:false, loadingPromise:null, r
   conflictField:null, conflictDraft:{a:"",b:"",mutex:false,clue:false,evidence_type:""},
   records:[], recordSel:[], recordStorageOk:true, recordStorageMsg:"", lastPersonMeta:{}, recordToastTimer:null,
   analyzedInputJson:null, prevCl3Result:null };
-// 所有浏览器持久化 / 临时键的统一登记表（规格 v1.4 §7.2）：
+// 所有浏览器持久化 / 临时键的统一登记表（规格 v1.5 §7.2）：
 // 只允许记录本 key；sessionStorage 不放用户输入，也不缓存任何可识别数据。
 const STORAGE_REGISTRY = {
   localStorage: ["partner_engine_bazi_records_v1"],
@@ -2693,7 +2693,9 @@ function renderMarriageSummary(res){
   const dimHtml = ["DAY","SUPPLY","TONE","FRICTION","MONTH_STRUCT"].map(k => {
     const d = dims[k]; if(!d || !d.available || d.score === null || d.score === undefined) return "";
     const v = Math.max(0, Math.min(100, Number(d.score) || 0));
-    return `<div class="mhd-item"><div class="mhd-top"><span>${escapeHtml(MAR_DIM_SHORT[k] || d.name || k)}</span><b>${v.toFixed(1)}</b></div><div class="mhd-bar"><i style="width:${v}%"></i></div><div class="mhd-lbl" title="${escapeHtml(d.label || "")}">${escapeHtml(d.label || "—")}</div></div>`;
+    const dimTxt = d.zone_label || d.label || "—";
+    const dimTitle = [d.label, d.zone_label].filter(Boolean).join(" · ") || dimTxt;
+    return `<div class="mhd-item"><div class="mhd-top"><span>${escapeHtml(MAR_DIM_SHORT[k] || d.name || k)}</span><b>${v.toFixed(1)}</b></div><div class="mhd-bar"><i style="width:${v}%"></i></div><div class="mhd-lbl" title="${escapeHtml(dimTitle)}">${escapeHtml(dimTxt)}</div></div>`;
   }).join("");
   const card = res.observation_card || {};
   const act = res.relationship_activity;
@@ -3058,7 +3060,7 @@ function renderEvidenceLedger(ledger){
     const lims = Array.isArray(e.limitations) ? e.limitations : [];
     const contras = Array.isArray(e.contradicting_signals) ? e.contradicting_signals : [];
     const v2Html = (v2Bits.length || lims.length || contras.length) ? `<div class="ev-v2" style="margin:8px 0;padding:8px 10px;border-radius:8px;background:#f8f6f3;font-size:12px;line-height:1.7">
-      ${v2Bits.length ? `<div><b>marriage-2.0 账本字段</b>：${escapeHtml(v2Bits.join(" ｜ "))}</div>` : ""}
+      ${v2Bits.length ? `<div><b>marriage-2.1 账本字段</b>：${escapeHtml(v2Bits.join(" ｜ "))}</div>` : ""}
       ${lims.length ? `<div><b>限制与边界</b>：${escapeHtml(lims.join("；"))}</div>` : ""}
       ${contras.length ? `<div><b>反向 / 并存信号</b>：${escapeHtml(contras.map(x => (x && x.summary) ? x.summary : JSON.stringify(x)).join("；"))}</div>` : ""}
     </div>` : "";
@@ -3093,7 +3095,7 @@ function renderEvidenceLedger(ledger){
   const isIntroLedger = ledger.some(e => e && e.input_snapshot && e.input_snapshot.mode === "intro");
   const isMarriageLedger = ledger.some(e => e && e.input_snapshot && e.input_snapshot.mode === "marriage");
   const hasV2 = ledger.some(e => e && e.claim_type);
-  return `<div class="ev-intro">每条结论拆成「① 盘面事实 / ② 规则事实 / ③ 解释结论 / ④ ${isMarriageLedger ? "现实核验 / 建议" : (isIntroLedger ? "行动建议" : "治理建议")}」，输入快照以标签展示。点击卡片展开详情，可按类别筛选。${hasV2 ? " marriage-2.0 账本会额外展示层级、claim_type、适用范围、限制、反向信号与证据状态。" : ""}</div>
+  return `<div class="ev-intro">每条结论拆成「① 盘面事实 / ② 规则事实 / ③ 解释结论 / ④ ${isMarriageLedger ? "现实核验 / 建议" : (isIntroLedger ? "行动建议" : "治理建议")}」，输入快照以标签展示。点击卡片展开详情，可按类别筛选。${hasV2 ? " marriage-2.1 账本会额外展示层级、claim_type、适用范围、限制、反向信号与证据状态。" : ""}</div>
     <div class="ev-toolbar">
       <div class="ev-summary">共 <b>${ledger.length}</b> 条证据 · 当前显示 <b id="evShownCount">${ledger.length}</b> 条 · 已展开 <b id="evOpenCount">0</b> 条</div>
       <div class="ev-tools"><button type="button" data-ev="expand">展开全部</button><button type="button" data-ev="collapse">收起全部</button></div>
@@ -3415,7 +3417,7 @@ function roleAnonScrubText(text, entries){
 function anonymizeRoleText(text, res){
   let out = roleAnonScrubText(text, roleAnonNameEntries(res));
   if(res && res.mode === "marriage"){
-    // 规格 v1.4 §7：最少信息导出默认删除现实备注（仅保留模型说明 / 边界）
+    // 规格 v1.5 §7：最少信息导出默认删除现实备注（仅保留模型说明 / 边界）
     out = out.split("\n").filter(line => !/^\s*-\s*\*\*(现实背景)?备注（用户填写/.test(line)).join("\n");
   }
   return out;
@@ -3465,7 +3467,7 @@ async function copyReport(){
     ta.remove();
   }
 }
-/* 分享卡片（规格 v1.4 §7.1）：只含当事人 A/B、关系结构标签与对话问题；不含生日 / 城市 / 姓名 / 备注 */
+/* 分享卡片（规格 v1.5 §7.1）：只含当事人 A/B、关系结构标签与对话问题；不含生日 / 城市 / 姓名 / 备注 */
 function buildShareCard(res){
   if(!res || res.mode !== "marriage" || !res.ok) return "";
   const entries = roleAnonNameEntries(res);

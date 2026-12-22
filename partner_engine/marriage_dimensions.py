@@ -1,10 +1,10 @@
 # -*- coding: utf-8 -*-
-"""婚恋合盘模式（marriage-2.0）核心维度。
+"""婚恋合盘模式（marriage-2.1）核心维度。
 
-对应《marriage-2.0 五维算法规则规格书（评审稿 v1.4）》：
+对应《marriage-2.1 五维算法规则规格书（评审稿 v1.5）》：
   - DAY：夫妻宫互动（日支两支全部结构关系，求和后单对截断 ±22）
   - SUPPLY：五行供需（唯一读取 yongshen / jishen 的维度）
-  - TONE：日主互动（日干结构，唯一关系 + 分值）
+  - TONE：日主互动（日干结构，唯一关系 + 分值；相克与中性分离）
   - FRICTION：外围摩擦（年×年 / 时×时 两组同类柱相配，纯结构、无喜忌）
   - MONTH_STRUCT：月柱互助（事业与生活；0.7 月支 + 0.3 月干）
 另含：双向十神、夫妻宫、伴侣星（叙事不计分）、五行占比、十神占比、未来 5 年关系议题观察（活跃度+同步度）。
@@ -43,7 +43,7 @@ def _pct(x: float) -> str:
 # ---------------------------------------------------------------------------
 # 2.0 规则常量
 # ---------------------------------------------------------------------------
-STEM_OFFSETS = {"五合": 28.0, "相生": 20.0, "同气": 10.0, "相克": 0.0, "相冲": -10.0}
+STEM_OFFSETS = {"五合": 28.0, "相生": 20.0, "同气": 10.0, "相克": -8.0, "相冲": -14.0}
 BRANCH_OFFSETS = {
     "六冲": -20.0, "六合": 20.0, "六害": -12.0, "相破": -8.0,
     "子卯刑": -16.0, "局部刑": -10.0, "自刑": -12.0, "同支": 0.0,
@@ -58,6 +58,49 @@ ACTIVITY_WEIGHTS = {
 }
 ACTIVITY_THRESHOLDS = {"low_max": 1, "medium_max": 4}
 SUPPLY_EPS = 0.03
+
+# 维度内 5 档分区：保留旧版 35 / 65 两端，拆分中间段；TONE 因是离散关系值单独设 40 分界。
+# 分区只影响标签/报告解释，不改变各维得分公式。
+ZONE_KIND_BY_DIM = {
+    "DAY": "structure", "FRICTION": "structure", "MONTH_STRUCT": "structure",
+    "TONE": "tone", "SUPPLY": "supply",
+}
+ZONE_THRESHOLDS = {
+    "structure": (65.0, 55.0, 45.0, 35.0),
+    "tone": (65.0, 55.0, 45.0, 40.0),
+    "supply": (65.0, 55.0, 45.0, 35.0),
+}
+ZONE_LABELS = {
+    "structure": {
+        "strong_positive": "明显偏合", "mild_positive": "偏合", "neutral": "混合或中性",
+        "mild_negative": "偏冲", "strong_negative": "明显偏冲",
+    },
+    "tone": {
+        "strong_positive": "明显偏合", "mild_positive": "偏合", "neutral": "中性",
+        "mild_negative": "偏冲", "strong_negative": "明显偏冲",
+    },
+    "supply": {
+        "strong_positive": "明显互益", "mild_positive": "轻度互益", "neutral": "中性",
+        "mild_negative": "轻度偏耗", "strong_negative": "明显偏耗",
+    },
+}
+
+
+def score_zone(score: float, kind: str = "structure") -> tuple[str, str]:
+    """维度内 5 档分区标签（不改变得分，只细化解释粒度）。"""
+    s = float(score)
+    t1, t2, t3, t4 = ZONE_THRESHOLDS[kind]
+    if s >= t1:
+        key = "strong_positive"
+    elif s >= t2:
+        key = "mild_positive"
+    elif s >= t3:
+        key = "neutral"
+    elif s >= t4:
+        key = "mild_negative"
+    else:
+        key = "strong_negative"
+    return key, ZONE_LABELS[kind][key]
 
 # 显式依赖声明（供 CL3 静态门控与审计；token 口径见规格 v1.4 §2.2 / §5.2）
 RULE_INPUT_DEPS = {
@@ -218,9 +261,10 @@ def day_dimension_v2(a: Chart, b: Chart) -> dict:
             details.append(f"{za}—{zb}：无明显关系")
         else:
             details.append(f"{r['type']}（{r['offset']:+g}）")
+    z_key, z_label = score_zone(info["score"], "structure")
     return {
         "key": "DAY", "name": "夫妻宫互动", "score": _r1(info["score"]),
-        "label": label, "subtype": label,
+        "label": label, "subtype": label, "zone_key": z_key, "zone_label": z_label,
         "day_branches": {"A": za, "B": zb}, "chars": info["chars"],
         "relations": rels, "raw_offset": info["raw_offset"], "offset": info["offset"],
         "relation_names": [r["type"] for r in rels],
@@ -278,9 +322,10 @@ def supply_dimension_v2(a: Chart, b: Chart) -> dict:
                        "summary": f"A 对 B 净贡献 {c_ab:+.3f}", "offset": round(c_ab, 4)})
         contra.append({"signal_id": "SIG-SUPPLY-BA", "rule_id": "M-SUPPLY-01",
                        "summary": f"B 对 A 净贡献 {c_ba:+.3f}", "offset": round(c_ba, 4)})
+    z_key, z_label = score_zone(score, "supply")
     return {
         "key": "SUPPLY", "name": "五行供需", "score": _r1(score),
-        "label": quad, "subtype": quad,
+        "label": quad, "subtype": quad, "zone_key": z_key, "zone_label": z_label,
         "W_A": {e: round(v, 4) for e, v in wa.items()},
         "W_B": {e: round(v, 4) for e, v in wb.items()},
         "W_source": {"A": chart_element_share_source(a), "B": chart_element_share_source(b)},
@@ -301,9 +346,10 @@ def tone_dimension_v2(a: Chart, b: Chart, chong_enabled: bool = True) -> dict:
     ga, gb = a.day_gan, b.day_gan
     rel = stem_relation_v2(ga, gb, chong_enabled=chong_enabled)
     score = _clamp(rel["score"], 0.0, 100.0)
+    z_key, z_label = score_zone(score, "tone")
     return {
         "key": "TONE", "name": "日主互动基调", "score": _r1(score),
-        "label": rel["type"], "subtype": rel["type"],
+        "label": rel["type"], "subtype": rel["type"], "zone_key": z_key, "zone_label": z_label,
         "day_masters": {"A": f"{ga}{a.day_element}", "B": f"{gb}{b.day_element}"},
         "stem_relation": rel["type"], "stem_offset": rel["offset"],
         "chars": rel["chars"], "chong_enabled": bool(chong_enabled),
@@ -344,7 +390,7 @@ def friction_dimension_v2(a: Chart, b: Chart, chong_enabled: bool = True) -> dic
             "offset": pair_o, "score": _r1(pair_score), "relations": rels,
         })
     score = _clamp(50.0 + weighted_shift, 0.0, 100.0)
-    label = "合类偏多" if score >= 65 else ("冲刑偏多" if score <= 35 else "混合或中性")
+    zone_key, label = score_zone(score, "structure")
     detail = "；".join(f"{p['pair']} {p['offset']:+g}（权重 {p['weight']:.0%}）" for p in pairs)
     contra = []
     for p in pairs:
@@ -355,7 +401,8 @@ def friction_dimension_v2(a: Chart, b: Chart, chong_enabled: bool = True) -> dic
                            "summary": f"{p['pair']} 同时有合类与冲刑类关系", "offset": p["offset"]})
     return {
         "key": "FRICTION", "name": "外围摩擦", "score": _r1(score),
-        "label": label, "subtype": label, "pairs": pairs, "weighted_shift": round(weighted_shift, 4),
+        "label": label, "subtype": label, "zone_key": zone_key, "zone_label": label,
+        "pairs": pairs, "weighted_shift": round(weighted_shift, 4),
         "detail": detail,
         "formula": "FRICTION = clamp(50 + 0.50×o(年,年) + 0.50×o(时,时), 0, 100)",
         "contradicting_signals": contra,
@@ -374,7 +421,7 @@ def month_struct_dimension_v2(a: Chart, b: Chart, chong_enabled: bool = True) ->
     branch_score = _clamp(br["score"], 0.0, 100.0)
     stem_score = _clamp(sr["score"], 0.0, 100.0)
     score = 0.7 * branch_score + 0.3 * stem_score
-    label = "合类信号为主" if score >= 65 else ("冲刑类信号为主" if score <= 35 else "混合或中性")
+    zone_key, label = score_zone(score, "structure")
     contra = []
     pos_b = [r for r in br["relations"] if r["offset"] > 0]
     neg_b = [r for r in br["relations"] if r["offset"] < 0]
@@ -389,7 +436,8 @@ def month_struct_dimension_v2(a: Chart, b: Chart, chong_enabled: bool = True) ->
                        "summary": "月干与月支结构净方向相反", "offset": round(score - 50.0, 4)})
     return {
         "key": "MONTH_STRUCT", "name": "月柱互助（事业与生活）", "score": _r1(score),
-        "label": label, "subtype": label, "month_pillars": {"A": f"{ma['gan']}{ma['zhi']}", "B": f"{mb['gan']}{mb['zhi']}"},
+        "label": label, "subtype": label, "zone_key": zone_key, "zone_label": label,
+        "month_pillars": {"A": f"{ma['gan']}{ma['zhi']}", "B": f"{mb['gan']}{mb['zhi']}"},
         "month_branch_score": _r1(branch_score), "month_stem_score": _r1(stem_score),
         "month_branch_relations": br["relations"], "month_stem_relation": sr["type"],
         "detail": f"月支 {ma['zhi']}—{mb['zhi']}：{br['offset']:+g} → {branch_score:.1f}；月干 {ma['gan']}—{mb['gan']}：{sr['type']}（{sr['offset']:+g}）→ {stem_score:.1f}；0.7×{branch_score:.1f}+0.3×{stem_score:.1f}={score:.1f}",

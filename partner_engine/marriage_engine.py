@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
-"""婚恋合盘模式（marriage-2.0）：双人合盘 couple + 我的婚姻底色 self。
+"""婚恋合盘模式（marriage-2.1）：双人合盘 couple + 我的婚姻底色 self。
 
-实现依据：《marriage-2.0 五维算法规则规格书（评审稿 v1.4）》
+实现依据：《marriage-2.1 五维算法规则规格书（评审稿 v1.5）》
   - 双人合盘对外展示 0—100「合盘倾向分」（五维盘面结构初筛参考，不设 A/B/C 档）；
   - 五维：夫妻宫互动 DAY、五行供需 SUPPLY、日主互动 TONE、外围摩擦 FRICTION、月柱互助 MONTH_STRUCT；
   - 只有 SUPPLY 读取 yongshen / jishen；
@@ -275,19 +275,25 @@ def _internal_index(dims: dict, plan: str = "A") -> dict:
     }
 
 
+# 合盘倾向分 7 档分区（v2.1 细化：旧版 45—58 区间覆盖约 75% 样本，现拆为 4 档）
+SCORE_BANDS = [
+    (62.0, "high", "互补偏多", "盘面互补信号相对较多，可作为优先了解对象；仍需现实相处核验。"),
+    (58.0, "lean_high", "偏互补", "盘面互补略多于磨合点，可继续接触，重点核验低分维度。"),
+    (55.0, "slight_high", "略偏互补", "盘面略偏互补，但仍有两处以上需要现实核验的议题。"),
+    (52.0, "balanced", "中性均衡", "盘面互补与张力接近均衡，初筛先看具体维度，不急着定论。"),
+    (49.0, "slight_low", "略偏磨合", "盘面磨合信号略多，建议放慢节奏，先核对沟通与边界。"),
+    (45.0, "lean_low", "偏磨合", "盘面张力偏多，建议优先核查摩擦来源与现实相处记录。"),
+    (0.0, "low", "张力偏多", "盘面磨合点偏多，初筛建议放慢节奏，重点核验摩擦与沟通议题。"),
+]
+
+
 def _score_band(total: float) -> dict:
-    """合盘倾向分的中性档位文案（只描述盘面结构，不作关系去留判断）。"""
-    if total >= 70:
-        return {"key": "high", "label": "互补偏多",
-                "summary": "盘面互补信号相对较多，可作为优先了解对象；仍需现实相处核验。"}
-    if total >= 58:
-        return {"key": "mid_high", "label": "中性偏顺",
-                "summary": "盘面有互补也有磨合点，适合继续接触并围绕低分维度核验。"}
-    if total >= 45:
-        return {"key": "mid", "label": "互补与张力并存",
-                "summary": "盘面互补与张力同时存在，初筛先看具体维度，不急着定论。"}
-    return {"key": "low", "label": "张力偏多",
-            "summary": "盘面磨合点偏多，初筛建议放慢节奏，重点核验摩擦与沟通议题。"}
+    """合盘倾向分 7 档分区（只描述盘面结构，不作关系去留判断）。"""
+    t = float(total)
+    for lo, key, label, summary in SCORE_BANDS:
+        if t >= lo:
+            return {"key": key, "label": label, "summary": summary}
+    return {"key": "low", "label": "张力偏多", "summary": SCORE_BANDS[-1][3]}
 
 
 def _public_score(internal: dict) -> dict | None:
@@ -371,13 +377,12 @@ def _build_observation_card(result: dict, names: dict, cl3: bool = False) -> dic
             p = pos_pairs[0]
             clues.append(f"外围柱对「{p['pair']}」偏合（{p['offset']:+g}）：在「{p['topic']}」上有可借力的默契线索。")
     if month.get("available"):
-        m_label = month.get("label")
-        if m_label is None and isinstance(month.get("score"), (int, float)):
-            m_label = "合类信号为主" if month["score"] >= 65 else ("冲刑类信号为主" if month["score"] <= 35 else "混合或中性")
-        if m_label == "合类信号为主":
-            clues.append("月柱互助以合类为主：在事业节奏、资源协作与家庭生活安排上更容易找到共同点（盘面结构线索，不等于现实一定互助）。")
-        elif m_label == "冲刑类信号为主":
-            topics.append("月柱互助冲刑信号较多：事业节奏、工作安排与家庭生活分工需要更明确地约定优先级和决策方式。")
+        m_zone = month.get("zone_key")
+        m_label = month.get("zone_label") or month.get("label") or "混合或中性"
+        if m_zone in ("strong_positive", "mild_positive"):
+            clues.append(f"月柱互助分区「{m_label}」：在事业节奏、资源协作与家庭生活安排上更容易找到共同点（盘面结构线索，不等于现实一定互助）。")
+        elif m_zone in ("strong_negative", "mild_negative"):
+            topics.append(f"月柱互助分区「{m_label}」：事业节奏、工作安排与家庭生活分工需要更明确地约定优先级和决策方式。")
     if activity:
         high_years = [str(r["year"]) for r in activity.get("years") or [] if r.get("level") == "高"]
         if high_years:
@@ -567,13 +572,13 @@ def _couple_ledger(result: dict, only_independent: bool = False) -> list[dict]:
     tone = dims.get("TONE") or {}
     add_pair(
         "TONE", "E-M-TONE-TRIGGER", "E-M-TONE-H", "rule_interpretation",
-        f"日主互动：{tone.get('stem_relation', '—')}（{_score_txt(tone)}）",
+        f"日主互动：{tone.get('stem_relation', '—')}·{tone.get('zone_label', '—')}（{_score_txt(tone)}）",
         tone.get("detail", "—"),
         "TONE = 50 + stem_offset(stem_rel(A.day_gan, B.day_gan))；可配置天干相冲开关",
-        "结构类型、传统解释方向与产品内部赋值三者分离；78 / 70 / 60 / 50 / 40 为产品内部排序值，不是传统理论分或统计。",
+        "结构类型、传统解释方向与产品内部赋值三者分离；78 / 70 / 60 / 42 / 36 为产品内部排序值，不是传统理论分或统计。",
         "把互动基调作为沟通方式的观察假设，不评价任何一方人品。",
         "date_structural", "none",
-        ["只读日干结构，不含喜忌修正", "相克 = 50 为结构中性基线，不预设克为负面"],
+        ["只读日干结构，不含喜忌修正", "相克 = 42、相冲 = 36，已与中性基线分开；负值只表示结构张力方向，不评价个人"],
         "SIG-TONE",
     )
     sup = dims.get("SUPPLY") or {}
@@ -844,9 +849,9 @@ def _evaluate_couple_once(a: Chart, b: Chart, raw: dict, as_of: int, chong_enabl
     if star_note:
         result["notes"].append(star_note)
     if future_enabled:
-        result["notes"].append("marriage-2.0：合盘倾向分为五维盘面结构初筛参考（0—100，不设 A/B/C 档）；五维结构观察 + 关系议题观察 + 现实确认问题。")
+        result["notes"].append("marriage-2.1：合盘倾向分为五维盘面结构初筛参考（0—100，不设 A/B/C 档）；五维结构观察 + 关系议题观察 + 现实确认问题。")
     else:
-        result["notes"].append("marriage-2.0：合盘倾向分为五维盘面结构初筛参考（0—100，不设 A/B/C 档）；五维结构观察 + 现实确认问题。")
+        result["notes"].append("marriage-2.1：合盘倾向分为五维盘面结构初筛参考（0—100，不设 A/B/C 档）；五维结构观察 + 现实确认问题。")
         result["notes"].append("未开启大运 / 未来议题观察：未计算流年支与换大运信号，不输出未来 5 年活跃度。")
     if cl == "CL2":
         result["notes"].append("置信度 CL2：" + "；".join(cl_reasons[:3]) + (" 等" if len(cl_reasons) > 3 else ""))

@@ -23,7 +23,7 @@
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | A | 苏禾 | 戊辰 癸亥 己卯 辛未 | 己土 | 卯 | 中和偏弱 | 火/木/金 | — |
 
-- **算法规格**：v1.4；**婚恋口径**：marriage-2.0。
+- **算法规格**：v1.5；**婚恋口径**：marriage-2.1。
 - **伴侣星**：已启用：传统参考（女命看官杀），仅作 L2 辅助叙事，不计分。
 ### 我的 · 相处倾向假设
 
@@ -108,20 +108,21 @@
 - **说明**：“我的婚姻底色”为单人模式：不打分、不排名；只呈现夫妻宫、十神结构与未来 5 年关系议题观察。
 - **说明**：置信度 CL2：出生地按城市「上海」中心经度 121.47°E 估算真太阳时（城市推定，CL2）
 - **说明**：已启用：传统参考（女命看官杀），仅作 L2 辅助叙事，不计分。
-- **版本登记**：引擎 v0.7.13｜婚恋口径 marriage-2.0｜算法规格 v1.4｜相处倾向 behavior-0.1｜输入快照指纹 `be719f8f66861679eec4f40b52c7f7a07fbfd7f41d89a6226d75a3fa0777d89f`（可读输入摘要见第 2 章）
-- **报告内容指纹（digest）**：`aa034d5aff319ccccd8fc761df408cfa180f6edcfb6681d5ee5df45061327331`
+- **版本登记**：引擎 v0.8.0｜婚恋口径 marriage-2.1｜算法规格 v1.5｜相处倾向 behavior-0.1｜输入快照指纹 `be719f8f66861679eec4f40b52c7f7a07fbfd7f41d89a6226d75a3fa0777d89f`（可读输入摘要见第 2 章）
+- **报告内容指纹（digest）**：`948bb1633570b9e8ba167618cf5c299d05b119ce73e9c807d067d7a79e177274`
 
 ### 参数登记（婚恋模式）
 
 | 参数 ID | 名称 | 当前值 | 设定依据 | 校准状态 |
 | --- | --- | --- | --- | --- |
-| M-W | 五维权重（合盘倾向分） | 当前对外采用 A 基线：DAY 30% / SUPPLY 25% / TONE 20% / FRICTION 15% / MONTH_STRUCT 10%；B 均衡 25/25/20/20/10 与 C 供需优先 25/30/20/15/10 仅登记用于敏感性审计 | v1.3/v1.4 评审口径；双人合盘展示初筛比较分，权重不冻结，先做敏感性审计 | 基线待敏感性审计 |
+| M-W | 五维权重（合盘倾向分） | v2.1 信息量重估后 A 基线：DAY 20% / SUPPLY 23% / TONE 26% / FRICTION 17% / MONTH_STRUCT 14%；B 均衡 20/20/20/20/20 与 C 结构/供需优先 24/28/22/15/11 仅登记用于敏感性审计；依据 N=3000 随机盘五维近独立（最大 ／r／≈0.03），按各维实测 SD 等比取整（TONE 13.7 / SUPPLY 11.9 / DAY 10.3 / FRICTION 8.8 / MONTH_STRUCT 7.9） | v1.5 信息量重估：无真实关系结果标签，权重只按维度自身离散度与独立性分配，不宣称为预测效度校准 | 已按信息量重估，仍待真实效标复核 |
 | M-DAY-01 | 夫妻宫互动（日支结构关系） | 全量识别六合+20 / 半合+12 / 拱合+4 / 同支0 / 六冲−20 / 六合等多项并存；六害−12 / 相破−8 / 子卯刑−16 / 局部刑−10 / 自刑−12；Σ后单对截断 ±22；DAY=clamp(50+offset,0,100) | v1.4 §3.2—3.3；不再使用固定优先级；完整三合 / 三刑仅跨盘叙事不计分 | 待复算评审 |
 | M-SUPPLY-01 | 五行供需 | W=bazixiyong climate_energy_raw 归一五行能量（ΣW=1）；喜用/忌神取 final_xiyong（neutral 不并入忌神）；先看目标方喜用，再看来源方在喜用/忌神上相对每行 20% 基准的净超额，归一为 c∈[−1,1]；SUPPLY=50+50×(c_AB+c_BA)/2；eps=0.03 | v1.4 §3.4；唯一读取喜用 / 忌神的维度；v0.7.9 起切换成熟模块口径 | 待复算评审 |
-| M-TONE-01 | 日主互动基调 | 五合 78 / 相生 70 / 同气 60 / 相克 50 / 相冲 40；相冲仅甲庚、乙辛、丙壬、丁癸 | v1.4 §3.1/3.5；产品内部赋值，非传统理论分或经验统计 | 待复算评审 |
-| M-STEM-CHONG | 天干相冲开关 | M-STEM-CHONG-ENABLED 默认 true；关闭时甲庚 / 乙辛 / 丙壬 / 丁癸归相克（50） | 天干相冲流派口径不统一，设为可配置项 | 待评审确认 |
+| M-TONE-01 | 日主互动基调 | 五合 78 / 相生 70 / 同气 60 / 相克 42 / 相冲 36；相冲仅甲庚、乙辛、丙壬、丁癸；相克与中性分离 | v1.4 §3.1/3.5；产品内部赋值，非传统理论分或经验统计 | 待复算评审 |
+| M-STEM-CHONG | 天干相冲开关 | M-STEM-CHONG-ENABLED 默认 true；关闭时甲庚 / 乙辛 / 丙壬 / 丁癸归相克（42） | 天干相冲流派口径不统一，设为可配置项 | 待评审确认 |
 | M-FRICTION-01 | 外围摩擦（年×年 + 时×时，纯结构） | 年×年 50% / 时×时 50%；单柱对 offset=clamp(天干 offset+地支 offset, −22,+22)；FRICTION=50+加权 offset | 传统四柱合婚同类柱相配；日干×日干归 TONE、日支×日支归 DAY，月×月归 MONTH_STRUCT，不重复计分；移除无直接经典依据的日×月 / 月×日交叉；取消喜忌修正 | 待复算评审 |
 | M-MONTH-01 | 月柱互助（事业与生活） | 月×月直接相配：0.7 × 月支结构分 + 0.3 × 月干结构分；不读喜忌 / 得令；解释为事业节奏、资源协作与家庭生活互助线索 | 传统四柱合婚月柱对月柱 + 月令提纲 / 事业环境与生活节奏的现代转译；不声称现实事业能力、收入或必然旺夫 / 旺妻 | 待复算评审 |
+| M-ZONE-01 | 维度内 5 档分区 + 总分 7 档分区 | 维度分区（只影响标签/报告解释，不改分数）：结构维 DAY/FRICTION/MONTH_STRUCT：≥65 明显偏合 / 55—65 偏合 / 45—55 混合或中性 / 35—45 偏冲 / <35 明显偏冲；TONE：≥65 明显偏合 / 55—65 偏合 / 45—55 中性 / 40—45 偏冲 / <40 明显偏冲；SUPPLY：≥65 明显互益 / 55—65 轻度互益 / 45—55 中性 / 35—45 轻度偏耗 / <35 明显偏耗；总分 7 档：≥62 互补偏多 / 58—62 偏互补 / 55—58 略偏互补 / 52—55 中性均衡 / 49—52 略偏磨合 / 45—49 偏磨合 / <45 张力偏多 | v1.5 分区细化：保留原 35 / 65 两端，拆分中间段；总分旧 45—58 覆盖约 75% 样本，拆成 4 档提高标签区分度 | 标签分区，不改五维公式 |
 | M-ACTIVITY-01 | 关系议题活跃度 | 信号权重：六冲 3；子卯刑 / 局部刑 / 自刑 / 六害 2；相破 / 六合 / 半合 / 拱合 1；换大运 2；阈值：低 ≤1、中 2—4、高 ≥5；每年独立、同侧同类型去重、跨年不累积 | v1.4 §4；取消关系窗口分与配偶星计分 | 暂定参数 |
 | M-ACTIVITY-Y | 关系议题观察年限 | 基准年起 5 年（含基准年），年度粒度；不做月级择日 | v1.3/v1.4 评审确认 | 已确认 |
 | M-STAR | 配偶星启用条件 | 仅当关系类型=异性 且性别齐全时启用：男命看财、女命看官杀；仅 L2 辅助叙事，不计分、不进入关系议题观察 | 传统口径仅作辅助；避免对同性 / 不限定关系误用 | 已确认 |
@@ -134,21 +135,21 @@
 
 | rule_id | effective_version | calculation_enabled | input_deps | parameters |
 | --- | --- | --- | --- | --- |
-| M-DAY-01 | marriage-2.0 | true | day_zhi | M-DAY-01 |
-| M-SUPPLY-01 | marriage-2.0 | true | pillars_all、hour_gan、hour_zhi、hour_present、yongshen_full | M-SUPPLY-01 |
-| M-TONE-01 | marriage-2.0 | true | day_gan | M-TONE-01、M-STEM-CHONG |
-| M-FRICTION-01 | marriage-2.0 | true | year_ganzhi、hour_gan、hour_zhi、hour_present | M-FRICTION-01 |
-| M-MONTH-01 | marriage-2.0 | true | month_gan、month_zhi | M-MONTH-01 |
-| M-ACTIVITY-01 | marriage-2.0 | true | year_ganzhi、day_zhi、dayun | M-ACTIVITY-01、M-ACTIVITY-Y |
-| M-ACTIVITY-SELF | marriage-2.0 | true | year_ganzhi、day_zhi、dayun | M-ACTIVITY-01、M-ACTIVITY-Y |
-| M-SPOUSE-01 | marriage-2.0 | true | day_zhi、year_zhi、month_zhi | — |
-| M-DAY-NARRATIVE | marriage-2.0 | true | day_gan、day_zhi | — |
-| M-STAR-01 | marriage-2.0 | true | pillars_all、hour_gan、hour_zhi、hour_present | M-STAR |
-| M-SHARE-01 | marriage-2.0 | true | pillars_all、hour_gan、hour_zhi、hour_present | — |
-| M-CARD-01 | marriage-2.0 | true | day_gan、day_zhi、month_gan、month_zhi、relationship_stage | M-CL3 |
-| M-CARD-SELF | marriage-2.0 | true | day_gan、day_zhi、relationship_stage | M-CL3 |
-| M-CL3 | marriage-2.0 | true | year_zhi、month_zhi、day_zhi | M-CL3 |
-| M-W | marriage-2.0 | true | five_dimensions | M-W |
+| M-DAY-01 | marriage-2.1 | true | day_zhi | M-DAY-01 |
+| M-SUPPLY-01 | marriage-2.1 | true | pillars_all、hour_gan、hour_zhi、hour_present、yongshen_full | M-SUPPLY-01 |
+| M-TONE-01 | marriage-2.1 | true | day_gan | M-TONE-01、M-STEM-CHONG |
+| M-FRICTION-01 | marriage-2.1 | true | year_ganzhi、hour_gan、hour_zhi、hour_present | M-FRICTION-01 |
+| M-MONTH-01 | marriage-2.1 | true | month_gan、month_zhi | M-MONTH-01 |
+| M-ACTIVITY-01 | marriage-2.1 | true | year_ganzhi、day_zhi、dayun | M-ACTIVITY-01、M-ACTIVITY-Y |
+| M-ACTIVITY-SELF | marriage-2.1 | true | year_ganzhi、day_zhi、dayun | M-ACTIVITY-01、M-ACTIVITY-Y |
+| M-SPOUSE-01 | marriage-2.1 | true | day_zhi、year_zhi、month_zhi | — |
+| M-DAY-NARRATIVE | marriage-2.1 | true | day_gan、day_zhi | — |
+| M-STAR-01 | marriage-2.1 | true | pillars_all、hour_gan、hour_zhi、hour_present | M-STAR |
+| M-SHARE-01 | marriage-2.1 | true | pillars_all、hour_gan、hour_zhi、hour_present | — |
+| M-CARD-01 | marriage-2.1 | true | day_gan、day_zhi、month_gan、month_zhi、relationship_stage | M-CL3 |
+| M-CARD-SELF | marriage-2.1 | true | day_gan、day_zhi、relationship_stage | M-CL3 |
+| M-CL3 | marriage-2.1 | true | year_zhi、month_zhi、day_zhi | M-CL3 |
+| M-W | marriage-2.1 | true | five_dimensions | M-W |
 | M-LEGACY-D1 | marriage-1.0 | false | day_gan、day_zhi | — |
 | M-LEGACY-D4 | marriage-1.0 | false | pillars_all、hour_present | — |
 | M-LEGACY-D5 | marriage-1.0 | false | pillars_all、yongshen_full | — |

@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""marriage-2.0 权重敏感性审计（规格 v1.4 §3.8 / §8.2）。
+"""marriage-2.1 权重敏感性审计（规格 v1.5 §3.8 / §8.2；A 为信息量重估基线）。
 
 固定随机种子生成 2000 例合法四柱（公历 1960—2005，合法日期，随机时辰），
 按 A/B/C 三组权重计算内部 RULE_MODEL，输出：
@@ -159,7 +159,7 @@ def run_audit(n: int = 2000, seed: int = SEED) -> dict:
     }
     weights_frozen = all(checks.values())
     return {
-        "spec": "marriage-2.0 v1.4 §3.8 / §8.2",
+        "spec": "marriage-2.1 v1.5 §3.8 / §8.2",
         "script": "scripts/weight_sensitivity_audit.py",
         "seed": seed, "n": n, "plans": plans,
         "spearman": spearman, "flip_rate": flips,
@@ -169,7 +169,7 @@ def run_audit(n: int = 2000, seed: int = SEED) -> dict:
         "conclusion": (
             "全部建议门槛通过：可按方案 A（30/25/20/15/10）作为基线权重进入冻结评审。"
             if weights_frozen else
-            "存在门槛未通过：按规格 v1.4 §3.8 不得冻结权重，只能继续作为试运行参数。"
+            "存在门槛未通过：按规格 v1.5 §3.8 不得冻结权重，只能继续作为试运行参数。"
         ),
         "model_summary": {
             p: {"mean": round(sum(models_by_plan[p]) / n, 2), "median": round(_quantile(models_by_plan[p], 0.5), 1),
@@ -181,11 +181,11 @@ def run_audit(n: int = 2000, seed: int = SEED) -> dict:
 
 def to_markdown(res: dict) -> str:
     L = []
-    L.append("# marriage-2.0 权重敏感性审计报告")
+    L.append("# marriage-2.1 权重敏感性审计报告")
     L.append("")
     L.append(f"- 规格：{res['spec']}")
     L.append(f"- 样本：{res['n']} 例合法四柱（固定随机种子 `{res['seed']}`；脚本 `{res['script']}`；1960—2005 公历合法日期 + 随机时辰）")
-    L.append(f"- 权重方案：A 基线 `{res['plans']['A']}`；B 均衡 `{res['plans']['B']}`；C 供需优先 `{res['plans']['C']}`")
+    L.append(f"- 权重方案：A 信息量基线 `{res['plans']['A']}`；B 均衡 `{res['plans']['B']}`；C 供需优先 `{res['plans']['C']}`")
     L.append("")
     L.append("## 1. 指标结果")
     L.append("")

@@ -2,11 +2,11 @@
 
 **把关系里“说不清的感觉”，拆成可解释、可追溯、可复算、可核验的结构信号。**
 
-![version](https://img.shields.io/badge/version-0.7.13-2563eb)
+![version](https://img.shields.io/badge/version-0.8.0-2563eb)
 ![group](https://img.shields.io/badge/group--M0-3%E2%80%948%20partners-0ea5e9)
-![marriage](https://img.shields.io/badge/marriage--2.0-spec%20v1.4-7c3aed)
+![marriage](https://img.shields.io/badge/marriage--2.1-spec%20v1.5-7c3aed)
 ![python](https://img.shields.io/badge/Python-3.10%2B-0f766e)
-![tests](https://img.shields.io/badge/tests-280%20passed-16a34a)
+![tests](https://img.shields.io/badge/tests-289%20passed-16a34a)
 ![local-first](https://img.shields.io/badge/privacy-local--first-475569)
 
 `partner_engine` 是一套**确定性规则引擎**：以中国传统命理中的干支、十神、旺衰、喜用、大运流年作为结构化语言，叠加现代产品化的治理条款、能力证据、双向视角与不确定性分级，用于观察合伙关系、初识期搭档、职场角色互动与亲密关系。
@@ -25,7 +25,7 @@
 - [三、五种模式：从合伙到亲密关系](#三五种模式从合伙到亲密关系)
 - [四、算法总览：从出生时间到可追溯结论](#四算法总览从出生时间到可追溯结论)
 - [五、完整合伙诊断：结构、治理与风险封顶](#五完整合伙诊断结构治理与风险封顶)
-- [六、婚恋合盘 marriage-2.0：五维结构观察](#六婚恋合盘-marriage-20五维结构观察)
+- [六、婚恋合盘 marriage-2.1：五维结构观察](#六婚恋合盘-marriage-21五维结构观察)
 - [六·补、多人合伙群组模式 M0：五层计算体系](#六补多人合伙群组模式-m0五层计算体系)
 - [七、不确定性、隐私与工程可信度](#七不确定性隐私与工程可信度)
 - [八、快速开始](#八快速开始)
@@ -63,7 +63,7 @@
 
 ### 1. 结构化，不断命
 
-我们不输出“必离婚”“必发财”“天生一对”“克夫克妻”这类确定性断言。婚恋 `marriage-2.0` 以 0—100「合盘倾向分」作初期筛选参考，角色 A / B 类均以 0—100「互动倾向分」作关系级盘面初筛参考（透明权重、不设 A/B/C 档）；两者都必须同时给出结构线索、行动与相处建议及现实核验问题，避免单一分数替代结构解释。B 类亦展示个人喜用 / 忌神，但不生成个人画像、不排名或做人员选择评价。
+我们不输出“必离婚”“必发财”“天生一对”“克夫克妻”这类确定性断言。婚恋 `marriage-2.1` 以 0—100「合盘倾向分」作初期筛选参考，角色 A / B 类均以 0—100「互动倾向分」作关系级盘面初筛参考（透明权重、不设 A/B/C 档）；两者都必须同时给出结构线索、行动与相处建议及现实核验问题，避免单一分数替代结构解释。B 类亦展示个人喜用 / 忌神，但不生成个人画像、不排名或做人员选择评价。
 
 评分在适合它的场景里保留（例如完整合伙诊断的 G1—G4 档位、初筛的双人倾向分、婚恋双人的合盘倾向分），但必须同时满足三个条件：
 
@@ -116,7 +116,7 @@
 - 结果包含 `input_digest_sha256`、`digest_sha256` 与完整 `input_snapshot`；
 - 规则、参数集中登记在 `constants.py` 与 `marriage_profiles.py`；
 - 没有隐式调用大模型“自由发挥”，算法结果在离线环境可复现；
-- 权重敏感性审计以固定随机种子样本验证：`marriage-2.0` 的 A/B/C 三套权重方案 Spearman 秩相关均 ≥ 0.986，50 分界翻转率 ≤ 3.45%，单维平均贡献最高 27.36%（建议门槛 ≤ 45%）。
+- 权重敏感性审计以固定随机种子样本验证：`marriage-2.1` 的 A/B/C 三套权重方案 Spearman 秩相关均 ≥ 0.979，50 分界翻转率 ≤ 4.4%，单维平均贡献最高 28.45%（建议门槛 ≤ 45%）。
 
 ### 6. 隐私优先与边界伦理
 
@@ -139,7 +139,7 @@
 | **婚恋合盘 / 我的婚姻底色** | 双人合盘（`couple`）或单人自我观察（`self`） | 合盘倾向分（双人，含参考分位）、五维结构观察、双方/单人相处倾向假设、关系观察卡、未来 5 年关系议题观察、证据账本；`self` 看夫妻宫十神、十神结构、伴侣星线索与个人议题 | 双人展示 0—100「合盘倾向分」作初筛比较，**不设 A/B/C 档**，不是成功率；`self` 无总分、不排名；行为线索不判定人品、忠诚度、能力或可靠性 | `marriage` / `marriage_engine.analyze_marriage` |
 | **多人合伙（群组 M0）** | 3 人及以上商业合伙人，需要看有向关系、群体结构、角色覆盖与股东会治理 | L1 个体（含行为倾向假设）/ L2 双人有向 / L3 群体涌现 / L4 股东会联盟沙盘 / L5 现实能力与留一敏感性；CL3 候选门控；证据账本与 Markdown 报告 | **不输出团队总分、成员排名、淘汰建议、自动 CEO 推荐或成败概率**；引擎支持 3—8 人，产品 M0 建议 3—5 人 | `group` / `group_engine.analyze_group_partnership` |
 
-> 所有模式共享同一套排盘、旺衰、喜用与置信度底座：`bazi_core`（vendored，固定 upstream commit）+ `lunar_python` 大运推算。群组 M0 使用独立入口与独立规则版本 `group-0.1.0`；双人引擎版本号仍为 `0.7.13`，各模式结果 digest 由自身规则与公开字段决定。
+> 所有模式共享同一套排盘、旺衰、喜用与置信度底座：`bazi_core`（vendored，固定 upstream commit）+ `lunar_python` 大运推算。群组 M0 使用独立入口与独立规则版本 `group-0.1.0`；双人引擎版本号仍为 `0.8.0`，各模式结果 digest 由自身规则与公开字段决定。
 
 ---
 
@@ -162,7 +162,7 @@
   ├─ 完整合伙：D1–D9a（C）+ D6–D8（R）+ 结构/治理/能力/约束/时间轴
   ├─ 初筛：月令底盘 + 单人画像 + 3 年窗口 + 双人倾向分
   ├─ 角色观察：分角色维度（内部计算）+ 双向线索 + 现实核验
-  └─ 婚恋 marriage-2.0：五维结构 + 相处倾向假设 + 关系观察卡 + 可选未来 5 年活跃度
+  └─ 婚恋 marriage-2.1：五维结构 + 相处倾向假设 + 关系观察卡 + 可选未来 5 年活跃度
         │
         ▼
 规则与参数登记（rule_registry / param_registry）
@@ -263,17 +263,18 @@ R_dimensions 加权 → R_final
 
 ---
 
-## 六、婚恋合盘 marriage-2.0：五维结构观察
+## 六、婚恋合盘 marriage-2.1：五维结构观察
 
-`marriage-2.0`（算法规格 v1.4）是当前仓库的旗舰模式。按最新用户体验口径：
+`marriage-2.1`（算法规格 v1.5）是当前仓库的旗舰模式。按最新用户体验口径：
 
 > **双人合盘展示 0—100「合盘倾向分」，用于初期筛选和横向比较；不设 A/B/C 档。**
 
-倾向分复用五维加权 `internal_index`（DAY 30% / SUPPLY 25% / TONE 20% / FRICTION 15% / MONTH_STRUCT 10%），同时保留：
+倾向分复用五维加权 `internal_index`（v2.1 信息量重估：**DAY 20% / SUPPLY 23% / TONE 26% / FRICTION 17% / MONTH_STRUCT 14%**），同时保留：
 
-1. 五维子分与相对强项 / 优先磨合维度，避免单一总分把“高吸引 + 高摩擦”压扁；
-2. 关系观察卡（互补线索、待沟通议题、对话问题）与未来 5 年议题观察；
-3. 明确的“初筛比较参考”口径：同一对伴侣可以前后复查，不同对象可比较倾向分，但分数不构成排名、淘汰或去留判决，也不是结婚成功率。
+1. 五维子分、**维度内 5 档分区**与相对强项 / 优先磨合维度，避免单一总分把“高吸引 + 高摩擦”压扁；
+2. **总分 7 档分区**（互补偏多 / 偏互补 / 略偏互补 / 中性均衡 / 略偏磨合 / 偏磨合 / 张力偏多）与参考分位 P 档；
+3. 关系观察卡（互补线索、待沟通议题、对话问题）与未来 5 年议题观察；
+4. 明确的“初筛比较参考”口径：同一对伴侣可以前后复查，不同对象可比较倾向分，但分数不构成排名、淘汰或去留判决，也不是结婚成功率。
 
 JSON 中 `score` 输出 `{label, total, max, band, summary, breakdown, weights, note}`，`score_suppressed: false`；`internal_index` 保留用于审计与敏感性验证。`self` 与 CL3 时辰未知分支仍为 `score: null / score_suppressed: true`，不出总分。
 
@@ -283,11 +284,33 @@ JSON 中 `score` 输出 `{label, total, max, band, summary, breakdown, weights, 
 
 | 维度 | 权重 | 考察对象 | 是否读喜用/忌神 | 是否依赖时辰 |
 |---|---:|---|---|---|
-| **DAY 夫妻宫互动** | 30% | 双方日支关系（六合、半合、拱合、六冲、六害、相破、刑、自刑等全量识别） | 否 | 否 |
-| **SUPPLY 五行供需** | 25% | 目标方 `final_xiyong` 喜用/忌神 × 对方 `climate_energy_raw` 五行能量（相对每行 20% 中性基准） | **是（唯一读取喜忌的维度）** | 是（依赖完整四柱） |
-| **TONE 日主互动基调** | 20% | 双方日干的天干关系 | 否 | 否 |
-| **FRICTION 外围摩擦** | 15% | 年×年（原生家庭）+ 时×时（未来规划）两组同类柱对 | 否 | 是（时×时） |
-| **MONTH_STRUCT 月柱互助（事业与生活）** | 10% | 月×月直接相配：月支结构 70% + 月干结构 30% | 否 | 否 |
+| **DAY 夫妻宫互动** | 20% | 双方日支关系（六合、半合、拱合、六冲、六害、相破、刑、自刑等全量识别） | 否 | 否 |
+| **SUPPLY 五行供需** | 23% | 目标方 `final_xiyong` 喜用/忌神 × 对方 `climate_energy_raw` 五行能量（相对每行 20% 中性基准） | **是（唯一读取喜忌的维度）** | 是（依赖完整四柱） |
+| **TONE 日主互动基调** | 26% | 双方日干的天干关系 | 否 | 否 |
+| **FRICTION 外围摩擦** | 17% | 年×年（原生家庭）+ 时×时（未来规划）两组同类柱对 | 否 | 是（时×时） |
+| **MONTH_STRUCT 月柱互助（事业与生活）** | 14% | 月×月直接相配：月支结构 70% + 月干结构 30% | 否 | 否 |
+
+> **v2.1 权重依据（信息量重估）**：N=3000 随机盘上五维两两相关最大 |r|≈0.03（近似独立），因此按各维实测标准差占比分配权重：TONE 13.7 / SUPPLY 11.9 / DAY 10.3 / FRICTION 8.8 / MONTH_STRUCT 7.9。没有真实关系结果标签，权重只反映各维自身信息量，不宣称为预测效度校准。旧权重下 DAY+SUPPLY 贡献约 72% 总分方差，v2.1 把权重更多分给被旧方案低估的 TONE。
+
+#### 维度内 5 档分区 + 总分 7 档分区（只改解释标签，不改公式）
+
+| 维度 | 5 档分区阈值 | 标签 |
+|---|---|---|
+| DAY / FRICTION / MONTH_STRUCT | ≥65 / 55—65 / 45—55 / 35—45 / <35 | 明显偏合 / 偏合 / 混合或中性 / 偏冲 / 明显偏冲 |
+| TONE | ≥65 / 55—65 / 45—55 / 40—45 / <40 | 明显偏合 / 偏合 / 中性 / 偏冲 / 明显偏冲 |
+| SUPPLY | ≥65 / 55—65 / 45—55 / 35—45 / <35 | 明显互益 / 轻度互益 / 中性 / 轻度偏耗 / 明显偏耗 |
+
+| 总分区间 | 档位标签 | 参考定位（N=800 固定种子） |
+|---|---|---|
+| ≥62 | 互补偏多 | 约前 7%（P90 以上） |
+| 58—62 | 偏互补 | 约 P75—P90 |
+| 55—58 | 略偏互补 | 约 P55—P75 |
+| 52—55 | 中性均衡 | 约 P35—P55 |
+| 49—52 | 略偏磨合 | 约 P15—P35 |
+| 45—49 | 偏磨合 | 约 P4—P15 |
+| <45 | 张力偏多 | 约后 4% |
+
+> 旧版 45—58 单档覆盖约 75% 样本；v2.1 拆成 4 档后，每个标签都能对应到更具体的盘面位置。分区只是展示标签，不改变任何维度的得分公式。
 
 #### DAY：夫妻宫互动
 
@@ -351,11 +374,13 @@ $$
 
 | 天干关系 | 偏移 |
 |---|---:|
-| 五合 | +28 |
-| 相生 | +20 |
-| 同气 | +10 |
-| 相克 | 0 |
-| 相冲（可开关，关闭时归相克） | −10 |
+| 五合 | +28（78 分） |
+| 相生 | +20（70 分） |
+| 同气 | +10（60 分） |
+| 相克 | −8（42 分，与结构中性基线分开） |
+| 相冲（可开关，关闭时归相克） | −14（36 分） |
+
+> v2.1 把“相克”“相冲”从中性 50 分中分离出来，避免 TONE 过度集中在 50 分附近；旧版 50/40 使大量相克关系被记为中性。
 
 #### FRICTION：外围摩擦
 
@@ -422,15 +447,15 @@ $$
 
 | 指标 | 结果 | 门槛 | 判定 |
 |---|---:|---:|---|
-| A/B 权重方案 Spearman 秩相关 | 0.9930 | ≥ 0.90 | 通过 |
-| A/C 权重方案 Spearman 秩相关 | 0.9869 | ≥ 0.90 | 通过 |
-| 以 50 为界 A/B 翻转率 | 3.45% | ≤ 10% | 通过 |
-| 以 50 为界 A/C 翻转率 | 3.00% | ≤ 10% | 通过 |
-| 单维平均贡献占比最大值 | 27.36% | ≤ 45% | 通过 |
+| A/B 权重方案 Spearman 秩相关 | 0.9797 | ≥ 0.90 | 通过 |
+| A/C 权重方案 Spearman 秩相关 | 0.9805 | ≥ 0.90 | 通过 |
+| 以 50 为界 A/B 翻转率 | 4.20% | ≤ 10% | 通过 |
+| 以 50 为界 A/C 翻转率 | 4.40% | ≤ 10% | 通过 |
+| 单维平均贡献占比最大值 | 28.45% | ≤ 45% | 通过 |
 
-- 方案 A：`30 / 25 / 20 / 15 / 10`（基线）
-- 方案 B：`25 / 25 / 20 / 20 / 10`（均衡）
-- 方案 C：`25 / 30 / 20 / 15 / 10`（供需优先）
+- 方案 A：`20 / 23 / 26 / 17 / 14`（v2.1 信息量重估基线）
+- 方案 B：`20 / 20 / 20 / 20 / 20`（均衡）
+- 方案 C：`24 / 28 / 22 / 15 / 11`（结构 / 供需优先）
 
 审计脚本见 [`scripts/weight_sensitivity_audit.py`](scripts/weight_sensitivity_audit.py)，完整报告见 [`docs/marriage_weight_sensitivity_audit.md`](docs/marriage_weight_sensitivity_audit.md)。
 
@@ -456,7 +481,7 @@ $$
 
 ### 3. 贯穿五层的约束
 
-- **规则版本**：群组规则 `group-0.1.0`，Schema `group-0.1`，与双人引擎 v0.7.13 / 规则 1.8.0 分开登记；
+- **规则版本**：群组规则 `group-0.1.0`，Schema `group-0.1`，与双人引擎 v0.8.0 / 规则 1.8.0 分开登记；
 - **输入约束**：`project_type` 缺省 P1（非法值拒出）；`as_of_year` 须为 1900—2200 的整数；`capability` 每项 score 须为 1—5 的整数（允许字符串整数/整值浮点），非法/NaN/Infinity/越界直接拒出；成员缺 `timezone` 时按 Asia/Shanghai 处理并写入输入提醒；
 - **可信度 CL**：出生日期非法、时区不支持（M0 仅中国标准时 UTC+8）、时区/日期格式错误 → CL4 拒出；未知时辰走 CL3 候选网格（来自 `candidate_hours_for`，不硬编码 `3^m`；组合数按实际可排盘候选重算），全候选一致才保留稳定结论，不做候选平均；候选数超过 `GROUP_CL3_COMBO_LIMIT=500` 时只运行非时辰依赖规则（治理/能力/基础成员信息），其余标记 `not_evaluated`；CL3 比较覆盖 D9a 内部逐人六向与 legacy D3 参考，防止嵌套不稳定值残留；
 - **现实字段类型**：`actual_role` / `capability_note` / `notes` 限字符串，`verified_skills` 限字符串数组，`full_time` 限可解析布尔；`governance_notes` 为可选字符串，保留至 `meta` 与 L4 报告，不参与命盘或治理计算；`board_seats` 仅记录展示，M0 不计算董事会表决；
@@ -532,11 +557,11 @@ $$
 
 ### 4. 测试与质量
 
-当前版本 `0.7.13`：
+当前版本 `0.8.0`：
 
-- 全量 **288 passed**：双人引擎 / 规则 / 初筛 106 条（引擎 46 + 规则 26 + 初筛 34）+ 角色关系观察 34 条 + 婚恋规格测试 107 条 + 群组 M0 `tests/test_group.py` 41 条；角色示例（peer CL2，互动倾向分 65.7，参考 P50–P60）digest `e01af90ae71f…`；
+- 全量 **289 passed**：双人引擎 / 规则 / 初筛 106 条（引擎 46 + 规则 26 + 初筛 34）+ 角色关系观察 34 条 + 婚恋规格测试 108 条 + 群组 M0 `tests/test_group.py` 41 条；角色示例（peer CL2，互动倾向分 65.7，参考 P50–P60）digest `2bc1f5caf0aa…`；
 - 各模式顶部总结得分统一展示参考分位 Pxx–Pxx 与约 P 值（工程参照：固定种子 N=800 随机样本，不是人群统计或成功率；完整诊断 C / R 在示例业务配置下生成、R 按越低越可控折算）；输出新增 `score.position` / `grading.C_position` / `grading.R_position` 与 CL3 区间分位，完整 / 婚恋 / 角色的结果 digest 因此更新；
-- 分位表稳定性复核：`marriage-ref-2026.3` 另用 N=4000（同种子）与 N=2000（独立种子）复算，十分位阈值偏差 ≤0.2 分，53.6→P45.8 / 56.1→P65.0 的档位判断不变（详见 `docs/IMPLEMENTATION_NOTES.md` A-118）；
+- 婚恋参考分位表已按 v2.1 重生成：`marriage-ref-2026.4`（N=800 固定种子，mean 54.28 / sd 5.30，P10 47.39 / P50 54.3 / P90 61.0）；示例 couple 60.6 分对应 P80–P90；
 - 分支覆盖率（婚恋基线）：`marriage_dimensions.py` 93% / `marriage_engine.py` 91% / `marriage_profiles.py` 100% / `report.py` 90%；
 - 覆盖规格硬验收向量、五维公式、CL3 门控与 12 时辰不变性、非法输入拒出、确定性 digest、报告禁用词、群组有向网络 / 跨盘候选边界 / 精确联盟枚举 / CL3 超限降级 / 留一敏感性等；
 - 输入边界加固：非法日期、非法闰月、布尔/浮点冒充整数、非法枚举对象等不再崩溃或静默改写盘面。
@@ -728,25 +753,25 @@ partner_engine/
 
 ## 十、文档与版本
 
-- 当前引擎版本：`0.7.13`
-- 婚恋算法：`marriage-2.0`（规格 `v1.4`）
+- 当前引擎版本：`0.8.0`
+- 婚恋算法：`marriage-2.1`（规格 `v1.5`）
 - 完整合伙诊断：规格 `v1.7` / PRD `v3.3` / 规则 `1.8.0`
 - 初筛：`intro-1.2`（2026-12 体验与可读性修订：置信度中文化、参考分位 P0—P100、对称亮点、六向雷达、日主 / 月干五合纳入初筛）
 - 角色观察：`role-1.0`
 - 行为倾向假设：`behavior-0.1`
-- 多人合伙群组 M0：`group-0.1.0` / Schema `group-0.1`（引擎版本随主包 `0.7.13` 登记）
+- 多人合伙群组 M0：`group-0.1.0` / Schema `group-0.1`（引擎版本随主包 `0.8.0` 登记）
 - 上游：`bazixiyong` commit `25c165490491f072d651b139e4f585db4ab09091`
 
-**示例输出摘要（v0.7.13）：**
+**示例输出摘要（v0.8.0）：**
 
 | 示例 | 结果 | 说明 |
 |---|---|---|
-| 完整合伙诊断 | G2 / CL2，C 50.1（参考 P40–P50）/ R 39.9（参考 P80–P90） | `examples/sample_output.json`，digest `e6be133feed6…` |
-| 初筛 | B / CL2，倾向分 60.5（P50–P60） | `examples/sample_intro_output.json`，digest `1383106980ed…` |
-| 角色平级观察 | CL2 / 线索较充分，互动倾向分 65.7（参考 P50–P60） | `examples/sample_role_output.json`，digest `e01af90ae71f…` |
-| 婚恋合盘 `couple` | CL2 / 合盘倾向分 58.1（互补与张力并存，参考 P70–P80，约 P78） | digest `d7ae395b2a46…` |
-| 我的婚姻底色 `self` | CL2 / 无总分 | digest `aa034d5aff31…` |
-| 多人合伙群组 `group` | 3 人 / CL2 / 2 条治理规则 / 17 条证据 | `examples/sample_group_output.json`，digest `a44b7f070539…` |
+| 完整合伙诊断 | G2 / CL2，C 50.1（参考 P40–P50）/ R 39.9（参考 P80–P90） | `examples/sample_output.json`，digest `b4e28976324b…` |
+| 初筛 | B / CL2，倾向分 60.5（P50–P60） | `examples/sample_intro_output.json`，digest `aaa913b2a893…` |
+| 角色平级观察 | CL2 / 线索较充分，互动倾向分 65.7（参考 P50–P60） | `examples/sample_role_output.json`，digest `2bc1f5caf0aa…` |
+| 婚恋合盘 `couple` | CL2 / 合盘倾向分 60.6（偏互补，参考 P80–P90，约 P88） | digest `b90121a0fdec…` |
+| 我的婚姻底色 `self` | CL2 / 无总分 | digest `948bb1633570…` |
+| 多人合伙群组 `group` | 3 人 / CL2 / 2 条治理规则 / 17 条证据 | `examples/sample_group_output.json`，digest `c1036ebaaadc…` |
 
 详细演进记录见 [`docs/CHANGELOG.md`](docs/CHANGELOG.md)。
 
@@ -761,7 +786,7 @@ It supports four modes:
 - **Full partnership diagnosis**: structural fit + governance/capability constraints → G1–G4 decision grade with full audit trail.
 - **Intro screening**: lightweight month-command collaboration base + 3-year windows + individual signals → dual tendency score (not a success probability, no personal ranking).
 - **Role-based observation**: peer / leader / mentor / subordinate / nanny relationships → A/B classes show a 0—100 relationship-level interaction tendency score with reference percentile; CL3 or unauthorized cases do not score; no personal ranking or candidate-selection conclusion.
-- **Marriage & relationship observation (`marriage-2.0`)**: five structural dimensions (DAY / SUPPLY / TONE / FRICTION / MONTH_STRUCT), individual behavior-tendency hypotheses, an observation card for real conversations, and optional 5-year theme activity. The couple mode shows a 0—100 relationship tendency score for initial comparison (no A/B/C grade or success probability); self mode has no total score. Every claim is traceable to rules, parameters, limitations and an evidence ledger.
+- **Marriage & relationship observation (`marriage-2.1`)**: five structural dimensions (DAY / SUPPLY / TONE / FRICTION / MONTH_STRUCT), individual behavior-tendency hypotheses, an observation card for real conversations, and optional 5-year theme activity. The couple mode shows a 0—100 relationship tendency score for initial comparison (no A/B/C grade or success probability); self mode has no total score. Every claim is traceable to rules, parameters, limitations and an evidence ledger.
 
 Everything — CLI, Python library, tests, and a single-file Pyodide web app — runs locally. Birth data never leaves the browser in the web version. The output is not a prediction, success probability, or legal/investment/medical advice; it is a structured input for reflection, conversation and real-world verification.
 

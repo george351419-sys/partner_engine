@@ -6,13 +6,13 @@
 """
 from __future__ import annotations
 
-ENGINE_VERSION = "0.7.13"
+ENGINE_VERSION = "0.8.0"
 SPEC_VERSION = "v1.7"
 RULE_VERSION = "1.8.0"
 INTRO_VERSION = "intro-1.2"
 ROLE_VERSION = "role-1.0"
-MARRIAGE_VERSION = "marriage-2.0"
-MARRIAGE_SPEC_VERSION = "v1.4"
+MARRIAGE_VERSION = "marriage-2.1"
+MARRIAGE_SPEC_VERSION = "v1.5"
 
 # ---------------------------------------------------------------------------
 # 7.12 C 六维基准权重（整数基点，和 = 10000）
@@ -423,19 +423,22 @@ CALC_VERSIONS = {
 }
 
 # ---------------------------------------------------------------------------
-# 婚恋合盘模式（marriage-2.0，规格 v1.4）：双人展示合盘倾向分（不设 A/B/C），单人无总分
+# 婚恋合盘模式（marriage-2.1，规格 v1.5）：双人展示合盘倾向分（不设 A/B/C），单人无总分
 # ---------------------------------------------------------------------------
+# 2026-12-22 信息量重估：五维近独立（最大 |r|≈0.03，R²<0.1%），按各维实际标准差
+# 归一后取整：TONE 13.7 / SUPPLY 11.9 / DAY 10.3 / FRICTION 8.8 / MONTH_STRUCT 7.9
+# → 20% / 23% / 26% / 17% / 14%（sum=1.00），避免旧权重下 DAY+SUPPLY 占 72% 方差。
 MARRIAGE_WEIGHTS = {
-    "DAY": 0.30,          # 夫妻宫互动（日支纯结构）
-    "SUPPLY": 0.25,       # 五行供需（唯一读取喜忌）
-    "TONE": 0.20,         # 日主互动基调（日干结构）
-    "FRICTION": 0.15,     # 外围摩擦（年×年 + 时×时，纯结构）
-    "MONTH_STRUCT": 0.10, # 月柱互助（事业与生活）
+    "DAY": 0.20,          # 夫妻宫互动（日支纯结构）
+    "SUPPLY": 0.23,       # 五行供需（唯一读取喜忌）
+    "TONE": 0.26,         # 日主互动基调（日干结构）
+    "FRICTION": 0.17,     # 外围摩擦（年×年 + 时×时，纯结构）
+    "MONTH_STRUCT": 0.14, # 月柱互助（事业与生活）
 }
 MARRIAGE_WEIGHT_PLANS = {
-    "A": {"DAY": 0.30, "SUPPLY": 0.25, "TONE": 0.20, "FRICTION": 0.15, "MONTH_STRUCT": 0.10},
-    "B": {"DAY": 0.25, "SUPPLY": 0.25, "TONE": 0.20, "FRICTION": 0.20, "MONTH_STRUCT": 0.10},
-    "C": {"DAY": 0.25, "SUPPLY": 0.30, "TONE": 0.20, "FRICTION": 0.15, "MONTH_STRUCT": 0.10},
+    "A": {"DAY": 0.20, "SUPPLY": 0.23, "TONE": 0.26, "FRICTION": 0.17, "MONTH_STRUCT": 0.14},
+    "B": {"DAY": 0.20, "SUPPLY": 0.20, "TONE": 0.20, "FRICTION": 0.20, "MONTH_STRUCT": 0.20},
+    "C": {"DAY": 0.24, "SUPPLY": 0.28, "TONE": 0.22, "FRICTION": 0.15, "MONTH_STRUCT": 0.11},
 }
 MARRIAGE_WINDOW_YEARS = 5
 # 旧版留档（marriage-1.0，calculation_enabled=false）；新引擎不得使用

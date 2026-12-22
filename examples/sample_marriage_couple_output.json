@@ -18,7 +18,7 @@
     "A：距节气边界 19.8 小时（≤24）：年柱/月柱双解提示，建议复核交节时刻",
     "B：出生地按城市「上海」中心经度 121.47°E 估算真太阳时（城市推定，CL2）"
   ],
-  "digest_sha256": "d7ae395b2a46b7bebe782c0a3413f89e8f7da55cf4160f691200407cec060328",
+  "digest_sha256": "b90121a0fdec4bac6a6dfe01270b4452b345927c3dbdbd8713ccb8bd5d6684cb",
   "dimensions": {
     "DAY": {
       "available": true,
@@ -46,10 +46,12 @@
         }
       ],
       "rule_id": "M-DAY-01",
-      "rule_version": "marriage-2.0",
+      "rule_version": "marriage-2.1",
       "score": 42.0,
       "subtype": "冲刑类信号为主",
-      "weight": 0.3
+      "weight": 0.2,
+      "zone_key": "mild_negative",
+      "zone_label": "偏冲"
     },
     "FRICTION": {
       "available": true,
@@ -57,7 +59,7 @@
       "detail": "年柱×年柱 +20（权重 50%）；时柱×时柱 +22（权重 50%）",
       "formula": "FRICTION = clamp(50 + 0.50×o(年,年) + 0.50×o(时,时), 0, 100)",
       "key": "FRICTION",
-      "label": "合类偏多",
+      "label": "明显偏合",
       "name": "外围摩擦",
       "note": "传统四柱合婚为同类柱相配（年×年、月×月、日×日、时×时）；日干×日干归入日主互动（TONE）、日支×日支归入夫妻宫互动（DAY），月×月单列月柱互助（MONTH_STRUCT），本维度只保留年×年（原生家庭、成长背景）与时×时（未来规划、私人空间），不重复计分；日×月 / 月×日交叉无直接经典依据，已移除。不读取喜用 / 忌神 / 旺衰。",
       "pairs": [
@@ -129,11 +131,13 @@
         }
       ],
       "rule_id": "M-FRICTION-01",
-      "rule_version": "marriage-2.0",
+      "rule_version": "marriage-2.1",
       "score": 71.0,
-      "subtype": "合类偏多",
-      "weight": 0.15,
-      "weighted_shift": 21.0
+      "subtype": "明显偏合",
+      "weight": 0.17,
+      "weighted_shift": 21.0,
+      "zone_key": "strong_positive",
+      "zone_label": "明显偏合"
     },
     "MONTH_STRUCT": {
       "available": true,
@@ -141,7 +145,7 @@
       "detail": "月支 辰—亥：+0 → 50.0；月干 庚—癸：相生（+20）→ 70.0；0.7×50.0+0.3×70.0=56.0",
       "formula": "MONTH_STRUCT = 0.7 × month_branch_score + 0.3 × month_stem_score",
       "key": "MONTH_STRUCT",
-      "label": "混合或中性",
+      "label": "偏合",
       "month_branch_relations": [
         {
           "chars": "辰-亥",
@@ -159,10 +163,12 @@
       "name": "月柱互助（事业与生活）",
       "note": "月柱×月柱是传统四柱合婚的同类柱相配；现代转译为事业节奏、资源协作与家庭生活安排的互助线索，不代表现实事业能力、收入或必然旺夫 / 旺妻。月支 / 月干复用日支 / 日干结构映射仅为工程统一赋值，不代表理论上与日柱等价。",
       "rule_id": "M-MONTH-01",
-      "rule_version": "marriage-2.0",
+      "rule_version": "marriage-2.1",
       "score": 56.0,
-      "subtype": "混合或中性",
-      "weight": 0.1
+      "subtype": "偏合",
+      "weight": 0.14,
+      "zone_key": "mild_positive",
+      "zone_label": "偏合"
     },
     "SUPPLY": {
       "P_A": {
@@ -208,7 +214,7 @@
       "label": "双向互益",
       "name": "五行供需",
       "rule_id": "M-SUPPLY-01",
-      "rule_version": "marriage-2.0",
+      "rule_version": "marriage-2.1",
       "score": 61.1,
       "subtype": "双向互益",
       "views": {
@@ -321,7 +327,9 @@
           ]
         }
       },
-      "weight": 0.25
+      "weight": 0.23,
+      "zone_key": "mild_positive",
+      "zone_label": "轻度互益"
     },
     "TONE": {
       "available": true,
@@ -338,12 +346,14 @@
       "label": "相生",
       "name": "日主互动基调",
       "rule_id": "M-TONE-01",
-      "rule_version": "marriage-2.0",
+      "rule_version": "marriage-2.1",
       "score": 70.0,
       "stem_offset": 20.0,
       "stem_relation": "相生",
       "subtype": "相生",
-      "weight": 0.2
+      "weight": 0.26,
+      "zone_key": "strong_positive",
+      "zone_label": "明显偏合"
     }
   },
   "disclaimers": [
@@ -462,7 +472,7 @@
         "十神解释不用于判断人品、忠诚度或外貌"
       ],
       "rule_id": "M-SPOUSE-01",
-      "rule_version": "marriage-2.0",
+      "rule_version": "marriage-2.1",
       "source_signal_ids": [
         "SIG-PALACE-A"
       ],
@@ -534,7 +544,7 @@
         "十神解释不用于判断人品、忠诚度或外貌"
       ],
       "rule_id": "M-SPOUSE-01",
-      "rule_version": "marriage-2.0",
+      "rule_version": "marriage-2.1",
       "source_signal_ids": [
         "SIG-PALACE-B"
       ],
@@ -607,7 +617,7 @@
         "不包含藏干供需、原局旺衰与外部引动"
       ],
       "rule_id": "M-DAY-01",
-      "rule_version": "marriage-2.0",
+      "rule_version": "marriage-2.1",
       "source_signal_ids": [
         "SIG-DAY-相破"
       ],
@@ -676,7 +686,7 @@
         "不包含藏干供需、原局旺衰与外部引动"
       ],
       "rule_id": "M-DAY-01",
-      "rule_version": "marriage-2.0",
+      "rule_version": "marriage-2.1",
       "source_signal_ids": [
         "SIG-DAY-H"
       ],
@@ -684,7 +694,7 @@
     },
     {
       "certainty_scope": "date_structural",
-      "claim": "日主互动：相生（70.0）",
+      "claim": "日主互动：相生·明显偏合（70.0）",
       "claim_type": "rule_trigger",
       "contradicting_signals": [],
       "evidence_status": "complete_rule_trace",
@@ -746,10 +756,10 @@
       "layer": "calculation",
       "limitations": [
         "只读日干结构，不含喜忌修正",
-        "相克 = 50 为结构中性基线，不预设克为负面"
+        "相克 = 42、相冲 = 36，已与中性基线分开；负值只表示结构张力方向，不评价个人"
       ],
       "rule_id": "M-TONE-01",
-      "rule_version": "marriage-2.0",
+      "rule_version": "marriage-2.1",
       "source_signal_ids": [
         "SIG-TONE"
       ],
@@ -763,7 +773,7 @@
       "evidence_status": "complete_rule_trace",
       "four": {
         "advice": "把互动基调作为沟通方式的观察假设，不评价任何一方人品。",
-        "interpretation": "结构类型、传统解释方向与产品内部赋值三者分离；78 / 70 / 60 / 50 / 40 为产品内部排序值，不是传统理论分或统计。",
+        "interpretation": "结构类型、传统解释方向与产品内部赋值三者分离；78 / 70 / 60 / 42 / 36 为产品内部排序值，不是传统理论分或统计。",
         "panmian": "庚—己：相生（+20）→ 70.0",
         "rule": "TONE = 50 + stem_offset(stem_rel(A.day_gan, B.day_gan))；可配置天干相冲开关"
       },
@@ -815,10 +825,10 @@
       "layer": "hypothesis",
       "limitations": [
         "只读日干结构，不含喜忌修正",
-        "相克 = 50 为结构中性基线，不预设克为负面"
+        "相克 = 42、相冲 = 36，已与中性基线分开；负值只表示结构张力方向，不评价个人"
       ],
       "rule_id": "M-TONE-01",
-      "rule_version": "marriage-2.0",
+      "rule_version": "marriage-2.1",
       "source_signal_ids": [
         "SIG-TONE-H"
       ],
@@ -891,7 +901,7 @@
         "c ∈ [−1,+1] 为归一化权重结果，不代表现实事件概率"
       ],
       "rule_id": "M-SUPPLY-01",
-      "rule_version": "marriage-2.0",
+      "rule_version": "marriage-2.1",
       "source_signal_ids": [
         "SIG-SUPPLY-AB",
         "SIG-SUPPLY-BA"
@@ -961,7 +971,7 @@
         "c ∈ [−1,+1] 为归一化权重结果，不代表现实事件概率"
       ],
       "rule_id": "M-SUPPLY-01",
-      "rule_version": "marriage-2.0",
+      "rule_version": "marriage-2.1",
       "source_signal_ids": [
         "SIG-SUPPLY-H"
       ],
@@ -969,13 +979,13 @@
     },
     {
       "certainty_scope": "full_chart_structural",
-      "claim": "外围摩擦：合类偏多（71.0）",
+      "claim": "外围摩擦：明显偏合（71.0）",
       "claim_type": "rule_trigger",
       "contradicting_signals": [],
       "evidence_status": "complete_rule_trace",
       "four": {
         "advice": "冲刑信号多不等于不能在一起；把原生家庭边界与未来规划提前说清规则。",
-        "interpretation": "外围摩擦 = 71.0（合类偏多）；只描述结构线索。",
+        "interpretation": "外围摩擦 = 71.0（明显偏合）；只描述结构线索。",
         "panmian": "年柱×年柱 +20（权重 50%）；时柱×时柱 +22（权重 50%）",
         "rule": "FRICTION = clamp(50 + 0.50×年×年 offset + 0.50×时×时 offset, 0, 100)；无喜忌修正"
       },
@@ -1035,7 +1045,7 @@
         "不是完整传统婚配法"
       ],
       "rule_id": "M-FRICTION-01",
-      "rule_version": "marriage-2.0",
+      "rule_version": "marriage-2.1",
       "source_signal_ids": [
         "SIG-FR-YY",
         "SIG-FR-HH"
@@ -1044,7 +1054,7 @@
     },
     {
       "certainty_scope": "full_chart_structural",
-      "claim": "外围摩擦互动假设：合类偏多",
+      "claim": "外围摩擦互动假设：明显偏合",
       "claim_type": "interaction_hypothesis",
       "contradicting_signals": [],
       "evidence_status": "complete_rule_trace",
@@ -1106,7 +1116,7 @@
         "不是完整传统婚配法"
       ],
       "rule_id": "M-FRICTION-01",
-      "rule_version": "marriage-2.0",
+      "rule_version": "marriage-2.1",
       "source_signal_ids": [
         "SIG-FR-H"
       ],
@@ -1114,13 +1124,13 @@
     },
     {
       "certainty_scope": "date_structural",
-      "claim": "月柱互助：混合或中性（56.0）",
+      "claim": "月柱互助：偏合（56.0）",
       "claim_type": "rule_trigger",
       "contradicting_signals": [],
       "evidence_status": "complete_rule_trace",
       "four": {
         "advice": "把彼此的工作节奏、资源边界、家务分工与居住安排说清楚；事业互助看现实履历、资源与履约。",
-        "interpretation": "月柱互助（事业与生活） = 56.0（混合或中性）；只描述结构线索。",
+        "interpretation": "月柱互助（事业与生活） = 56.0（偏合）；只描述结构线索。",
         "panmian": "月支 辰—亥：+0 → 50.0；月干 庚—癸：相生（+20）→ 70.0；0.7×50.0+0.3×70.0=56.0",
         "rule": "MONTH_STRUCT = 0.7×月支结构分 + 0.3×月干结构分；月×月直接相配，不读喜忌 / 得令"
       },
@@ -1180,7 +1190,7 @@
         "事业互助是解释假设，不是现实能力或收入评价"
       ],
       "rule_id": "M-MONTH-01",
-      "rule_version": "marriage-2.0",
+      "rule_version": "marriage-2.1",
       "source_signal_ids": [
         "SIG-MONTH"
       ],
@@ -1188,7 +1198,7 @@
     },
     {
       "certainty_scope": "date_structural",
-      "claim": "月柱互助（事业与生活）互动假设：混合或中性",
+      "claim": "月柱互助（事业与生活）互动假设：偏合",
       "claim_type": "interaction_hypothesis",
       "contradicting_signals": [],
       "evidence_status": "complete_rule_trace",
@@ -1250,7 +1260,7 @@
         "事业互助是解释假设，不是现实能力或收入评价"
       ],
       "rule_id": "M-MONTH-01",
-      "rule_version": "marriage-2.0",
+      "rule_version": "marriage-2.1",
       "source_signal_ids": [
         "SIG-MONTH-H"
       ],
@@ -1322,7 +1332,7 @@
         "不构成吉凶、婚期或脱单预测"
       ],
       "rule_id": "M-ACTIVITY-01",
-      "rule_version": "marriage-2.0",
+      "rule_version": "marriage-2.1",
       "source_signal_ids": [
         "SIG-ACTIVITY"
       ],
@@ -1390,7 +1400,7 @@
         "未使用现实事件样本验证"
       ],
       "rule_id": "M-ACTIVITY-01",
-      "rule_version": "marriage-2.0",
+      "rule_version": "marriage-2.1",
       "source_signal_ids": [
         "SIG-ACTIVITY-H"
       ],
@@ -1462,7 +1472,7 @@
         "仅辅助叙事，不计分"
       ],
       "rule_id": "M-STAR-01",
-      "rule_version": "marriage-2.0",
+      "rule_version": "marriage-2.1",
       "source_signal_ids": [
         "SIG-STAR-A"
       ],
@@ -1534,7 +1544,7 @@
         "仅辅助叙事，不计分"
       ],
       "rule_id": "M-STAR-01",
-      "rule_version": "marriage-2.0",
+      "rule_version": "marriage-2.1",
       "source_signal_ids": [
         "SIG-STAR-B"
       ],
@@ -1603,7 +1613,7 @@
         "若存在暴力 / 控制，优先安全与专业支持"
       ],
       "rule_id": "M-CARD-01",
-      "rule_version": "marriage-2.0",
+      "rule_version": "marriage-2.1",
       "source_signal_ids": [
         "SIG-CARD-Q"
       ],
@@ -1672,7 +1682,7 @@
         "若存在暴力 / 控制，优先安全与专业支持"
       ],
       "rule_id": "M-CARD-01",
-      "rule_version": "marriage-2.0",
+      "rule_version": "marriage-2.1",
       "source_signal_ids": [
         "SIG-CARD-Q"
       ],
@@ -1741,7 +1751,7 @@
         "若存在暴力 / 控制，优先安全与专业支持"
       ],
       "rule_id": "M-CARD-01",
-      "rule_version": "marriage-2.0",
+      "rule_version": "marriage-2.1",
       "source_signal_ids": [
         "SIG-CARD-Q"
       ],
@@ -1779,52 +1789,52 @@
   "internal_index": {
     "breakdown": {
       "DAY": {
-        "contribution": 12.6,
+        "contribution": 8.4,
         "key": "DAY",
         "name": "夫妻宫互动",
         "score": 42.0,
-        "weight": 0.3
+        "weight": 0.2
       },
       "FRICTION": {
-        "contribution": 10.65,
+        "contribution": 12.07,
         "key": "FRICTION",
         "name": "外围摩擦",
         "score": 71.0,
-        "weight": 0.15
+        "weight": 0.17
       },
       "MONTH_STRUCT": {
-        "contribution": 5.6,
+        "contribution": 7.84,
         "key": "MONTH_STRUCT",
         "name": "月柱互助（事业与生活）",
         "score": 56.0,
-        "weight": 0.1
+        "weight": 0.14
       },
       "SUPPLY": {
-        "contribution": 15.28,
+        "contribution": 14.05,
         "key": "SUPPLY",
         "name": "五行供需",
         "score": 61.1,
-        "weight": 0.25
+        "weight": 0.23
       },
       "TONE": {
-        "contribution": 14.0,
+        "contribution": 18.2,
         "key": "TONE",
         "name": "日主互动基调",
         "score": 70.0,
-        "weight": 0.2
+        "weight": 0.26
       }
     },
     "note": "五维盘面结构加权的 0—100 初筛参考分；无 A/B/C 档，不代表成功率或现实结局。",
     "plan": "A",
     "rule_id": "M-W",
-    "rule_version": "marriage-2.0",
-    "total": 58.1,
+    "rule_version": "marriage-2.1",
+    "total": 60.6,
     "weights": {
-      "DAY": 0.3,
-      "FRICTION": 0.15,
-      "MONTH_STRUCT": 0.1,
-      "SUPPLY": 0.25,
-      "TONE": 0.2
+      "DAY": 0.2,
+      "FRICTION": 0.17,
+      "MONTH_STRUCT": 0.14,
+      "SUPPLY": 0.23,
+      "TONE": 0.26
     }
   },
   "meta": {
@@ -1843,12 +1853,12 @@
       "dimensions": {
         "label": "D1—D9a 与 D6—D8",
         "source": "partner_engine",
-        "version": "0.7.13"
+        "version": "0.8.0"
       },
       "marriage": {
         "label": "婚恋合盘（双人合盘 / 我的婚姻底色）",
         "source": "partner_engine",
-        "version": "marriage-2.0"
+        "version": "marriage-2.1"
       },
       "pillars": {
         "label": "四柱 / 藏干 / 十神",
@@ -1861,7 +1871,7 @@
         "version": "bazixiyong@vendor"
       }
     },
-    "engine_version": "0.7.13",
+    "engine_version": "0.8.0",
     "entry": "couple",
     "input_digest_sha256": "65dbd98e7fd478f99aab86af7fb3498a565f31a0b7bc9edf44c22bb0e4a2d893",
     "input_snapshot": {
@@ -1918,8 +1928,8 @@
         "include_future": true
       }
     },
-    "marriage_spec_version": "v1.4",
-    "marriage_version": "marriage-2.0",
+    "marriage_spec_version": "v1.5",
+    "marriage_version": "marriage-2.1",
     "mode": "marriage",
     "rule_version": "1.8.0",
     "spec_version": "v1.7"
@@ -1928,7 +1938,7 @@
   "note": "示例：准备谈婚论嫁，目前异地。",
   "notes": [
     "已启用：传统参考（男命看财、女命看官杀），仅作 L2 辅助叙事，不计分、不进入议题观察。",
-    "marriage-2.0：合盘倾向分为五维盘面结构初筛参考（0—100，不设 A/B/C 档）；五维结构观察 + 关系议题观察 + 现实确认问题。",
+    "marriage-2.1：合盘倾向分为五维盘面结构初筛参考（0—100，不设 A/B/C 档）；五维结构观察 + 关系议题观察 + 现实确认问题。",
     "置信度 CL2：A：出生地按城市「徐州」中心经度 117.28°E 估算真太阳时（城市推定，CL2）；A：距时辰边界 10.9 分钟（≤15）：时柱双解提示，建议核对精确出生时间；A：距节气边界 19.8 小时（≤24）：年柱/月柱双解提示，建议复核交节时刻 等"
   ],
   "observation_card": {
@@ -1958,11 +1968,11 @@
   "ok": true,
   "param_registry": [
     {
-      "basis": "v1.3/v1.4 评审口径；双人合盘展示初筛比较分，权重不冻结，先做敏感性审计",
-      "calibration_status": "基线待敏感性审计",
+      "basis": "v1.5 信息量重估：无真实关系结果标签，权重只按维度自身离散度与独立性分配，不宣称为预测效度校准",
+      "calibration_status": "已按信息量重估，仍待真实效标复核",
       "id": "M-W",
       "name": "五维权重（合盘倾向分）",
-      "value": "当前对外采用 A 基线：DAY 30% / SUPPLY 25% / TONE 20% / FRICTION 15% / MONTH_STRUCT 10%；B 均衡 25/25/20/20/10 与 C 供需优先 25/30/20/15/10 仅登记用于敏感性审计"
+      "value": "v2.1 信息量重估后 A 基线：DAY 20% / SUPPLY 23% / TONE 26% / FRICTION 17% / MONTH_STRUCT 14%；B 均衡 20/20/20/20/20 与 C 结构/供需优先 24/28/22/15/11 仅登记用于敏感性审计；依据 N=3000 随机盘五维近独立（最大 |r|≈0.03），按各维实测 SD 等比取整（TONE 13.7 / SUPPLY 11.9 / DAY 10.3 / FRICTION 8.8 / MONTH_STRUCT 7.9）"
     },
     {
       "basis": "v1.4 §3.2—3.3；不再使用固定优先级；完整三合 / 三刑仅跨盘叙事不计分",
@@ -1983,14 +1993,14 @@
       "calibration_status": "待复算评审",
       "id": "M-TONE-01",
       "name": "日主互动基调",
-      "value": "五合 78 / 相生 70 / 同气 60 / 相克 50 / 相冲 40；相冲仅甲庚、乙辛、丙壬、丁癸"
+      "value": "五合 78 / 相生 70 / 同气 60 / 相克 42 / 相冲 36；相冲仅甲庚、乙辛、丙壬、丁癸；相克与中性分离"
     },
     {
       "basis": "天干相冲流派口径不统一，设为可配置项",
       "calibration_status": "待评审确认",
       "id": "M-STEM-CHONG",
       "name": "天干相冲开关",
-      "value": "M-STEM-CHONG-ENABLED 默认 true；关闭时甲庚 / 乙辛 / 丙壬 / 丁癸归相克（50）"
+      "value": "M-STEM-CHONG-ENABLED 默认 true；关闭时甲庚 / 乙辛 / 丙壬 / 丁癸归相克（42）"
     },
     {
       "basis": "传统四柱合婚同类柱相配；日干×日干归 TONE、日支×日支归 DAY，月×月归 MONTH_STRUCT，不重复计分；移除无直接经典依据的日×月 / 月×日交叉；取消喜忌修正",
@@ -2005,6 +2015,13 @@
       "id": "M-MONTH-01",
       "name": "月柱互助（事业与生活）",
       "value": "月×月直接相配：0.7 × 月支结构分 + 0.3 × 月干结构分；不读喜忌 / 得令；解释为事业节奏、资源协作与家庭生活互助线索"
+    },
+    {
+      "basis": "v1.5 分区细化：保留原 35 / 65 两端，拆分中间段；总分旧 45—58 覆盖约 75% 样本，拆成 4 档提高标签区分度",
+      "calibration_status": "标签分区，不改五维公式",
+      "id": "M-ZONE-01",
+      "name": "维度内 5 档分区 + 总分 7 档分区",
+      "value": "维度分区（只影响标签/报告解释，不改分数）：结构维 DAY/FRICTION/MONTH_STRUCT：≥65 明显偏合 / 55—65 偏合 / 45—55 混合或中性 / 35—45 偏冲 / <35 明显偏冲；TONE：≥65 明显偏合 / 55—65 偏合 / 45—55 中性 / 40—45 偏冲 / <40 明显偏冲；SUPPLY：≥65 明显互益 / 55—65 轻度互益 / 45—55 中性 / 35—45 轻度偏耗 / <35 明显偏耗；总分 7 档：≥62 互补偏多 / 58—62 偏互补 / 55—58 略偏互补 / 52—55 中性均衡 / 49—52 略偏磨合 / 45—49 偏磨合 / <45 张力偏多"
     },
     {
       "basis": "v1.4 §4；取消关系窗口分与配偶星计分",
@@ -2218,7 +2235,7 @@
         "own_relations_scope": "year_month_hour",
         "own_relations_text": "与年支午自刑、与时支卯相破",
         "rule_id": "M-SPOUSE-01",
-        "rule_version": "marriage-2.0",
+        "rule_version": "marriage-2.1",
         "secondary": [
           "正印"
         ],
@@ -2415,7 +2432,7 @@
         "own_relations_scope": "year_month_hour",
         "own_relations_text": "与年支辰六害、与月支亥半合、与时支未半合",
         "rule_id": "M-SPOUSE-01",
-        "rule_version": "marriage-2.0",
+        "rule_version": "marriage-2.1",
         "secondary": [],
         "summary": "日支（夫妻宫）卯，本气藏干 乙 为七杀：强吸引与担当；容易被有决断力、能扛事的人吸引，也需要确认对方是否会给你稳定感与尊重。"
       },
@@ -2506,10 +2523,12 @@
         }
       ],
       "rule_id": "M-DAY-01",
-      "rule_version": "marriage-2.0",
+      "rule_version": "marriage-2.1",
       "score": 42.0,
       "subtype": "冲刑类信号为主",
-      "weight": 0.3
+      "weight": 0.2,
+      "zone_key": "mild_negative",
+      "zone_label": "偏冲"
     },
     "DAY_NARRATIVE": {
       "day_branch_detail": "相破（-8）",
@@ -2517,7 +2536,7 @@
       "label": "生中有磨",
       "note": "组合标签仅作叙事，不进入五维计分。",
       "rule_id": "M-DAY-NARRATIVE",
-      "rule_version": "marriage-2.0",
+      "rule_version": "marriage-2.1",
       "stem_relation": "相生"
     },
     "FRICTION": {
@@ -2526,7 +2545,7 @@
       "detail": "年柱×年柱 +20（权重 50%）；时柱×时柱 +22（权重 50%）",
       "formula": "FRICTION = clamp(50 + 0.50×o(年,年) + 0.50×o(时,时), 0, 100)",
       "key": "FRICTION",
-      "label": "合类偏多",
+      "label": "明显偏合",
       "name": "外围摩擦",
       "note": "传统四柱合婚为同类柱相配（年×年、月×月、日×日、时×时）；日干×日干归入日主互动（TONE）、日支×日支归入夫妻宫互动（DAY），月×月单列月柱互助（MONTH_STRUCT），本维度只保留年×年（原生家庭、成长背景）与时×时（未来规划、私人空间），不重复计分；日×月 / 月×日交叉无直接经典依据，已移除。不读取喜用 / 忌神 / 旺衰。",
       "pairs": [
@@ -2598,11 +2617,13 @@
         }
       ],
       "rule_id": "M-FRICTION-01",
-      "rule_version": "marriage-2.0",
+      "rule_version": "marriage-2.1",
       "score": 71.0,
-      "subtype": "合类偏多",
-      "weight": 0.15,
-      "weighted_shift": 21.0
+      "subtype": "明显偏合",
+      "weight": 0.17,
+      "weighted_shift": 21.0,
+      "zone_key": "strong_positive",
+      "zone_label": "明显偏合"
     },
     "GLOBAL_PATTERNS": [
       {
@@ -2617,7 +2638,7 @@
       "detail": "月支 辰—亥：+0 → 50.0；月干 庚—癸：相生（+20）→ 70.0；0.7×50.0+0.3×70.0=56.0",
       "formula": "MONTH_STRUCT = 0.7 × month_branch_score + 0.3 × month_stem_score",
       "key": "MONTH_STRUCT",
-      "label": "混合或中性",
+      "label": "偏合",
       "month_branch_relations": [
         {
           "chars": "辰-亥",
@@ -2635,10 +2656,12 @@
       "name": "月柱互助（事业与生活）",
       "note": "月柱×月柱是传统四柱合婚的同类柱相配；现代转译为事业节奏、资源协作与家庭生活安排的互助线索，不代表现实事业能力、收入或必然旺夫 / 旺妻。月支 / 月干复用日支 / 日干结构映射仅为工程统一赋值，不代表理论上与日柱等价。",
       "rule_id": "M-MONTH-01",
-      "rule_version": "marriage-2.0",
+      "rule_version": "marriage-2.1",
       "score": 56.0,
-      "subtype": "混合或中性",
-      "weight": 0.1
+      "subtype": "偏合",
+      "weight": 0.14,
+      "zone_key": "mild_positive",
+      "zone_label": "偏合"
     },
     "SUPPLY": {
       "P_A": {
@@ -2684,7 +2707,7 @@
       "label": "双向互益",
       "name": "五行供需",
       "rule_id": "M-SUPPLY-01",
-      "rule_version": "marriage-2.0",
+      "rule_version": "marriage-2.1",
       "score": 61.1,
       "subtype": "双向互益",
       "views": {
@@ -2797,7 +2820,9 @@
           ]
         }
       },
-      "weight": 0.25
+      "weight": 0.23,
+      "zone_key": "mild_positive",
+      "zone_label": "轻度互益"
     },
     "TONE": {
       "available": true,
@@ -2814,12 +2839,14 @@
       "label": "相生",
       "name": "日主互动基调",
       "rule_id": "M-TONE-01",
-      "rule_version": "marriage-2.0",
+      "rule_version": "marriage-2.1",
       "score": 70.0,
       "stem_offset": 20.0,
       "stem_relation": "相生",
       "subtype": "相生",
-      "weight": 0.2
+      "weight": 0.26,
+      "zone_key": "strong_positive",
+      "zone_label": "明显偏合"
     },
     "TONE_TG": {
       "A_sees_B": {
@@ -2845,7 +2872,7 @@
     "name": "未来 5 年关系议题观察",
     "note": "只做结构性议题活跃度与双方同步度观察，不评分、不预测结婚 / 分手，不使用配偶星与喜忌计分。",
     "rule_id": "M-ACTIVITY-01",
-    "rule_version": "marriage-2.0",
+    "rule_version": "marriage-2.1",
     "summary": "2026 中活跃 / 双方同时活跃；2027 中活跃 / 双方同时活跃；2028 低活跃 / 无明显引动；2029 中活跃 / 单方活跃；2030 中活跃 / 双方同时活跃",
     "thresholds": {
       "low_max": 1,
@@ -3032,7 +3059,7 @@
   "rule_registry": [
     {
       "calculation_enabled": true,
-      "effective_version": "marriage-2.0",
+      "effective_version": "marriage-2.1",
       "input_deps": [
         "day_zhi"
       ],
@@ -3043,7 +3070,7 @@
     },
     {
       "calculation_enabled": true,
-      "effective_version": "marriage-2.0",
+      "effective_version": "marriage-2.1",
       "input_deps": [
         "pillars_all",
         "hour_gan",
@@ -3058,7 +3085,7 @@
     },
     {
       "calculation_enabled": true,
-      "effective_version": "marriage-2.0",
+      "effective_version": "marriage-2.1",
       "input_deps": [
         "day_gan"
       ],
@@ -3070,7 +3097,7 @@
     },
     {
       "calculation_enabled": true,
-      "effective_version": "marriage-2.0",
+      "effective_version": "marriage-2.1",
       "input_deps": [
         "year_ganzhi",
         "hour_gan",
@@ -3084,7 +3111,7 @@
     },
     {
       "calculation_enabled": true,
-      "effective_version": "marriage-2.0",
+      "effective_version": "marriage-2.1",
       "input_deps": [
         "month_gan",
         "month_zhi"
@@ -3096,7 +3123,7 @@
     },
     {
       "calculation_enabled": true,
-      "effective_version": "marriage-2.0",
+      "effective_version": "marriage-2.1",
       "input_deps": [
         "year_ganzhi",
         "day_zhi",
@@ -3110,7 +3137,7 @@
     },
     {
       "calculation_enabled": true,
-      "effective_version": "marriage-2.0",
+      "effective_version": "marriage-2.1",
       "input_deps": [
         "year_ganzhi",
         "day_zhi",
@@ -3124,7 +3151,7 @@
     },
     {
       "calculation_enabled": true,
-      "effective_version": "marriage-2.0",
+      "effective_version": "marriage-2.1",
       "input_deps": [
         "day_zhi",
         "year_zhi",
@@ -3135,7 +3162,7 @@
     },
     {
       "calculation_enabled": true,
-      "effective_version": "marriage-2.0",
+      "effective_version": "marriage-2.1",
       "input_deps": [
         "day_gan",
         "day_zhi"
@@ -3145,7 +3172,7 @@
     },
     {
       "calculation_enabled": true,
-      "effective_version": "marriage-2.0",
+      "effective_version": "marriage-2.1",
       "input_deps": [
         "pillars_all",
         "hour_gan",
@@ -3159,7 +3186,7 @@
     },
     {
       "calculation_enabled": true,
-      "effective_version": "marriage-2.0",
+      "effective_version": "marriage-2.1",
       "input_deps": [
         "pillars_all",
         "hour_gan",
@@ -3171,7 +3198,7 @@
     },
     {
       "calculation_enabled": true,
-      "effective_version": "marriage-2.0",
+      "effective_version": "marriage-2.1",
       "input_deps": [
         "day_gan",
         "day_zhi",
@@ -3186,7 +3213,7 @@
     },
     {
       "calculation_enabled": true,
-      "effective_version": "marriage-2.0",
+      "effective_version": "marriage-2.1",
       "input_deps": [
         "day_gan",
         "day_zhi",
@@ -3199,7 +3226,7 @@
     },
     {
       "calculation_enabled": true,
-      "effective_version": "marriage-2.0",
+      "effective_version": "marriage-2.1",
       "input_deps": [
         "year_zhi",
         "month_zhi",
@@ -3212,7 +3239,7 @@
     },
     {
       "calculation_enabled": true,
-      "effective_version": "marriage-2.0",
+      "effective_version": "marriage-2.1",
       "input_deps": [
         "five_dimensions"
       ],
@@ -3284,43 +3311,43 @@
     }
   ],
   "score": {
-    "band": "中性偏顺",
-    "band_key": "mid_high",
+    "band": "偏互补",
+    "band_key": "lean_high",
     "breakdown": {
       "DAY": {
-        "contribution": 12.6,
+        "contribution": 8.4,
         "key": "DAY",
         "name": "夫妻宫互动",
         "score": 42.0,
-        "weight": 0.3
+        "weight": 0.2
       },
       "FRICTION": {
-        "contribution": 10.65,
+        "contribution": 12.07,
         "key": "FRICTION",
         "name": "外围摩擦",
         "score": 71.0,
-        "weight": 0.15
+        "weight": 0.17
       },
       "MONTH_STRUCT": {
-        "contribution": 5.6,
+        "contribution": 7.84,
         "key": "MONTH_STRUCT",
         "name": "月柱互助（事业与生活）",
         "score": 56.0,
-        "weight": 0.1
+        "weight": 0.14
       },
       "SUPPLY": {
-        "contribution": 15.28,
+        "contribution": 14.05,
         "key": "SUPPLY",
         "name": "五行供需",
         "score": 61.1,
-        "weight": 0.25
+        "weight": 0.23
       },
       "TONE": {
-        "contribution": 14.0,
+        "contribution": 18.2,
         "key": "TONE",
         "name": "日主互动基调",
         "score": 70.0,
-        "weight": 0.2
+        "weight": 0.26
       }
     },
     "label": "合盘倾向分",
@@ -3328,25 +3355,25 @@
     "note": "按五维盘面结构加权的 0—100 初筛参考分，便于初期筛选与横向比较；不是婚姻成功率，也不是任何一方的个人评分。",
     "plan": "A",
     "position": {
-      "band": "P70–P80",
+      "band": "P80–P90",
       "direction": "higher_better",
-      "label": "中等偏上",
-      "mean": 54.06,
+      "label": "相对靠前",
+      "mean": 54.28,
       "n": 800,
       "note": "参考分位来自固定种子的随机构造样本（工程参照，不是人群统计，也不作结果预测）",
-      "percentile": 77.6,
-      "raw_percentile": 77.6,
-      "reference_version": "marriage-ref-2026.3",
-      "sd": 5.1
+      "percentile": 88.0,
+      "raw_percentile": 88.0,
+      "reference_version": "marriage-ref-2026.4",
+      "sd": 5.3
     },
-    "summary": "盘面有互补也有磨合点，适合继续接触并围绕低分维度核验。",
-    "total": 58.1,
+    "summary": "盘面互补略多于磨合点，可继续接触，重点核验低分维度。",
+    "total": 60.6,
     "weights": {
-      "DAY": 0.3,
-      "FRICTION": 0.15,
-      "MONTH_STRUCT": 0.1,
-      "SUPPLY": 0.25,
-      "TONE": 0.2
+      "DAY": 0.2,
+      "FRICTION": 0.17,
+      "MONTH_STRUCT": 0.14,
+      "SUPPLY": 0.23,
+      "TONE": 0.26
     }
   },
   "score_suppressed": false,
@@ -3395,7 +3422,7 @@
       "own_relations_scope": "year_month_hour",
       "own_relations_text": "与年支午自刑、与时支卯相破",
       "rule_id": "M-SPOUSE-01",
-      "rule_version": "marriage-2.0",
+      "rule_version": "marriage-2.1",
       "secondary": [
         "正印"
       ],
@@ -3443,7 +3470,7 @@
       "own_relations_scope": "year_month_hour",
       "own_relations_text": "与年支辰六害、与月支亥半合、与时支未半合",
       "rule_id": "M-SPOUSE-01",
-      "rule_version": "marriage-2.0",
+      "rule_version": "marriage-2.1",
       "secondary": [],
       "summary": "日支（夫妻宫）卯，本气藏干 乙 为七杀：强吸引与担当；容易被有决断力、能扛事的人吸引，也需要确认对方是否会给你稳定感与尊重。"
     }

@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""婚恋合盘模式（marriage-2.0 / 规格 v1.4）测试。
+"""婚恋合盘模式（marriage-2.1 / 规格 v1.5）测试。
 
 覆盖：五维规则向量、跨维独立性、A/B 对称、未来 5 年议题活跃度/同步度、
 CL3 静态门控 + 12 时辰变形回归 + 补时辰 diff、依据账本 v2、报告与 CLI。
@@ -23,10 +23,10 @@ from partner_engine.marriage_dimensions import (
     branch_score_v2, day_dimension_v2, day_pillar_narrative, friction_dimension_v2, global_branch_patterns,
     marriage_activity_couple, marriage_activity_single, month_struct_dimension_v2,
     rule_allowed_in_cl3, spouse_palace, stem_relation_v2, supply_dimension_v2,
-    ten_god_stance, tone_dimension_v2,
+    score_zone, ten_god_stance, tone_dimension_v2,
 )
 from partner_engine.behavior_profile import behavior_tendencies
-from partner_engine.marriage_engine import analyze_marriage, marriage_cl3_diff
+from partner_engine.marriage_engine import SCORE_BANDS, _score_band, analyze_marriage, marriage_cl3_diff
 from partner_engine.marriage_profiles import (
     BANNED_WORDS, DISCLAIMERS, MARRIAGE_PARAM_REGISTRY, MARRIAGE_RULE_REGISTRY, PAIR_TOPIC,
 )
@@ -125,8 +125,8 @@ def test_global_branch_patterns_narrative_only():
 # 2. TONE：天干映射、相冲可配置、对称
 # ---------------------------------------------------------------------------
 @pytest.mark.parametrize("a,b,expected", [("甲", "己", 78.0), ("甲", "丙", 70.0), ("甲", "甲", 60.0),
-                                          ("甲", "戊", 50.0), ("甲", "庚", 40.0),
-                                          ("乙", "辛", 40.0), ("丙", "壬", 40.0), ("丁", "癸", 40.0)])
+                                          ("甲", "戊", 42.0), ("甲", "庚", 36.0),
+                                          ("乙", "辛", 36.0), ("丙", "壬", 36.0), ("丁", "癸", 36.0)])
 def test_tone_vectors(a, b, expected):
     ca, cb = _chart(a), _chart(b)
     d = tone_dimension_v2(ca, cb)
@@ -136,13 +136,13 @@ def test_tone_vectors(a, b, expected):
 
 def test_tone_chong_switch():
     d = tone_dimension_v2(_chart("甲"), _chart("庚"), chong_enabled=False)
-    assert d["stem_relation"] == "相克" and d["score"] == 50.0
+    assert d["stem_relation"] == "相克" and d["score"] == 42.0
     assert stem_relation_v2("甲", "庚", chong_enabled=True)["type"] == "相冲"
     for x, y in (("乙", "辛"), ("丙", "壬"), ("丁", "癸")):
         off = stem_relation_v2(x, y, chong_enabled=False)
-        assert off["type"] == "相克" and off["score"] == 50.0
+        assert off["type"] == "相克" and off["score"] == 42.0
         on = stem_relation_v2(x, y, chong_enabled=True)
-        assert on["type"] == "相冲" and on["score"] == 40.0
+        assert on["type"] == "相冲" and on["score"] == 36.0
 
 
 # ---------------------------------------------------------------------------
@@ -444,11 +444,11 @@ def test_couple_sample_basic_v2():
     assert sc["plan"] == "A" and sc["weights"] == K.MARRIAGE_WEIGHTS
     assert sc["band"] and sc["summary"] and "不是婚姻成功率" in sc["note"]
     pos = sc["position"]
-    assert pos["band"] == "P70–P80" and pos["percentile"] == 77.6 and pos["n"] == 800
-    assert pos["direction"] == "higher_better" and pos["reference_version"] == "marriage-ref-2026.3"
+    assert pos["band"] == "P80–P90" and pos["percentile"] == 88.0 and pos["n"] == 800
+    assert pos["direction"] == "higher_better" and pos["reference_version"] == "marriage-ref-2026.4"
     idx = r["internal_index"]
     assert idx["plan"] == "A" and idx["weights"] == K.MARRIAGE_WEIGHTS
-    assert idx["weights"] == {"DAY": 0.30, "SUPPLY": 0.25, "TONE": 0.20, "FRICTION": 0.15, "MONTH_STRUCT": 0.10}
+    assert idx["weights"] == {"DAY": 0.20, "SUPPLY": 0.23, "TONE": 0.26, "FRICTION": 0.17, "MONTH_STRUCT": 0.14}
     assert 0 <= idx["total"] <= 100
     assert set(r["dimensions"]) == {"DAY", "SUPPLY", "TONE", "FRICTION", "MONTH_STRUCT"}
     for d in r["dimensions"].values():
@@ -597,9 +597,9 @@ def test_future_flag_parsing_and_disabled_report_wording():
 def test_couple_internal_index_formula():
     r = analyze_marriage(_couple_input())
     dims = r["dimensions"]
-    expected = round(0.30 * dims["DAY"]["score"] + 0.25 * dims["SUPPLY"]["score"] +
-                     0.20 * dims["TONE"]["score"] + 0.15 * dims["FRICTION"]["score"] +
-                     0.10 * dims["MONTH_STRUCT"]["score"] + 1e-9, 1)
+    expected = round(0.20 * dims["DAY"]["score"] + 0.23 * dims["SUPPLY"]["score"] +
+                     0.26 * dims["TONE"]["score"] + 0.17 * dims["FRICTION"]["score"] +
+                     0.14 * dims["MONTH_STRUCT"]["score"] + 1e-9, 1)
     assert r["internal_index"]["total"] == pytest.approx(expected, abs=0.05)
     # 三套权重方案登记：A/B/C 各自和为 1
     for plan, w in K.MARRIAGE_WEIGHT_PLANS.items():
@@ -822,6 +822,42 @@ def test_self_deterministic_and_note_not_affect():
 # ---------------------------------------------------------------------------
 # 10. 报告：章节 / 无总分 / 无禁用词 / 无 Python 字面量
 # ---------------------------------------------------------------------------
+def test_v21_zone_labels_and_band_partitions():
+    """v2.1：维度内 5 档分区 + 总分 7 档分区；只改标签，不改公式。"""
+    from partner_engine import constants as KK
+    assert KK.MARRIAGE_WEIGHTS == {"DAY": 0.20, "SUPPLY": 0.23, "TONE": 0.26, "FRICTION": 0.17, "MONTH_STRUCT": 0.14}
+    # 维度分区边界：结构维 65/55/45/35；TONE 65/55/45/40；SUPPLY 65/55/45/35
+    assert score_zone(65, "structure") == ("strong_positive", "明显偏合")
+    assert score_zone(64.9, "structure") == ("mild_positive", "偏合")
+    assert score_zone(55, "structure") == ("mild_positive", "偏合")
+    assert score_zone(54.9, "structure") == ("neutral", "混合或中性")
+    assert score_zone(45, "structure") == ("neutral", "混合或中性")
+    assert score_zone(44.9, "structure") == ("mild_negative", "偏冲")
+    assert score_zone(35, "structure") == ("mild_negative", "偏冲")
+    assert score_zone(34.9, "structure") == ("strong_negative", "明显偏冲")
+    assert score_zone(42, "tone") == ("mild_negative", "偏冲")
+    assert score_zone(36, "tone") == ("strong_negative", "明显偏冲")
+    assert score_zone(60, "tone") == ("mild_positive", "偏合")
+    assert score_zone(50, "supply") == ("neutral", "中性")
+    assert score_zone(66, "supply") == ("strong_positive", "明显互益")
+    assert score_zone(34, "supply") == ("strong_negative", "明显偏耗")
+    # 总分 7 档边界
+    assert [b[1] for b in SCORE_BANDS] == ["high", "lean_high", "slight_high", "balanced", "slight_low", "lean_low", "low"]
+    cases = [(62, "high"), (61.9, "lean_high"), (58, "lean_high"), (57.9, "slight_high"),
+             (55, "slight_high"), (54.9, "balanced"), (52, "balanced"), (51.9, "slight_low"),
+             (49, "slight_low"), (48.9, "lean_low"), (45, "lean_low"), (44.9, "low")]
+    for total, key in cases:
+        assert _score_band(total)["key"] == key, (total, key)
+    # 维度结果与报告展示分区标签/新权重
+    r = analyze_marriage(_couple_input())
+    for k, d in r["dimensions"].items():
+        assert d.get("zone_key") and d.get("zone_label"), k
+    md = render_marriage_markdown(r)
+    assert "分区" in md and "五维权重" in md
+    assert "夫妻宫 20% / 五行供需 23% / 日主互动 26% / 外围摩擦 17% / 月柱互助 14%" in md
+    assert "78 / 70 / 60 / 42 / 36" in md and "78 / 70 / 60 / 50 / 40" not in md
+
+
 def test_couple_report_sections_and_no_banned_words():
     r = analyze_marriage(_couple_input())
     md = render_marriage_markdown(r)
@@ -830,7 +866,7 @@ def test_couple_report_sections_and_no_banned_words():
                 "## 7 月柱互助（MONTH_STRUCT）", "## 9 未来 5 年关系议题观察（活跃度 + 双方同步度）",
                 "## 11 相处建议与核验清单", "## 12 方法与边界", "## 13 附录：依据账本"):
         assert sec in md, sec
-    assert "marriage-2.0" in md
+    assert "marriage-2.1" in md
     assert all("marriage-1.0" not in line or "M-LEGACY" in line for line in md.splitlines())
     assert "综合倾向分" not in md and "上等婚" not in md
     _assert_no_banned(_strip_disclaimers(md))
@@ -841,7 +877,7 @@ def test_couple_report_conclusion_first_and_footnote():
     r = analyze_marriage(_couple_input())
     md = render_marriage_markdown(r)
     sec1 = md.split("## 2 双方命盘摘要")[0]
-    assert "**合盘倾向分**：**58.1 / 100**" in sec1
+    assert "**合盘倾向分**：**60.6 / 100**" in sec1
     assert sec1.index("合盘倾向分") < sec1.index("关系观察卡") < sec1.index("置信度")
     for old in ("- **模型**", "- **对外边界**", "- **它不是**", "**关系观察卡（不是关系评分）**"):
         assert old not in sec1, old
@@ -858,7 +894,7 @@ def test_self_report_sections_and_no_banned_words():
                 "## 6 未来 5 年关系议题观察", "## 7 自我观察卡：现实确认问题",
                 "## 9 方法与边界", "## 10 附录：依据账本"):
         assert sec in md, sec
-    assert "marriage-2.0" in md
+    assert "marriage-2.1" in md
     assert all("marriage-1.0" not in line or "M-LEGACY" in line for line in md.splitlines())
     _assert_no_banned(_strip_disclaimers(md))
     assert "None" not in md and "{'" not in md
@@ -981,26 +1017,26 @@ def test_self_evidence_ledger_and_question_types():
 # 13. 版本 / 参数 / CL4 / 拒出 / CLI
 # ---------------------------------------------------------------------------
 def test_versions_and_registry():
-    assert partner_engine.__version__ == "0.7.13"
-    assert K.ENGINE_VERSION == "0.7.13"
-    assert K.MARRIAGE_VERSION == "marriage-2.0" == partner_engine.MARRIAGE_VERSION
-    assert K.MARRIAGE_SPEC_VERSION == "v1.4"
-    assert len(MARRIAGE_PARAM_REGISTRY) == 14
+    assert partner_engine.__version__ == "0.8.0"
+    assert K.ENGINE_VERSION == "0.8.0"
+    assert K.MARRIAGE_VERSION == "marriage-2.1" == partner_engine.MARRIAGE_VERSION
+    assert K.MARRIAGE_SPEC_VERSION == "v1.5"
+    assert len(MARRIAGE_PARAM_REGISTRY) == 15
     assert len(DISCLAIMERS) == 6
     r = analyze_marriage(_cl1_couple_input())
-    assert r["meta"]["engine_version"] == "0.7.13" and r["meta"]["marriage_version"] == "marriage-2.0"
-    assert r["meta"]["marriage_spec_version"] == "v1.4"
-    assert len(r["param_registry"]) == 14 and len(r["disclaimers"]) == 6
+    assert r["meta"]["engine_version"] == "0.8.0" and r["meta"]["marriage_version"] == "marriage-2.1"
+    assert r["meta"]["marriage_spec_version"] == "v1.5"
+    assert len(r["param_registry"]) == 15 and len(r["disclaimers"]) == 6
     assert len(r["rule_registry"]) == len(MARRIAGE_RULE_REGISTRY) == 21
     for rule in r["rule_registry"]:
         for f in ("rule_id", "effective_version", "calculation_enabled", "input_deps", "parameters"):
             assert f in rule, f
-    assert {x["effective_version"] for x in r["rule_registry"]} == {"marriage-2.0", "marriage-1.0"}
+    assert {x["effective_version"] for x in r["rule_registry"]} == {"marriage-2.1", "marriage-1.0"}
     assert {x["rule_id"] for x in r["rule_registry"] if not x["calculation_enabled"]} == {
         "M-LEGACY-D1", "M-LEGACY-D4", "M-LEGACY-D5", "M-LEGACY-D6", "M-LEGACY-WINDOW", "M-LEGACY-SUPERSTAR"}
     assert {p["id"] for p in r["param_registry"]} >= {
         "M-W", "M-DAY-01", "M-SUPPLY-01", "M-TONE-01", "M-STEM-CHONG", "M-FRICTION-01",
-        "M-MONTH-01", "M-ACTIVITY-01", "M-ACTIVITY-Y", "M-STAR", "M-CL3", "M-CONSENT", "M-COMPARE", "M-MININFO"}
+        "M-MONTH-01", "M-ZONE-01", "M-ACTIVITY-01", "M-ACTIVITY-Y", "M-STAR", "M-CL3", "M-CONSENT", "M-COMPARE", "M-MININFO"}
 
 
 def test_cl4_missing_birth_and_invalid_year():
@@ -1027,9 +1063,9 @@ def test_cli_marriage_subcommand(tmp_path):
                         "-i", "examples/sample_marriage_couple_input.json", "-j", str(out_j), "-m", str(out_m)],
                        capture_output=True, text=True, check=False)
     assert p.returncode == 0, p.stderr
-    assert "marriage=marriage-2.0" in p.stdout and "合盘倾向分" in p.stdout
+    assert "marriage=marriage-2.1" in p.stdout and "合盘倾向分" in p.stdout
     data = json.loads(out_j.read_text(encoding="utf-8"))
-    assert data["ok"] is True and data["score"]["total"] == 58.1
+    assert data["ok"] is True and data["score"]["total"] == 60.6
     assert "## 1 合盘速览" in out_m.read_text(encoding="utf-8")
 
 
@@ -1231,7 +1267,7 @@ def test_rule_registry_matches_gate_and_registry_shape():
         if r["effective_version"] == "marriage-1.0":
             assert r["calculation_enabled"] is False and rid.startswith("M-LEGACY")
         else:
-            assert r["effective_version"] == "marriage-2.0" and r["calculation_enabled"] is True
+            assert r["effective_version"] == "marriage-2.1" and r["calculation_enabled"] is True
     active = {rid for rid, r in reg.items() if r["calculation_enabled"]}
     assert active == {
         "M-DAY-01", "M-SUPPLY-01", "M-TONE-01", "M-FRICTION-01", "M-MONTH-01",

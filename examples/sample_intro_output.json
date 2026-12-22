@@ -17,7 +17,7 @@
       "安排小范围试合作，观察承诺兑现率与沟通方式"
     ]
   },
-  "calc_version": "0.7.13/intro-1.2",
+  "calc_version": "0.8.0/intro-1.2",
   "cautions": [
     "苏禾：劫财透干（且比劫偏重）：不适合无条件简单合伙 / 平均分配 — 先写股权成熟（vesting）、分红与退出规则；不接受书面规则时改项目制 / 顾问制，不做股权合伙"
   ],
@@ -40,7 +40,7 @@
     "party_a_authorized": true,
     "party_b_authorized": true
   },
-  "digest_sha256": "1383106980ed1765bfbe23fb814a18849042697a62116157ab0b481d5c4efde6",
+  "digest_sha256": "aaa913b2a893f32176d407ab67887b88c0e07a7319f838bf8e85afbee0db3538",
   "disclaimers": [
     "初筛仅基于双方八字盘面与五行十神结构，给出双人盘面倾向与行动提示，不是合作成功率预测。",
     "初筛不评价任何一方的人格、信用或能力高低，不产生单人评级、个人分、排名或淘汰结论。",
@@ -510,7 +510,7 @@
       "dimensions": {
         "label": "D1—D9a 与 D6—D8",
         "source": "partner_engine",
-        "version": "0.7.13"
+        "version": "0.8.0"
       },
       "intro": {
         "label": "初筛模式（初识期八字预览）",
@@ -525,7 +525,7 @@
       "six_directions": {
         "label": "六向 / D9a",
         "source": "partner_engine",
-        "version": "0.7.13"
+        "version": "0.8.0"
       },
       "wangshuai": {
         "label": "旺衰 / 喜用 / 忌神",
@@ -533,7 +533,7 @@
         "version": "bazixiyong@vendor"
       }
     },
-    "engine_version": "0.7.13",
+    "engine_version": "0.8.0",
     "input_digest_sha256": "3bbea4d40d49efee5a63aa79aa0714ba52ed1157147b91739b5158740cb51409",
     "input_snapshot": {
       "as_of_year": 2026,

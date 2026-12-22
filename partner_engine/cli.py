@@ -57,7 +57,7 @@ def main(argv: list[str] | None = None) -> int:
     rp.add_argument("--out-json", "-j", default=None)
     rp.add_argument("--out-md", "-m", default=None)
     rp.add_argument("--indent", type=int, default=2)
-    mp = sub.add_parser("marriage", help="婚恋合盘 marriage-2.0：双人五维观察 + 合盘倾向分，或我的婚姻底色（无总分）")
+    mp = sub.add_parser("marriage", help="婚恋合盘 marriage-2.1：双人五维观察 + 合盘倾向分，或我的婚姻底色（无总分）")
     mp.add_argument("--input", "-i", required=True)
     mp.add_argument("--out-json", "-j", default=None)
     mp.add_argument("--out-md", "-m", default=None)

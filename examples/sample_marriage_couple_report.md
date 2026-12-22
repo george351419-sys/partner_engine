@@ -2,9 +2,9 @@
 
 ## 1 合盘速览
 
-- **合盘倾向分**：**58.1 / 100** · 中性偏顺；参考水位 **P70–P80**（约高于 78% 参考组合）
-- **一句话结论**：盘面有互补也有磨合点，适合继续接触并围绕低分维度核验。
-- **相对强项**：外围摩擦 71.0（合类偏多）｜**优先磨合**：夫妻宫互动 42.0（冲刑类信号为主）
+- **合盘倾向分**：**60.6 / 100** · 偏互补；参考水位 **P80–P90**（约高于 88% 参考组合）
+- **一句话结论**：盘面互补略多于磨合点，可继续接触，重点核验低分维度。
+- **相对强项**：外围摩擦 71.0（明显偏合）｜**优先磨合**：夫妻宫互动 42.0（偏冲）
 - **关系观察卡**：互补线索 3 条 · 待沟通议题 1 条 · 对话问题 3 个
 - **未来 5 年议题**：无高活跃年（详见第 9 章）
 
@@ -23,7 +23,7 @@
 2. 你们是否认真谈过未来 1—2 年的关系安排与彼此的责任边界？
 3. 当对方很强硬或很忙时，你是否仍感到被尊重、被告知？
 
-> marriage-2.0 · 五维盘面结构观察 · 置信度 中（CL2） · 关系阶段：准备结婚 / 谈婚论嫁 · 关系类型：异性关系 · 本次关注：为什么总吵 → 第 6—7 章、第 9—10 章（摩擦、月柱、议题与沟通核验）；未来几年 → 第 9 章（关系议题观察）
+> marriage-2.1 · 五维盘面结构观察 · 置信度 中（CL2） · 关系阶段：准备结婚 / 谈婚论嫁 · 关系类型：异性关系 · 本次关注：为什么总吵 → 第 6—7 章、第 9—10 章（摩擦、月柱、议题与沟通核验）；未来几年 → 第 9 章（关系议题观察）
 > 口径：合盘倾向分只作盘面结构初筛比较，不设 A/B/C 档，不是结婚成功率，也不判断去留；不评价任何人的人品、忠诚度或外貌。
 
 ## 2 双方命盘摘要
@@ -41,7 +41,7 @@
 | A | 林川 | 庚午 庚辰 庚午 己卯 | 庚金 | 午 | 身弱无根 | 木/火/土 | — |
 | B | 苏禾 | 戊辰 癸亥 己卯 辛未 | 己土 | 卯 | 中和偏弱 | 火/木/金 | — |
 
-- **算法规格**：v1.4；**婚恋口径**：marriage-2.0。
+- **算法规格**：v1.5；**婚恋口径**：marriage-2.1。
 - **伴侣星**：已启用：传统参考（男命看财、女命看官杀），仅作 L2 辅助叙事，不计分、不进入议题观察。
 ### A · 相处倾向假设
 
@@ -67,9 +67,9 @@
 
 ## 3 日主互动基调（TONE）
 
-- **结论**：相生（70.0）——庚—己：相生（+20）→ 70.0
+- **结论**：相生 · 明显偏合（70.0）——庚—己：相生（+20）→ 70.0
 - **公式**：TONE = 50 + stem_offset(stem_rel(A.day_gan, B.day_gan))
-- **三层区分**：结构类型 = 五合 / 相生 / 同气 / 相克 / 相冲；传统解释方向由 L2 假设表达；78 / 70 / 60 / 50 / 40 是产品内部排序值，不是传统理论分或统计。
+- **三层区分**：结构类型 = 五合 / 相生 / 同气 / 相克 / 相冲；传统解释方向由 L2 假设表达；78 / 70 / 60 / 42 / 36 是产品内部排序值（相克与中性分离、相冲更强），不是传统理论分或统计。
 - **天干相冲开关**：开启
 - **双向十神**：A 看 B：己 为 A 的正印；B 看 A：庚 为 B 的伤官
   - A 看 B：正印（照顾与包容）
@@ -79,7 +79,7 @@
 
 ## 4 夫妻宫互动（DAY）
 
-- **结论**：冲刑类信号为主（42.0）——日支 相破（-8）
+- **结论**：冲刑类信号为主 · 分区 偏冲（42.0）——日支 相破（-8）
 - **公式**：DAY = clamp(50 + clamp(Σ branch_offset, −22, +22), 0, 100)
 - **规则**：先穷举全部关系；完整三合 / 三刑需要三支齐全，只在跨盘结构叙事中检测，不进入 DAY 分。
 | 关系 | 分量 |
@@ -109,7 +109,7 @@
 
 ## 5 五行供需（SUPPLY）
 
-- **结论**：双向互益（61.1）
+- **结论**：双向互益 · 分区 轻度互益（61.1）
 - **公式**：W=目标方成熟五行能量占比（climate_energy_raw 归一，ΣW=1）；P∈{+1,0,−1}（喜用/中性/忌神）；以每行 20% 为中性基准，c(X→Y)=(W_X,喜用−W_X,忌神−基准差) 归一化；SUPPLY=50+50×(c_AB+c_BA)/2
 - **盘面事实**：c(A→B)=+0.2625（A 对 B），c(B→A)=+0.1825（B 对 A），S=+0.2225。
 - **范围**：W ∈ [0,1] 且 ΣW=1；P ∈ {+1,0,−1}；c ∈ [−1,+1]；SUPPLY ∈ [0,100]。
@@ -139,7 +139,7 @@
 
 ## 6 外围摩擦（FRICTION）
 
-- **结论**：合类偏多（71.0）
+- **结论**：明显偏合（71.0）
 - **公式**：FRICTION = clamp(50 + 0.50×o(年,年) + 0.50×o(时,时), 0, 100)
 - **范围**：只算年×年（50%）与时×时（50%）两组同类柱相配；日干×日干归入第 3 章日主互动基调（TONE）、日支×日支归入第 4 章夫妻宫互动（DAY），月×月归入第 7 章月柱互助（MONTH_STRUCT），不重复计分；日×月 / 月×日交叉无直接经典依据，已移除。
 - **边界**：传统四柱合婚为同类柱相配（年×年、月×月、日×日、时×时）；日干×日干归入日主互动（TONE）、日支×日支归入夫妻宫互动（DAY），月×月单列月柱互助（MONTH_STRUCT），本维度只保留年×年（原生家庭、成长背景）与时×时（未来规划、私人空间），不重复计分；日×月 / 月×日交叉无直接经典依据，已移除。不读取喜用 / 忌神 / 旺衰。
@@ -151,7 +151,7 @@
 
 ## 7 月柱互助（MONTH_STRUCT）
 
-- **结论**：混合或中性（56.0）
+- **结论**：偏合（56.0）
 - **公式**：MONTH_STRUCT = 0.7 × month_branch_score + 0.3 × month_stem_score
 - **盘面事实**：月支 辰—亥：+0 → 50.0；月干 庚—癸：相生（+20）→ 70.0；0.7×50.0+0.3×70.0=56.0
 - **月支完整关系清单**：无明显关系（+0）；**月干关系**：相生
@@ -220,6 +220,7 @@
 
 ## 12 方法与边界
 
+- **五维权重**：夫妻宫 20% / 五行供需 23% / 日主互动 26% / 外围摩擦 17% / 月柱互助 14%
 - 本报告是传统文化视角下的婚恋关系观察，不是科学预测，也不构成心理、法律或婚姻决策建议。
 - 五维观察只描述双方八字盘面的结构关系与供需线索，不是结婚成功率、不是离婚概率，也不判断“该不该结婚 / 分手 / 离婚”。
 - 报告不写克夫克妻、二婚命、出轨等宿命结论，不评价任何一方的人品、忠诚度或外貌。
@@ -229,22 +230,23 @@
 - **置信度说明**：A：出生地按城市「徐州」中心经度 117.28°E 估算真太阳时（城市推定，CL2）；A：距时辰边界 10.9 分钟（≤15）：时柱双解提示，建议核对精确出生时间；A：距节气边界 19.8 小时（≤24）：年柱/月柱双解提示，建议复核交节时刻；B：出生地按城市「上海」中心经度 121.47°E 估算真太阳时（城市推定，CL2）
 - **边界告知记录**：边界告知：已确认（3/3 项）；本模式不需要对方单独授权
 - **说明**：已启用：传统参考（男命看财、女命看官杀），仅作 L2 辅助叙事，不计分、不进入议题观察。
-- **说明**：marriage-2.0：合盘倾向分为五维盘面结构初筛参考（0—100，不设 A/B/C 档）；五维结构观察 + 关系议题观察 + 现实确认问题。
+- **说明**：marriage-2.1：合盘倾向分为五维盘面结构初筛参考（0—100，不设 A/B/C 档）；五维结构观察 + 关系议题观察 + 现实确认问题。
 - **说明**：置信度 CL2：A：出生地按城市「徐州」中心经度 117.28°E 估算真太阳时（城市推定，CL2）；A：距时辰边界 10.9 分钟（≤15）：时柱双解提示，建议核对精确出生时间；A：距节气边界 19.8 小时（≤24）：年柱/月柱双解提示，建议复核交节时刻 等
-- **版本登记**：引擎 v0.7.13｜婚恋口径 marriage-2.0｜算法规格 v1.4｜相处倾向 behavior-0.1｜输入快照指纹 `65dbd98e7fd478f99aab86af7fb3498a565f31a0b7bc9edf44c22bb0e4a2d893`（可读输入摘要见第 2 章）
-- **报告内容指纹（digest）**：`d7ae395b2a46b7bebe782c0a3413f89e8f7da55cf4160f691200407cec060328`
+- **版本登记**：引擎 v0.8.0｜婚恋口径 marriage-2.1｜算法规格 v1.5｜相处倾向 behavior-0.1｜输入快照指纹 `65dbd98e7fd478f99aab86af7fb3498a565f31a0b7bc9edf44c22bb0e4a2d893`（可读输入摘要见第 2 章）
+- **报告内容指纹（digest）**：`b90121a0fdec4bac6a6dfe01270b4452b345927c3dbdbd8713ccb8bd5d6684cb`
 
 ### 参数登记（婚恋模式）
 
 | 参数 ID | 名称 | 当前值 | 设定依据 | 校准状态 |
 | --- | --- | --- | --- | --- |
-| M-W | 五维权重（合盘倾向分） | 当前对外采用 A 基线：DAY 30% / SUPPLY 25% / TONE 20% / FRICTION 15% / MONTH_STRUCT 10%；B 均衡 25/25/20/20/10 与 C 供需优先 25/30/20/15/10 仅登记用于敏感性审计 | v1.3/v1.4 评审口径；双人合盘展示初筛比较分，权重不冻结，先做敏感性审计 | 基线待敏感性审计 |
+| M-W | 五维权重（合盘倾向分） | v2.1 信息量重估后 A 基线：DAY 20% / SUPPLY 23% / TONE 26% / FRICTION 17% / MONTH_STRUCT 14%；B 均衡 20/20/20/20/20 与 C 结构/供需优先 24/28/22/15/11 仅登记用于敏感性审计；依据 N=3000 随机盘五维近独立（最大 ／r／≈0.03），按各维实测 SD 等比取整（TONE 13.7 / SUPPLY 11.9 / DAY 10.3 / FRICTION 8.8 / MONTH_STRUCT 7.9） | v1.5 信息量重估：无真实关系结果标签，权重只按维度自身离散度与独立性分配，不宣称为预测效度校准 | 已按信息量重估，仍待真实效标复核 |
 | M-DAY-01 | 夫妻宫互动（日支结构关系） | 全量识别六合+20 / 半合+12 / 拱合+4 / 同支0 / 六冲−20 / 六合等多项并存；六害−12 / 相破−8 / 子卯刑−16 / 局部刑−10 / 自刑−12；Σ后单对截断 ±22；DAY=clamp(50+offset,0,100) | v1.4 §3.2—3.3；不再使用固定优先级；完整三合 / 三刑仅跨盘叙事不计分 | 待复算评审 |
 | M-SUPPLY-01 | 五行供需 | W=bazixiyong climate_energy_raw 归一五行能量（ΣW=1）；喜用/忌神取 final_xiyong（neutral 不并入忌神）；先看目标方喜用，再看来源方在喜用/忌神上相对每行 20% 基准的净超额，归一为 c∈[−1,1]；SUPPLY=50+50×(c_AB+c_BA)/2；eps=0.03 | v1.4 §3.4；唯一读取喜用 / 忌神的维度；v0.7.9 起切换成熟模块口径 | 待复算评审 |
-| M-TONE-01 | 日主互动基调 | 五合 78 / 相生 70 / 同气 60 / 相克 50 / 相冲 40；相冲仅甲庚、乙辛、丙壬、丁癸 | v1.4 §3.1/3.5；产品内部赋值，非传统理论分或经验统计 | 待复算评审 |
-| M-STEM-CHONG | 天干相冲开关 | M-STEM-CHONG-ENABLED 默认 true；关闭时甲庚 / 乙辛 / 丙壬 / 丁癸归相克（50） | 天干相冲流派口径不统一，设为可配置项 | 待评审确认 |
+| M-TONE-01 | 日主互动基调 | 五合 78 / 相生 70 / 同气 60 / 相克 42 / 相冲 36；相冲仅甲庚、乙辛、丙壬、丁癸；相克与中性分离 | v1.4 §3.1/3.5；产品内部赋值，非传统理论分或经验统计 | 待复算评审 |
+| M-STEM-CHONG | 天干相冲开关 | M-STEM-CHONG-ENABLED 默认 true；关闭时甲庚 / 乙辛 / 丙壬 / 丁癸归相克（42） | 天干相冲流派口径不统一，设为可配置项 | 待评审确认 |
 | M-FRICTION-01 | 外围摩擦（年×年 + 时×时，纯结构） | 年×年 50% / 时×时 50%；单柱对 offset=clamp(天干 offset+地支 offset, −22,+22)；FRICTION=50+加权 offset | 传统四柱合婚同类柱相配；日干×日干归 TONE、日支×日支归 DAY，月×月归 MONTH_STRUCT，不重复计分；移除无直接经典依据的日×月 / 月×日交叉；取消喜忌修正 | 待复算评审 |
 | M-MONTH-01 | 月柱互助（事业与生活） | 月×月直接相配：0.7 × 月支结构分 + 0.3 × 月干结构分；不读喜忌 / 得令；解释为事业节奏、资源协作与家庭生活互助线索 | 传统四柱合婚月柱对月柱 + 月令提纲 / 事业环境与生活节奏的现代转译；不声称现实事业能力、收入或必然旺夫 / 旺妻 | 待复算评审 |
+| M-ZONE-01 | 维度内 5 档分区 + 总分 7 档分区 | 维度分区（只影响标签/报告解释，不改分数）：结构维 DAY/FRICTION/MONTH_STRUCT：≥65 明显偏合 / 55—65 偏合 / 45—55 混合或中性 / 35—45 偏冲 / <35 明显偏冲；TONE：≥65 明显偏合 / 55—65 偏合 / 45—55 中性 / 40—45 偏冲 / <40 明显偏冲；SUPPLY：≥65 明显互益 / 55—65 轻度互益 / 45—55 中性 / 35—45 轻度偏耗 / <35 明显偏耗；总分 7 档：≥62 互补偏多 / 58—62 偏互补 / 55—58 略偏互补 / 52—55 中性均衡 / 49—52 略偏磨合 / 45—49 偏磨合 / <45 张力偏多 | v1.5 分区细化：保留原 35 / 65 两端，拆分中间段；总分旧 45—58 覆盖约 75% 样本，拆成 4 档提高标签区分度 | 标签分区，不改五维公式 |
 | M-ACTIVITY-01 | 关系议题活跃度 | 信号权重：六冲 3；子卯刑 / 局部刑 / 自刑 / 六害 2；相破 / 六合 / 半合 / 拱合 1；换大运 2；阈值：低 ≤1、中 2—4、高 ≥5；每年独立、同侧同类型去重、跨年不累积 | v1.4 §4；取消关系窗口分与配偶星计分 | 暂定参数 |
 | M-ACTIVITY-Y | 关系议题观察年限 | 基准年起 5 年（含基准年），年度粒度；不做月级择日 | v1.3/v1.4 评审确认 | 已确认 |
 | M-STAR | 配偶星启用条件 | 仅当关系类型=异性 且性别齐全时启用：男命看财、女命看官杀；仅 L2 辅助叙事，不计分、不进入关系议题观察 | 传统口径仅作辅助；避免对同性 / 不限定关系误用 | 已确认 |
@@ -257,21 +259,21 @@
 
 | rule_id | effective_version | calculation_enabled | input_deps | parameters |
 | --- | --- | --- | --- | --- |
-| M-DAY-01 | marriage-2.0 | true | day_zhi | M-DAY-01 |
-| M-SUPPLY-01 | marriage-2.0 | true | pillars_all、hour_gan、hour_zhi、hour_present、yongshen_full | M-SUPPLY-01 |
-| M-TONE-01 | marriage-2.0 | true | day_gan | M-TONE-01、M-STEM-CHONG |
-| M-FRICTION-01 | marriage-2.0 | true | year_ganzhi、hour_gan、hour_zhi、hour_present | M-FRICTION-01 |
-| M-MONTH-01 | marriage-2.0 | true | month_gan、month_zhi | M-MONTH-01 |
-| M-ACTIVITY-01 | marriage-2.0 | true | year_ganzhi、day_zhi、dayun | M-ACTIVITY-01、M-ACTIVITY-Y |
-| M-ACTIVITY-SELF | marriage-2.0 | true | year_ganzhi、day_zhi、dayun | M-ACTIVITY-01、M-ACTIVITY-Y |
-| M-SPOUSE-01 | marriage-2.0 | true | day_zhi、year_zhi、month_zhi | — |
-| M-DAY-NARRATIVE | marriage-2.0 | true | day_gan、day_zhi | — |
-| M-STAR-01 | marriage-2.0 | true | pillars_all、hour_gan、hour_zhi、hour_present | M-STAR |
-| M-SHARE-01 | marriage-2.0 | true | pillars_all、hour_gan、hour_zhi、hour_present | — |
-| M-CARD-01 | marriage-2.0 | true | day_gan、day_zhi、month_gan、month_zhi、relationship_stage | M-CL3 |
-| M-CARD-SELF | marriage-2.0 | true | day_gan、day_zhi、relationship_stage | M-CL3 |
-| M-CL3 | marriage-2.0 | true | year_zhi、month_zhi、day_zhi | M-CL3 |
-| M-W | marriage-2.0 | true | five_dimensions | M-W |
+| M-DAY-01 | marriage-2.1 | true | day_zhi | M-DAY-01 |
+| M-SUPPLY-01 | marriage-2.1 | true | pillars_all、hour_gan、hour_zhi、hour_present、yongshen_full | M-SUPPLY-01 |
+| M-TONE-01 | marriage-2.1 | true | day_gan | M-TONE-01、M-STEM-CHONG |
+| M-FRICTION-01 | marriage-2.1 | true | year_ganzhi、hour_gan、hour_zhi、hour_present | M-FRICTION-01 |
+| M-MONTH-01 | marriage-2.1 | true | month_gan、month_zhi | M-MONTH-01 |
+| M-ACTIVITY-01 | marriage-2.1 | true | year_ganzhi、day_zhi、dayun | M-ACTIVITY-01、M-ACTIVITY-Y |
+| M-ACTIVITY-SELF | marriage-2.1 | true | year_ganzhi、day_zhi、dayun | M-ACTIVITY-01、M-ACTIVITY-Y |
+| M-SPOUSE-01 | marriage-2.1 | true | day_zhi、year_zhi、month_zhi | — |
+| M-DAY-NARRATIVE | marriage-2.1 | true | day_gan、day_zhi | — |
+| M-STAR-01 | marriage-2.1 | true | pillars_all、hour_gan、hour_zhi、hour_present | M-STAR |
+| M-SHARE-01 | marriage-2.1 | true | pillars_all、hour_gan、hour_zhi、hour_present | — |
+| M-CARD-01 | marriage-2.1 | true | day_gan、day_zhi、month_gan、month_zhi、relationship_stage | M-CL3 |
+| M-CARD-SELF | marriage-2.1 | true | day_gan、day_zhi、relationship_stage | M-CL3 |
+| M-CL3 | marriage-2.1 | true | year_zhi、month_zhi、day_zhi | M-CL3 |
+| M-W | marriage-2.1 | true | five_dimensions | M-W |
 | M-LEGACY-D1 | marriage-1.0 | false | day_gan、day_zhi | — |
 | M-LEGACY-D4 | marriage-1.0 | false | pillars_all、hour_present | — |
 | M-LEGACY-D5 | marriage-1.0 | false | pillars_all、yongshen_full | — |
@@ -289,14 +291,14 @@
 | E-M-PALACE-B | calculation / chart_fact | 苏禾 夫妻宫 卯（本气 七杀）：强吸引与担当 | 日支 卯 藏干：乙（七杀，本气）；原局关系：与年支辰六害、与月支亥半合、与时支未半合 | 日支藏干十神 → 亲密关系需求线索（L2 观察假设） | 容易被有决断力、能扛事的人吸引，也需要确认对方是否会给你稳定感与尊重。（限制：本气十神只作亲密关系需求假设，不判断具体某个人；十神解释不用于判断人品、忠诚度或外貌） 建议：当对方很强硬或很忙时，你是否仍感到被尊重、被告知？ | 无 | complete_rule_trace｜date_structural｜rule_only_not_empirical｜来源：SIG-PALACE-B |
 | E-M-DAY-TRIGGER | calculation / rule_trigger | 夫妻宫互动：冲刑类信号为主（42.0） | 日支 午—卯：相破（-8） | DAY = clamp(50 + clamp(Σ地支结构分量, −22, +22), 0, 100)；不读喜忌；完整三合 / 三刑不计日支分 | 夫妻宫互动 = 42.0（冲刑类信号为主）；只描述结构线索。（限制：只衡量双方日支两支结构关系；不包含藏干供需、原局旺衰与外部引动） 建议：把对应结构当作观察假设，用现实相处核验；同时看到相反方向信号。 | 无 | complete_rule_trace｜date_structural｜rule_only_not_empirical｜来源：SIG-DAY-相破 |
 | E-M-DAY-H | hypothesis / interaction_hypothesis | 夫妻宫互动互动假设：冲刑类信号为主 | 日支 午—卯：相破（-8） | DAY = clamp(50 + clamp(Σ地支结构分量, −22, +22), 0, 100)；不读喜忌；完整三合 / 三刑不计日支分 | 传统框架下，合类可作黏合线索，冲刑害破可作边界与沟通议题线索；多重关系并存时不能只取单边结论。（限制：只衡量双方日支两支结构关系；不包含藏干供需、原局旺衰与外部引动） 建议：把对应结构当作观察假设，用现实相处核验；同时看到相反方向信号。 | 无 | complete_rule_trace｜date_structural｜rule_only_not_empirical｜来源：SIG-DAY-H |
-| E-M-TONE-TRIGGER | calculation / rule_trigger | 日主互动：相生（70.0） | 庚—己：相生（+20）→ 70.0 | TONE = 50 + stem_offset(stem_rel(A.day_gan, B.day_gan))；可配置天干相冲开关 | 日主互动基调 = 70.0（相生）；只描述结构线索。（限制：只读日干结构，不含喜忌修正；相克 = 50 为结构中性基线，不预设克为负面） 建议：把互动基调作为沟通方式的观察假设，不评价任何一方人品。 | 无 | complete_rule_trace｜date_structural｜rule_only_not_empirical｜来源：SIG-TONE |
-| E-M-TONE-H | hypothesis / rule_interpretation | 日主互动基调互动假设：相生 | 庚—己：相生（+20）→ 70.0 | TONE = 50 + stem_offset(stem_rel(A.day_gan, B.day_gan))；可配置天干相冲开关 | 结构类型、传统解释方向与产品内部赋值三者分离；78 / 70 / 60 / 50 / 40 为产品内部排序值，不是传统理论分或统计。（限制：只读日干结构，不含喜忌修正；相克 = 50 为结构中性基线，不预设克为负面） 建议：把互动基调作为沟通方式的观察假设，不评价任何一方人品。 | 无 | complete_rule_trace｜date_structural｜rule_only_not_empirical｜来源：SIG-TONE-H |
+| E-M-TONE-TRIGGER | calculation / rule_trigger | 日主互动：相生·明显偏合（70.0） | 庚—己：相生（+20）→ 70.0 | TONE = 50 + stem_offset(stem_rel(A.day_gan, B.day_gan))；可配置天干相冲开关 | 日主互动基调 = 70.0（相生）；只描述结构线索。（限制：只读日干结构，不含喜忌修正；相克 = 42、相冲 = 36，已与中性基线分开；负值只表示结构张力方向，不评价个人） 建议：把互动基调作为沟通方式的观察假设，不评价任何一方人品。 | 无 | complete_rule_trace｜date_structural｜rule_only_not_empirical｜来源：SIG-TONE |
+| E-M-TONE-H | hypothesis / rule_interpretation | 日主互动基调互动假设：相生 | 庚—己：相生（+20）→ 70.0 | TONE = 50 + stem_offset(stem_rel(A.day_gan, B.day_gan))；可配置天干相冲开关 | 结构类型、传统解释方向与产品内部赋值三者分离；78 / 70 / 60 / 42 / 36 为产品内部排序值，不是传统理论分或统计。（限制：只读日干结构，不含喜忌修正；相克 = 42、相冲 = 36，已与中性基线分开；负值只表示结构张力方向，不评价个人） 建议：把互动基调作为沟通方式的观察假设，不评价任何一方人品。 | 无 | complete_rule_trace｜date_structural｜rule_only_not_empirical｜来源：SIG-TONE-H |
 | E-M-SUPPLY-TRIGGER | calculation / rule_trigger | 五行供需：双向互益（61.1） | c(A→B)=+0.263，c(B→A)=+0.182，S=+0.223，象限：双向互益 | W=bazixiyong climate_energy_raw 归一（ΣW=1）；P∈{+1,0,−1}（喜用/中性/忌神）；先看目标方喜用，再看来源方在该组五行上相对每行 20% 基准的净超额；SUPPLY=50+50×(c_AB+c_BA)/2 | 五行供需 = 61.1（双向互益）；只描述结构线索。（限制：唯一读取喜用 / 忌神的维度；c ∈ [−1,+1] 为归一化权重结果，不代表现实事件概率） 建议：互补强的部分多交换支持；单向或消耗时把压力点与补给方式说出来。 | 无 | complete_rule_trace｜full_chart_supply｜rule_only_not_empirical｜来源：SIG-SUPPLY-AB、SIG-SUPPLY-BA |
 | E-M-SUPPLY-H | hypothesis / interaction_hypothesis | 五行供需互动假设：双向互益 | c(A→B)=+0.263，c(B→A)=+0.182，S=+0.223，象限：双向互益 | W=bazixiyong climate_energy_raw 归一（ΣW=1）；P∈{+1,0,−1}（喜用/中性/忌神）；先看目标方喜用，再看来源方在该组五行上相对每行 20% 基准的净超额；SUPPLY=50+50×(c_AB+c_BA)/2 | 供需象限表示盘面五行对彼此喜用 / 忌神的净贡献方向；c 为正不等于现实一定受益，需核对付出是否被看见。（限制：唯一读取喜用 / 忌神的维度；c ∈ [−1,+1] 为归一化权重结果，不代表现实事件概率） 建议：互补强的部分多交换支持；单向或消耗时把压力点与补给方式说出来。 | 无 | complete_rule_trace｜full_chart_supply｜rule_only_not_empirical｜来源：SIG-SUPPLY-H |
-| E-M-FRICTION-TRIGGER | calculation / rule_trigger | 外围摩擦：合类偏多（71.0） | 年柱×年柱 +20（权重 50%）；时柱×时柱 +22（权重 50%） | FRICTION = clamp(50 + 0.50×年×年 offset + 0.50×时×时 offset, 0, 100)；无喜忌修正 | 外围摩擦 = 71.0（合类偏多）；只描述结构线索。（限制：仅计算年×年与时×时两组同类柱对，不重复计分日柱与月柱；不读取喜用 / 忌神 / 旺衰；不是完整传统婚配法） 建议：冲刑信号多不等于不能在一起；把原生家庭边界与未来规划提前说清规则。 | 无 | complete_rule_trace｜full_chart_structural｜rule_only_not_empirical｜来源：SIG-FR-YY、SIG-FR-HH |
-| E-M-FRICTION-H | hypothesis / interaction_hypothesis | 外围摩擦互动假设：合类偏多 | 年柱×年柱 +20（权重 50%）；时柱×时柱 +22（权重 50%） | FRICTION = clamp(50 + 0.50×年×年 offset + 0.50×时×时 offset, 0, 100)；无喜忌修正 | 外围摩擦只描述年×年（原生家庭、成长背景）与时×时（未来规划、私人空间）两组同类柱相配；日干×日干归 TONE、日支×日支归 DAY，月×月单列月柱互助，不重复计分；日×月 / 月×日交叉无直接经典依据，已移除。（限制：仅计算年×年与时×时两组同类柱对，不重复计分日柱与月柱；不读取喜用 / 忌神 / 旺衰；不是完整传统婚配法） 建议：冲刑信号多不等于不能在一起；把原生家庭边界与未来规划提前说清规则。 | 无 | complete_rule_trace｜full_chart_structural｜rule_only_not_empirical｜来源：SIG-FR-H |
-| E-M-MONTH-TRIGGER | calculation / rule_trigger | 月柱互助：混合或中性（56.0） | 月支 辰—亥：+0 → 50.0；月干 庚—癸：相生（+20）→ 70.0；0.7×50.0+0.3×70.0=56.0 | MONTH_STRUCT = 0.7×月支结构分 + 0.3×月干结构分；月×月直接相配，不读喜忌 / 得令 | 月柱互助（事业与生活） = 56.0（混合或中性）；只描述结构线索。（限制：只读月干 / 月支结构；月支 / 月干复用日支 / 日干映射仅为工程统一赋值，理论上不等价；事业互助是解释假设，不是现实能力或收入评价） 建议：把彼此的工作节奏、资源边界、家务分工与居住安排说清楚；事业互助看现实履历、资源与履约。 | 无 | complete_rule_trace｜date_structural｜rule_only_not_empirical｜来源：SIG-MONTH |
-| E-M-MONTH-H | hypothesis / interaction_hypothesis | 月柱互助（事业与生活）互动假设：混合或中性 | 月支 辰—亥：+0 → 50.0；月干 庚—癸：相生（+20）→ 70.0；0.7×50.0+0.3×70.0=56.0 | MONTH_STRUCT = 0.7×月支结构分 + 0.3×月干结构分；月×月直接相配，不读喜忌 / 得令 | 月柱×月柱是传统四柱合婚的同类柱相配；现代转译为事业节奏、资源协作与家庭生活安排的互助线索，不代表现实事业能力、收入或必然旺夫 / 旺妻。（限制：只读月干 / 月支结构；月支 / 月干复用日支 / 日干映射仅为工程统一赋值，理论上不等价；事业互助是解释假设，不是现实能力或收入评价） 建议：把彼此的工作节奏、资源边界、家务分工与居住安排说清楚；事业互助看现实履历、资源与履约。 | 无 | complete_rule_trace｜date_structural｜rule_only_not_empirical｜来源：SIG-MONTH-H |
+| E-M-FRICTION-TRIGGER | calculation / rule_trigger | 外围摩擦：明显偏合（71.0） | 年柱×年柱 +20（权重 50%）；时柱×时柱 +22（权重 50%） | FRICTION = clamp(50 + 0.50×年×年 offset + 0.50×时×时 offset, 0, 100)；无喜忌修正 | 外围摩擦 = 71.0（明显偏合）；只描述结构线索。（限制：仅计算年×年与时×时两组同类柱对，不重复计分日柱与月柱；不读取喜用 / 忌神 / 旺衰；不是完整传统婚配法） 建议：冲刑信号多不等于不能在一起；把原生家庭边界与未来规划提前说清规则。 | 无 | complete_rule_trace｜full_chart_structural｜rule_only_not_empirical｜来源：SIG-FR-YY、SIG-FR-HH |
+| E-M-FRICTION-H | hypothesis / interaction_hypothesis | 外围摩擦互动假设：明显偏合 | 年柱×年柱 +20（权重 50%）；时柱×时柱 +22（权重 50%） | FRICTION = clamp(50 + 0.50×年×年 offset + 0.50×时×时 offset, 0, 100)；无喜忌修正 | 外围摩擦只描述年×年（原生家庭、成长背景）与时×时（未来规划、私人空间）两组同类柱相配；日干×日干归 TONE、日支×日支归 DAY，月×月单列月柱互助，不重复计分；日×月 / 月×日交叉无直接经典依据，已移除。（限制：仅计算年×年与时×时两组同类柱对，不重复计分日柱与月柱；不读取喜用 / 忌神 / 旺衰；不是完整传统婚配法） 建议：冲刑信号多不等于不能在一起；把原生家庭边界与未来规划提前说清规则。 | 无 | complete_rule_trace｜full_chart_structural｜rule_only_not_empirical｜来源：SIG-FR-H |
+| E-M-MONTH-TRIGGER | calculation / rule_trigger | 月柱互助：偏合（56.0） | 月支 辰—亥：+0 → 50.0；月干 庚—癸：相生（+20）→ 70.0；0.7×50.0+0.3×70.0=56.0 | MONTH_STRUCT = 0.7×月支结构分 + 0.3×月干结构分；月×月直接相配，不读喜忌 / 得令 | 月柱互助（事业与生活） = 56.0（偏合）；只描述结构线索。（限制：只读月干 / 月支结构；月支 / 月干复用日支 / 日干映射仅为工程统一赋值，理论上不等价；事业互助是解释假设，不是现实能力或收入评价） 建议：把彼此的工作节奏、资源边界、家务分工与居住安排说清楚；事业互助看现实履历、资源与履约。 | 无 | complete_rule_trace｜date_structural｜rule_only_not_empirical｜来源：SIG-MONTH |
+| E-M-MONTH-H | hypothesis / interaction_hypothesis | 月柱互助（事业与生活）互动假设：偏合 | 月支 辰—亥：+0 → 50.0；月干 庚—癸：相生（+20）→ 70.0；0.7×50.0+0.3×70.0=56.0 | MONTH_STRUCT = 0.7×月支结构分 + 0.3×月干结构分；月×月直接相配，不读喜忌 / 得令 | 月柱×月柱是传统四柱合婚的同类柱相配；现代转译为事业节奏、资源协作与家庭生活安排的互助线索，不代表现实事业能力、收入或必然旺夫 / 旺妻。（限制：只读月干 / 月支结构；月支 / 月干复用日支 / 日干映射仅为工程统一赋值，理论上不等价；事业互助是解释假设，不是现实能力或收入评价） 建议：把彼此的工作节奏、资源边界、家务分工与居住安排说清楚；事业互助看现实履历、资源与履约。 | 无 | complete_rule_trace｜date_structural｜rule_only_not_empirical｜来源：SIG-MONTH-H |
 | E-M-ACTIVITY-TRIGGER | calculation / rule_trigger | 未来 5 年关系议题观察（活跃度 + 同步度） | 2026 丙午 中活跃/双方同时活跃（3分）；2027 丁未 中活跃/双方同时活跃（2分）；2028 戊申 低活跃/无明显引动（0分）；2029 己酉 中活跃/单方活跃（3分）；2030 庚戌 中活跃/双方同时活跃（4分） | 年度信号：流年支与夫妻宫全部结构关系 + 换大运；权重 六冲3 / 刑害2 / 合破1 / 换运2；低≤1、中2—4、高≥5 | 只描述结构性议题活跃度与双方同步度，不预测结婚 / 分手，不使用配偶星与喜忌计分。（限制：阈值与权重为暂定产品参数；不构成吉凶、婚期或脱单预测） 建议：高活跃年份提前沟通、留出弹性；低活跃年份按日常节奏经营。 | 无 | complete_rule_trace｜time_window｜rule_only_not_empirical｜来源：SIG-ACTIVITY |
 | E-M-ACTIVITY-H | hypothesis / interaction_hypothesis | 议题活跃年份是沟通安排提示，不是结局预测 | 2026 丙午 中活跃/双方同时活跃（3分）；2027 丁未 中活跃/双方同时活跃（2分）；2028 戊申 低活跃/无明显引动（0分）；2029 己酉 中活跃/单方活跃（3分）；2030 庚戌 中活跃/双方同时活跃（4分） | 同一年同侧同规则类型去重；跨年不累积；大运切换与流年引动分开计信号 | 活跃度只表示该年夫妻宫被结构关系引动的数量与强度；同步度只表示双方是否同年被引动。（限制：未使用现实事件样本验证） 建议：把高活跃年份当成提前安排沟通的提醒，而不是等待事件发生。 | 无 | complete_rule_trace｜time_window｜rule_only_not_empirical｜来源：SIG-ACTIVITY-H |
 | E-M-STAR-A | hypothesis / rule_interpretation | 林川 的伴侣星（辅助）：财星（正财 / 偏财）占比 18% | 男命以财星为伴侣星（传统参考）：占比 18%；天干未透出；藏于 2 处。 | 传统参考：男命财星、女命官杀为伴侣星（仅明确异性关系；不计分、不进入议题观察） | 伴侣星只提示亲密关系里关注什么、容易被什么特质吸引，不用于判断对方长相、身份或人品。（限制：传统口径，非现实统计；仅辅助叙事，不计分） 建议：把伴侣星当自我理解的辅助线索，具体仍看真实相处与承诺兑现。 | 无 | complete_rule_trace｜full_chart_structural｜rule_only_not_empirical｜来源：SIG-STAR-A |

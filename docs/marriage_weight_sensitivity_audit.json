@@ -1,53 +1,53 @@
 {
-  "spec": "marriage-2.0 v1.4 §3.8 / §8.2",
+  "spec": "marriage-2.1 v1.5 §3.8 / §8.2",
   "script": "scripts/weight_sensitivity_audit.py",
   "seed": 20261221,
   "n": 2000,
   "plans": {
     "A": {
-      "DAY": 0.3,
-      "SUPPLY": 0.25,
-      "TONE": 0.2,
-      "FRICTION": 0.15,
-      "MONTH_STRUCT": 0.1
+      "DAY": 0.2,
+      "SUPPLY": 0.23,
+      "TONE": 0.26,
+      "FRICTION": 0.17,
+      "MONTH_STRUCT": 0.14
     },
     "B": {
-      "DAY": 0.25,
-      "SUPPLY": 0.25,
+      "DAY": 0.2,
+      "SUPPLY": 0.2,
       "TONE": 0.2,
       "FRICTION": 0.2,
-      "MONTH_STRUCT": 0.1
+      "MONTH_STRUCT": 0.2
     },
     "C": {
-      "DAY": 0.25,
-      "SUPPLY": 0.3,
-      "TONE": 0.2,
+      "DAY": 0.24,
+      "SUPPLY": 0.28,
+      "TONE": 0.22,
       "FRICTION": 0.15,
-      "MONTH_STRUCT": 0.1
+      "MONTH_STRUCT": 0.11
     }
   },
   "spearman": {
-    "A_vs_B": 0.993,
-    "A_vs_C": 0.9869
+    "A_vs_B": 0.9797,
+    "A_vs_C": 0.9805
   },
   "flip_rate": {
-    "A_vs_B": 0.0345,
-    "A_vs_C": 0.03
+    "A_vs_B": 0.042,
+    "A_vs_C": 0.044
   },
   "contribution": {
     "by_dimension_avg": {
-      "DAY": 0.2736,
-      "SUPPLY": 0.2262,
-      "TONE": 0.2325,
-      "FRICTION": 0.1679,
-      "MONTH_STRUCT": 0.0998
+      "DAY": 0.1802,
+      "SUPPLY": 0.2191,
+      "TONE": 0.2845,
+      "FRICTION": 0.1806,
+      "MONTH_STRUCT": 0.1357
     },
-    "by_dimension_max_share": 0.2736,
+    "by_dimension_max_share": 0.2845,
     "per_case_max_share": {
-      "mean": 0.2969,
-      "median": 0.2924,
-      "p95": 0.3529,
-      "max": 0.4278
+      "mean": 0.2993,
+      "median": 0.3013,
+      "p95": 0.3611,
+      "max": 0.4114
     }
   },
   "extremes": {
@@ -61,37 +61,37 @@
       "p95": 62.0
     },
     "SUPPLY": {
-      "le_20": 0.0035,
-      "ge_80": 0.011,
-      "extreme_total": 0.0145,
-      "mean": 48.47,
-      "median": 47.3,
-      "p05": 29.1,
-      "p95": 71.1
+      "le_20": 0.003,
+      "ge_80": 0.008,
+      "extreme_total": 0.011,
+      "mean": 51.65,
+      "median": 51.3,
+      "p05": 32.3,
+      "p95": 71.8
     },
     "TONE": {
       "le_20": 0.0,
       "ge_80": 0.0,
       "extreme_total": 0.0,
-      "mean": 61.72,
+      "mean": 59.59,
       "median": 60.0,
-      "p05": 40.0,
+      "p05": 36.0,
       "p95": 78.0
     },
     "FRICTION": {
       "le_20": 0.0,
       "ge_80": 0.0,
       "extreme_total": 0.0,
-      "mean": 59.1,
-      "median": 59.4,
-      "p05": 47.6,
-      "p95": 69.0
+      "mean": 57.26,
+      "median": 57.0,
+      "p05": 39.0,
+      "p95": 71.0
     },
     "MONTH_STRUCT": {
       "le_20": 0.0,
       "ge_80": 0.0,
       "extreme_total": 0.0,
-      "mean": 52.74,
+      "mean": 52.12,
       "median": 53.0,
       "p05": 39.0,
       "p95": 66.8
@@ -113,22 +113,22 @@
   "conclusion": "全部建议门槛通过：可按方案 A（30/25/20/15/10）作为基线权重进入冻结评审。",
   "model_summary": {
     "A": {
-      "mean": 53.2,
-      "median": 53.2,
-      "min": 35.1,
-      "max": 71.5
+      "mean": 54.13,
+      "median": 54.3,
+      "min": 36.4,
+      "max": 70.2
     },
     "B": {
-      "mean": 53.72,
-      "median": 53.7,
-      "min": 35.9,
-      "max": 71.9
+      "mean": 53.85,
+      "median": 53.9,
+      "min": 35.8,
+      "max": 69.1
     },
     "C": {
-      "mean": 53.19,
-      "median": 53.1,
-      "min": 34.9,
-      "max": 72.8
+      "mean": 53.57,
+      "median": 53.6,
+      "min": 35.6,
+      "max": 70.9
     }
   }
 }
