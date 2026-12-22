@@ -2061,14 +2061,14 @@ def _render_marriage_couple(result: dict) -> str:
         lines += ["- **结论边界**：五行供需是本模型唯一读取喜用 / 忌神的维度；c 为归一化结构量，不代表现实事件概率。"]
         lines += _contra_lines(supply) + [""]
 
-    # 6 全盘摩擦
-    lines += ["## 6 全盘摩擦（FRICTION）", ""]
+    # 6 外围摩擦
+    lines += ["## 6 外围摩擦（FRICTION）", ""]
     if not fr.get("available") or cl3:
-        lines += ["> 时辰未知：全盘摩擦含时×时柱对，本报告暂不评估；补时辰后再看。", ""]
+        lines += ["> 时辰未知：外围摩擦含时×时柱对，本报告暂不评估；补时辰后再看。", ""]
     else:
         lines += [f"- **结论**：{fr['label']}（{fr['score']:.1f}）",
                   f"- **公式**：{fr['formula']}",
-                  "- **范围**：只算年×年（20%）、时×时（20%）、日×月（30%）、月×日（30%）；日×月与月×日等权对称；其他柱对暂不纳入，是产品范围取舍。",
+                  "- **范围**：只算年×年（50%）与时×时（50%）两组同类柱相配；日×日归入第 4 章夫妻宫互动（DAY），月×月归入第 7 章月柱互助（MONTH_STRUCT），不重复计分；日×月 / 月×日交叉无直接经典依据，已移除。",
                   f"- **边界**：{fr['note']}", ""]
         rows = []
         for p in fr["pairs"]:
@@ -2078,8 +2078,8 @@ def _render_marriage_couple(result: dict) -> str:
         lines += _contra_lines(fr)
         lines.append("")
 
-    # 7 月柱结构
-    lines += ["## 7 月柱结构互动（MONTH_STRUCT）", ""]
+    # 7 月柱互助
+    lines += ["## 7 月柱互助（MONTH_STRUCT）", ""]
     if not month.get("available"):
         lines += ["> 当前不可用。", ""]
     elif cl3:
@@ -2088,7 +2088,7 @@ def _render_marriage_couple(result: dict) -> str:
                   f"- **公式**：{month['formula']}",
                   f"- **边界说明**：{month['note']}",
                   "- **CL3 范围**：仅展示月干 / 月支结构关系，不展示内部数值，不含时柱。",
-                  "- **解释范围**：只能转译为“生活安排与家庭议题的观察假设”，不能推导谁更顾家、谁更规律、谁更愿承担家务。", ""]
+                  "- **解释范围**：月柱×月柱用于观察事业节奏、资源协作与家庭生活安排能否互相接上；属盘面结构假设，不代表现实事业能力、收入、晋升或必然旺夫 / 旺妻。", ""]
     else:
         mb_list = "、".join(f"{r['type']}（{r['offset']:+g}）" for r in (month.get("month_branch_relations") or []))
         lines += [f"- **结论**：{month['label']}（{month['score']:.1f}）",
@@ -2096,7 +2096,7 @@ def _render_marriage_couple(result: dict) -> str:
                   f"- **盘面事实**：{month['detail']}",
                   f"- **月支完整关系清单**：{mb_list or '无明显关系'}；**月干关系**：{month.get('month_stem_relation', '—')}",
                   f"- **边界说明**：{month['note']}",
-                  "- **解释范围**：只能转译为“生活安排与家庭议题的观察假设”，不能推导谁更顾家、谁更规律、谁更愿承担家务。"]
+                  "- **解释范围**：月柱×月柱用于观察事业节奏、资源协作与家庭生活安排能否互相接上；属盘面结构假设，不代表现实事业能力、收入、晋升或必然旺夫 / 旺妻。"]
         lines += _contra_lines(month) + [""]
 
     # 8 各自底色

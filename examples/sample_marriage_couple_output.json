@@ -18,7 +18,7 @@
     "A：距节气边界 19.8 小时（≤24）：年柱/月柱双解提示，建议复核交节时刻",
     "B：出生地按城市「上海」中心经度 121.47°E 估算真太阳时（城市推定，CL2）"
   ],
-  "digest_sha256": "0249cfee6f7288ec83ae92519dd2229862345b23f5a244b5e296f76c8d9446a6",
+  "digest_sha256": "6f2f6ebe9a67533721edaac16458342e0f812ea088dcbaa916f748169c289824",
   "dimensions": {
     "DAY": {
       "available": true,
@@ -53,20 +53,13 @@
     },
     "FRICTION": {
       "available": true,
-      "contradicting_signals": [
-        {
-          "offset": 8.0,
-          "rule_id": "M-FRICTION-01",
-          "signal_id": "SIG-FR-MD",
-          "summary": "月柱×日柱 同时有合类与冲刑类关系"
-        }
-      ],
-      "detail": "年柱×年柱 +20（权重 20%）；时柱×时柱 +22（权重 20%）；日柱×月柱 +20（权重 30%）；月柱×日柱 +8（权重 30%）",
-      "formula": "FRICTION = clamp(50 + 0.20×o(年,年) + 0.20×o(时,时) + 0.30×o(日,月) + 0.30×o(月,日), 0, 100)",
+      "contradicting_signals": [],
+      "detail": "年柱×年柱 +20（权重 50%）；时柱×时柱 +22（权重 50%）",
+      "formula": "FRICTION = clamp(50 + 0.50×o(年,年) + 0.50×o(时,时), 0, 100)",
       "key": "FRICTION",
       "label": "合类偏多",
-      "name": "全盘摩擦",
-      "note": "四组柱对为产品结构观察范围，不是经典固定婚配条文；日柱取自我 / 亲密面，月柱取家庭氛围与生活节奏，日×月与月×日只作交叉观察且等权；不读取喜用 / 忌神 / 旺衰。",
+      "name": "外围摩擦",
+      "note": "传统四柱合婚为同类柱相配（年×年、月×月、日×日、时×时）；日×日已归入夫妻宫互动（DAY）与日主互动（TONE），月×月单列月柱互助（MONTH_STRUCT），本维度只保留年×年（原生家庭、成长背景）与时×时（未来规划、私人空间），不重复计分；日×月 / 月×日交叉无直接经典依据，已移除。不读取喜用 / 忌神 / 旺衰。",
       "pairs": [
         {
           "branch_offset": 0.0,
@@ -99,7 +92,7 @@
           "stem_offset": 20.0,
           "stem_relation": "相生",
           "topic": "原生家庭、成长背景与长辈意见",
-          "weight": 0.2
+          "weight": 0.5
         },
         {
           "branch_offset": 12.0,
@@ -132,81 +125,15 @@
           "stem_offset": 20.0,
           "stem_relation": "相生",
           "topic": "未来规划、子女议题与私人空间",
-          "weight": 0.2
-        },
-        {
-          "branch_offset": 0.0,
-          "branch_relations": [
-            {
-              "chars": "午-亥",
-              "offset": 0.0,
-              "type": "无明显关系"
-            }
-          ],
-          "chars": "庚午×癸亥",
-          "code": "DM",
-          "offset": 20.0,
-          "pair": "日柱×月柱",
-          "relations": [
-            {
-              "chars": "庚-癸",
-              "kind": "stem",
-              "offset": 20.0,
-              "type": "相生"
-            },
-            {
-              "chars": "午-亥",
-              "kind": "branch",
-              "offset": 0.0,
-              "type": "无明显关系"
-            }
-          ],
-          "score": 70.0,
-          "stem_offset": 20.0,
-          "stem_relation": "相生",
-          "topic": "A 的亲密面 × B 的家庭日常（产品交叉观察）",
-          "weight": 0.3
-        },
-        {
-          "branch_offset": -12.0,
-          "branch_relations": [
-            {
-              "chars": "辰-卯",
-              "offset": -12.0,
-              "type": "六害"
-            }
-          ],
-          "chars": "庚辰×己卯",
-          "code": "MD",
-          "offset": 8.0,
-          "pair": "月柱×日柱",
-          "relations": [
-            {
-              "chars": "庚-己",
-              "kind": "stem",
-              "offset": 20.0,
-              "type": "相生"
-            },
-            {
-              "chars": "辰-卯",
-              "kind": "branch",
-              "offset": -12.0,
-              "type": "六害"
-            }
-          ],
-          "score": 58.0,
-          "stem_offset": 20.0,
-          "stem_relation": "相生",
-          "topic": "A 的家庭日常 × B 的亲密面（产品交叉观察）",
-          "weight": 0.3
+          "weight": 0.5
         }
       ],
       "rule_id": "M-FRICTION-01",
       "rule_version": "marriage-2.0",
-      "score": 66.8,
+      "score": 71.0,
       "subtype": "合类偏多",
       "weight": 0.15,
-      "weighted_shift": 16.8
+      "weighted_shift": 21.0
     },
     "MONTH_STRUCT": {
       "available": true,
@@ -229,8 +156,8 @@
       },
       "month_stem_relation": "相生",
       "month_stem_score": 70.0,
-      "name": "月柱结构互动",
-      "note": "月支 / 月干复用日支 / 日干结构映射仅为工程统一赋值，不代表理论上与日柱等价。",
+      "name": "月柱互助（事业与生活）",
+      "note": "月柱×月柱是传统四柱合婚的同类柱相配；现代转译为事业节奏、资源协作与家庭生活安排的互助线索，不代表现实事业能力、收入或必然旺夫 / 旺妻。月支 / 月干复用日支 / 日干结构映射仅为工程统一赋值，不代表理论上与日柱等价。",
       "rule_id": "M-MONTH-01",
       "rule_version": "marriage-2.0",
       "score": 56.0,
@@ -1042,29 +969,22 @@
     },
     {
       "certainty_scope": "full_chart_structural",
-      "claim": "全盘摩擦：合类偏多（66.8）",
+      "claim": "外围摩擦：合类偏多（71.0）",
       "claim_type": "rule_trigger",
-      "contradicting_signals": [
-        {
-          "offset": 8.0,
-          "rule_id": "M-FRICTION-01",
-          "signal_id": "SIG-FR-MD",
-          "summary": "月柱×日柱 同时有合类与冲刑类关系"
-        }
-      ],
+      "contradicting_signals": [],
       "evidence_status": "complete_rule_trace",
       "four": {
-        "advice": "冲刑信号多不等于不能在一起；把对应生活议题提前说清规则。",
-        "interpretation": "全盘摩擦 = 66.8（合类偏多）；只描述结构线索。",
-        "panmian": "年柱×年柱 +20（权重 20%）；时柱×时柱 +22（权重 20%）；日柱×月柱 +20（权重 30%）；月柱×日柱 +8（权重 30%）",
-        "rule": "FRICTION = clamp(50 + 加权四组柱对结构 offset, 0, 100)；无喜忌修正"
+        "advice": "冲刑信号多不等于不能在一起；把原生家庭边界与未来规划提前说清规则。",
+        "interpretation": "外围摩擦 = 71.0（合类偏多）；只描述结构线索。",
+        "panmian": "年柱×年柱 +20（权重 50%）；时柱×时柱 +22（权重 50%）",
+        "rule": "FRICTION = clamp(50 + 0.50×年×年 offset + 0.50×时×时 offset, 0, 100)；无喜忌修正"
       },
       "hour_dependency": "full",
       "hour_independent": false,
       "id": "E-M-FRICTION-TRIGGER",
       "impact": {
-        "dimension": "全盘摩擦",
-        "score": 66.8
+        "dimension": "外围摩擦",
+        "score": 71.0
       },
       "input_snapshot": {
         "A": {
@@ -1110,37 +1030,29 @@
       },
       "layer": "calculation",
       "limitations": [
-        "仅计算四组产品选定柱对，不是完整传统婚配法",
-        "不读取喜用 / 忌神 / 旺衰"
+        "仅计算年×年与时×时两组同类柱对，不重复计分日柱与月柱",
+        "不读取喜用 / 忌神 / 旺衰",
+        "不是完整传统婚配法"
       ],
       "rule_id": "M-FRICTION-01",
       "rule_version": "marriage-2.0",
       "source_signal_ids": [
-        "SIG-FR-MD",
         "SIG-FR-YY",
-        "SIG-FR-HH",
-        "SIG-FR-DM"
+        "SIG-FR-HH"
       ],
       "validation_level": "rule_only_not_empirical"
     },
     {
       "certainty_scope": "full_chart_structural",
-      "claim": "全盘摩擦互动假设：合类偏多",
+      "claim": "外围摩擦互动假设：合类偏多",
       "claim_type": "interaction_hypothesis",
-      "contradicting_signals": [
-        {
-          "offset": 8.0,
-          "rule_id": "M-FRICTION-01",
-          "signal_id": "SIG-FR-MD",
-          "summary": "月柱×日柱 同时有合类与冲刑类关系"
-        }
-      ],
+      "contradicting_signals": [],
       "evidence_status": "complete_rule_trace",
       "four": {
-        "advice": "冲刑信号多不等于不能在一起；把对应生活议题提前说清规则。",
-        "interpretation": "全盘摩擦只描述年×年、时×时、日×月、月×日四组指定柱对结构；其他柱对暂不纳入，这是产品范围取舍。",
-        "panmian": "年柱×年柱 +20（权重 20%）；时柱×时柱 +22（权重 20%）；日柱×月柱 +20（权重 30%）；月柱×日柱 +8（权重 30%）",
-        "rule": "FRICTION = clamp(50 + 加权四组柱对结构 offset, 0, 100)；无喜忌修正"
+        "advice": "冲刑信号多不等于不能在一起；把原生家庭边界与未来规划提前说清规则。",
+        "interpretation": "外围摩擦只描述年×年（原生家庭、成长背景）与时×时（未来规划、私人空间）两组同类柱相配；日×日已归 DAY / TONE，月×月单列月柱互助，不重复计分；日×月 / 月×日交叉无直接经典依据，已移除。",
+        "panmian": "年柱×年柱 +20（权重 50%）；时柱×时柱 +22（权重 50%）",
+        "rule": "FRICTION = clamp(50 + 0.50×年×年 offset + 0.50×时×时 offset, 0, 100)；无喜忌修正"
       },
       "hour_dependency": "full",
       "hour_independent": false,
@@ -1189,8 +1101,9 @@
       },
       "layer": "hypothesis",
       "limitations": [
-        "仅计算四组产品选定柱对，不是完整传统婚配法",
-        "不读取喜用 / 忌神 / 旺衰"
+        "仅计算年×年与时×时两组同类柱对，不重复计分日柱与月柱",
+        "不读取喜用 / 忌神 / 旺衰",
+        "不是完整传统婚配法"
       ],
       "rule_id": "M-FRICTION-01",
       "rule_version": "marriage-2.0",
@@ -1201,21 +1114,21 @@
     },
     {
       "certainty_scope": "date_structural",
-      "claim": "月柱结构互动：混合或中性（56.0）",
+      "claim": "月柱互助：混合或中性（56.0）",
       "claim_type": "rule_trigger",
       "contradicting_signals": [],
       "evidence_status": "complete_rule_trace",
       "four": {
-        "advice": "把家务、作息、居住与父母距离等具体安排说清楚。",
-        "interpretation": "月柱结构互动 = 56.0（混合或中性）；只描述结构线索。",
+        "advice": "把彼此的工作节奏、资源边界、家务分工与居住安排说清楚；事业互助看现实履历、资源与履约。",
+        "interpretation": "月柱互助（事业与生活） = 56.0（混合或中性）；只描述结构线索。",
         "panmian": "月支 辰—亥：+0 → 50.0；月干 庚—癸：相生（+20）→ 70.0；0.7×50.0+0.3×70.0=56.0",
-        "rule": "MONTH_STRUCT = 0.7×月支结构分 + 0.3×月干结构分；不读喜忌 / 得令"
+        "rule": "MONTH_STRUCT = 0.7×月支结构分 + 0.3×月干结构分；月×月直接相配，不读喜忌 / 得令"
       },
       "hour_dependency": "none",
       "hour_independent": true,
       "id": "E-M-MONTH-TRIGGER",
       "impact": {
-        "dimension": "月柱结构互动",
+        "dimension": "月柱互助（事业与生活）",
         "score": 56.0
       },
       "input_snapshot": {
@@ -1263,7 +1176,8 @@
       "layer": "calculation",
       "limitations": [
         "只读月干 / 月支结构",
-        "月支 / 月干复用日支 / 日干映射仅为工程统一赋值，理论上不等价"
+        "月支 / 月干复用日支 / 日干映射仅为工程统一赋值，理论上不等价",
+        "事业互助是解释假设，不是现实能力或收入评价"
       ],
       "rule_id": "M-MONTH-01",
       "rule_version": "marriage-2.0",
@@ -1274,15 +1188,15 @@
     },
     {
       "certainty_scope": "date_structural",
-      "claim": "月柱结构互动互动假设：混合或中性",
+      "claim": "月柱互助（事业与生活）互动假设：混合或中性",
       "claim_type": "interaction_hypothesis",
       "contradicting_signals": [],
       "evidence_status": "complete_rule_trace",
       "four": {
-        "advice": "把家务、作息、居住与父母距离等具体安排说清楚。",
-        "interpretation": "月柱结构只作生活安排与家庭议题的观察假设，不能推导谁更顾家、谁更规律。",
+        "advice": "把彼此的工作节奏、资源边界、家务分工与居住安排说清楚；事业互助看现实履历、资源与履约。",
+        "interpretation": "月柱×月柱是传统四柱合婚的同类柱相配；现代转译为事业节奏、资源协作与家庭生活安排的互助线索，不代表现实事业能力、收入或必然旺夫 / 旺妻。",
         "panmian": "月支 辰—亥：+0 → 50.0；月干 庚—癸：相生（+20）→ 70.0；0.7×50.0+0.3×70.0=56.0",
-        "rule": "MONTH_STRUCT = 0.7×月支结构分 + 0.3×月干结构分；不读喜忌 / 得令"
+        "rule": "MONTH_STRUCT = 0.7×月支结构分 + 0.3×月干结构分；月×月直接相配，不读喜忌 / 得令"
       },
       "hour_dependency": "none",
       "hour_independent": true,
@@ -1332,7 +1246,8 @@
       "layer": "hypothesis",
       "limitations": [
         "只读月干 / 月支结构",
-        "月支 / 月干复用日支 / 日干映射仅为工程统一赋值，理论上不等价"
+        "月支 / 月干复用日支 / 日干映射仅为工程统一赋值，理论上不等价",
+        "事业互助是解释假设，不是现实能力或收入评价"
       ],
       "rule_id": "M-MONTH-01",
       "rule_version": "marriage-2.0",
@@ -1859,7 +1774,7 @@
   "highlights": [
     "日主关系为「相生」：互动基调上有支持或同频线索（传统框架下的观察假设）。",
     "五行供需偏互益（双向互益）：c(A→B) +0.26 / c(B→A) +0.18。",
-    "全盘柱对「年柱×年柱」偏合（+20）：在「原生家庭、成长背景与长辈意见」上有可借力的默契线索。"
+    "外围柱对「年柱×年柱」偏合（+20）：在「原生家庭、成长背景与长辈意见」上有可借力的默契线索。"
   ],
   "internal_index": {
     "breakdown": {
@@ -1871,16 +1786,16 @@
         "weight": 0.3
       },
       "FRICTION": {
-        "contribution": 10.02,
+        "contribution": 10.65,
         "key": "FRICTION",
-        "name": "全盘摩擦",
-        "score": 66.8,
+        "name": "外围摩擦",
+        "score": 71.0,
         "weight": 0.15
       },
       "MONTH_STRUCT": {
         "contribution": 5.6,
         "key": "MONTH_STRUCT",
-        "name": "月柱结构互动",
+        "name": "月柱互助（事业与生活）",
         "score": 56.0,
         "weight": 0.1
       },
@@ -1903,7 +1818,7 @@
     "plan": "A",
     "rule_id": "M-W",
     "rule_version": "marriage-2.0",
-    "total": 57.5,
+    "total": 58.1,
     "weights": {
       "DAY": 0.3,
       "FRICTION": 0.15,
@@ -1928,7 +1843,7 @@
       "dimensions": {
         "label": "D1—D9a 与 D6—D8",
         "source": "partner_engine",
-        "version": "0.7.10"
+        "version": "0.7.11"
       },
       "marriage": {
         "label": "婚恋合盘（双人合盘 / 我的婚姻底色）",
@@ -1946,7 +1861,7 @@
         "version": "bazixiyong@vendor"
       }
     },
-    "engine_version": "0.7.10",
+    "engine_version": "0.7.11",
     "entry": "couple",
     "input_digest_sha256": "65dbd98e7fd478f99aab86af7fb3498a565f31a0b7bc9edf44c22bb0e4a2d893",
     "input_snapshot": {
@@ -2020,7 +1935,7 @@
     "complementary": [
       "日主关系为「相生」：互动基调上有支持或同频线索（传统框架下的观察假设）。",
       "五行供需偏互益（双向互益）：c(A→B) +0.26 / c(B→A) +0.18。",
-      "全盘柱对「年柱×年柱」偏合（+20）：在「原生家庭、成长背景与长辈意见」上有可借力的默契线索。"
+      "外围柱对「年柱×年柱」偏合（+20）：在「原生家庭、成长背景与长辈意见」上有可借力的默契线索。"
     ],
     "limited": false,
     "limited_text": "",
@@ -2078,18 +1993,18 @@
       "value": "M-STEM-CHONG-ENABLED 默认 true；关闭时甲庚 / 乙辛 / 丙壬 / 丁癸归相克（50）"
     },
     {
-      "basis": "v1.4 §3.6；取消喜忌修正；其余柱对暂不纳入产品模型；日柱 / 月柱主题映射是产品层解释假设，不是古籍固定配法",
+      "basis": "传统四柱合婚同类柱相配；日×日归 DAY / TONE，月×月归 MONTH_STRUCT，不重复计分；移除无直接经典依据的日×月 / 月×日交叉；取消喜忌修正",
       "calibration_status": "待复算评审",
       "id": "M-FRICTION-01",
-      "name": "全盘摩擦（纯结构）",
-      "value": "年×年 20% / 时×时 20% / 日×月 30% / 月×日 30%；单柱对 offset=clamp(天干 offset+地支 offset, −22,+22)；FRICTION=50+加权 offset"
+      "name": "外围摩擦（年×年 + 时×时，纯结构）",
+      "value": "年×年 50% / 时×时 50%；单柱对 offset=clamp(天干 offset+地支 offset, −22,+22)；FRICTION=50+加权 offset"
     },
     {
-      "basis": "v1.4 §3.7；原“生活与家庭节奏”更名，解释降为观察假设",
+      "basis": "传统四柱合婚月柱对月柱 + 月令提纲 / 事业环境与生活节奏的现代转译；不声称现实事业能力、收入或必然旺夫 / 旺妻",
       "calibration_status": "待复算评审",
       "id": "M-MONTH-01",
-      "name": "月柱结构互动",
-      "value": "0.7 × 月支结构分 + 0.3 × 月干结构分；不读喜忌 / 得令"
+      "name": "月柱互助（事业与生活）",
+      "value": "月×月直接相配：0.7 × 月支结构分 + 0.3 × 月干结构分；不读喜忌 / 得令；解释为事业节奏、资源协作与家庭生活互助线索"
     },
     {
       "basis": "v1.4 §4；取消关系窗口分与配偶星计分",
@@ -2607,20 +2522,13 @@
     },
     "FRICTION": {
       "available": true,
-      "contradicting_signals": [
-        {
-          "offset": 8.0,
-          "rule_id": "M-FRICTION-01",
-          "signal_id": "SIG-FR-MD",
-          "summary": "月柱×日柱 同时有合类与冲刑类关系"
-        }
-      ],
-      "detail": "年柱×年柱 +20（权重 20%）；时柱×时柱 +22（权重 20%）；日柱×月柱 +20（权重 30%）；月柱×日柱 +8（权重 30%）",
-      "formula": "FRICTION = clamp(50 + 0.20×o(年,年) + 0.20×o(时,时) + 0.30×o(日,月) + 0.30×o(月,日), 0, 100)",
+      "contradicting_signals": [],
+      "detail": "年柱×年柱 +20（权重 50%）；时柱×时柱 +22（权重 50%）",
+      "formula": "FRICTION = clamp(50 + 0.50×o(年,年) + 0.50×o(时,时), 0, 100)",
       "key": "FRICTION",
       "label": "合类偏多",
-      "name": "全盘摩擦",
-      "note": "四组柱对为产品结构观察范围，不是经典固定婚配条文；日柱取自我 / 亲密面，月柱取家庭氛围与生活节奏，日×月与月×日只作交叉观察且等权；不读取喜用 / 忌神 / 旺衰。",
+      "name": "外围摩擦",
+      "note": "传统四柱合婚为同类柱相配（年×年、月×月、日×日、时×时）；日×日已归入夫妻宫互动（DAY）与日主互动（TONE），月×月单列月柱互助（MONTH_STRUCT），本维度只保留年×年（原生家庭、成长背景）与时×时（未来规划、私人空间），不重复计分；日×月 / 月×日交叉无直接经典依据，已移除。不读取喜用 / 忌神 / 旺衰。",
       "pairs": [
         {
           "branch_offset": 0.0,
@@ -2653,7 +2561,7 @@
           "stem_offset": 20.0,
           "stem_relation": "相生",
           "topic": "原生家庭、成长背景与长辈意见",
-          "weight": 0.2
+          "weight": 0.5
         },
         {
           "branch_offset": 12.0,
@@ -2686,81 +2594,15 @@
           "stem_offset": 20.0,
           "stem_relation": "相生",
           "topic": "未来规划、子女议题与私人空间",
-          "weight": 0.2
-        },
-        {
-          "branch_offset": 0.0,
-          "branch_relations": [
-            {
-              "chars": "午-亥",
-              "offset": 0.0,
-              "type": "无明显关系"
-            }
-          ],
-          "chars": "庚午×癸亥",
-          "code": "DM",
-          "offset": 20.0,
-          "pair": "日柱×月柱",
-          "relations": [
-            {
-              "chars": "庚-癸",
-              "kind": "stem",
-              "offset": 20.0,
-              "type": "相生"
-            },
-            {
-              "chars": "午-亥",
-              "kind": "branch",
-              "offset": 0.0,
-              "type": "无明显关系"
-            }
-          ],
-          "score": 70.0,
-          "stem_offset": 20.0,
-          "stem_relation": "相生",
-          "topic": "A 的亲密面 × B 的家庭日常（产品交叉观察）",
-          "weight": 0.3
-        },
-        {
-          "branch_offset": -12.0,
-          "branch_relations": [
-            {
-              "chars": "辰-卯",
-              "offset": -12.0,
-              "type": "六害"
-            }
-          ],
-          "chars": "庚辰×己卯",
-          "code": "MD",
-          "offset": 8.0,
-          "pair": "月柱×日柱",
-          "relations": [
-            {
-              "chars": "庚-己",
-              "kind": "stem",
-              "offset": 20.0,
-              "type": "相生"
-            },
-            {
-              "chars": "辰-卯",
-              "kind": "branch",
-              "offset": -12.0,
-              "type": "六害"
-            }
-          ],
-          "score": 58.0,
-          "stem_offset": 20.0,
-          "stem_relation": "相生",
-          "topic": "A 的家庭日常 × B 的亲密面（产品交叉观察）",
-          "weight": 0.3
+          "weight": 0.5
         }
       ],
       "rule_id": "M-FRICTION-01",
       "rule_version": "marriage-2.0",
-      "score": 66.8,
+      "score": 71.0,
       "subtype": "合类偏多",
       "weight": 0.15,
-      "weighted_shift": 16.8
+      "weighted_shift": 21.0
     },
     "GLOBAL_PATTERNS": [
       {
@@ -2790,8 +2632,8 @@
       },
       "month_stem_relation": "相生",
       "month_stem_score": 70.0,
-      "name": "月柱结构互动",
-      "note": "月支 / 月干复用日支 / 日干结构映射仅为工程统一赋值，不代表理论上与日柱等价。",
+      "name": "月柱互助（事业与生活）",
+      "note": "月柱×月柱是传统四柱合婚的同类柱相配；现代转译为事业节奏、资源协作与家庭生活安排的互助线索，不代表现实事业能力、收入或必然旺夫 / 旺妻。月支 / 月干复用日支 / 日干结构映射仅为工程统一赋值，不代表理论上与日柱等价。",
       "rule_id": "M-MONTH-01",
       "rule_version": "marriage-2.0",
       "score": 56.0,
@@ -3230,7 +3072,7 @@
       "calculation_enabled": true,
       "effective_version": "marriage-2.0",
       "input_deps": [
-        "pillars_year_hour_day_month",
+        "year_ganzhi",
         "hour_gan",
         "hour_zhi",
         "hour_present"
@@ -3442,8 +3284,8 @@
     }
   ],
   "score": {
-    "band": "互补与张力并存",
-    "band_key": "mid",
+    "band": "中性偏顺",
+    "band_key": "mid_high",
     "breakdown": {
       "DAY": {
         "contribution": 12.6,
@@ -3453,16 +3295,16 @@
         "weight": 0.3
       },
       "FRICTION": {
-        "contribution": 10.02,
+        "contribution": 10.65,
         "key": "FRICTION",
-        "name": "全盘摩擦",
-        "score": 66.8,
+        "name": "外围摩擦",
+        "score": 71.0,
         "weight": 0.15
       },
       "MONTH_STRUCT": {
         "contribution": 5.6,
         "key": "MONTH_STRUCT",
-        "name": "月柱结构互动",
+        "name": "月柱互助（事业与生活）",
         "score": 56.0,
         "weight": 0.1
       },
@@ -3489,16 +3331,16 @@
       "band": "P70–P80",
       "direction": "higher_better",
       "label": "中等偏上",
-      "mean": 54.08,
+      "mean": 54.06,
       "n": 800,
       "note": "参考分位来自固定种子的随机构造样本（工程参照，不是人群统计，也不作结果预测）",
-      "percentile": 76.6,
-      "raw_percentile": 76.6,
-      "reference_version": "marriage-ref-2026.2",
-      "sd": 4.98
+      "percentile": 77.6,
+      "raw_percentile": 77.6,
+      "reference_version": "marriage-ref-2026.3",
+      "sd": 5.1
     },
-    "summary": "盘面互补与张力同时存在，初筛先看具体维度，不急着定论。",
-    "total": 57.5,
+    "summary": "盘面有互补也有磨合点，适合继续接触并围绕低分维度核验。",
+    "total": 58.1,
     "weights": {
       "DAY": 0.3,
       "FRICTION": 0.15,

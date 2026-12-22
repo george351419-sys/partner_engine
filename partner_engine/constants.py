@@ -6,7 +6,7 @@
 """
 from __future__ import annotations
 
-ENGINE_VERSION = "0.7.10"
+ENGINE_VERSION = "0.7.11"
 SPEC_VERSION = "v1.7"
 RULE_VERSION = "1.8.0"
 INTRO_VERSION = "intro-1.2"
@@ -429,8 +429,8 @@ MARRIAGE_WEIGHTS = {
     "DAY": 0.30,          # 夫妻宫互动（日支纯结构）
     "SUPPLY": 0.25,       # 五行供需（唯一读取喜忌）
     "TONE": 0.20,         # 日主互动基调（日干结构）
-    "FRICTION": 0.15,     # 全盘摩擦（四组柱对，纯结构）
-    "MONTH_STRUCT": 0.10, # 月柱结构互动
+    "FRICTION": 0.15,     # 外围摩擦（年×年 + 时×时，纯结构）
+    "MONTH_STRUCT": 0.10, # 月柱互助（事业与生活）
 }
 MARRIAGE_WEIGHT_PLANS = {
     "A": {"DAY": 0.30, "SUPPLY": 0.25, "TONE": 0.20, "FRICTION": 0.15, "MONTH_STRUCT": 0.10},

@@ -3,7 +3,7 @@
 
 对应《marriage-2.0 五维算法规则规格书（评审稿 v1.4）》：
   - 双人对外展示 0—100 合盘倾向分（五维盘面结构初筛参考，不设 A/B/C 档）；单人无总分；
-  - 五维：夫妻宫互动 / 五行供需 / 日主互动基调 / 全盘摩擦 / 月柱结构互动；
+  - 五维：夫妻宫互动 / 五行供需 / 日主互动基调 / 外围摩擦 / 月柱互助（事业与生活）；
   - 夫妻宫多重关系全量识别 + 分量求和 + 单对 ±22 截断；
   - 未来 5 年只出议题活跃度与双方同步度；
   - CL3 静态依赖门控 + 补齐时辰差异报告；
@@ -180,7 +180,7 @@ DAY_RELATION_TEXT = {
 # ---------------------------------------------------------------------------
 PAIR_TOPIC = {
     "年柱×年柱": "原生家庭、成长背景与长辈意见",
-    "月柱×月柱": "性格节奏、生活习惯与日常安排",
+    "月柱×月柱": "事业互助、资源协作与家庭生活节奏",
     "日柱×月柱": "A 的亲密面 × B 的家庭日常（产品交叉观察）",
     "月柱×日柱": "A 的家庭日常 × B 的亲密面（产品交叉观察）",
     "时柱×时柱": "未来规划、子女议题与私人空间",
@@ -258,7 +258,7 @@ MARRIAGE_RULE_REGISTRY = [
     {"rule_id": "M-TONE-01", "effective_version": MARRIAGE_VERSION, "calculation_enabled": True,
      "input_deps": ["day_gan"], "parameters": ["M-TONE-01", "M-STEM-CHONG"]},
     {"rule_id": "M-FRICTION-01", "effective_version": MARRIAGE_VERSION, "calculation_enabled": True,
-     "input_deps": ["pillars_year_hour_day_month", "hour_gan", "hour_zhi", "hour_present"],
+     "input_deps": ["year_ganzhi", "hour_gan", "hour_zhi", "hour_present"],
      "parameters": ["M-FRICTION-01"]},
     {"rule_id": "M-MONTH-01", "effective_version": MARRIAGE_VERSION, "calculation_enabled": True,
      "input_deps": ["month_gan", "month_zhi"], "parameters": ["M-MONTH-01"]},
@@ -337,13 +337,13 @@ MARRIAGE_PARAM_REGISTRY = [
      "value": "M-STEM-CHONG-ENABLED 默认 true；关闭时甲庚 / 乙辛 / 丙壬 / 丁癸归相克（50）",
      "basis": "天干相冲流派口径不统一，设为可配置项",
      "calibration_status": "待评审确认"},
-    {"id": "M-FRICTION-01", "name": "全盘摩擦（纯结构）",
-     "value": "年×年 20% / 时×时 20% / 日×月 30% / 月×日 30%；单柱对 offset=clamp(天干 offset+地支 offset, −22,+22)；FRICTION=50+加权 offset",
-     "basis": "v1.4 §3.6；取消喜忌修正；其余柱对暂不纳入产品模型；日柱 / 月柱主题映射是产品层解释假设，不是古籍固定配法",
+    {"id": "M-FRICTION-01", "name": "外围摩擦（年×年 + 时×时，纯结构）",
+     "value": "年×年 50% / 时×时 50%；单柱对 offset=clamp(天干 offset+地支 offset, −22,+22)；FRICTION=50+加权 offset",
+     "basis": "传统四柱合婚同类柱相配；日×日归 DAY / TONE，月×月归 MONTH_STRUCT，不重复计分；移除无直接经典依据的日×月 / 月×日交叉；取消喜忌修正",
      "calibration_status": "待复算评审"},
-    {"id": "M-MONTH-01", "name": "月柱结构互动",
-     "value": "0.7 × 月支结构分 + 0.3 × 月干结构分；不读喜忌 / 得令",
-     "basis": "v1.4 §3.7；原“生活与家庭节奏”更名，解释降为观察假设",
+    {"id": "M-MONTH-01", "name": "月柱互助（事业与生活）",
+     "value": "月×月直接相配：0.7 × 月支结构分 + 0.3 × 月干结构分；不读喜忌 / 得令；解释为事业节奏、资源协作与家庭生活互助线索",
+     "basis": "传统四柱合婚月柱对月柱 + 月令提纲 / 事业环境与生活节奏的现代转译；不声称现实事业能力、收入或必然旺夫 / 旺妻",
      "calibration_status": "待复算评审"},
     {"id": "M-ACTIVITY-01", "name": "关系议题活跃度",
      "value": "信号权重：六冲 3；子卯刑 / 局部刑 / 自刑 / 六害 2；相破 / 六合 / 半合 / 拱合 1；换大运 2；阈值：低 ≤1、中 2—4、高 ≥5；每年独立、同侧同类型去重、跨年不累积",

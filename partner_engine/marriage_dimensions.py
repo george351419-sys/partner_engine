@@ -5,8 +5,8 @@
   - DAY：夫妻宫互动（日支两支全部结构关系，求和后单对截断 ±22）
   - SUPPLY：五行供需（唯一读取 yongshen / jishen 的维度）
   - TONE：日主互动（日干结构，唯一关系 + 分值）
-  - FRICTION：全盘摩擦（年×年 / 时×时 / 日×月 / 月×日，纯结构、无喜忌）
-  - MONTH_STRUCT：月柱结构互动（0.7 月支 + 0.3 月干）
+  - FRICTION：外围摩擦（年×年 / 时×时 两组同类柱相配，纯结构、无喜忌）
+  - MONTH_STRUCT：月柱互助（事业与生活；0.7 月支 + 0.3 月干）
 另含：双向十神、夫妻宫、伴侣星（叙事不计分）、五行占比、十神占比、未来 5 年关系议题观察（活跃度+同步度）。
 """
 from __future__ import annotations
@@ -50,7 +50,7 @@ BRANCH_OFFSETS = {
     "半合": 12.0, "拱合": 4.0, "无明显关系": 0.0,
 }
 BRANCH_PAIR_CAP = 22.0
-FRICTION_PAIR_WEIGHTS = {"YY": 0.20, "HH": 0.20, "DM": 0.30, "MD": 0.30}
+FRICTION_PAIR_WEIGHTS = {"YY": 0.50, "HH": 0.50}
 ACTIVITY_YEARS = 5
 ACTIVITY_WEIGHTS = {
     "六冲": 3, "子卯刑": 2, "局部刑": 2, "自刑": 2, "六害": 2,
@@ -65,7 +65,7 @@ RULE_INPUT_DEPS = {
     "DAY": ("day_zhi",),
     "MONTH_STRUCT": ("month_gan", "month_zhi"),
     "SUPPLY": ("pillars_all", "hour_gan", "hour_zhi", "hour_present", "yongshen_full"),
-    "FRICTION": ("pillars_year_hour_day_month", "hour_gan", "hour_zhi", "hour_present"),
+    "FRICTION": ("year_ganzhi", "hour_gan", "hour_zhi", "hour_present"),
     "ACTIVITY": ("year_ganzhi", "day_zhi", "dayun"),
     "SHARES": ("pillars_all", "hour_gan", "hour_zhi", "hour_present"),
     "STAR": ("pillars_all", "hour_gan", "hour_zhi", "hour_present"),
@@ -315,13 +315,11 @@ def tone_dimension_v2(a: Chart, b: Chart, chong_enabled: bool = True) -> dict:
 
 
 # ---------------------------------------------------------------------------
-# D4 / FRICTION：全盘摩擦（四组指定柱对，纯结构，无喜忌）
+# D4 / FRICTION：外围摩擦（年×年 + 时×时 两组同类柱对，纯结构，无喜忌）
 # ---------------------------------------------------------------------------
 _FR_PAIRS = [
     ("YY", "年柱×年柱", 0, 0, FRICTION_PAIR_WEIGHTS["YY"], "原生家庭、成长背景与长辈意见"),
     ("HH", "时柱×时柱", 3, 3, FRICTION_PAIR_WEIGHTS["HH"], "未来规划、子女议题与私人空间"),
-    ("DM", "日柱×月柱", 2, 1, FRICTION_PAIR_WEIGHTS["DM"], "A 的亲密面 × B 的家庭日常（产品交叉观察）"),
-    ("MD", "月柱×日柱", 1, 2, FRICTION_PAIR_WEIGHTS["MD"], "A 的家庭日常 × B 的亲密面（产品交叉观察）"),
 ]
 
 
@@ -356,18 +354,18 @@ def friction_dimension_v2(a: Chart, b: Chart, chong_enabled: bool = True) -> dic
             contra.append({"signal_id": f"SIG-FR-{p['code']}", "rule_id": "M-FRICTION-01",
                            "summary": f"{p['pair']} 同时有合类与冲刑类关系", "offset": p["offset"]})
     return {
-        "key": "FRICTION", "name": "全盘摩擦", "score": _r1(score),
+        "key": "FRICTION", "name": "外围摩擦", "score": _r1(score),
         "label": label, "subtype": label, "pairs": pairs, "weighted_shift": round(weighted_shift, 4),
         "detail": detail,
-        "formula": "FRICTION = clamp(50 + 0.20×o(年,年) + 0.20×o(时,时) + 0.30×o(日,月) + 0.30×o(月,日), 0, 100)",
+        "formula": "FRICTION = clamp(50 + 0.50×o(年,年) + 0.50×o(时,时), 0, 100)",
         "contradicting_signals": contra,
-        "note": "四组柱对为产品结构观察范围，不是经典固定婚配条文；日柱取自我 / 亲密面，月柱取家庭氛围与生活节奏，日×月与月×日只作交叉观察且等权；不读取喜用 / 忌神 / 旺衰。",
+        "note": "传统四柱合婚为同类柱相配（年×年、月×月、日×日、时×时）；日×日已归入夫妻宫互动（DAY）与日主互动（TONE），月×月单列月柱互助（MONTH_STRUCT），本维度只保留年×年（原生家庭、成长背景）与时×时（未来规划、私人空间），不重复计分；日×月 / 月×日交叉无直接经典依据，已移除。不读取喜用 / 忌神 / 旺衰。",
         "rule_id": "M-FRICTION-01", "rule_version": MARRIAGE_VERSION,
     }
 
 
 # ---------------------------------------------------------------------------
-# D5 / MONTH_STRUCT：月柱结构互动
+# D5 / MONTH_STRUCT：月柱互助（事业与生活）
 # ---------------------------------------------------------------------------
 def month_struct_dimension_v2(a: Chart, b: Chart, chong_enabled: bool = True) -> dict:
     ma, mb = a.pillars[1], b.pillars[1]
@@ -390,14 +388,14 @@ def month_struct_dimension_v2(a: Chart, b: Chart, chong_enabled: bool = True) ->
         contra.append({"signal_id": "SIG-MONTH-STEM-BR", "rule_id": "M-MONTH-01",
                        "summary": "月干与月支结构净方向相反", "offset": round(score - 50.0, 4)})
     return {
-        "key": "MONTH_STRUCT", "name": "月柱结构互动", "score": _r1(score),
+        "key": "MONTH_STRUCT", "name": "月柱互助（事业与生活）", "score": _r1(score),
         "label": label, "subtype": label, "month_pillars": {"A": f"{ma['gan']}{ma['zhi']}", "B": f"{mb['gan']}{mb['zhi']}"},
         "month_branch_score": _r1(branch_score), "month_stem_score": _r1(stem_score),
         "month_branch_relations": br["relations"], "month_stem_relation": sr["type"],
         "detail": f"月支 {ma['zhi']}—{mb['zhi']}：{br['offset']:+g} → {branch_score:.1f}；月干 {ma['gan']}—{mb['gan']}：{sr['type']}（{sr['offset']:+g}）→ {stem_score:.1f}；0.7×{branch_score:.1f}+0.3×{stem_score:.1f}={score:.1f}",
         "formula": "MONTH_STRUCT = 0.7 × month_branch_score + 0.3 × month_stem_score",
         "contradicting_signals": contra,
-        "note": "月支 / 月干复用日支 / 日干结构映射仅为工程统一赋值，不代表理论上与日柱等价。",
+        "note": "月柱×月柱是传统四柱合婚的同类柱相配；现代转译为事业节奏、资源协作与家庭生活安排的互助线索，不代表现实事业能力、收入或必然旺夫 / 旺妻。月支 / 月干复用日支 / 日干结构映射仅为工程统一赋值，不代表理论上与日柱等价。",
         "rule_id": "M-MONTH-01", "rule_version": MARRIAGE_VERSION,
     }
 

@@ -3,7 +3,7 @@
 
 实现依据：《marriage-2.0 五维算法规则规格书（评审稿 v1.4）》
   - 双人合盘对外展示 0—100「合盘倾向分」（五维盘面结构初筛参考，不设 A/B/C 档）；
-  - 五维：夫妻宫互动 DAY、五行供需 SUPPLY、日主互动 TONE、全盘摩擦 FRICTION、月柱结构互动 MONTH_STRUCT；
+  - 五维：夫妻宫互动 DAY、五行供需 SUPPLY、日主互动 TONE、外围摩擦 FRICTION、月柱互助 MONTH_STRUCT；
   - 只有 SUPPLY 读取 yongshen / jishen；
   - 夫妻宫多重关系全量保留，分量求和后单对 ±22 截断；
   - CL3 静态依赖门控 + 12 时辰变形回归测试；补时辰差异由 marriage_cl3_diff 提供；
@@ -366,18 +366,18 @@ def _build_observation_card(result: dict, names: dict, cl3: bool = False) -> dic
             elif p["offset"] < 0:
                 neg_pairs.append(p)
         for p in neg_pairs[:2]:
-            topics.append(f"全盘柱对「{p['pair']}」偏冲刑（{p['offset']:+g}）：可把「{p['topic']}」提前谈清楚。")
+            topics.append(f"外围柱对「{p['pair']}」偏冲刑（{p['offset']:+g}）：可把「{p['topic']}」提前谈清楚。")
         if len(clues) < 3 and pos_pairs:
             p = pos_pairs[0]
-            clues.append(f"全盘柱对「{p['pair']}」偏合（{p['offset']:+g}）：在「{p['topic']}」上有可借力的默契线索。")
+            clues.append(f"外围柱对「{p['pair']}」偏合（{p['offset']:+g}）：在「{p['topic']}」上有可借力的默契线索。")
     if month.get("available"):
         m_label = month.get("label")
         if m_label is None and isinstance(month.get("score"), (int, float)):
             m_label = "合类信号为主" if month["score"] >= 65 else ("冲刑类信号为主" if month["score"] <= 35 else "混合或中性")
         if m_label == "合类信号为主":
-            clues.append("月柱结构以合类为主：在生活安排与家庭议题上更容易找到共同点（观察假设）。")
+            clues.append("月柱互助以合类为主：在事业节奏、资源协作与家庭生活安排上更容易找到共同点（盘面结构线索，不等于现实一定互助）。")
         elif m_label == "冲刑类信号为主":
-            topics.append("月柱结构冲刑信号较多：作息、家务、居住与父母距离等具体安排需要更明确地沟通。")
+            topics.append("月柱互助冲刑信号较多：事业节奏、工作安排与家庭生活分工需要更明确地约定优先级和决策方式。")
     if activity:
         high_years = [str(r["year"]) for r in activity.get("years") or [] if r.get("level") == "高"]
         if high_years:
@@ -591,25 +591,25 @@ def _couple_ledger(result: dict, only_independent: bool = False) -> list[dict]:
     fr = dims.get("FRICTION") or {}
     add_pair(
         "FRICTION", "E-M-FRICTION-TRIGGER", "E-M-FRICTION-H", "interaction_hypothesis",
-        f"全盘摩擦：{fr.get('label', '—')}（{_score_txt(fr)}）",
+        f"外围摩擦：{fr.get('label', '—')}（{_score_txt(fr)}）",
         fr.get("detail", "—"),
-        "FRICTION = clamp(50 + 加权四组柱对结构 offset, 0, 100)；无喜忌修正",
-        "全盘摩擦只描述年×年、时×时、日×月、月×日四组指定柱对结构；其他柱对暂不纳入，这是产品范围取舍。",
-        "冲刑信号多不等于不能在一起；把对应生活议题提前说清规则。",
+        "FRICTION = clamp(50 + 0.50×年×年 offset + 0.50×时×时 offset, 0, 100)；无喜忌修正",
+        "外围摩擦只描述年×年（原生家庭、成长背景）与时×时（未来规划、私人空间）两组同类柱相配；日×日已归 DAY / TONE，月×月单列月柱互助，不重复计分；日×月 / 月×日交叉无直接经典依据，已移除。",
+        "冲刑信号多不等于不能在一起；把原生家庭边界与未来规划提前说清规则。",
         "full_chart_structural", "full",
-        ["仅计算四组产品选定柱对，不是完整传统婚配法", "不读取喜用 / 忌神 / 旺衰"],
+        ["仅计算年×年与时×时两组同类柱对，不重复计分日柱与月柱", "不读取喜用 / 忌神 / 旺衰", "不是完整传统婚配法"],
         "SIG-FR",
     )
     month = dims.get("MONTH_STRUCT") or {}
     add_pair(
         "MONTH_STRUCT", "E-M-MONTH-TRIGGER", "E-M-MONTH-H", "interaction_hypothesis",
-        f"月柱结构互动：{month.get('label', '—')}（{_score_txt(month)}）",
+        f"月柱互助：{month.get('label', '—')}（{_score_txt(month)}）",
         month.get("detail", "—"),
-        "MONTH_STRUCT = 0.7×月支结构分 + 0.3×月干结构分；不读喜忌 / 得令",
-        "月柱结构只作生活安排与家庭议题的观察假设，不能推导谁更顾家、谁更规律。",
-        "把家务、作息、居住与父母距离等具体安排说清楚。",
+        "MONTH_STRUCT = 0.7×月支结构分 + 0.3×月干结构分；月×月直接相配，不读喜忌 / 得令",
+        "月柱×月柱是传统四柱合婚的同类柱相配；现代转译为事业节奏、资源协作与家庭生活安排的互助线索，不代表现实事业能力、收入或必然旺夫 / 旺妻。",
+        "把彼此的工作节奏、资源边界、家务分工与居住安排说清楚；事业互助看现实履历、资源与履约。",
         "date_structural", "none",
-        ["只读月干 / 月支结构", "月支 / 月干复用日支 / 日干映射仅为工程统一赋值，理论上不等价"],
+        ["只读月干 / 月支结构", "月支 / 月干复用日支 / 日干映射仅为工程统一赋值，理论上不等价", "事业互助是解释假设，不是现实能力或收入评价"],
         "SIG-MONTH",
     )
     act = result.get("relationship_activity")
@@ -975,7 +975,7 @@ def _cl3_couple_core(ca: Chart, cb: Chart, raw: dict, as_of: int, chong_enabled:
         "SUPPLY": {"key": "SUPPLY", "name": "五行供需", "score": None, "available": False,
                    "weight": K.MARRIAGE_WEIGHTS["SUPPLY"], "detail": "时辰未知：需完整四柱与喜忌，暂不评估。"},
         "TONE": tone,
-        "FRICTION": {"key": "FRICTION", "name": "全盘摩擦", "score": None, "available": False,
+        "FRICTION": {"key": "FRICTION", "name": "外围摩擦", "score": None, "available": False,
                      "weight": K.MARRIAGE_WEIGHTS["FRICTION"], "detail": "时辰未知：含时×时柱对，暂不评估。"},
         "MONTH_STRUCT": month,
     }
@@ -995,7 +995,7 @@ def _cl3_couple_core(ca: Chart, cb: Chart, raw: dict, as_of: int, chong_enabled:
     meta = _base_meta(raw, as_of, "couple")
     result = {
         "ok": True, "mode": "marriage", "entry": "couple", "status": "信息不足（时辰未知）",
-        "cl": "CL3", "cl_reasons": ["时辰未知（CL3）：不出综合指数；仅展示静态依赖不读取时柱的线索（日主互动、夫妻宫、月柱结构互动）"],
+        "cl": "CL3", "cl_reasons": ["时辰未知（CL3）：不出综合指数；仅展示静态依赖不读取时柱的线索（日主互动、夫妻宫、月柱互助）"],
         "stage": stage, "stage_label": STAGE_LABELS.get(stage, stage),
         "relationship_type": rel_type, "rel_type_label": REL_TYPE_LABELS.get(rel_type, rel_type),
         "focus": focus, "note": note, "star_enabled": False, "star_note": star_note,
@@ -1018,7 +1018,7 @@ def _cl3_couple_core(ca: Chart, cb: Chart, raw: dict, as_of: int, chong_enabled:
     result["observation_card"] = _build_observation_card(result, {"A": ca.name, "B": cb.name}, cl3=True)
     result["highlights"] = list(result["observation_card"]["complementary"])
     result["cautions"] = list(result["observation_card"]["topics"]) + [
-        "时辰未知：五行供需、全盘摩擦、完整原局引动与未来 5 年关系议题观察暂不评估；补时辰后再看。"]
+        "时辰未知：五行供需、外围摩擦、完整原局引动与未来 5 年关系议题观察暂不评估；补时辰后再看。"]
     result["advice"] = _dedupe(["先补上出生时辰（精确到 2 小时内即可），再做完整观察。", GENERAL_ADVICE[0],
                                 "在补时辰前，只把日主、月柱与夫妻宫已知结构当作初步线索，不用来下重大决定。"])
     result["verify"] = _verify_list(stage)
@@ -1110,7 +1110,7 @@ def _analyze_couple_cl3(pa: dict, pb: dict, raw: dict, as_of: int, chong_enabled
         "dependency_matrix": {k: list(v) for k, v in RULE_INPUT_DEPS.items()},
         "dependency_gate": dict(CL3_RULE_GATE),
         "available_fields": ["TONE", "DAY", "MONTH_STRUCT", "PALACE_MAIN", "PALACE_OWN_RELATIONS_KNOWN_3_PILLARS"],
-        "suppressed_fields": ["综合指数", "SUPPLY 五行供需", "FRICTION 全盘摩擦", "关系议题观察", "十神占比", "配偶星"],
+        "suppressed_fields": ["综合指数", "SUPPLY 五行供需", "FRICTION 外围摩擦", "关系议题观察", "十神占比", "配偶星"],
         "invariance_test": {"passed": invariant_ok, "candidates_tested": candidate_count,
                             "scope": "all_public_structural_fields"},
         "note": "CL3：静态依赖门控为主判据；12 时辰变形测试只作回归验证，不借候选时辰补零或取平均。",
@@ -1212,7 +1212,7 @@ def _obs_from_result(result: dict) -> dict:
         for key, label, rule_id, fn in (
             ("TONE", "日主互动", "M-TONE-01", lambda d: f"{d.get('stem_relation')}"),
             ("DAY", "夫妻宫互动", "M-DAY-01", lambda d: "、".join(x["type"] for x in d.get("relations") or [])),
-            ("MONTH_STRUCT", "月柱结构互动", "M-MONTH-01", lambda d: f"{d.get('month_stem_relation')} / {'、'.join(x['type'] for x in d.get('month_branch_relations') or [])}"),
+            ("MONTH_STRUCT", "月柱互助", "M-MONTH-01", lambda d: f"{d.get('month_stem_relation')} / {'、'.join(x['type'] for x in d.get('month_branch_relations') or [])}"),
         ):
             d = dims.get(key) or {}
             if d.get("available"):
@@ -1282,7 +1282,7 @@ def marriage_cl3_diff(prev_result: dict, curr_result: dict) -> dict | None:
     full_add = (["SUPPLY", "FRICTION", "ACTIVITY", "SHARES_A", "SHARES_B", "STAR_A", "STAR_B"]
                 if entry == "couple" else ["SHARES", "STAR", "ACTIVITY"])
     labels = {
-        "SUPPLY": "五行供需", "FRICTION": "全盘摩擦", "ACTIVITY": "未来 5 年关系议题观察",
+        "SUPPLY": "五行供需", "FRICTION": "外围摩擦", "ACTIVITY": "未来 5 年关系议题观察",
         "SHARES_A": "当事人A十神占比", "SHARES_B": "当事人B十神占比", "STAR_A": "当事人A伴侣星",
         "STAR_B": "当事人B伴侣星", "SHARES": "十神占比", "STAR": "伴侣星",
     }

@@ -210,17 +210,17 @@ def test_friction_pairs_weights_and_contra():
                                     {"gan": "己", "zhi": "申"}, {"gan": "甲", "zhi": "午"}])
     d = friction_dimension_v2(a, b)
     pairs = {p["code"]: p for p in d["pairs"]}
-    assert set(pairs) == {"YY", "HH", "DM", "MD"}
-    assert [pairs[k]["weight"] for k in ("YY", "HH", "DM", "MD")] == [0.20, 0.20, 0.30, 0.30]
+    assert set(pairs) == {"YY", "HH"}
+    assert [pairs[k]["weight"] for k in ("YY", "HH")] == [0.50, 0.50]
     for p in pairs.values():
         assert -22.0 <= p["offset"] <= 22.0
         assert p["score"] == pytest.approx(50.0 + p["offset"])
         assert len(p["relations"]) >= 1
-    # 日×月 与 月×日 等权对称（交换 A/B 后两柱对互换）
+    # 年×年 与 时×时 等权对称（交换 A/B 后总分一致）
     d2 = friction_dimension_v2(b, a)
     assert d2["score"] == d["score"]
-    # 四组柱对均单独触发非零偏移（详见 test_friction_contradicting_mixed_pair 的混合信号断言）
-    assert all(p["offset"] != 0 for p in pairs.values())
+    # 仅保留两组同类柱对，不再包含日×月 / 月×日跨柱对
+    assert all(p["code"] in {"YY", "HH"} for p in d["pairs"])
     # 修改喜忌不改变 FRICTION
     a_sw = copy.copy(a); a_sw.yongshen = ["水"]; a_sw.jishen = ["火"]
     b_sw = copy.copy(b); b_sw.yongshen = ["木"]; b_sw.jishen = ["金"]
@@ -240,8 +240,8 @@ def test_friction_contradicting_mixed_pair():
     assert any(x["signal_id"] == "SIG-FR-YY" for x in d["contradicting_signals"])
 
 
-@pytest.mark.parametrize("code,column", [("YY", 0), ("HH", 3), ("DM", 1), ("MD", 2)])
-def test_friction_four_pairs_independent_source(code, column):
+@pytest.mark.parametrize("code,column", [("YY", 0), ("HH", 3)])
+def test_friction_two_pairs_independent_source(code, column):
     a = _chart("甲", "子", pillars=[{"gan": "甲", "zhi": "子"}] * 4)
     b_pillars = [{"gan": "甲", "zhi": "子"}] * 4
     b_pillars[column] = {"gan": "甲", "zhi": "午"}
@@ -249,10 +249,10 @@ def test_friction_four_pairs_independent_source(code, column):
     d = friction_dimension_v2(a, b)
     pairs = {p["code"]: p for p in d["pairs"]}
     assert pairs[code]["branch_offset"] == -20.0
-    for other in ("YY", "HH", "DM", "MD"):
+    for other in ("YY", "HH"):
         if other != code:
             assert pairs[other]["branch_offset"] == 0.0
-    assert [p["weight"] for p in d["pairs"]] == [0.20, 0.20, 0.30, 0.30]
+    assert [p["weight"] for p in d["pairs"]] == [0.50, 0.50]
 
 
 # ---------------------------------------------------------------------------
@@ -424,8 +424,8 @@ def test_couple_sample_basic_v2():
     assert sc["plan"] == "A" and sc["weights"] == K.MARRIAGE_WEIGHTS
     assert sc["band"] and sc["summary"] and "不是婚姻成功率" in sc["note"]
     pos = sc["position"]
-    assert pos["band"] == "P70–P80" and pos["percentile"] == 76.6 and pos["n"] == 800
-    assert pos["direction"] == "higher_better" and pos["reference_version"] == "marriage-ref-2026.2"
+    assert pos["band"] == "P70–P80" and pos["percentile"] == 77.6 and pos["n"] == 800
+    assert pos["direction"] == "higher_better" and pos["reference_version"] == "marriage-ref-2026.3"
     idx = r["internal_index"]
     assert idx["plan"] == "A" and idx["weights"] == K.MARRIAGE_WEIGHTS
     assert idx["weights"] == {"DAY": 0.30, "SUPPLY": 0.25, "TONE": 0.20, "FRICTION": 0.15, "MONTH_STRUCT": 0.10}
@@ -806,8 +806,8 @@ def test_couple_report_sections_and_no_banned_words():
     r = analyze_marriage(_couple_input())
     md = render_marriage_markdown(r)
     for sec in ("## 1 合盘速览", "**关系观察卡**", "## 3 日主互动基调（TONE）",
-                "## 4 夫妻宫互动（DAY）", "## 5 五行供需（SUPPLY）", "## 6 全盘摩擦（FRICTION）",
-                "## 7 月柱结构互动（MONTH_STRUCT）", "## 9 未来 5 年关系议题观察（活跃度 + 双方同步度）",
+                "## 4 夫妻宫互动（DAY）", "## 5 五行供需（SUPPLY）", "## 6 外围摩擦（FRICTION）",
+                "## 7 月柱互助（MONTH_STRUCT）", "## 9 未来 5 年关系议题观察（活跃度 + 双方同步度）",
                 "## 11 相处建议与核验清单", "## 12 方法与边界", "## 13 附录：依据账本"):
         assert sec in md, sec
     assert "marriage-2.0" in md
@@ -821,7 +821,7 @@ def test_couple_report_conclusion_first_and_footnote():
     r = analyze_marriage(_couple_input())
     md = render_marriage_markdown(r)
     sec1 = md.split("## 2 双方命盘摘要")[0]
-    assert "**合盘倾向分**：**57.5 / 100**" in sec1
+    assert "**合盘倾向分**：**58.1 / 100**" in sec1
     assert sec1.index("合盘倾向分") < sec1.index("关系观察卡") < sec1.index("置信度")
     for old in ("- **模型**", "- **对外边界**", "- **它不是**", "**关系观察卡（不是关系评分）**"):
         assert old not in sec1, old
@@ -871,7 +871,7 @@ def test_cl3_static_gate_and_12_hour_invariance():
     assert "（已知三柱内：年 / 月支；日支为本宫）" in r["spouse_palaces"]["B"]["own_relations_text"] and "时支未知未纳入" in r["spouse_palaces"]["B"]["own_relations_text"]
     assert r["cl3"]["candidate_count"] == 12  # 只有 B 未知：12 时辰变形测试
     assert r["cl3"]["invariance_test"] == {"passed": True, "candidates_tested": 12, "scope": "all_public_structural_fields"}
-    assert set(r["cl3"]["suppressed_fields"]) >= {"SUPPLY 五行供需", "FRICTION 全盘摩擦", "关系议题观察"}
+    assert set(r["cl3"]["suppressed_fields"]) >= {"SUPPLY 五行供需", "FRICTION 外围摩擦", "关系议题观察"}
     # 账本只保留 hour_dependency == none
     assert r["evidence_ledger"] and all(e["hour_dependency"] == "none" for e in r["evidence_ledger"])
     # 不展示任何候选分数
@@ -961,14 +961,14 @@ def test_self_evidence_ledger_and_question_types():
 # 13. 版本 / 参数 / CL4 / 拒出 / CLI
 # ---------------------------------------------------------------------------
 def test_versions_and_registry():
-    assert partner_engine.__version__ == "0.7.10"
-    assert K.ENGINE_VERSION == "0.7.10"
+    assert partner_engine.__version__ == "0.7.11"
+    assert K.ENGINE_VERSION == "0.7.11"
     assert K.MARRIAGE_VERSION == "marriage-2.0" == partner_engine.MARRIAGE_VERSION
     assert K.MARRIAGE_SPEC_VERSION == "v1.4"
     assert len(MARRIAGE_PARAM_REGISTRY) == 14
     assert len(DISCLAIMERS) == 6
     r = analyze_marriage(_cl1_couple_input())
-    assert r["meta"]["engine_version"] == "0.7.10" and r["meta"]["marriage_version"] == "marriage-2.0"
+    assert r["meta"]["engine_version"] == "0.7.11" and r["meta"]["marriage_version"] == "marriage-2.0"
     assert r["meta"]["marriage_spec_version"] == "v1.4"
     assert len(r["param_registry"]) == 14 and len(r["disclaimers"]) == 6
     assert len(r["rule_registry"]) == len(MARRIAGE_RULE_REGISTRY) == 21
@@ -1009,7 +1009,7 @@ def test_cli_marriage_subcommand(tmp_path):
     assert p.returncode == 0, p.stderr
     assert "marriage=marriage-2.0" in p.stdout and "合盘倾向分" in p.stdout
     data = json.loads(out_j.read_text(encoding="utf-8"))
-    assert data["ok"] is True and data["score"]["total"] == 57.5
+    assert data["ok"] is True and data["score"]["total"] == 58.1
     assert "## 1 合盘速览" in out_m.read_text(encoding="utf-8")
 
 
@@ -1092,7 +1092,7 @@ def test_friction_clamp_all_pairs_and_mixed_contra():
         {"gan": "己", "zhi": "巳"}, {"gan": "己", "zhi": "申"}])
     d = friction_dimension_v2(a, b)
     pairs = {p["code"]: p for p in d["pairs"]}
-    assert set(pairs) == {"YY", "HH", "DM", "MD"}
+    assert set(pairs) == {"YY", "HH"}
     assert all(-22.0 <= p["offset"] <= 22.0 for p in pairs.values())
     assert all(p["offset"] != 0 for p in pairs.values())
     # 年×年：甲己五合 +28 与 子丑六合 +20 合计 +48 → 截断 +22
@@ -1100,8 +1100,7 @@ def test_friction_clamp_all_pairs_and_mixed_contra():
     # 时×时：甲己五合 +28；寅申地支全量求和后单对截断 −22 → 柱对 +6
     assert pairs["HH"]["offset"] == 6.0 and pairs["HH"]["score"] == 56.0
     # 手动按公式复算总分
-    exp = round(50 + 0.2 * pairs["YY"]["offset"] + 0.2 * pairs["HH"]["offset"] +
-                0.3 * pairs["DM"]["offset"] + 0.3 * pairs["MD"]["offset"], 1)
+    exp = round(50 + 0.5 * pairs["YY"]["offset"] + 0.5 * pairs["HH"]["offset"], 1)
     assert d["score"] == pytest.approx(exp, abs=0.05)
 
 
@@ -1142,10 +1141,10 @@ def test_input_deps_mutation_matrix_exact():
     # 五行供需已改为读取适配层的成熟喜用与 climate_energy_raw，不再直接重算四柱 chars；
     # 柱变更本身只影响结构类维度，SUPPLY 的依赖由下方单独断言。
     mutations = [
-        ("day_gan", 2, "gan", "丙", {"TONE", "FRICTION"}),
-        ("day_zhi", 2, "zhi", "寅", {"DAY", "FRICTION"}),
-        ("month_gan", 1, "gan", "丙", {"FRICTION", "MONTH_STRUCT"}),
-        ("month_zhi", 1, "zhi", "子", {"FRICTION", "MONTH_STRUCT"}),
+        ("day_gan", 2, "gan", "丙", {"TONE"}),
+        ("day_zhi", 2, "zhi", "寅", {"DAY"}),
+        ("month_gan", 1, "gan", "丙", {"MONTH_STRUCT"}),
+        ("month_zhi", 1, "zhi", "子", {"MONTH_STRUCT"}),
         ("year_zhi", 0, "zhi", "子", {"FRICTION"}),
         ("hour_zhi", 3, "zhi", "子", {"FRICTION"}),
     ]
@@ -1428,8 +1427,10 @@ def test_marriage_report_shows_readable_input_summary():
     assert "｜输入摘要 `" not in md  # 版本登记不再把哈希叫“输入摘要”
     assert "输入快照指纹 `" in md and "报告内容指纹（digest）" in md
     assert "可读输入摘要见第 2 章" in md
-    assert "产品交叉观察" in md and "不是经典固定婚配条文" in md
-    assert "亲密关系与家庭日常的衔接" not in md
+    assert "外围摩擦（FRICTION）" in md and "月柱互助（MONTH_STRUCT）" in md
+    assert "日×月 / 月×日交叉无直接经典依据，已移除" in md
+    assert "亲密关系与家庭日常的衔接" not in md and "产品交叉观察" not in md
+    assert "传统四柱合婚的同类柱相配" in md
     rs = analyze_marriage(_self_input())
     md_s = render_marriage_markdown(rs)
     sec2s = md_s.split("## 2 我的命盘摘要", 1)[1].split("## 3 ", 1)[0]
