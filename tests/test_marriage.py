@@ -1396,3 +1396,22 @@ def test_reports_cl3_diff_and_optional_branches():
     rs_same = copy.deepcopy(rs); rs_same["relationship_type"] = "same"
     md_ssame = render_marriage_markdown(analyze_marriage(rs_same))
     assert "未启用" in md_ssame
+
+def test_marriage_report_shows_readable_input_summary():
+    """婚恋报告第 2 章需展示人类可读的输入摘要，而不是只留 digest。"""
+    raw = _couple_input()
+    r = analyze_marriage(raw)
+    md = render_marriage_markdown(r)
+    sec2 = md.split("## 2 双方命盘摘要", 1)[1].split("## 3 ", 1)[0]
+    assert "### 输入摘要" in sec2
+    assert "**关系阶段 / 类型**：" in sec2 and "**本次关注**：" in sec2 and "**未来 5 年议题**：" in sec2
+    assert "**A · 林川（男）**：" in sec2 and "**B · 苏禾（女）**：" in sec2
+    assert "公历 1990-05-05 08:00" in sec2 and "徐州" in sec2
+    assert "真太阳时：开启" in sec2
+    assert "**备注（用户填写，仅展示，不参与计算）**：" in sec2
+    rs = analyze_marriage(_self_input())
+    md_s = render_marriage_markdown(rs)
+    sec2s = md_s.split("## 2 我的命盘摘要", 1)[1].split("## 3 ", 1)[0]
+    assert "### 输入摘要" in sec2s and "**A · 苏禾（女）**：" in sec2s
+    assert "**B · " not in sec2s
+

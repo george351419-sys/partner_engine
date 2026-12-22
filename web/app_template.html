@@ -2689,7 +2689,7 @@ function renderMarriageSummary(res){
       <div class="intro-score-row">
         <div class="intro-ring" style="--p:${safeTotal}" title="合盘倾向分 ${safeTotal.toFixed(1)} / 100"><div class="intro-ring-inner"><b>${safeTotal.toFixed(1)}</b><span>合盘倾向分 / 100</span></div></div>
         <div class="intro-score-side">
-          <div class="marriage-verdict"><span class="pos-pill">${escapeHtml(sc.band || "盘面观察")}</span>${tier === "B" ? `<span class="role-b-tag">B 类高敏观察 · 关系级初筛</span>` : ""}</div>
+          <div class="marriage-verdict"><span class="pos-pill">${escapeHtml(sc.band || "盘面观察")}</span></div>
           <div class="marriage-summary">${escapeHtml(sc.summary || "")}</div>
           <div class="intro-bar" title="合盘倾向分 ${safeTotal.toFixed(1)} / 100"><i style="width:${safeTotal}%"></i></div>
           <div class="intro-bar-scale"><span>0 张力偏多</span><span>50</span><span>100 互补偏多</span></div>

@@ -1705,6 +1705,67 @@ def _marriage_behavior_lines(p: dict, tag: str) -> list[str]:
     return lines
 
 
+def _marriage_birth_input_text(p: dict) -> str:
+    """把婚恋输入的出生信息转成可读的一行输入摘要（不参与计算）。"""
+    p = p if isinstance(p, dict) else {}
+    b = p.get("birth") if isinstance(p.get("birth"), dict) else {}
+    cal_raw = str(b.get("calendar") or "solar").strip().lower()
+    cal = "农历" if cal_raw in ("lunar", "农历") else "公历"
+    date_s = "出生日期未填"
+    try:
+        if b.get("y") is not None and b.get("m") is not None and b.get("d") is not None:
+            date_s = f"{cal} {int(b['y']):04d}-{int(b['m']):02d}-{int(b['d']):02d}"
+    except (TypeError, ValueError):
+        pass
+    h = b.get("h")
+    minute = b.get("minute", b.get("min", 0))
+    if h is None or str(h).strip() == "":
+        time_s = "时辰未填"
+    else:
+        try:
+            time_s = f"{int(h):02d}:{int(minute or 0):02d}"
+        except (TypeError, ValueError):
+            time_s = "时辰未填"
+    place = b.get("lon_city") or b.get("city") or b.get("province") or "出生地未填"
+    lon = b.get("lon")
+    if isinstance(lon, (int, float)):
+        place += f"（{float(lon):.2f}°E）"
+    if b.get("lon_assumed"):
+        place += "·" + ("城市推定" if b.get("lon_level") == "city" else "省会粗校正")
+    ts = "开启" if b.get("truesun") else "关闭"
+    return f"{date_s} {time_s}｜{place}｜真太阳时：{ts}"
+
+
+def _marriage_input_lines(result: dict) -> list[str]:
+    """婚恋报告第 2 章开头的可读输入摘要（关系设置 + 双方出生输入 + 备注）。"""
+    meta = result.get("meta") or {}
+    snap = meta.get("input_snapshot") or {}
+    focus = result.get("focus") or {}
+    focus_labels = [str(x) for x in (focus.get("labels") or []) if str(x).strip()]
+    if not focus_labels:
+        focus_labels = [str(x) for x in (snap.get("focus") or []) if str(x).strip()]
+    stage = result.get("stage_label") or "—"
+    rtype = result.get("rel_type_label") or "—"
+    as_of = meta.get("as_of_year", snap.get("as_of_year", "—"))
+    future_txt = "开启" if result.get("future_enabled") else "未开启"
+    lines = ["### 输入摘要", "",
+             f"- **关系阶段 / 类型**：{stage} · {rtype}；**分析基准年**：{as_of}",
+             f"- **本次关注**：{'、'.join(focus_labels) if focus_labels else '未选择'}；**未来 5 年议题**：{future_txt}"]
+    persons = result.get("persons") or {}
+    tags = ["A", "B"] if result.get("entry") != "self" else ["A"]
+    for tag in tags:
+        p = persons.get(tag)
+        if not isinstance(p, dict):
+            continue
+        sex = p.get("sex_label") or {"male": "男", "female": "女"}.get(p.get("sex") or "", "性别未填")
+        lines.append(f"- **{tag} · {p.get('name', '—')}（{sex}）**：{_marriage_birth_input_text(p)}")
+    note = str(result.get("note") or "").strip()
+    if note:
+        lines.append(f"- **备注（用户填写，仅展示，不参与计算）**：{note}")
+    lines.append("")
+    return lines
+
+
 def _marriage_person_rows(result: dict) -> list[list[str]]:
     rows = []
     for tag in ("A", "B"):
@@ -1868,12 +1929,11 @@ def _render_marriage_couple(result: dict) -> str:
 
     # 2 命盘
     lines += ["## 2 双方命盘摘要", ""]
+    lines += _marriage_input_lines(result)
     lines += _table(["", "姓名", "四柱（年 月 日 时）", "日主", "日支（夫妻宫）", "旺衰", "喜用", "忌神"], _marriage_person_rows(result))
-    lines += ["", f"- **分析基准年**：{meta.get('as_of_year', '—')}；**算法规格**：{meta.get('marriage_spec_version', '—')}；**婚恋口径**：{meta.get('marriage_version', '—')}。"]
+    lines += ["", f"- **算法规格**：{meta.get('marriage_spec_version', '—')}；**婚恋口径**：{meta.get('marriage_version', '—')}。"]
     if result.get("star_note"):
         lines.append(f"- **伴侣星**：{result['star_note']}")
-    if (result.get("note") or "").strip():
-        lines.append(f"- **备注（用户填写，仅展示，不参与计算）**：{result['note'].strip()}")
     lines += _marriage_behavior_lines(pa, "A")
     lines += _marriage_behavior_lines(pb, "B")
     lines.append("")
@@ -2106,12 +2166,11 @@ def _render_marriage_self(result: dict) -> str:
               "> 口径：传统文化视角的自我观察参考，不是科学预测，不判断结婚 / 离婚，也不描述具体对象的长相、职业或姓名。", ""]
 
     lines += ["## 2 我的命盘摘要", ""]
+    lines += _marriage_input_lines(result)
     lines += _table(["", "姓名", "四柱（年 月 日 时）", "日主", "日支（夫妻宫）", "旺衰", "喜用", "忌神"], _marriage_person_rows(result))
-    lines += ["", f"- **分析基准年**：{meta.get('as_of_year', '—')}；**算法规格**：{meta.get('marriage_spec_version', '—')}；**婚恋口径**：{meta.get('marriage_version', '—')}。"]
+    lines += ["", f"- **算法规格**：{meta.get('marriage_spec_version', '—')}；**婚恋口径**：{meta.get('marriage_version', '—')}。"]
     if result.get("star_note"):
         lines.append(f"- **伴侣星**：{result['star_note']}")
-    if (result.get("note") or "").strip():
-        lines.append(f"- **备注（用户填写，仅展示，不参与计算）**：{result['note'].strip()}")
     lines += _marriage_behavior_lines(prof, "我的")
     lines.append("")
 

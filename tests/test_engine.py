@@ -427,6 +427,15 @@ def test_web_full_summary_hero_uses_radar_and_conclusion_first():
     assert "SS_FULL_FAKE" not in html
 
 
+def test_web_marriage_summary_does_not_reference_undefined_tier():
+    """婚恋 Hero 曾误用角色模式的局部变量 tier，导致双人合盘渲染抛错无输出。"""
+    html = (ROOT / "web" / "app_template.html").read_text(encoding="utf-8")
+    assert "function renderMarriageSummary(res)" in html
+    seg = html.split("function renderMarriageSummary(res)", 1)[1].split("function renderRoleSummary(res)", 1)[0]
+    assert "marriage-verdict" in seg and "intro-ring" in seg
+    assert "tier" not in seg
+
+
 def test_report_conclusion_card_and_structured_ledger():
     r = _run()
     md = render_markdown(r)
