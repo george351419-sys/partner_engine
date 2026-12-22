@@ -78,6 +78,13 @@ def main():
         "sha256": hashlib.sha256(out.read_bytes()).hexdigest(),
         "outbound_hosts": json.loads((HERE / "outbound_hosts.json").read_text(encoding="utf-8")),
         "pyodide_runtime_lock": json.loads((HERE / "pyodide_runtime_lock.json").read_text(encoding="utf-8")),
+        "pdf_export": {
+            "version": "0.10.1",
+            "url": "https://fastly.jsdelivr.net/npm/html2pdf.js@0.10.1/dist/html2pdf.bundle.min.js",
+            "size_bytes": 905956,
+            "sha256": "85e6ee9ce246e3ae4424313f7e46a5ed860a28d757811de8dc9c43f306049d65",
+            "note": "PDF 生成库按需从白名单 CDN 加载；加载或生成失败时回退浏览器打印另存。"
+        },
         "python_requirements": ["lunar_python==1.4.9"],
         "note": "Pyodide 静态运行时当前由白名单 CDN 提供（已锁定版本与文件 sha256）；正式推广前仍需按 v1.4 §7.3 全量自托管。",
     }

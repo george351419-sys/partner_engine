@@ -1,7 +1,7 @@
 {
   "artifact": "web/partner_engine.html",
-  "size_bytes": 832470,
-  "sha256": "cf7506ad8f235e3fd42db844e799bca1e6b5879951fb2d69e68cbf5a882b8297",
+  "size_bytes": 902696,
+  "sha256": "8fa45a967ee4a43ddd19494c02fe7672819fb118d323d6775162b66b520871f3",
   "outbound_hosts": {
     "allowed_hosts": [
       "cdn.jsdelivr.net",
@@ -46,6 +46,13 @@
       }
     },
     "note": "Pyodide runtime file lock (sha256) pinned to v0.26.4; production formal release still requires self-hosting all executable JS/WASM/tzdata (spec v1.4 §7.3)."
+  },
+  "pdf_export": {
+    "version": "0.10.1",
+    "url": "https://fastly.jsdelivr.net/npm/html2pdf.js@0.10.1/dist/html2pdf.bundle.min.js",
+    "size_bytes": 905956,
+    "sha256": "85e6ee9ce246e3ae4424313f7e46a5ed860a28d757811de8dc9c43f306049d65",
+    "note": "PDF 生成库按需从白名单 CDN 加载；加载或生成失败时回退浏览器打印另存。"
   },
   "python_requirements": [
     "lunar_python==1.4.9"

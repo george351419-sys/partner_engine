@@ -2,6 +2,7 @@
 
 > 本文件记录 `partner_engine` 各版本的关键演进；当前版本见仓库根目录 README 与 `partner_engine/__init__.py`。
 
+- v0.7.8 网页版新增 PDF 导出：结果操作区提供「下载 PDF」按钮，按需加载锁定版本的 html2pdf.js；PDF 与 `.md` / `.json` 一样遵循最少信息匿名化勾选，PDF 库加载失败时回退浏览器打印另存。补充 A4 分页、表格防截断与打印样式；后端回归 **265 passed**。
 - v0.7.8 + 群组 M0 三轮自查优化：能力 `evidence` 限字符串、空文本归一为未提供；非 `K_ITEMS` 能力项直接拒出，避免隐藏/拼写错误项被静默忽略；`board_seats` 出现时明确标注仅记录展示、M0 不计算董事会表决；CL3 超限分支不再泄漏单一候选时辰的日主/日主五行。`tests/test_group.py` 40 条，全量 **265 passed**；旧双人 digest `4289c398…` 不变；群组示例 digest `05425052529c…`。
 - v0.7.8 + 群组 M0 二轮自查优化：`governance_notes` 保留至 `meta` 并进入 L4 报告，非字符串拒出；CL3 稳定性快照补入直接 `pillars` / `jishen` 字段，不稳定即置空；现实字段类型加固（角色/备注限字符串、技能限字符串数组、全职限可解析布尔）。`tests/test_group.py` 40 条，全量 **265 passed**；旧双人 digest `4289c398…` 不变；群组示例 digest `a4885a543ccc…`。
 - v0.7.8 + 群组 M0 一轮自查优化：`project_type` 透传/校验与 `project_name`；`as_of_year` 1900—2200 校验；consent false-like/非法值拒出；能力分 1—5 整数校验并修复 NaN/Infinity 崩溃；缺省时区提醒；CL3 完整 D9a 嵌套门控与 legacy D3 参考门控、实际候选数重算、超限成员出生信息/报告修复；留一跨盘候选冗余保留；群组 D1 中性单列（旧双人默认不变）；报告 L2 编号/L1 日期补零/能力项目名/最小化 consent 快照/JSON 回读渲染一致性。`tests/test_group.py` 37 条，全量 **262 passed**；旧双人 digest `4289c398…` 不变；群组示例 digest `7a23af7edd02…`。

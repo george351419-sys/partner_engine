@@ -316,6 +316,10 @@ button.on{background:var(--ink); color:#fff; border-color:var(--ink)}
   .layout{display:block; padding:0}
   .panel{box-shadow:none; border:none}
   .result-panel{max-height:none; overflow:visible; padding:0}
+  .report table{display:table; width:100%; overflow:visible; white-space:normal}
+  .report th,.report td{padding:4px 5px; font-size:10.5px}
+  .report h1,.report h2{break-after:avoid}
+  .report blockquote,.report tr,.ev-card{break-inside:avoid}
 }
 </style>
 </head>
@@ -874,6 +878,7 @@ button.on{background:var(--ink); color:#fff; border-color:var(--ink)}
   <pre id="jsonView" class="json-view hidden"></pre>
   <div id="resultActions" class="result-actions hidden">
     <button class="small" id="btnDownloadMd">下载报告 .md</button>
+    <button class="small" id="btnDownloadPdf" title="在浏览器内生成 PDF；若 PDF 库加载失败，将回退到浏览器打印另存">下载 PDF</button>
     <button class="small" id="btnDownloadJson" title="结果 JSON 含输入快照与双方出生资料，请谨慎保存与转发">下载结果 .json</button>
     <button class="small" id="btnCopyMd">复制报告</button>
     <button class="small hidden" id="btnCopyCard" title="只复制当事人A/B、关系结构标签与对话问题，不含姓名、生日、城市、备注">复制观察卡（最少信息）</button>
@@ -2623,6 +2628,63 @@ function downloadText(filename, text, mime){
   document.body.appendChild(a); a.click(); a.remove();
   setTimeout(() => URL.revokeObjectURL(url), 1500);
 }
+
+function reportBaseName(){
+  const res = state.result || {};
+  if(res.mode === "role") return "角色关系观察报告";
+  if(res.mode === "marriage") return res.entry === "self" ? "我的婚姻底色报告" : "婚恋合盘报告";
+  return res.mode === "intro" ? "八字初筛报告" : "合伙关系诊断报告";
+}
+function reportAnonActive(){
+  const res = state.result || {};
+  return (res.mode === "role" || res.mode === "marriage") && $("#anonExport") && $("#anonExport").checked;
+}
+let pdfLibLoading = null;
+function loadPdfLib(){
+  if(window.html2pdf) return Promise.resolve(window.html2pdf);
+  if(pdfLibLoading) return pdfLibLoading;
+  pdfLibLoading = new Promise((resolve, reject) => {
+    const s = document.createElement("script");
+    s.src = "https://fastly.jsdelivr.net/npm/html2pdf.js@0.10.1/dist/html2pdf.bundle.min.js";
+    s.onload = () => resolve(window.html2pdf);
+    s.onerror = () => reject(new Error("PDF 生成库加载失败"));
+    document.head.appendChild(s);
+  });
+  return pdfLibLoading;
+}
+async function downloadPdf(){
+  if(!state.result || !state.result.ok || !state.md) return;
+  switchTab("report");
+  const res = state.result;
+  const anon = reportAnonActive();
+  const name = reportBaseName() + (anon ? "_最少信息" : "") + ".pdf";
+  const report = $("#reportView");
+  const originalHtml = report.innerHTML;
+  let restored = false;
+  const restore = () => {
+    if(restored) return;
+    restored = true;
+    if(anon) report.innerHTML = originalHtml;
+  };
+  try{
+    if(anon) report.innerHTML = renderMarkdown(anonymizeRoleText(state.md, res));
+    const lib = await loadPdfLib();
+    const options = {
+      margin: [10, 10, 10, 10],
+      filename: name,
+      image: {type: "jpeg", quality: 0.98},
+      html2canvas: {scale: 2, useCORS: true, backgroundColor: "#fff", windowWidth: 1000, logging: false},
+      jsPDF: {unit: "mm", format: "a4", orientation: "portrait"},
+      pagebreak: {mode: ["css", "legacy"], avoid: [".ev-card", "blockquote", "tr", "h2"]}
+    };
+    await lib().set(options).from(report).save();
+  }catch(e){
+    restore();
+    window.print();
+  }finally{
+    setTimeout(restore, 300);
+  }
+}
 /* 最少信息导出（原匿名化导出）：隐藏姓名、出生日期与城市；仅在导出副本上处理，不改动当前结果 */
 function roleAnonNameEntries(res){
   const map = new Map();
@@ -2909,6 +2971,7 @@ function bind(){
       downloadText(name, text, "text/markdown;charset=utf-8");
     }
   });
+  $("#btnDownloadPdf").addEventListener("click", downloadPdf);
   $("#btnDownloadJson").addEventListener("click", () => {
     const res = state.result || {};
     const mode = res.mode;
