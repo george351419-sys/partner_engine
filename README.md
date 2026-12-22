@@ -6,7 +6,7 @@
 ![group](https://img.shields.io/badge/group--M0-3%E2%80%948%20partners-0ea5e9)
 ![marriage](https://img.shields.io/badge/marriage--2.0-spec%20v1.4-7c3aed)
 ![python](https://img.shields.io/badge/Python-3.10%2B-0f766e)
-![tests](https://img.shields.io/badge/tests-268%20passed-16a34a)
+![tests](https://img.shields.io/badge/tests-270%20passed-16a34a)
 ![local-first](https://img.shields.io/badge/privacy-local--first-475569)
 
 `partner_engine` 是一套**确定性规则引擎**：以中国传统命理中的干支、十神、旺衰、喜用、大运流年作为结构化语言，叠加现代产品化的治理条款、能力证据、双向视角与不确定性分级，用于观察合伙关系、初识期搭档、职场角色互动与亲密关系。
@@ -136,7 +136,7 @@
 | **完整合伙诊断** | 已有合作意向或正在合伙，愿意补充结构、治理、能力与时间轴信息 | 五维结构、C/R/K/V/P/G 计算链、未来三年压力日历、双视角六类对比、15 行四类证据账本、13 章 Markdown 报告 | 输出 G1—G4 档位与完整封顶解释 | `analyze` / `engine.analyze_partnership` |
 | **初识期八字初筛** | 刚认识潜在搭档、同时比较多个备选，只需要轻量盘面预览 | 月令协作底盘、单人盘行为倾向假设、未来 3 年大运流年窗口、六类双视角、10 章轻量报告 | 输出双人盘面倾向分（0—100）与 A/B/C 行动提示；不输出个人分、不排名 | `intro` / `intro.analyze_intro` |
 | **角色化关系观察** | 平级 / 领导 / 导师 / 下属 / 保姆育儿嫂等具体角色互动 | 双向线索、行为倾向假设（A 类）、关系假设、证据状态、现实核验清单；B 类只做互动假设与核验，不评价候选人 | 不输出 0—100 关系指数、档位、名次或人员选择结论 | `role` / `role_engine.analyze_role` |
-| **婚恋合盘 / 我的婚姻底色** | 双人合盘（`couple`）或单人自我观察（`self`） | 五维结构观察、关系观察卡、未来 5 年关系议题观察、证据账本；`self` 看夫妻宫十神、十神结构、伴侣星线索与个人议题 | **主报告不出总分与 A/B/C 档**；仅内部调试字段保留 `internal_index`；`self` 无总分、不排名 | `marriage` / `marriage_engine.analyze_marriage` |
+| **婚恋合盘 / 我的婚姻底色** | 双人合盘（`couple`）或单人自我观察（`self`） | 五维结构观察、双方/单人行为倾向假设、关系观察卡、未来 5 年关系议题观察、证据账本；`self` 看夫妻宫十神、十神结构、伴侣星线索与个人议题 | **主报告不出总分与 A/B/C 档**；仅内部调试字段保留 `internal_index`；`self` 无总分、不排名；行为线索不判定人品、忠诚度、能力或可靠性 | `marriage` / `marriage_engine.analyze_marriage` |
 | **多人合伙（群组 M0）** | 3 人及以上商业合伙人，需要看有向关系、群体结构、角色覆盖与股东会治理 | L1 个体（含行为倾向假设）/ L2 双人有向 / L3 群体涌现 / L4 股东会联盟沙盘 / L5 现实能力与留一敏感性；CL3 候选门控；证据账本与 Markdown 报告 | **不输出团队总分、成员排名、淘汰建议、自动 CEO 推荐或成败概率**；引擎支持 3—8 人，产品 M0 建议 3—5 人 | `group` / `group_engine.analyze_group_partnership` |
 
 > 所有模式共享同一套排盘、旺衰、喜用与置信度底座：`bazi_core`（vendored，固定 upstream commit）+ `lunar_python` 大运推算。群组 M0 使用独立入口与独立规则版本 `group-0.1.0`，旧双人引擎 `0.7.8` 输出与 digest 保持不变。
@@ -162,7 +162,7 @@
   ├─ 完整合伙：D1–D9a（C）+ D6–D8（R）+ 结构/治理/能力/约束/时间轴
   ├─ 初筛：月令底盘 + 单人画像 + 3 年窗口 + 双人倾向分
   ├─ 角色观察：分角色维度（内部计算）+ 双向线索 + 现实核验
-  └─ 婚恋 marriage-2.0：五维结构 + 关系观察卡 + 可选未来 5 年活跃度
+  └─ 婚恋 marriage-2.0：五维结构 + 行为倾向假设 + 关系观察卡 + 可选未来 5 年活跃度
         │
         ▼
 规则与参数登记（rule_registry / param_registry）
@@ -276,6 +276,8 @@ R_dimensions 加权 → R_final
 3. 真正有用的是：**哪些线索可以借力、哪些议题需要谈、未来哪些年份更需要留弹性、下一次现实对话怎么开口。**
 
 内部仍保留加权综合指数 `internal_index`（30/25/20/15/10，另登记 B/C 权重方案），只用于调试、审计与权重敏感性验证，并明确标注 `score_suppressed: true`。
+
+婚恋模式同样挂载 `behavior-0.1` 行为倾向假设：`couple` 在 A/B 双方命盘摘要下分别展示，`self` 在个人命盘摘要下展示。条目只覆盖相处节奏、表达与回应、边界感、承压状态、现实安排与相处方向等待核验线索；不生成个人评分、排名、淘汰建议、成败概率，也不把命理线索包装成人品、忠诚度、现实能力或可靠性证明。CL3 时辰未知分支不挂载行为倾向，避免用占位时柱生成十神占比或承诺类判断。
 
 ### 1. 双人 `couple`：五维结构与权重
 
@@ -537,7 +539,7 @@ $$
 
 当前版本 `0.7.8`：
 
-- 全量 **268 passed**：原有 227 条（含婚恋规格测试 102 条）+ 群组 M0 `tests/test_group.py` 41 条；
+- 全量 **270 passed**：原有 227 条（含婚恋规格测试 104 条）+ 群组 M0 `tests/test_group.py` 41 条；
 - 旧双人引擎 `0.7.8`、旧示例输出与 digest `4289c39817d8…` 逐字节保持兼容；
 - 分支覆盖率（婚恋基线）：`marriage_dimensions.py` 93% / `marriage_engine.py` 91% / `marriage_profiles.py` 100% / `report.py` 90%；
 - 覆盖规格硬验收向量、五维公式、CL3 门控与 12 时辰不变性、非法输入拒出、确定性 digest、报告禁用词、群组有向网络 / 跨盘候选边界 / 精确联盟枚举 / CL3 超限降级 / 留一敏感性等；
@@ -674,6 +676,7 @@ partner_engine/
 │   ├── constraints.py            # V1—V6、V_Cap、V3 提示
 │   ├── scenario.py               # 事件-压力叠加
 │   ├── symmetry.py               # 双视角、六类双栏、不对称度
+│   ├── behavior_profile.py       # 行为倾向假设 behavior-0.1
 │   ├── evidence.py               # 四类证据账本（15 行）
 │   ├── grading.py                # C 惩罚链、档位矩阵、K/V 封顶
 │   ├── l1_gates.py               # L1 标签
@@ -711,7 +714,7 @@ partner_engine/
 │   └── CHANGELOG.md
 ├── examples/                     # 各模式示例输入 / 输出 / 报告（含 sample_group_*）
 ├── scripts/weight_sensitivity_audit.py
-├── tests/                        # 规则单测 + 引擎集成测试（268 条）
+├── tests/                        # 规则单测 + 引擎集成测试（270 条）
 ├── vendor/bazixiyong/            # 上游 bazi_core（固定 commit）
 └── web/
     ├── app_template.html         # 前端模板
@@ -729,6 +732,7 @@ partner_engine/
 - 完整合伙诊断：规格 `v1.7` / PRD `v3.3` / 规则 `1.7.0`
 - 初筛：`intro-1.2`
 - 角色观察：`role-1.0`
+- 行为倾向假设：`behavior-0.1`
 - 多人合伙群组 M0：`group-0.1.0` / Schema `group-0.1`（引擎版本仍为 `0.7.8` 以保持旧契约兼容）
 - 上游：`bazixiyong` commit `25c165490491f072d651b139e4f585db4ab09091`
 
@@ -739,8 +743,8 @@ partner_engine/
 | 完整合伙诊断 | G3 / CL2 | `examples/sample_output.json` |
 | 初筛 | C / CL2，倾向分 49.4 | `examples/sample_intro_output.json` |
 | 角色平级观察 | CL2 / 线索较充分 | `examples/sample_role_output.json` |
-| 婚恋合盘 `couple` | CL2 / 内部指数 54.2（不展示总分） | digest `deb13d4641b0…` |
-| 我的婚姻底色 `self` | CL2 / 无总分 | digest `1884887497c3…` |
+| 婚恋合盘 `couple` | CL2 / 内部指数 54.2（不展示总分） | digest `7ba233f2f4b3…` |
+| 我的婚姻底色 `self` | CL2 / 无总分 | digest `fabd507e45a2…` |
 | 多人合伙群组 `group` | 3 人 / CL2 / 2 条治理规则 / 17 条证据 | `examples/sample_group_output.json`，digest `05425052529c…` |
 
 详细演进记录见 [`docs/CHANGELOG.md`](docs/CHANGELOG.md)。
@@ -756,7 +760,7 @@ It supports four modes:
 - **Full partnership diagnosis**: structural fit + governance/capability constraints → G1–G4 decision grade with full audit trail.
 - **Intro screening**: lightweight month-command collaboration base + 3-year windows + individual signals → dual tendency score (not a success probability, no personal ranking).
 - **Role-based observation**: peer / leader / mentor / subordinate / nanny relationships → bidirectional clues and verification checklists, no aggregate index or ranking.
-- **Marriage & relationship observation (`marriage-2.0`)**: five structural dimensions (DAY / SUPPLY / TONE / FRICTION / MONTH_STRUCT), an observation card for real conversations, and optional 5-year theme activity. **No public total score or A/B/C grade**; every claim is traceable to rules, parameters, limitations and an evidence ledger.
+- **Marriage & relationship observation (`marriage-2.0`)**: five structural dimensions (DAY / SUPPLY / TONE / FRICTION / MONTH_STRUCT), individual behavior-tendency hypotheses, an observation card for real conversations, and optional 5-year theme activity. **No public total score or A/B/C grade**; every claim is traceable to rules, parameters, limitations and an evidence ledger.
 
 Everything — CLI, Python library, tests, and a single-file Pyodide web app — runs locally. Birth data never leaves the browser in the web version. The output is not a prediction, success probability, or legal/investment/medical advice; it is a structured input for reflection, conversation and real-world verification.
 

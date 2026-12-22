@@ -18,6 +18,8 @@ import math
 
 from . import __version__, SPEC_VERSION, constants as K
 from .bazi_adapter import CANDIDATE_HOURS, Chart, RefuseAnalysis, build_chart
+from .behavior_profile import BEHAVIOR_VERSION, behavior_tendencies
+from .six_directions import six_direction_scores
 from .marriage_dimensions import (
     ACTIVITY_THRESHOLDS, ACTIVITY_WEIGHTS, CL3_FORBIDDEN_DEPS, CL3_RULE_GATE, RULE_INPUT_DEPS, _r1,
     day_dimension_v2, day_pillar_narrative, element_shares, friction_dimension_v2,
@@ -107,7 +109,10 @@ def _base_meta(raw: dict, as_of_year: int, entry: str) -> dict:
         "as_of_year": as_of_year,
         "input_digest_sha256": _input_digest(raw),
         "input_snapshot": copy.deepcopy(raw),
-        "calc_versions": {k: copy.deepcopy(K.CALC_VERSIONS[k]) for k in ("pillars", "wangshuai", "dayun", "dimensions", "marriage")},
+        "calc_versions": {
+            **{k: copy.deepcopy(K.CALC_VERSIONS[k]) for k in ("pillars", "wangshuai", "dayun", "dimensions", "marriage")},
+            "behavior": {"label": "行为倾向假设", "source": "partner_engine", "version": BEHAVIOR_VERSION},
+        },
     }
 
 
@@ -758,7 +763,12 @@ def _evaluate_couple_once(a: Chart, b: Chart, raw: dict, as_of: int, chong_enabl
     else:
         star_note = "未启用：性别信息不全，不启用传统配偶星模块。"
 
-    persons = {"A": _person_summary(a, sp_a, star_a, el_a), "B": _person_summary(b, sp_b, star_b, el_b)}
+    six_a = six_direction_scores(a)
+    six_b = six_direction_scores(b)
+    persons = {
+        "A": {**_person_summary(a, sp_a, star_a, el_a), "behavior": behavior_tendencies(a, six_a, mode="marriage")},
+        "B": {**_person_summary(b, sp_b, star_b, el_b), "behavior": behavior_tendencies(b, six_b, mode="marriage")},
+    }
     cl = _combine_cl([a.cl, b.cl])
     cl_reasons = _dedupe([f"A：{x}" for x in (a.cl_reasons or [])] + [f"B：{x}" for x in (b.cl_reasons or [])])
     meta = _base_meta(raw, as_of, entry)
@@ -855,10 +865,12 @@ def _evaluate_self_once(c: Chart, raw: dict, as_of: int) -> dict:
 
     cl = c.cl
     meta = _base_meta(raw, as_of, entry)
+    six = six_direction_scores(c)
     prof = {
         "keywords": keywords, "spouse_palace": palace, "spouse_star": star, "star_enabled": star_enabled,
         "star_note": star_note, "attraction": attraction, "share_signals": shares,
         "element_top": el["top"], "activity": activity, "advice": advice, "verify": verify,
+        "behavior": behavior_tendencies(c, six, mode="marriage"),
     }
     persons = {"A": _person_summary(c, palace, star, el)}
     result = {

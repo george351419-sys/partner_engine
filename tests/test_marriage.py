@@ -442,6 +442,24 @@ def test_couple_sample_basic_v2():
     assert r["advice"] and r["verify"]
 
 
+def test_couple_behavior_hypotheses_are_hypotheses_only():
+    banned = ("人品好", "人品差", "不诚信", "不可靠", "背叛", "成功率", "排名", "淘汰", "录用", "托付",
+              "出资", "分红", "退出", "回款", "定价", "现金流", "商业化", "违约")
+    r = analyze_marriage(_couple_input())
+    for tag in ("A", "B"):
+        bh = r["persons"][tag]["behavior"]
+        assert bh["version"] == "behavior-0.1"
+        assert isinstance(bh["items"], list)
+        payload = json.dumps(bh, ensure_ascii=False)
+        for word in banned:
+            assert word not in payload, word
+        for item in bh["items"]:
+            assert item["code"] and item["category"] and item["label"]
+            assert item["evidence"] and item["caution"] and item["scope"]
+    md = render_marriage_markdown(r)
+    assert "行为倾向假设" in md
+
+
 def test_future_observation_default_closed_and_opt_in():
     raw = _couple_input()
     raw.pop("rules", None)
@@ -637,6 +655,23 @@ def test_self_sample_basic():
     assert r["observation_card"]["limited"] is True
 
 
+def test_self_behavior_hypotheses_are_hypotheses_only():
+    banned = ("人品好", "人品差", "不诚信", "不可靠", "背叛", "成功率", "排名", "淘汰", "录用", "托付",
+              "出资", "分红", "退出", "回款", "定价", "现金流", "商业化", "违约")
+    r = analyze_marriage(_self_input())
+    bh = r["self_profile"]["behavior"]
+    assert bh["version"] == "behavior-0.1"
+    assert isinstance(bh["items"], list)
+    payload = json.dumps(bh, ensure_ascii=False)
+    for word in banned:
+        assert word not in payload, word
+    for item in bh["items"]:
+        assert item["code"] and item["category"] and item["label"]
+        assert item["evidence"] and item["caution"] and item["scope"]
+    md = render_marriage_markdown(r)
+    assert "行为倾向假设" in md
+
+
 def test_self_star_disabled_same_or_missing_sex():
     raw = _self_input(); raw["relationship_type"] = "same"
     r = analyze_marriage(raw)
@@ -706,6 +741,7 @@ def test_cl3_static_gate_and_12_hour_invariance():
         assert all("offset" not in x for x in (d.get("relations") or []) + (d.get("month_branch_relations") or []))
     assert r["persons"]["B"]["pillars"][3] == "时柱未知"
     assert r["persons"]["B"]["wangshuai_tag"] is None and r["persons"]["B"]["yongshen"] == [] and r["persons"]["B"]["jishen"] == []
+    assert "behavior" not in r["persons"]["A"] and "behavior" not in r["persons"]["B"]
     assert r["relationship_activity"] is None and r["spouse_stars"] == {"A": None, "B": None}
     assert r["spouse_palaces"]["B"]["own_relations_scope"] == "year_month_only"
     assert "（已知三柱内：年 / 月支；日支为本宫）" in r["spouse_palaces"]["B"]["own_relations_text"] and "时支未知未纳入" in r["spouse_palaces"]["B"]["own_relations_text"]
@@ -1231,6 +1267,7 @@ def test_reports_cl3_diff_and_optional_branches():
     s_cl3 = analyze_marriage(rs_cl3)
     md_scl3 = render_marriage_markdown(s_cl3)
     assert "时辰未知（CL3）" in md_scl3 and "时支未知未纳入" in md_scl3
+    assert "behavior" not in s_cl3["self_profile"]
     s_diff = analyze_marriage(rs, previous_result=s_cl3)
     md_sdiff = render_marriage_markdown(s_diff)
     assert "补时辰差异" in md_sdiff and "**已更新**" in md_sdiff

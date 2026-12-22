@@ -801,3 +801,14 @@
 - **网页**：`web/build_web.py` 已重建单文件包，manifest `sha256=f1b6f2acbe1b10d6e185a019e19fc2b2d278627c09f8b757e276ed84ea47b863`；群组前端入口仍未纳入本轮。
 - **发布**：覆盖发布到既有 app `app_17mb35mw4g3`，release_id `7721946210887191520`，status `finished`（`zip_size_bytes=590410`）。
 
+### A-99 婚恋模式接入行为倾向假设（marriage couple / self）
+
+- **接入点**：`marriage_engine.py` 在 `_evaluate_couple_once` 的 A/B 双方摘要、`_evaluate_self_once` 的 `self_profile` 下挂载 `behavior-0.1`；调用语境固定为 `mode="marriage"`，避免复用合伙/出资/分红/退出/回款等商业高敏措辞。
+- **婚恋语境适配**：行为条目转为相处节奏、表达与回应、个人空间与金钱边界、承压状态、现实安排与相处方向；核验动作指向相处观察、过往经历、关系反馈与实际承担，不指向录用、托付、信用或忠诚度证明。
+- **门控**：CL3 静态门控分支 `_cl3_couple_core` / `_cl3_self_core` 不生成行为倾向；不使用未知时辰占位盘计算十神占比、旺衰承压或承诺兑现线索。
+- **元数据**：`meta.calc_versions` 增加 `behavior` 条目，版本 `behavior-0.1`；结果结构与证据账本沿用婚恋既有规则。
+- **回归**：`tests/test_marriage.py` 增至 104 条，覆盖 A/B 与 self 行为字段结构、禁用个人判决词、Markdown 渲染、CL3 不输出行为块；全量 **270 passed**；旧双人 digest `4289c39817d8…` 不变。
+- **示例**：couple digest `7ba233f2f4b3027e52665dd802946edcb304d3a1e82f97c495ff3dd7640ee330`；self digest `fabd507e45a26a27b92647d4ed710acba0c8ad4fc7ae73fd12aad551ee01694d`。
+- **网页**：`web/build_web.py` 已重建单文件包，manifest `sha256=f8b7b982e7e448b4f0dd05b9b82c7f7350143885eb27613523f08b0c2ce07472`，size `910576` bytes；群组前端入口仍未纳入本轮。
+- **未完成项**：后端、示例、文档与本地网页包已同步；线上应用尚未覆盖发布。
+

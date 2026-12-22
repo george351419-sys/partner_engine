@@ -59,6 +59,7 @@ def behavior_tendencies(chart: Chart, six: dict[str, Any] | None = None, mode: s
     bijie_stems = [x for x in stems if TG_CATEGORY[x] == "比劫"]
     stem_cats = {TG_CATEGORY[t] for t in stems}
     role_mode = mode == "role"
+    marriage_mode = mode == "marriage"
 
     bij = shares["比劫"]
     shishang = shares["食伤"]
@@ -78,6 +79,13 @@ def behavior_tendencies(chart: Chart, six: dict[str, Any] | None = None, mode: s
         evidence: str,
         caution: str,
     ) -> None:
+        if marriage_mode:
+            category = {
+                "承载力倾向": "承压底色",
+                "利益边界": "关系边界",
+                "能力方向倾向": "相处方向倾向",
+                "变现倾向": "现实安排倾向",
+            }.get(category, category)
         items.append({
             "code": code,
             "category": category,
@@ -94,18 +102,22 @@ def behavior_tendencies(chart: Chart, six: dict[str, Any] | None = None, mode: s
         clean_txt = "且清纯不杂" if clean == "清纯" else ""
         add("BH-GEJU-CLEAR", "承载力倾向", "观察",
             f"格局结构相对清晰（{ge or '成格'}）", "承载力与资源整合潜力线索",
-            f"格局成格{clean_txt}，可作为观察现实履历、成果与表达稳定性的线索；不代表现实能力高低。",
-            "核验可举证成果、过往反馈、平台体量与现实案例。")
+            f"格局成格{clean_txt}，可作为观察现实经历、过往反馈与表达稳定性的线索；不代表现实能力高低。",
+            ("核验过往经历、关系反馈、情绪稳定性与现实案例。" if marriage_mode
+             else "核验可举证成果、过往反馈、平台体量与现实案例。"))
     elif ge_status in ("成中有败", "败中有救"):
         add("BH-GEJU-MIXED", "承载力倾向", "需核验",
-            f"格局{ge_status}（{ge or '格局'}）", "发挥受环境与分工影响",
-            "盘面结构有潜力也有牵制，现实发挥可能受环境、搭档与资源条件影响。",
-            "用短周期任务或具体场景观察其稳定发挥情况。")
+            f"格局{ge_status}（{ge or '格局'}）", "发挥受环境与配合影响",
+            ("盘面结构有潜力也有牵制，现实发挥可能受关系环境、对方与支持条件影响。" if marriage_mode
+             else "盘面结构有潜力也有牵制，现实发挥可能受环境、搭档与资源条件影响。"),
+            "用短周期相处场景观察其稳定发挥情况。" if marriage_mode else "用短周期任务或具体场景观察其稳定发挥情况。")
     elif ge_status == "真破格":
         add("BH-GEJU-BROKEN", "承载力倾向", "需核验",
             f"格局真破格（{ge or '格局'}）", "长期兑现稳定性需核验",
-            "盘面显示现有资源或环境可能压制优势，兑现与稳定性需要结合现实经历单独核验。",
-            "核验近期可举证成果、所处平台、长期反馈与压力期表现。")
+            ("盘面显示现有环境或支持条件可能压制优势，兑现与稳定性需要结合现实经历单独核验。" if marriage_mode
+             else "盘面显示现有资源或环境可能压制优势，兑现与稳定性需要结合现实经历单独核验。"),
+            "核验近期过往经历、所处环境、长期反馈与压力期表现。" if marriage_mode
+            else "核验近期可举证成果、所处平台、长期反馈与压力期表现。")
 
     # 旺衰 / 承压状态
     if "中和" in tag:
@@ -116,13 +128,15 @@ def behavior_tendencies(chart: Chart, six: dict[str, Any] | None = None, mode: s
     elif any(x in tag for x in ("无根", "极弱", "极旺")):
         add("BH-STRESS-VOLATILE", "承压状态", "需核验",
             f"旺衰{tag}", "顺逆境波动可能偏大",
-            f"日主强弱偏于一端，压力期与顺境中的表现可能不同；{'协作节奏与资源安排' if role_mode else '合作节奏与现金流安排'}宜留缓冲。",
+            f"日主强弱偏于一端，压力期与顺境中的表现可能不同；{'相处节奏与情绪支持安排' if marriage_mode else '协作节奏与资源安排' if role_mode else '合作节奏与现金流安排'}宜留缓冲。",
             "观察其过去在低谷、压力或资源受限阶段的真实应对方式。")
     elif tag:
         add("BH-STRESS-MIXED", "承压状态", "观察",
-            f"旺衰{tag}", "协作方式与互补条件需要观察",
-            "日主强弱偏于一端，协作方式、承压方式与互补条件需要现实观察。",
-            "通过具体任务配合观察其承压、沟通与交付节奏。")
+            f"旺衰{tag}", "相处方式与互补条件需要观察" if marriage_mode else "协作方式与互补条件需要观察",
+            ("日主强弱偏于一端，相处方式、承压方式与互补条件需要现实观察。" if marriage_mode
+             else "日主强弱偏于一端，协作方式、承压方式与互补条件需要现实观察。"),
+            "通过具体相处场景观察其承压、沟通与回应节奏。" if marriage_mode
+            else "通过具体任务配合观察其承压、沟通与交付节奏。")
 
     # 做事风格
     if shishang >= SHISHANG_STRONG or ("食伤" in stem_cats and shishang >= 0.20):
@@ -134,40 +148,51 @@ def behavior_tendencies(chart: Chart, six: dict[str, Any] | None = None, mode: s
         if yin_el in chart.jishen:
             add("BH-STYLE-CAUTIOUS-SLOW", "做事风格", "需核验",
                 "印旺为忌：决策节奏可能偏慢", "偏谨慎，推进速度需核验",
-                f"印星占比 {_pct(yin)} 且为忌：容易想得多、推进慢，执行力与独立承担情况需要观察。",
-                "观察做决定和交付的速度，约定明确截止时间与责任人。")
+                f"印星占比 {_pct(yin)} 且为忌：容易想得多、推进慢，承担与回应情况需要观察。" if marriage_mode
+                else f"印星占比 {_pct(yin)} 且为忌：容易想得多、推进慢，执行力与独立承担情况需要观察。",
+                "观察做决定和回应节奏，约定明确回应时间与责任人。" if marriage_mode
+                else "观察做决定和交付的速度，约定明确截止时间与责任人。")
         else:
             add("BH-STYLE-CAUTIOUS", "做事风格", "观察",
                 "印星偏旺：思考型、节奏偏稳", "偏谨慎稳健",
                 f"印星占比 {_pct(yin)}：重视信息、学习与规则意识，决策可能偏谨慎。",
-                "给足信息与准备时间，同时约定明确交付节点。")
+                "给足信息与准备时间，同时约定明确回应节点。" if marriage_mode
+                else "给足信息与准备时间，同时约定明确交付节点。")
     if guansha >= GUANSHA_STRONG:
         add("BH-STYLE-DRIVEN", "做事风格", "观察",
             "官杀占比偏高：规则与结果导向明显", "偏规则、推进与压力约束",
             f"官杀占比 {_pct(guansha)}：对秩序、权责和结果要求较高，沟通方式与压力边界需要观察。",
-            "明确决策权、自主空间与分歧处理方式。")
+            "明确自主空间、边界与分歧处理方式。" if marriage_mode else "明确决策权、自主空间与分歧处理方式。")
 
     # 利益边界 / 独立意识
     if bij >= BIJIE_STRONG or "劫财" in stem_set or len([x for x in stems if TG_CATEGORY[x] == "比劫"]) >= 2:
         add("BH-BOUNDARY-INDEPENDENT", "利益边界", "张力线索",
             "独立意识与边界话题明显", "偏独立、竞争意识较强",
-            f"比劫占比 {_pct(bij)}，天干比劫：{'、'.join(bijie_stems) if bijie_stems else '无'}；分工、资源与决策边界宜提前明确。",
-            ("先写清分工、资源、决策权与边界，避免只做口头均分。" if role_mode
+            f"比劫占比 {_pct(bij)}，天干比劫：{'、'.join(bijie_stems) if bijie_stems else '无'}；" +
+            ("个人空间、金钱与决策边界宜提前明确。" if marriage_mode
+             else "分工、资源与决策边界宜提前明确。"),
+            ("先写清时间、金钱、家庭决策与边界，避免只做口头承诺。" if marriage_mode
+             else "先写清分工、资源、决策权与边界，避免只做口头均分。" if role_mode
              else "先写清出资、分工、分红、决策权与退出边界；避免只做口头均分。"))
 
     # 承诺兑现倾向
     if shishang >= SHISHANG_STRONG and yin < WEAK:
         add("BH-COMMITMENT-CHECK", "承诺兑现倾向", "需核验",
-            "愿景表达强，承诺兑现需核验", "承诺与交付需要对照记录核验",
-            f"食伤占比 {_pct(shishang)}、印星仅 {_pct(yin)}：想法多、表达强，容易出现承诺超出实际交付能力的情况；不代表一定失约。",
-            "把承诺写进里程碑与违约条款；核验近 3 年交付记录、客户反馈与回款。")
+            "愿景表达强，承诺兑现需核验", "承诺与回应需要对照记录核验",
+            (f"食伤占比 {_pct(shishang)}、印星仅 {_pct(yin)}：想法多、表达强，容易出现承诺超出实际兑现能力的情况；不代表一定失约。" if marriage_mode
+             else f"食伤占比 {_pct(shishang)}、印星仅 {_pct(yin)}：想法多、表达强，容易出现承诺超出实际交付能力的情况；不代表一定失约。"),
+            "把承诺落到日常相处与节点安排；核验近 3 年稳定回应、关系反馈与责任承担。" if marriage_mode
+            else "把承诺写进里程碑与违约条款；核验近 3 年交付记录、客户反馈与回款。")
 
     # 变现 / 承载倾向
     if cai < CAI_WEAK:
-        add("BH-CAI-WEAK", "变现倾向", "观察",
-            "财星偏弱：成本与回款敏感度需补位", "变现与现金流敏感度偏弱",
-            f"财星占比 {_pct(cai)}：对成本、回款和变现的敏感度可能一般，商业化环节需要搭档补位或引入专业角色。",
-            "确认谁负责定价、回款与现金流；成本/分钱规则提前约定。" if role_mode
+        add("BH-CAI-WEAK", "现实安排倾向" if marriage_mode else "变现倾向", "观察",
+            "现实安排与金钱敏感度需要补位" if marriage_mode else "财星偏弱：成本与回款敏感度需补位",
+            "现实安排与金钱敏感度偏弱" if marriage_mode else "变现与现金流敏感度偏弱",
+            f"财星占比 {_pct(cai)}：对成本、回款和变现的敏感度可能一般，商业化环节需要搭档补位或引入专业角色。" if not marriage_mode
+            else f"财星占比 {_pct(cai)}：对收入、支出和储蓄安排的敏感度可能一般，日常现实安排需要另一方补位或引入专业角色。",
+            "确认谁负责收入、支出、储蓄与家庭安排；用钱规则提前谈清。" if marriage_mode
+            else "确认谁负责定价、回款与现金流；成本/分钱规则提前约定。" if role_mode
             else "确认谁负责定价、回款与现金流；合作前把分钱规则写清。")
 
     # 六向最强方向
@@ -179,8 +204,11 @@ def behavior_tendencies(chart: Chart, six: dict[str, Any] | None = None, mode: s
             level = (six.get("levels") or {}).get(top_direction, "中间")
             add("BH-CAPABILITY-DIRECTION", "能力方向倾向", "观察",
                 f"盘面六向偏「{top_direction}」", f"六向最强方向：{top_direction}（{level}）",
-                f"六向得分 {scores.get(top_direction, 0)}；该方向只作为分工议题线索，不作现实能力评级。",
-                "结合职责、经验、权限、成果分配与实际交付核验。")
+                f"六向得分 {scores.get(top_direction, 0)}；" +
+                ("该方向只作为相处议题线索，不作现实能力评级。" if marriage_mode
+                 else "该方向只作为分工议题线索，不作现实能力评级。"),
+                "结合经历、职责、权限、相处反馈与实际承担核验。" if marriage_mode
+                else "结合职责、经验、权限、成果分配与实际交付核验。")
 
     summary = "；".join(item["label"] for item in items[:3]) if items else "盘面信号不足，需补充现实信息后再观察"
 
