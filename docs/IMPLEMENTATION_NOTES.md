@@ -874,4 +874,4 @@
 - **五行供需白话**：`d3_supply_demand(..., include_plain=True)` 输出 `plain`（明显补给 / 轻微补给 / 基本中性 / 轻微消耗 / 明显消耗 + 整体解释）；默认 `False` 不改变旧双人 JSON 与 digest。
 - **天干五合**：`D1_WUHE_SCORE=72.0`、`D1_WUHE_YONGSHEN_SCORE=82.0`、`D1_WUHE_JISHEN_SCORE=55.0`；`INTRO_MONTH_STEM_WUHE_PTS=5.0`、`INTRO_MONTH_STEM_CHONG_PTS=-4.0`。`d1_pair(include_wuhe=True)`（初筛）与 `month_chassis` 月干关系接入；`INTRO_PARAM_REGISTRY` 新增 `I-D1`、`I-REF` 并扩展 `I-MONTH`。
 - **回归**：新增 4 条初筛测试（日主五合分值、月干五合 / 相冲、对称亮点补位、分位与白话 / CL2 报告）；全量 **276 passed**；旧双人 digest `4289c39817d8…` 不变；初筛示例 digest `c3d59c6909f6…`。
-- **网页**：`web/build_web.py` 重建，manifest `sha256=7449cf2634452eccba44198705976a0c04967065c8745bb2aa2f687395b369bb`，size `932000` bytes；CDP 回归（hero、雷达、role / marriage / self 摘要）consoleErrors=0、brokenImages=0。
+- **网页**：`web/build_web.py` 重建，manifest `sha256=7449cf2634452eccba44198705976a0c04967065c8745bb2aa2f687395b369bb`，size `932000` bytes；CDP 回归（hero、雷达、role / marriage / self 摘要）consoleErrors=0、brokenImages=0；已覆盖发布到既有 app `app_17mb35mw4g3`，release_id `7722036431019281627`，status `finished`（`zip_size_bytes=599912`）。
