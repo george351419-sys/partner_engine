@@ -743,8 +743,8 @@ partner_engine/
 | 完整合伙诊断 | G3 / CL2 | `examples/sample_output.json` |
 | 初筛 | C / CL2，倾向分 49.4 | `examples/sample_intro_output.json` |
 | 角色平级观察 | CL2 / 线索较充分 | `examples/sample_role_output.json` |
-| 婚恋合盘 `couple` | CL2 / 内部指数 54.2（不展示总分） | digest `3af19ea7d0d5…` |
-| 我的婚姻底色 `self` | CL2 / 无总分 | digest `c078fba190fc…` |
+| 婚恋合盘 `couple` | CL2 / 内部指数 54.2（不展示总分） | digest `e8d361a74b8c…` |
+| 我的婚姻底色 `self` | CL2 / 无总分 | digest `b6b97f11b2ab…` |
 | 多人合伙群组 `group` | 3 人 / CL2 / 2 条治理规则 / 17 条证据 | `examples/sample_group_output.json`，digest `05425052529c…` |
 
 详细演进记录见 [`docs/CHANGELOG.md`](docs/CHANGELOG.md)。

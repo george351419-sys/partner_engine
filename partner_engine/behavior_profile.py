@@ -92,7 +92,7 @@ def behavior_tendencies(chart: Chart, six: dict[str, Any] | None = None, mode: s
     ) -> None:
         if marriage_mode:
             category = {
-                "承载力倾向": "承压底色",
+                "承载力倾向": "关系底色",
                 "做事风格": "相处风格",
                 "利益边界": "关系边界",
                 "承诺兑现倾向": "承诺与回应倾向",
@@ -126,8 +126,8 @@ def behavior_tendencies(chart: Chart, six: dict[str, Any] | None = None, mode: s
             "用短周期相处场景观察其稳定发挥情况。" if marriage_mode else "用短周期任务或具体场景观察其稳定发挥情况。")
     elif ge_status == "真破格":
         add("BH-GEJU-BROKEN", "承载力倾向", "需核验",
-            f"格局真破格（{ge or '格局'}）", "长期兑现稳定性需核验",
-            ("盘面显示现有环境或支持条件可能压制优势，兑现与稳定性需要结合现实经历单独核验。" if marriage_mode
+            f"格局真破格（{ge or '格局'}）", "长期稳定与承诺落实需核验" if marriage_mode else "长期兑现稳定性需核验",
+            ("盘面显示现有环境或支持条件可能压制优势，稳定表现与承诺落实需要结合现实经历单独核验。" if marriage_mode
              else "盘面显示现有资源或环境可能压制优势，兑现与稳定性需要结合现实经历单独核验。"),
             "核验过往经历、所处环境、长期反馈与压力期表现。" if marriage_mode
             else "核验近期可举证成果、所处平台、长期反馈与压力期表现。")
