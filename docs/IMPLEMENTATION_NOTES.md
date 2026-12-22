@@ -784,4 +784,5 @@
 - **降级路径**：PDF 生成库按需从 jsDelivr 白名单 CDN 加载；若加载或生成失败，回退 `window.print()`，由浏览器另存为 PDF。
 - **打印样式**：补全表格防截断、标题/引用/证据卡/表格行避免跨页截断；打印时隐藏操作按钮、标签页、表单、摘要、页脚与证据筛选控件。
 - **回归**：后端全量 **265 passed**；内联 JS 通过 `node --check`；单文件网页由 `web/build_web.py` 重建。
+- **发布**：覆盖发布到既有 app `app_17mb35mw4g3`，release_id `7721926618364693753`，status `finished`（`zip_size_bytes=584665`）。
 
