@@ -30,7 +30,7 @@ from partner_engine.marriage_engine import analyze_marriage, marriage_cl3_diff
 from partner_engine.marriage_profiles import (
     BANNED_WORDS, DISCLAIMERS, MARRIAGE_PARAM_REGISTRY, MARRIAGE_RULE_REGISTRY,
 )
-from partner_engine.report import render_marriage_markdown
+from partner_engine.report import _marriage_behavior_lines, render_marriage_markdown
 
 
 def _chart(day_gan="甲", day_zhi="子", **kw):
@@ -480,6 +480,10 @@ def test_couple_behavior_hypotheses_are_hypotheses_only():
     assert "### A · 相处倾向假设" in md and "### B · 相处倾向假设" in md
     assert "行为倾向假设" not in md
     assert "传统命理视角的相处倾向假设" in md
+    assert "相处倾向 behavior-0.1" in md
+    assert "天干比劫：比肩×2" in md and "比肩、比肩" not in md
+    assert "具体相处事例" in md and "现实案例" not in md
+    assert "现实能力评级" not in md and "现实能力判断" in md
 
 
 def test_future_observation_default_closed_and_opt_in():
@@ -711,6 +715,7 @@ def test_self_behavior_hypotheses_are_hypotheses_only():
     assert "### 我的 · 相处倾向假设" in md
     assert "行为倾向假设" not in md
     assert "传统命理视角的相处倾向假设" in md
+    assert "相处倾向 behavior-0.1" in md
 
 
 def test_marriage_behavior_branch_wording_is_relationship_context():
@@ -753,6 +758,19 @@ def test_marriage_behavior_branch_wording_is_relationship_context():
     payload3 = json.dumps(bh3, ensure_ascii=False)
     assert "BH-STYLE-DRIVEN" in {item["code"] for item in bh3["items"]}
     assert "压力反应" in payload3 and "压力边界" not in payload3
+
+
+def test_marriage_behavior_report_handles_empty_items_and_registers_version():
+    lines = _marriage_behavior_lines(
+        {"behavior": {"summary": "盘面信号不足，可结合日常相处与现实经历继续观察",
+                      "disclaimer": "传统命理视角的相处倾向假设，不证明人品、忠诚度、现实能力或可靠性。",
+                      "items": []}},
+        "A",
+    )
+    assert lines[0] == "### A · 相处倾向假设"
+    assert any("暂未形成足够的相处倾向线索" in x for x in lines)
+    assert any("传统命理视角的相处倾向假设" in x for x in lines)
+    assert _marriage_behavior_lines({}, "A") == []
 
 
 def test_self_star_disabled_same_or_missing_sex():
@@ -826,6 +844,7 @@ def test_cl3_static_gate_and_12_hour_invariance():
     assert r["persons"]["B"]["wangshuai_tag"] is None and r["persons"]["B"]["yongshen"] == [] and r["persons"]["B"]["jishen"] == []
     assert "behavior" not in r["persons"]["A"] and "behavior" not in r["persons"]["B"]
     assert "behavior" not in r["meta"]["calc_versions"]
+    assert "相处倾向 behavior" not in render_marriage_markdown(r)
     assert r["relationship_activity"] is None and r["spouse_stars"] == {"A": None, "B": None}
     assert r["spouse_palaces"]["B"]["own_relations_scope"] == "year_month_only"
     assert "（已知三柱内：年 / 月支；日支为本宫）" in r["spouse_palaces"]["B"]["own_relations_text"] and "时支未知未纳入" in r["spouse_palaces"]["B"]["own_relations_text"]

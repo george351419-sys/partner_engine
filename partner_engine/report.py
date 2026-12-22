@@ -1366,12 +1366,15 @@ def _marriage_param_table() -> list[str]:
 
 def _marriage_behavior_lines(p: dict, tag: str) -> list[str]:
     bh = (p or {}).get("behavior") or {}
-    if not bh.get("items"):
+    if not bh:
         return []
     lines = [f"### {tag} · 相处倾向假设", "",
              f"- 概要：{bh.get('summary', '—')}",
              "- 口径：" + (bh.get("disclaimer") or "传统命理视角的相处倾向假设，不证明人品、忠诚度、现实能力或可靠性；现实判断以相处观察、过往经历、关系反馈与独立核验为准。"), ""]
-    for item in bh["items"]:
+    items = bh.get("items") or []
+    if not items:
+        lines.append("- 暂未形成足够的相处倾向线索，可结合日常相处与现实经历继续观察。")
+    for item in items:
         lines.append(f"- **{item['category']}｜{item['label']}**：{item['evidence']} → 核验：{item['caution']}")
     lines.append("")
     return lines
@@ -1394,8 +1397,11 @@ def _marriage_person_rows(result: dict) -> list[list[str]]:
 
 def _marriage_meta_lines(result: dict) -> list[str]:
     meta = result.get("meta") or {}
+    calc = meta.get("calc_versions") or {}
+    bh_version = (calc.get("behavior") or {}).get("version")
+    bh_txt = f"｜相处倾向 {bh_version}" if bh_version else ""
     return [
-        f"- **版本登记**：引擎 v{meta.get('engine_version', '—')}｜婚恋口径 {meta.get('marriage_version', K.MARRIAGE_VERSION)}｜算法规格 {meta.get('marriage_spec_version', K.MARRIAGE_SPEC_VERSION)}｜输入摘要 `{meta.get('input_digest_sha256', '—')}`",
+        f"- **版本登记**：引擎 v{meta.get('engine_version', '—')}｜婚恋口径 {meta.get('marriage_version', K.MARRIAGE_VERSION)}｜算法规格 {meta.get('marriage_spec_version', K.MARRIAGE_SPEC_VERSION)}{bh_txt}｜输入摘要 `{meta.get('input_digest_sha256', '—')}`",
         f"- **报告摘要（digest）**：`{result.get('digest_sha256', '—')}`",
     ]
 

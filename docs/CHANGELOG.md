@@ -1,3 +1,4 @@
+- v0.7.8 婚恋相处倾向八轮自查：完整 couple/self 报告“版本登记”增加 `相处倾向 behavior-0.1`（CL3 / 拒出报告不显示）；行为块在 `items` 为空时仍保留标题、概要与口径声明并补兜底说明；婚恋模式天干比劫重复项显示为“比肩×2”，清除“现实案例、现实能力评级、表达稳定性”等残留措辞。新增空条目渲染与报告版本行断言，婚恋 106 条、全量 **272 passed**；旧双人 digest `4289c398…` 不变；婚恋示例 digest `75b185dc8d06…`（couple）、`90c0043274e6…`（self）；网页包 manifest `sha256=b7b1fcd835fe…`，已覆盖发布到既有 app `app_17mb35mw4g3`，release_id `7722022834504092948`，status `finished`（`zip_size_bytes=592159`）。
 - v0.7.8 婚恋相处倾向七轮自查：婚恋行为块标题统一为“相处倾向假设”（A/B/我的）；`meta.calc_versions.behavior` 只随完整 couple/self 结果登记，CL3 与拒出报告不再预置；婚恋分支清除“顺逆境、补位、压力边界、能做到的条件”，官杀偏高改为“压力反应”，财弱改为双方分担/外部建议。CL3 元数据与婚恋分支措辞回归加固，婚恋 105 条、全量 **271 passed**；旧双人 digest `4289c398…` 不变；婚恋示例 digest `afb763c75d14…`（couple）、`b91bc25cd965…`（self）；README 群组示例 digest 纠错为 `e971a00696a8…`；网页包 manifest `sha256=d56884a6a81b…`，已覆盖发布到既有 app `app_17mb35mw4g3`，release_id `7722015412267551730`，status `finished`（`zip_size_bytes=591993`）。
 # 版本日志 / Changelog
 

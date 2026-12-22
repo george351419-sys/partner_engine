@@ -855,3 +855,12 @@
 - **回归与校验**：婚恋测试 105 条、全量 **271 passed**；CL3 两个入口补 `behavior` 不得出现在 `meta.calc_versions` 的断言；新增官杀分支与承诺分支措辞断言；旧双人 digest `4289c39817d8…` 与 intro / role / group 示例 digest 不变。
 - **示例与文档纠错**：重生成婚恋示例：couple digest `afb763c75d145d95093c5543ef845b7a9e7d67b112693c912454027fc6fac028`、self digest `b91bc25cd9657a7c6e00c90bfd981febcd7f494be51fec2ea8b36a610dd4928f`；修正上一轮文档中过期的婚恋 digest 记录，并修正 README 群组示例 digest 为 `e971a00696a8…`。
 - **网页**：`web/build_web.py` 重建单文件包，manifest `sha256=d56884a6a81b643a65d856f8ae2cae59e7bd44e89627b253546dece9e0eef5bf`，size `911472` bytes；已覆盖发布到既有 app `app_17mb35mw4g3`，release_id `7722015412267551730`，status `finished`（`zip_size_bytes=591993`）。
+
+### A-105 婚恋相处倾向第八轮自查（版本登记、空条目渲染与重复天干展示）
+
+- **报告版本登记**：`_marriage_meta_lines` 读取 `meta.calc_versions.behavior.version`，完整 couple/self 报告“版本登记”增加 `相处倾向 behavior-0.1`；CL3 / 拒出报告不显示，和元数据门控一致。
+- **空条目兜底**：`_marriage_behavior_lines` 只要存在 `behavior` 对象就保留标题、概要与口径声明；`items` 为空时显示“暂未形成足够的相处倾向线索，可结合日常相处与现实经历继续观察”，避免整块消失。
+- **婚恋措辞与展示**：比劫天干重复时展示为“比肩×2”（仅婚恋模式，非婚恋原输出不变）；“现实案例”改“具体相处事例”、“表达稳定性”改“相处稳定性”、“现实能力评级”改“现实能力判断”。
+- **回归**：新增 `test_marriage_behavior_report_handles_empty_items_and_registers_version`，扩展双人报告与 CL3 报告断言；婚恋 106 条、全量 **272 passed**；旧双人 digest `4289c39817d8…` 与 intro / role / group 示例 digest 不变。
+- **示例**：couple digest `75b185dc8d06230491742806da9892fb52778c9518e668a8b4cab852dcc0ad83`；self digest `90c0043274e65d573e87190e9d88cec703a785f1539d7f125941e511c672a130`。
+- **网页**：`web/build_web.py` 重建，manifest `sha256=b7b1fcd835fef1bdfd347963ee76d82512686ef0f0ce16aa8d3dccd5dcd19847`，size `911820` bytes；已覆盖发布到既有 app `app_17mb35mw4g3`，release_id `7722022834504092948`，status `finished`（`zip_size_bytes=592159`）。

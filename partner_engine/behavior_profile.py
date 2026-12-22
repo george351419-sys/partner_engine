@@ -117,8 +117,9 @@ def behavior_tendencies(chart: Chart, six: dict[str, Any] | None = None, mode: s
         clean_txt = "且清纯不杂" if clean == "清纯" else ""
         add("BH-GEJU-CLEAR", "承载力倾向", "观察",
             f"格局结构相对清晰（{ge or '成格'}）", "状态与支持条件线索" if marriage_mode else "承载力与资源整合潜力线索",
-            f"格局成格{clean_txt}，可作为观察现实经历、过往反馈与表达稳定性的线索；不代表现实能力高低。",
-            ("核验过往经历、关系反馈、情绪稳定性与现实案例。" if marriage_mode
+            (f"格局成格{clean_txt}，可作为观察现实经历、过往反馈与相处稳定性的线索；不代表现实能力高低。" if marriage_mode
+             else f"格局成格{clean_txt}，可作为观察现实经历、过往反馈与表达稳定性的线索；不代表现实能力高低。"),
+            ("核验过往经历、关系反馈、情绪稳定性与具体相处事例。" if marriage_mode
              else "核验可举证成果、过往反馈、平台体量与现实案例。"))
     elif ge_status in ("成中有败", "败中有救"):
         add("BH-GEJU-MIXED", "承载力倾向", "需核验",
@@ -185,9 +186,14 @@ def behavior_tendencies(chart: Chart, six: dict[str, Any] | None = None, mode: s
 
     # 利益边界 / 独立意识
     if bij >= BIJIE_STRONG or "劫财" in stem_set or len([x for x in stems if TG_CATEGORY[x] == "比劫"]) >= 2:
+        if marriage_mode and bijie_stems:
+            ordered = list(dict.fromkeys(bijie_stems))
+            bijie_txt = "、".join(f"{x}×{bijie_stems.count(x)}" if bijie_stems.count(x) > 1 else x for x in ordered)
+        else:
+            bijie_txt = "、".join(bijie_stems) if bijie_stems else "无"
         add("BH-BOUNDARY-INDEPENDENT", "利益边界", "张力线索",
             "独立意识与边界话题明显", "偏独立、边界感较强" if marriage_mode else "偏独立、竞争意识较强",
-            f"比劫占比 {_pct(bij)}，天干比劫：{'、'.join(bijie_stems) if bijie_stems else '无'}；" +
+            f"比劫占比 {_pct(bij)}，天干比劫：{bijie_txt}；" +
             ("个人空间、金钱与相处边界宜提前明确。" if marriage_mode
              else "分工、资源与决策边界宜提前明确。"),
             ("先写清时间、金钱、家庭安排与边界，避免只做口头承诺。" if marriage_mode
@@ -228,7 +234,7 @@ def behavior_tendencies(chart: Chart, six: dict[str, Any] | None = None, mode: s
             if marriage_mode:
                 add("BH-CAPABILITY-DIRECTION", "能力方向倾向", "观察",
                     f"盘面结构偏「{direction_label}」", f"相处中更明显的方向：{direction_label}（{level}）",
-                    "该方向只作为相处议题线索，不作现实能力评级。",
+                    "该方向只作为相处议题线索，不作现实能力判断。",
                     "结合经历、现实安排、相处反馈与实际承担核验。")
             else:
                 add("BH-CAPABILITY-DIRECTION", "能力方向倾向", "观察",
@@ -236,7 +242,9 @@ def behavior_tendencies(chart: Chart, six: dict[str, Any] | None = None, mode: s
                     f"六向得分 {scores.get(top_direction, 0)}；该方向只作为分工议题线索，不作现实能力评级。",
                     "结合职责、经验、权限、成果分配与实际交付核验。")
 
-    summary = "；".join(item["label"] for item in items[:3]) if items else "盘面信号不足，需补充现实信息后再观察"
+    empty_summary = ("盘面信号不足，可结合日常相处与现实经历继续观察" if marriage_mode
+                     else "盘面信号不足，需补充现实信息后再观察")
+    summary = "；".join(item["label"] for item in items[:3]) if items else empty_summary
 
     return {
         "version": BEHAVIOR_VERSION,
