@@ -47,6 +47,19 @@ def test_role_peer_basic_and_no_external_score():
         assert word not in payload, word
 
 
+def test_role_a_has_behavior_hypotheses_without_personal_verdict():
+    r = analyze_role(_base_input("peer"))
+    for tag in ("A", "B"):
+        bh = r["persons"][tag]["profile"]["behavior"]
+        assert bh["version"] == "behavior-0.1"
+        assert isinstance(bh["items"], list)
+        payload = json.dumps(bh, ensure_ascii=False)
+        for word in ("人品好", "人品差", "不诚信", "不可靠", "背叛", "成功率", "排名", "淘汰", "录用", "托付"):
+            assert word not in payload, word
+    md = render_role_markdown(r)
+    assert "行为倾向假设" in md
+
+
 def test_role_b_subordinate_has_no_verdict_or_score():
     r = analyze_role(_base_input("subordinate"))
     assert r["ok"] is True
@@ -55,7 +68,8 @@ def test_role_b_subordinate_has_no_verdict_or_score():
     payload = json.dumps(public, ensure_ascii=False)
     for forbidden in ("适配分", "适配指数", "档位", "排名", "录用", "辞退", "托付", "优先合作"):
         assert forbidden not in payload, forbidden
-    # B 类必须保留现实核验清单
+    for p in r["persons"].values():
+        assert "profile" not in p and "behavior" not in p
     assert r["verification_checklist"]
     joined = "；".join(r["verification_checklist"])
     assert "履历" in joined or "作品" in joined

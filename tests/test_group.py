@@ -91,6 +91,24 @@ def test_sample_group_deterministic_and_report():
         assert "score" not in p
 
 
+def test_group_behavior_hypotheses_are_hypotheses_only():
+    r = _run()
+    assert r["ok"] is True
+    banned = ("人品好", "人品差", "不诚信", "不可靠", "背叛", "成功率", "排名", "淘汰", "录用", "托付")
+    for _, p in r["members"].items():
+        bh = p["behavior"]
+        assert bh["version"] == "behavior-0.1"
+        assert isinstance(bh["items"], list)
+        payload = json.dumps(bh, ensure_ascii=False)
+        for word in banned:
+            assert word not in payload, word
+        for item in bh["items"]:
+            assert item["code"] and item["category"] and item["label"]
+            assert item["evidence"] and item["caution"]
+    md = render_group_markdown(r)
+    assert "行为倾向假设" in md
+
+
 def test_input_schema_version_and_permutation_invariance():
     raw = copy.deepcopy(SAMPLE_GROUP)
     raw["members"] = list(reversed(raw["members"]))
@@ -475,6 +493,8 @@ def test_cl3_three_unknown_hours_gating():
         assert len(prof["chart"]["known_pillars_text"]) == 3
         assert prof["unstable_fields"]
         assert prof["candidates"] and all(len(c["hours"]) >= 1 for c in prof["candidates"])
+        assert prof["behavior"]["status"] == "CL3_unstable"
+        assert prof["behavior"]["items"] == []
     for p in r["pairs"]:
         st = p["stability"]
         assert st["candidate_count"] == 27
@@ -505,6 +525,9 @@ def test_cl3_one_unknown_keeps_known_pairs_stable():
     assert r["ok"] and r["cl"] == "CL3" and r["cl3"]["combo_count"] == 3
     assert r["members"]["A"].get("cl3_range") is False
     assert r["members"]["C"]["cl3_range"] is True
+    assert r["members"]["A"]["behavior"]["version"] == "behavior-0.1"
+    assert r["members"]["C"]["behavior"]["status"] == "CL3_unstable"
+    assert r["members"]["C"]["behavior"]["items"] == []
     pair_ab = next(p for p in r["pairs"] if p["pair"] == ["A", "B"])
     # A/B 时辰已知且不受 C 候选影响：pair 稳定
     assert pair_ab["stability"]["stable"] is True

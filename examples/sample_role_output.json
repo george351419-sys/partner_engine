@@ -15,7 +15,7 @@
     "距节气边界 19.8 小时（≤24）：年柱/月柱双解提示，建议复核交节时刻",
     "出生地按城市「上海」中心经度 121.47°E 估算真太阳时（城市推定，CL2）"
   ],
-  "digest_sha256": "d032e263c3147472f007eba059d7db5f00acca8d3b7e7aa2ffe6bc0b47d39b20",
+  "digest_sha256": "25d22c9d5997b1a2586f5a96222d6033748655b63f45259bb1d3cad2a49e7926",
   "directions": {
     "AB": {
       "evidence_status": "sufficient",
@@ -94,7 +94,7 @@
           "verification": "明确各自负责领域、沟通渠道与决策边界。"
         },
         {
-          "detail": "印星占比 35%：重视信息、学习与信誉，决策可能偏谨慎。",
+          "detail": "印星占比 35%：重视信息、学习与规则意识，决策可能偏谨慎。",
           "dimension": "interaction_risk",
           "direction": "neutral",
           "rule_id": "ROLE-peer-R-YIN",
@@ -336,7 +336,7 @@
       "dimensions": {
         "label": "D1—D9a 与 D6—D8",
         "source": "partner_engine",
-        "version": "0.6.0"
+        "version": "0.7.8"
       },
       "pillars": {
         "label": "四柱 / 藏干 / 十神",
@@ -351,7 +351,7 @@
       "six_directions": {
         "label": "六向 / D9a",
         "source": "partner_engine",
-        "version": "0.6.0"
+        "version": "0.7.8"
       },
       "wangshuai": {
         "label": "旺衰 / 喜用 / 忌神",
@@ -360,7 +360,7 @@
       }
     },
     "confidence": "CL2",
-    "engine_version": "0.6.0",
+    "engine_version": "0.7.8",
     "input_digest_sha256": "09fd22bc7195269bad8087a18cdf21c16c5ba90b89e655eaeadd9fa6a0cd2e7d",
     "input_snapshot": {
       "as_of_year": 2026,
@@ -554,6 +554,55 @@
         "木"
       ],
       "profile": {
+        "behavior": {
+          "disclaimer": "传统命理视角的行为倾向假设，不证明人品、信用、现实能力或可靠性；现实能力、履约与信用判断须以独立证据为准。",
+          "items": [
+            {
+              "category": "承载力倾向",
+              "caution": "核验可举证成果、过往反馈、平台体量与现实案例。",
+              "code": "BH-GEJU-CLEAR",
+              "evidence": "格局成格且清纯不杂，可作为观察现实履历、成果与表达稳定性的线索；不代表现实能力高低。",
+              "label": "格局结构相对清晰（偏印格）",
+              "level": "观察",
+              "scope": "传统命理视角的行为倾向假设，不证明人品、信用、现实能力或可靠性",
+              "tendency": "承载力与资源整合潜力线索"
+            },
+            {
+              "category": "承压状态",
+              "caution": "观察其过去在低谷、压力或资源受限阶段的真实应对方式。",
+              "code": "BH-STRESS-VOLATILE",
+              "evidence": "日主强弱偏于一端，压力期与顺境中的表现可能不同；协作节奏与资源安排宜留缓冲。",
+              "label": "旺衰身弱无根",
+              "level": "需核验",
+              "scope": "传统命理视角的行为倾向假设，不证明人品、信用、现实能力或可靠性",
+              "tendency": "顺逆境波动可能偏大"
+            },
+            {
+              "category": "做事风格",
+              "caution": "给足信息与准备时间，同时约定明确交付节点。",
+              "code": "BH-STYLE-CAUTIOUS",
+              "evidence": "印星占比 35%：重视信息、学习与规则意识，决策可能偏谨慎。",
+              "label": "印星偏旺：思考型、节奏偏稳",
+              "level": "观察",
+              "scope": "传统命理视角的行为倾向假设，不证明人品、信用、现实能力或可靠性",
+              "tendency": "偏谨慎稳健"
+            },
+            {
+              "category": "利益边界",
+              "caution": "先写清分工、资源、决策权与边界，避免只做口头均分。",
+              "code": "BH-BOUNDARY-INDEPENDENT",
+              "evidence": "比劫占比 22%，天干比劫：比肩、比肩；分工、资源与决策边界宜提前明确。",
+              "label": "独立意识与边界话题明显",
+              "level": "张力线索",
+              "scope": "传统命理视角的行为倾向假设，不证明人品、信用、现实能力或可靠性",
+              "tendency": "偏独立、竞争意识较强"
+            }
+          ],
+          "scope": "传统命理视角的行为倾向假设，不证明人品、信用、现实能力或可靠性",
+          "summary": "格局结构相对清晰（偏印格）；旺衰身弱无根；印星偏旺：思考型、节奏偏稳",
+          "top_direction": "",
+          "version": "behavior-0.1"
+        },
         "ge_status": "成格",
         "geju": "偏印格",
         "risks": [
@@ -587,7 +636,7 @@
           },
           {
             "code": "R-YIN",
-            "detail": "印星占比 35%：重视信息、学习与信誉，决策可能偏谨慎。",
+            "detail": "印星占比 35%：重视信息、学习与规则意识，决策可能偏谨慎。",
             "kind": "trait",
             "severity": "low",
             "title": "印星偏旺：思考型、节奏偏稳",
@@ -764,6 +813,45 @@
         "火"
       ],
       "profile": {
+        "behavior": {
+          "disclaimer": "传统命理视角的行为倾向假设，不证明人品、信用、现实能力或可靠性；现实能力、履约与信用判断须以独立证据为准。",
+          "items": [
+            {
+              "category": "承载力倾向",
+              "caution": "核验可举证成果、过往反馈、平台体量与现实案例。",
+              "code": "BH-GEJU-CLEAR",
+              "evidence": "格局成格且清纯不杂，可作为观察现实履历、成果与表达稳定性的线索；不代表现实能力高低。",
+              "label": "格局结构相对清晰（正财格）",
+              "level": "观察",
+              "scope": "传统命理视角的行为倾向假设，不证明人品、信用、现实能力或可靠性",
+              "tendency": "承载力与资源整合潜力线索"
+            },
+            {
+              "category": "承压状态",
+              "caution": "结合过去压力阶段与顺境阶段的实际表现核验。",
+              "code": "BH-STRESS-STABLE",
+              "evidence": "盘面显示节奏与承压相对中和；现实互动中的稳定性仍需观察。",
+              "label": "旺衰中和",
+              "level": "观察",
+              "scope": "传统命理视角的行为倾向假设，不证明人品、信用、现实能力或可靠性",
+              "tendency": "节奏与承压相对中和"
+            },
+            {
+              "category": "利益边界",
+              "caution": "先写清分工、资源、决策权与边界，避免只做口头均分。",
+              "code": "BH-BOUNDARY-INDEPENDENT",
+              "evidence": "比劫占比 32%，天干比劫：劫财；分工、资源与决策边界宜提前明确。",
+              "label": "独立意识与边界话题明显",
+              "level": "张力线索",
+              "scope": "传统命理视角的行为倾向假设，不证明人品、信用、现实能力或可靠性",
+              "tendency": "偏独立、竞争意识较强"
+            }
+          ],
+          "scope": "传统命理视角的行为倾向假设，不证明人品、信用、现实能力或可靠性",
+          "summary": "格局结构相对清晰（正财格）；旺衰中和；独立意识与边界话题明显",
+          "top_direction": "",
+          "version": "behavior-0.1"
+        },
         "ge_status": "成格",
         "geju": "正财格",
         "risks": [

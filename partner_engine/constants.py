@@ -537,6 +537,7 @@ GROUP_MAX_MEMBERS = 8          # 引擎可穷举上限；产品 M0 建议 3—5 
 GROUP_CL3_COMBO_LIMIT = 500    # 未知时辰候选笛卡尔积超限时只保留非时辰依赖规则
 GROUP_CALC_VERSIONS = {
     "group_individual": {"label": "L1 个体命盘画像", "source": "partner_engine", "version": GROUP_RULE_VERSION},
+    "group_behavior": {"label": "L1 行为倾向假设", "source": "partner_engine", "version": "behavior-0.1"},
     "group_pairwise": {"label": "L2 双人有向网络", "source": "partner_engine", "version": GROUP_RULE_VERSION},
     "group_emergence": {"label": "L3 群体结构（五行/十神/六向/跨盘三支）", "source": "partner_engine", "version": GROUP_RULE_VERSION},
     "coalition": {"label": "L4 股东会治理沙盘", "source": "partner_engine", "version": GROUP_RULE_VERSION},

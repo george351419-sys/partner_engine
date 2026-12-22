@@ -19,6 +19,7 @@ import math
 
 from . import __version__, SPEC_VERSION, PRD_VERSION, constants as K
 from .bazi_adapter import Chart, RefuseAnalysis, build_chart, CANDIDATE_HOURS
+from .behavior_profile import behavior_tendencies
 from .dimensions_c import d1_pair, d2_power, d3_supply_demand, d4_relations, d9a_complement
 from .six_directions import six_direction_scores, DIRECTIONS
 from .ten_gods import (
@@ -347,6 +348,7 @@ def _single_profile(c: Chart, sdir: dict, as_of_year: int) -> dict:
         verify_items.append("核验近 3 年可举证成果、资金/资源真实性与履约记录")
 
     summary = f"{ge or '格局未明'}（{ge_status or '未定'}）· {tag or '旺衰未标'} · 日主{c.day_gan}{day_el} · 喜用 {'/'.join(c.yongshen) or '—'}"
+    behavior = behavior_tendencies(c, sdir)
 
     return {
         "tag": "",
@@ -370,6 +372,7 @@ def _single_profile(c: Chart, sdir: dict, as_of_year: int) -> dict:
         "summary": summary,
         "carry_score": score,
         "signals": signals,
+        "behavior": behavior,
         "strengths": strengths,
         "risks": risks,
         "traits": traits,

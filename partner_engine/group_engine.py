@@ -283,6 +283,16 @@ def _build_cl3_member_profile(member: dict, cand_profiles: dict[int, dict], hour
             "note": "六向分数/等级随候选时辰变化，不进入稳定结论",
         }
 
+    shares_stable = "ten_god_shares" in stable_fields
+    if shares_stable and six_stable:
+        out["behavior"] = copy.deepcopy(first.get("behavior"))
+    else:
+        out["behavior"] = {
+            "status": "CL3_unstable",
+            "note": "十神占比或六向方向随候选时辰变化，行为倾向假设不进入稳定结论。",
+            "items": [],
+        }
+
     # 候选观测去重并保留对应 hours
     groups: dict[str, dict] = {}
     for h in hours:

@@ -238,11 +238,11 @@ M0 精确枚举所有非空子集（N≤8，2^N−1 ≤ 255），`Fraction` 精�
 
 ## 12. 测试与验收
 
-- `tests/test_group.py` 40 条：旧基线不变、示例确定性与报告、输入排列不变、拒绝分支、无治理/无能力降级、能力状态与无总分、跨成员同支不自刑、全量关系枚举、中性不并入忌神（含群组 D1 中性单列）、A/B 有向不合并、跨盘候选排除单人原局、三合/三会集成、联盟关键场景与随机暴力对拍、显式否决与议题否决、留一退出僵局与冗余跨盘候选保留、账本结构与隐私、CL3 三未知时辰、单未知时辰已知对稳定、超限部分评估与报告三柱/日期显示、D9a 嵌套门控、输入/能力极值校验、现实字段类型校验、治理备注保留与 CL3 直接字段门控、辅助函数直测；
-- 全量 **265 passed**（旧 225 + 群组 40）；
+- `tests/test_group.py` 41 条：旧基线不变、示例确定性与报告、输入排列不变、拒绝分支、无治理/无能力降级、能力状态与无总分、跨成员同支不自刑、全量关系枚举、中性不并入忌神（含群组 D1 中性单列）、A/B 有向不合并、跨盘候选排除单人原局、三合/三会集成、联盟关键场景与随机暴力对拍、显式否决与议题否决、留一退出僵局与冗余跨盘候选保留、账本结构与隐私、CL3 三未知时辰、单未知时辰已知对稳定、超限部分评估与报告三柱/日期显示、D9a 嵌套门控、输入/能力极值校验、现实字段类型校验、治理备注保留与 CL3 直接字段门控、行为倾向假设边界与 CL3 门控、辅助函数直测；
+- 全量 **268 passed**（旧 227 + 群组 41）；
 - 旧双人样例输出与 digest 逐字节不变；群组示例：
   - 输入：`examples/sample_group_input.json`（3 人 / CL2 / P1 / 2 条规则 / 17 条证据）；
-  - 输出：`examples/sample_group_output.json`（digest `05425052529cf6fed7d3b05e22f06dad15c141bf8b8e6df95355ba31236d14e5`）、`examples/sample_group_report.md`；
+  - 输出：`examples/sample_group_output.json`（digest `e971a00696a813b6049087c2c3cf2355cd23b0f92eb71b6a73bc6cff58584029`）、`examples/sample_group_report.md`；
   - 命令：`PYTHONPATH=vendor/bazixiyong:. python3 -m partner_engine.cli group --input examples/sample_group_input.json --out-json examples/sample_group_output.json --out-md examples/sample_group_report.md`。
 
 ## 13. 不在 M0 范围（M1 及以后）

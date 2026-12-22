@@ -56,6 +56,22 @@ def _rel_text(rel: dict) -> str:
     return f"{rel.get('source_member')}{sp}{kind}{rel.get('source_char')} → {rel.get('target_member')}{tp}{kind}{rel.get('target_char')}：[{'/'.join(rel.get('relation_types') or [])}]"
 
 
+def _behavior_lines(p: dict) -> list[str]:
+    bh = p.get("behavior")
+    if not bh:
+        return []
+    items = bh.get("items") or []
+    if not items:
+        return [f"  - **行为倾向假设**：{bh.get('note') or 'CL3 不稳定或暂无足够信号，不进入稳定结论。'}"]
+    out = ["  - **行为倾向假设**（命理线索，不做人品/信用/现实能力/可靠性结论）："]
+    out.append(f"    - 概要：{bh.get('summary', '—')}")
+    for item in items:
+        out.append(
+            f"    - **{item['category']}｜{item['label']}**：{item['evidence']} → 核验：{item['caution']}"
+        )
+    return out
+
+
 def _member_chart_line(prof: dict) -> str:
     if not prof.get("chart"):
         known = " ".join(prof.get("known_pillars_text") or []) or "—"
@@ -206,6 +222,7 @@ def render_group_markdown(result: dict) -> str:
         lines.append(f"- **{mid} {p.get('name', mid)}**：{_member_chart_line(p)}")
         if p.get("cl_reasons"):
             lines.append(f"  - 可信度提示：{'；'.join(p['cl_reasons'])}")
+        lines.extend(_behavior_lines(p))
         if p.get("candidates"):
             lines.append(f"  - 候选观测（不平均）：{len(p['candidates'])} 组，详情见 JSON members.{mid}.candidates")
     lines.append("")

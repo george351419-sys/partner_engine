@@ -17,13 +17,14 @@ import re
 
 from . import __version__, SPEC_VERSION, PRD_VERSION, constants as K
 from .bazi_adapter import Chart, RefuseAnalysis, build_chart, CANDIDATE_HOURS
+from .behavior_profile import behavior_tendencies
 from .dimensions_c import d1_pair, d2_power, d3_supply_demand, d4_relations, d9a_complement
 from .intro import _stem_ten_gods, month_chassis, window_analysis, _person_summary
 from .role_profiles import (
     ROLE_PROFILES, SUBTYPE_LABELS, TEN_GOD_HYPOTHESES, DISCLAIMERS, validate_subtype,
 )
 from .six_directions import six_direction_scores
-from .ten_gods import ten_god
+from .ten_gods import SHENG_BY, ten_god
 
 AS_OF_YEAR_MIN, AS_OF_YEAR_MAX = 1900, 2200
 
@@ -362,6 +363,7 @@ def _role_profile(c: Chart) -> dict:
         add("R-WS", "trait", "low", f"旺衰{tag}", "日主强弱偏于一端，协作方式与互补条件需要现实观察。", "")
 
     yin = shares["印"]
+    yin_el = SHENG_BY[c.day_element]
     shishang = shares["食伤"]
     bij = shares["比劫"]
     cai = shares["财"]
@@ -391,13 +393,13 @@ def _role_profile(c: Chart) -> dict:
             "核验近 3 年交付记录、反馈与可举证案例。")
 
     if yin >= K.INTRO_YIN_STRONG:
-        if yin in c.jishen:
+        if yin_el in c.jishen:
             add("R-YIN", "risk", "low", "印旺为忌：决策节奏可能偏慢",
                 f"印星占比 {yin:.0%} 且为忌：可能想得多、推进慢，需要观察执行力与独立承担情况。",
                 "观察其做决定和交付的速度，约定明确节点。")
         else:
             add("R-YIN", "trait", "low", "印星偏旺：思考型、节奏偏稳",
-                f"印星占比 {yin:.0%}：重视信息、学习与信誉，决策可能偏谨慎。",
+                f"印星占比 {yin:.0%}：重视信息、学习与规则意识，决策可能偏谨慎。",
                 "给足信息与准备时间，同时约定交付节点。")
 
     if ("正官" in stem_names and "七杀" in stem_names) or guansha >= K.INTRO_GUANSHAN_STRONG:
@@ -420,8 +422,9 @@ def _role_profile(c: Chart) -> dict:
     if not verify_items:
         verify_items.append("核验可举证成果、过往反馈与现实协作记录")
 
+    behavior = behavior_tendencies(c, mode="role")
     return {"strengths": strengths, "traits": traits, "risks": risks, "verify_items": verify_items,
-            "wangshuai_tag": tag, "geju": ge, "ge_status": ge_status}
+            "wangshuai_tag": tag, "geju": ge, "ge_status": ge_status, "behavior": behavior}
 
 
 def _collect(role: str, subtype: str | None, a: Chart, b: Chart, pa: dict, pb: dict,

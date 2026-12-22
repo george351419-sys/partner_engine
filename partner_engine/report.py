@@ -863,6 +863,15 @@ def _intro_profile_lines(tag: str, p: dict) -> list[str]:
         lines.append("- **相处与磨合提示**：")
         for s in p["traits"]:
             lines.append(f"  - **{s['title']}**：{s['detail']}" + (f" → {s['verify']}" if s.get("verify") else ""))
+    if p.get("behavior") and p["behavior"].get("items"):
+        bh = p["behavior"]
+        lines.append("- **行为倾向假设**（命理线索，不做人品/信用/可靠性结论）：")
+        lines.append(f"  - 概要：{bh.get('summary', '—')}")
+        for item in bh["items"]:
+            lines.append(
+                f"  - **{item['category']}｜{item['label']}**：{item['evidence']}"
+                f" → 核验：{item['caution']}"
+            )
     if p.get("window_signals"):
         lines.append("- **当前大运提示**：")
         for s in p["window_signals"]:
@@ -1107,6 +1116,19 @@ def _role_auth_text(auth: dict | None) -> str:
     return "双方均未授权（不生成任何盘面画像、关系线索与窗口结果）"
 
 
+def _role_behavior_lines(tag: str, p: dict) -> list[str]:
+    bh = (p.get("profile") or {}).get("behavior")
+    if not bh or not bh.get("items"):
+        return []
+    lines = [f"### {tag} 行为倾向假设", "",
+             f"- 概要：{bh.get('summary', '—')}",
+             "- 口径：命理线索，不做人品、信用、现实能力或可靠性结论；现实判断以履历、成果、反馈、履约记录和试岗试互动为准。", ""]
+    for item in bh["items"]:
+        lines.append(f"- **{item['category']}｜{item['label']}**：{item['evidence']} → 核验：{item['caution']}")
+    lines.append("")
+    return lines
+
+
 def render_role_markdown(result: dict) -> str:
     """角色化关系观察 Markdown 报告（role-1.0）。章节按实际内容动态编号，信息不足时不出现空表与跳号。"""
     if not result.get("ok"):
@@ -1156,7 +1178,11 @@ def render_role_markdown(result: dict) -> str:
                                          "/".join(p.get("yongshen") or []) or "—",
                                          "/".join(p.get("jishen") or []) or "—"])
         cols = ["", "姓名", "四柱（年 月 日 时）", "日主"] + ([] if tier == "B" else ["旺衰", "喜用", "忌神"])
-        blocks.append(("双方命盘摘要", _table(cols, rows)))
+        body = _table(cols, rows)
+        if tier != "B":
+            for tag in ("A", "B"):
+                body += _role_behavior_lines(tag, result["persons"].get(tag, {}))
+        blocks.append(("双方命盘摘要", body))
 
     # 3 双向互动线索 / 观察假设
     dirs = result.get("directions") or {}

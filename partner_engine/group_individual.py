@@ -10,6 +10,7 @@ import copy
 from typing import Any
 
 from .bazi_adapter import Chart, build_chart, chart_for_hour
+from .behavior_profile import behavior_tendencies
 from .dimensions_c import chart_element_stance
 from .six_directions import six_direction_scores
 from .ten_gods import ELEMENTS
@@ -49,6 +50,7 @@ def build_member_chart_for_hour(member: dict, hour: int, as_of_year: int = 2026)
 
 def profile_from_chart(member: dict, chart: Chart, *, hour_override: int | None = None) -> dict:
     six = six_direction_scores(chart)
+    behavior = behavior_tendencies(chart, six)
     jishen_excl_neutral = [e for e in chart.jishen if e not in chart.neutral]
     birth_meta = {
         "y": member["birth"].get("y"), "m": member["birth"].get("m"), "d": member["birth"].get("d"),
@@ -89,6 +91,7 @@ def profile_from_chart(member: dict, chart: Chart, *, hour_override: int | None 
             "warnings": list(chart.warnings),
         },
         "six_directions": copy.deepcopy(six),
+        "behavior": behavior,
         "reality": copy.deepcopy(member.get("reality") or {}),
         "cl": chart.cl,
         "cl_reasons": list(chart.cl_reasons),

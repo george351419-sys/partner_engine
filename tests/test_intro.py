@@ -62,6 +62,26 @@ def test_intro_sample_basic_and_no_full_diagnosis():
         assert token not in raw_json
 
 
+def test_intro_behavior_tendencies_are_hypotheses_only():
+    r = analyze_intro(_sample_input())
+    assert r["ok"] is True
+    banned = ("人品好", "人品差", "不诚信", "不可靠", "背叛", "成功率", "排名", "淘汰", "录用")
+    for tag in ("A", "B"):
+        bh = r["single_profiles"][tag]["behavior"]
+        assert bh["version"] == "behavior-0.1"
+        assert bh["scope"] and bh["disclaimer"]
+        assert isinstance(bh["items"], list)
+        for item in bh["items"]:
+            assert item["code"] and item["category"] and item["label"]
+            assert item["evidence"] and item["caution"]
+            assert "scope" in item
+        payload = json.dumps(bh, ensure_ascii=False)
+        for word in banned:
+            assert word not in payload, word
+    md = render_intro_markdown(r)
+    assert "行为倾向假设" in md
+
+
 def test_intro_deterministic_digest():
     a = analyze_intro(_sample_input())
     b = analyze_intro(_sample_input())
