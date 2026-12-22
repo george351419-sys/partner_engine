@@ -810,5 +810,5 @@
 - **回归**：`tests/test_marriage.py` 增至 104 条，覆盖 A/B 与 self 行为字段结构、禁用个人判决词、Markdown 渲染、CL3 不输出行为块；全量 **270 passed**；旧双人 digest `4289c39817d8…` 不变。
 - **示例**：couple digest `7ba233f2f4b3027e52665dd802946edcb304d3a1e82f97c495ff3dd7640ee330`；self digest `fabd507e45a26a27b92647d4ed710acba0c8ad4fc7ae73fd12aad551ee01694d`。
 - **网页**：`web/build_web.py` 已重建单文件包，manifest `sha256=f8b7b982e7e448b4f0dd05b9b82c7f7350143885eb27613523f08b0c2ce07472`，size `910576` bytes；群组前端入口仍未纳入本轮。
-- **未完成项**：后端、示例、文档与本地网页包已同步；线上应用尚未覆盖发布。
+- **发布**：覆盖发布到既有 app `app_17mb35mw4g3`，release_id `7721952192715328483`，status `finished`（`zip_size_bytes=591291`）。
 

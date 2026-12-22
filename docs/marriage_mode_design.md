@@ -572,5 +572,4 @@
 - **CL3 门控**：时辰未知的静态门控分支不生成行为倾向，不使用占位时柱计算十神占比、承压状态或承诺兑现线索；补时辰后完整路径才生成该模块。
 - **回归**：`tests/test_marriage.py` 增至 104 条，覆盖 A/B 与 self 行为字段结构、禁用个人判决词、Markdown 渲染与 CL3 不输出行为块；全量 **270 passed**；旧双人 digest `4289c398…` 不变。
 - **示例 digest**：couple `7ba233f2f4b3027e52665dd802946edcb304d3a1e82f97c495ff3dd7640ee330`；self `fabd507e45a26a27b92647d4ed710acba0c8ad4fc7ae73fd12aad551ee01694d`。
-- **网页**：本地单文件包已由 `web/build_web.py` 重建，manifest `sha256=f8b7b982e7e448b4f0dd05b9b82c7f7350143885eb27613523f08b0c2ce07472`，size `910576` bytes。
-- **未完成项**：线上应用尚未覆盖发布。
+- **网页**：本地单文件包已由 `web/build_web.py` 重建，manifest `sha256=f8b7b982e7e448b4f0dd05b9b82c7f7350143885eb27613523f08b0c2ce07472`，size `910576` bytes；已覆盖发布到既有 app `app_17mb35mw4g3`，release_id `7721952192715328483`，status `finished`（`zip_size_bytes=591291`）。
