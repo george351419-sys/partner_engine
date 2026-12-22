@@ -446,6 +446,7 @@ def test_couple_behavior_hypotheses_are_hypotheses_only():
     banned = ("人品好", "人品差", "不诚信", "不可靠", "背叛", "成功率", "排名", "淘汰", "录用", "托付",
               "出资", "分红", "退出", "回款", "定价", "现金流", "商业化", "违约")
     r = analyze_marriage(_couple_input())
+    assert r["meta"]["calc_versions"]["behavior"]["version"] == "behavior-0.1"
     for tag in ("A", "B"):
         bh = r["persons"][tag]["behavior"]
         assert bh["version"] == "behavior-0.1"
@@ -453,6 +454,10 @@ def test_couple_behavior_hypotheses_are_hypotheses_only():
         payload = json.dumps(bh, ensure_ascii=False)
         for word in banned:
             assert word not in payload, word
+        for work_word in ("职责", "权限", "方案讨论", "成果", "平台", "现金流", "定价", "回款", "分红"):
+            assert work_word not in payload, work_word
+        for legacy_category in ("承载力倾向", "做事风格", "利益边界", "承诺兑现倾向", "变现倾向"):
+            assert legacy_category not in payload, legacy_category
         for item in bh["items"]:
             assert item["code"] and item["category"] and item["label"]
             assert item["evidence"] and item["caution"] and item["scope"]
@@ -659,12 +664,17 @@ def test_self_behavior_hypotheses_are_hypotheses_only():
     banned = ("人品好", "人品差", "不诚信", "不可靠", "背叛", "成功率", "排名", "淘汰", "录用", "托付",
               "出资", "分红", "退出", "回款", "定价", "现金流", "商业化", "违约")
     r = analyze_marriage(_self_input())
+    assert r["meta"]["calc_versions"]["behavior"]["version"] == "behavior-0.1"
     bh = r["self_profile"]["behavior"]
     assert bh["version"] == "behavior-0.1"
     assert isinstance(bh["items"], list)
     payload = json.dumps(bh, ensure_ascii=False)
     for word in banned:
         assert word not in payload, word
+    for work_word in ("职责", "权限", "方案讨论", "成果", "平台", "现金流", "定价", "回款", "分红"):
+        assert work_word not in payload, work_word
+    for legacy_category in ("承载力倾向", "做事风格", "利益边界", "承诺兑现倾向", "变现倾向"):
+        assert legacy_category not in payload, legacy_category
     for item in bh["items"]:
         assert item["code"] and item["category"] and item["label"]
         assert item["evidence"] and item["caution"] and item["scope"]

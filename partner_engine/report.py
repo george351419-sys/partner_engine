@@ -1368,9 +1368,9 @@ def _marriage_behavior_lines(p: dict, tag: str) -> list[str]:
     bh = (p or {}).get("behavior") or {}
     if not bh.get("items"):
         return []
-    lines = [f"### {tag} 行为倾向假设", "",
+    lines = [f"### {tag} · 行为倾向假设", "",
              f"- 概要：{bh.get('summary', '—')}",
-             "- 口径：命理线索，不做人品、忠诚度、现实能力或可靠性结论；现实判断以相处观察、履历、反馈与独立核验为准。", ""]
+             "- 口径：命理线索，不做人品、忠诚度、现实能力或可靠性结论；现实判断以相处观察、过往经历、关系反馈与独立核验为准。", ""]
     for item in bh["items"]:
         lines.append(f"- **{item['category']}｜{item['label']}**：{item['evidence']} → 核验：{item['caution']}")
     lines.append("")
@@ -1735,7 +1735,7 @@ def _render_marriage_self(result: dict) -> str:
         lines.append(f"- **伴侣星**：{result['star_note']}")
     if (result.get("note") or "").strip():
         lines.append(f"- **备注（用户填写，仅展示，不参与计算）**：{result['note'].strip()}")
-    lines += _marriage_behavior_lines(prof, "A")
+    lines += _marriage_behavior_lines(prof, "我的")
     lines.append("")
 
     hidden_txt = "、".join(f"{h['gan']}（{h['ten_god']}{'，本气' if h['is_main'] else ''}）" for h in palace["hidden"])

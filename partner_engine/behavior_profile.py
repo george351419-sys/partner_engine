@@ -82,7 +82,9 @@ def behavior_tendencies(chart: Chart, six: dict[str, Any] | None = None, mode: s
         if marriage_mode:
             category = {
                 "承载力倾向": "承压底色",
+                "做事风格": "相处风格",
                 "利益边界": "关系边界",
+                "承诺兑现倾向": "承诺与回应倾向",
                 "能力方向倾向": "相处方向倾向",
                 "变现倾向": "现实安排倾向",
             }.get(category, category)
@@ -101,7 +103,7 @@ def behavior_tendencies(chart: Chart, six: dict[str, Any] | None = None, mode: s
     if ge_status == "成格":
         clean_txt = "且清纯不杂" if clean == "清纯" else ""
         add("BH-GEJU-CLEAR", "承载力倾向", "观察",
-            f"格局结构相对清晰（{ge or '成格'}）", "承载力与资源整合潜力线索",
+            f"格局结构相对清晰（{ge or '成格'}）", "状态与支持条件线索" if marriage_mode else "承载力与资源整合潜力线索",
             f"格局成格{clean_txt}，可作为观察现实经历、过往反馈与表达稳定性的线索；不代表现实能力高低。",
             ("核验过往经历、关系反馈、情绪稳定性与现实案例。" if marriage_mode
              else "核验可举证成果、过往反馈、平台体量与现实案例。"))
@@ -116,7 +118,7 @@ def behavior_tendencies(chart: Chart, six: dict[str, Any] | None = None, mode: s
             f"格局真破格（{ge or '格局'}）", "长期兑现稳定性需核验",
             ("盘面显示现有环境或支持条件可能压制优势，兑现与稳定性需要结合现实经历单独核验。" if marriage_mode
              else "盘面显示现有资源或环境可能压制优势，兑现与稳定性需要结合现实经历单独核验。"),
-            "核验近期过往经历、所处环境、长期反馈与压力期表现。" if marriage_mode
+            "核验过往经历、所处环境、长期反馈与压力期表现。" if marriage_mode
             else "核验近期可举证成果、所处平台、长期反馈与压力期表现。")
 
     # 旺衰 / 承压状态
@@ -129,7 +131,7 @@ def behavior_tendencies(chart: Chart, six: dict[str, Any] | None = None, mode: s
         add("BH-STRESS-VOLATILE", "承压状态", "需核验",
             f"旺衰{tag}", "顺逆境波动可能偏大",
             f"日主强弱偏于一端，压力期与顺境中的表现可能不同；{'相处节奏与情绪支持安排' if marriage_mode else '协作节奏与资源安排' if role_mode else '合作节奏与现金流安排'}宜留缓冲。",
-            "观察其过去在低谷、压力或资源受限阶段的真实应对方式。")
+            "观察其过去在低谷、压力或条件受限阶段的真实应对方式。")
     elif tag:
         add("BH-STRESS-MIXED", "承压状态", "观察",
             f"旺衰{tag}", "相处方式与互补条件需要观察" if marriage_mode else "协作方式与互补条件需要观察",
@@ -142,15 +144,17 @@ def behavior_tendencies(chart: Chart, six: dict[str, Any] | None = None, mode: s
     if shishang >= SHISHANG_STRONG or ("食伤" in stem_cats and shishang >= 0.20):
         add("BH-STYLE-EXPRESSIVE", "做事风格", "观察",
             "表达活跃、想法较多", "偏创意与表达",
-            f"食伤占比 {_pct(shishang)}；想法、表达与愿景描绘较活跃，方案讨论中容易提出多种思路。",
-            "重要事项以书面或记录方式确认，避免只靠口头共识。")
+            f"食伤占比 {_pct(shishang)}；想法、表达与愿景描绘较活跃，" +
+            ("相处沟通中容易提出多种思路。" if marriage_mode else "方案讨论中容易提出多种思路。"),
+            "重要事项用日常沟通和记录确认，避免只靠口头共识。" if marriage_mode
+            else "重要事项以书面或记录方式确认，避免只靠口头共识。")
     if yin >= YIN_STRONG:
         if yin_el in chart.jishen:
             add("BH-STYLE-CAUTIOUS-SLOW", "做事风格", "需核验",
                 "印旺为忌：决策节奏可能偏慢", "偏谨慎，推进速度需核验",
                 f"印星占比 {_pct(yin)} 且为忌：容易想得多、推进慢，承担与回应情况需要观察。" if marriage_mode
                 else f"印星占比 {_pct(yin)} 且为忌：容易想得多、推进慢，执行力与独立承担情况需要观察。",
-                "观察做决定和回应节奏，约定明确回应时间与责任人。" if marriage_mode
+                "观察做决定和回应节奏，约定明确回应时间与落实方式。" if marriage_mode
                 else "观察做决定和交付的速度，约定明确截止时间与责任人。")
         else:
             add("BH-STYLE-CAUTIOUS", "做事风格", "观察",
@@ -179,9 +183,9 @@ def behavior_tendencies(chart: Chart, six: dict[str, Any] | None = None, mode: s
     if shishang >= SHISHANG_STRONG and yin < WEAK:
         add("BH-COMMITMENT-CHECK", "承诺兑现倾向", "需核验",
             "愿景表达强，承诺兑现需核验", "承诺与回应需要对照记录核验",
-            (f"食伤占比 {_pct(shishang)}、印星仅 {_pct(yin)}：想法多、表达强，容易出现承诺超出实际兑现能力的情况；不代表一定失约。" if marriage_mode
+            (f"食伤占比 {_pct(shishang)}、印星仅 {_pct(yin)}：想法多、表达强，容易出现承诺超出实际可兑现条件的情况；不代表一定失约。" if marriage_mode
              else f"食伤占比 {_pct(shishang)}、印星仅 {_pct(yin)}：想法多、表达强，容易出现承诺超出实际交付能力的情况；不代表一定失约。"),
-            "把承诺落到日常相处与节点安排；核验近 3 年稳定回应、关系反馈与责任承担。" if marriage_mode
+            "把承诺落到日常相处与节点安排；核验近 3 年稳定回应、关系反馈与约定落实。" if marriage_mode
             else "把承诺写进里程碑与违约条款；核验近 3 年交付记录、客户反馈与回款。")
 
     # 变现 / 承载倾向
@@ -207,7 +211,7 @@ def behavior_tendencies(chart: Chart, six: dict[str, Any] | None = None, mode: s
                 f"六向得分 {scores.get(top_direction, 0)}；" +
                 ("该方向只作为相处议题线索，不作现实能力评级。" if marriage_mode
                  else "该方向只作为分工议题线索，不作现实能力评级。"),
-                "结合经历、职责、权限、相处反馈与实际承担核验。" if marriage_mode
+                "结合经历、现实安排、相处反馈与实际承担核验。" if marriage_mode
                 else "结合职责、经验、权限、成果分配与实际交付核验。")
 
     summary = "；".join(item["label"] for item in items[:3]) if items else "盘面信号不足，需补充现实信息后再观察"
