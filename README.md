@@ -6,7 +6,7 @@
 ![group](https://img.shields.io/badge/group--M0-3%E2%80%948%20partners-0ea5e9)
 ![marriage](https://img.shields.io/badge/marriage--2.1-spec%20v1.5-7c3aed)
 ![python](https://img.shields.io/badge/Python-3.10%2B-0f766e)
-![tests](https://img.shields.io/badge/tests-291%20passed-16a34a)
+![tests](https://img.shields.io/badge/tests-295%20passed-16a34a)
 ![local-first](https://img.shields.io/badge/privacy-local--first-475569)
 
 `partner_engine` 是一套**确定性规则引擎**：以中国传统命理中的干支、十神、旺衰、喜用、大运流年作为结构化语言，叠加现代产品化的治理条款、能力证据、双向视角与不确定性分级，用于观察合伙关系、初识期搭档、职场角色互动与亲密关系。
@@ -121,6 +121,7 @@
 ### 6. 隐私优先与边界伦理
 
 - **本地优先**：单文件网页版通过 Pyodide 在浏览器本地运行，不需要后端服务，出生数据不上传；
+- **PWA 轻量入口**：提供 manifest、桌面图标、maskable 图标与本地 Service Worker，可添加到手机桌面；SW 只缓存应用外壳与图标，不缓存出生记录，Pyodide/PDF 等 CDN 运行时暂不纳入全量离线包；
 - **最少信息导出**：可隐藏姓名、出生日期与城市，删除现实备注，仅保留观察所需结构；`.md` / `.json` / PDF 导出遵循同一匿名化勾选；
 - **现实备注隔离**：用户填写的现实背景只作展示/核验记录，不参与命理调分；
 - **私密报告直接表述**：报告由使用者本人查看时，可直接指出谁补谁、谁耗谁、分权/分利/分工缺口与结构张力，不为对方情面使用缓冲词；行为倾向只作为待核验的命理线索，不直接定人品、信用、现实能力或可靠性，不出单人排名、淘汰建议或成败概率；
@@ -559,7 +560,7 @@ $$
 
 当前版本 `0.8.2`：
 
-- 全量 **291 passed**：双人引擎 / 规则 / 初筛 106 条（引擎 46 + 规则 26 + 初筛 34）+ 角色关系观察 34 条 + 婚恋规格测试 110 条 + 群组 M0 `tests/test_group.py` 41 条；角色示例（peer CL2，互动倾向分 65.7，参考 P50–P60）digest `35c33bdc3c0a…`；
+- 全量 **295 passed**：双人引擎 / 规则 / 初筛 106 条（引擎 46 + 规则 26 + 初筛 34）+ 角色关系观察 34 条 + 婚恋规格测试 110 条 + 群组 M0 `tests/test_group.py` 41 条 + PWA 资产与接入 4 条；角色示例（peer CL2，互动倾向分 65.7，参考 P50–P60）digest `35c33bdc3c0a…`；
 - 各模式顶部总结得分统一展示参考分位 Pxx–Pxx 与约 P 值（工程参照：固定种子 N=800 随机样本，不是人群统计或成功率；完整诊断 C / R 在示例业务配置下生成、R 按越低越可控折算）；输出新增 `score.position` / `grading.C_position` / `grading.R_position` 与 CL3 区间分位，完整 / 婚恋 / 角色的结果 digest 因此更新；
 - 婚恋参考分位表已按 v2.1 重生成：`marriage-ref-2026.4`（N=800 固定种子，mean 54.28 / sd 5.30，P10 47.39 / P50 54.3 / P90 61.0）；示例 couple 60.6 分对应 P80–P90；
 - 分支覆盖率（婚恋基线）：`marriage_dimensions.py` 93% / `marriage_engine.py` 91% / `marriage_profiles.py` 100% / `report.py` 90%；
@@ -740,11 +741,14 @@ partner_engine/
 │   └── CHANGELOG.md
 ├── examples/                     # 各模式示例输入 / 输出 / 报告（含 sample_group_*）
 ├── scripts/weight_sensitivity_audit.py
-├── tests/                        # 规则单测 + 引擎集成测试（272 条）
+├── tests/                        # 规则单测 + 引擎集成测试 + PWA 回归（295 条）
 ├── vendor/bazixiyong/            # 上游 bazi_core（固定 commit）
 └── web/
     ├── app_template.html         # 前端模板
-    ├── build_web.py              # 单文件网页构建脚本
+    ├── build_web.py              # 单文件网页与 PWA 站点构建脚本
+    ├── build_pwa_icons.py        # PWA 图标生成脚本
+    ├── pwa/                       # manifest、Service Worker 与图标源资产
+    ├── pwa_site/                 # 构建出的可整目录发布站点
     ├── build_manifest.json
     └── partner_engine.html       # 已构建的离线单文件应用
 ```

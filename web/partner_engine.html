@@ -3,7 +3,16 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' 'wasm-unsafe-eval' https://cdn.jsdelivr.net https://fastly.jsdelivr.net; connect-src 'self' https://cdn.jsdelivr.net https://fastly.jsdelivr.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; worker-src 'self' blob:; object-src 'none'; base-uri 'none'">
+<meta name="description" content="合伙、婚恋与角色关系的结构化观察工作台；出生信息在浏览器本地计算。">
+<meta name="theme-color" content="#b0452d">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="关系诊断">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" type="image/png" href="./icons/icon-192.png">
+<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; manifest-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' 'wasm-unsafe-eval' https://cdn.jsdelivr.net https://fastly.jsdelivr.net; connect-src 'self' https://cdn.jsdelivr.net https://fastly.jsdelivr.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; worker-src 'self' blob:; object-src 'none'; base-uri 'none'">
 <title>关系诊断工作台 · 本地规则引擎</title>
 <style>
 :root{
@@ -3910,7 +3919,16 @@ function bind(){
     formPanel.addEventListener("change", onMutation);
   }
 }
+function registerPwa(){
+  if(!('serviceWorker' in navigator)) return;
+  const safeHost = ['localhost','127.0.0.1','[::1]'].includes(location.hostname);
+  if(location.protocol !== 'https:' && !safeHost) return;
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js', {scope:'./'}).catch(() => {});
+  });
+}
 function boot(){
+  registerPwa();
   initPersonSelects();
   renderProjectTypes();
   initMarriageSelects();

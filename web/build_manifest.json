@@ -1,7 +1,7 @@
 {
   "artifact": "web/partner_engine.html",
-  "size_bytes": 1000159,
-  "sha256": "7bce721d5e5ad2daf55bc9a0f8db268afbf74d83c56c4266984f4006d89cd6df",
+  "size_bytes": 1001139,
+  "sha256": "247f79d06c28c81c5a4895ad50e53395c99e301946f3818de90330fba74e10f6",
   "outbound_hosts": {
     "allowed_hosts": [
       "cdn.jsdelivr.net",
@@ -57,5 +57,12 @@
   "python_requirements": [
     "lunar_python==1.4.9"
   ],
-  "note": "Pyodide 静态运行时当前由白名单 CDN 提供（已锁定版本与文件 sha256）；正式推广前仍需按 v1.4 §7.3 全量自托管。"
+  "note": "Pyodide 静态运行时当前由白名单 CDN 提供（已锁定版本与文件 sha256）；正式推广前仍需按 v1.4 §7.3 全量自托管。",
+  "pwa": {
+    "site_dir": "web/pwa_site",
+    "entry": "index.html",
+    "manifest": "manifest.webmanifest",
+    "service_worker": "sw.js",
+    "offline_scope": "应用外壳与图标进入本地缓存；Pyodide/PDF CDN 运行时不纳入全量离线包。"
+  }
 }

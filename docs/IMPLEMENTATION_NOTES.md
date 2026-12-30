@@ -1033,3 +1033,12 @@
 - **修复**：`_mask_cl3_dimension_numbers` 对 DAY / TONE / MONTH_STRUCT 同步删除分区字段；FRICTION / MONTH_STRUCT 拆分为 `label/subtype` 关系方向与 `zone_label` 分区，报告第 6、7 章改为“关系方向 · 分区（分数）”；DAY / SUPPLY / FRICTION / MONTH_STRUCT 账本 claim 同步带上分区，TONE 账本统一为“日干关系 · 分区（分数）”，CL3 无分区时只保留日干关系；SUPPLY 公式与参数登记改为“来源方 W、目标方 P”；权重说明改为“按离散度方向取整并做 1% 工程平衡”；初筛 Hero 参考水位补用约数 P 口径；文档版本头与继承标注同步。
 - **验证**：新增 CL3 分区屏蔽、外围 / 月柱双标签与供需方向回归；全量 **291 passed**（婚恋 110 条）。重生成全部示例：完整 `0894cc70bc6a01043024c9ac349e6a83f8b54dfdf2d70861888906e40698365f`、初筛 `b1f76aef5f61ea51cc42f1f52e99bd6794020e1b2a304fd8b439b1f088b2d38a`、角色 `35c33bdc3c0a2b53673df695b8128bdb52ba0905c498852f6863e294ce5673dc`、婚恋 couple `a0b0814abf4f1f3b2c8ca99fc8b4fb9d88b4f660d873bdbbd93ed30c1a484733`、婚恋 self `b7bc24c72039b46c2712604d92c66011d2bca3e1a64abec39869a06d9c30cdc0`、群组 `4e2d452a6ea825cc2c5fc2a3ec7050f3592259a5b8e849fc0cf9fcd196a0f156`。
 - **网页与发布**：`web/build_web.py` 重建，manifest `sha256=7bce721d5e5ad2daf55bc9a0f8db268afbf74d83c56c4266984f4006d89cd6df`，size `1000159` bytes；CDP 桌面 1440×813 / 移动端 500×757 注入真实婚恋示例：`undefined/NaN=0`、`overflow=0`、consoleErrors=0、brokenImages=0，版本显示 v0.8.2 / marriage-2.1 / v1.5；已覆盖发布到既有 app `app_17mb35mw4g3`，release_id `7722134731386768379`，status `finished`（`zip_size_bytes=630584`）。
+
+### A-123 PWA 轻量桌面入口改造（2026-12-30）
+
+- **背景**：不再走独立 APP 发布流程，优先让浏览器把当前网页作为 PWA 添加到手机桌面。
+- **补齐项**：新增 `web/pwa/manifest.webmanifest`（名称、短名、standalone、主题色、背景色、192/512/maskable 图标）、`web/pwa/sw.js`（install/activate/fetch、应用外壳与图标缓存、旧缓存清理）、`web/build_pwa_icons.py`  deterministic 生成 192/512/maskable/180 图标；模板补 `theme-color`、Apple 移动 Web App 元信息、manifest 与 touch icon 引用，并在安全环境注册 Service Worker。
+- **缓存边界**：SW 只缓存本站应用外壳与图标，不缓存出生信息或浏览器记录本；Pyodide/PDF 等 CDN 运行时仍按网络加载，当前不宣称全量离线可用。
+- **验证**：新增 `tests/test_pwa.py` 4 条；全量 **295 passed**。本地 HTTP 桌面 1440×813 / 移动端 500×757 CDP 检查：SW 注册成功、scope 为本站目录、manifest 含 3 个图标、consoleErrors=0、brokenImages=0。发布后源文件清单确认 `index.html`、`manifest.webmanifest`、`sw.js` 与 4 个图标已上线；release_id `7725015409896836355`，status `finished`，`zip_size_bytes=652896`。
+- **未做**：未实现推送通知、share target、快捷方式、完整 Pyodide 离线包；iOS 桌面入口仍依赖 Safari“添加到主屏幕”，Android 安装提示取决于浏览器与 HTTPS 环境。
+

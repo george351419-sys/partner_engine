@@ -14,6 +14,7 @@ import importlib.util
 import io
 import json
 import re
+import shutil
 import zipfile
 from pathlib import Path
 from urllib.parse import urlparse
@@ -61,6 +62,21 @@ def validate_outbound_hosts(template: str) -> None:
             raise SystemExit("构建失败：Pyodide 运行时版本与 pyodide_runtime_lock.json 不一致 → " + idx)
 
 
+def assemble_pwa_site(html: str) -> Path:
+    """把单文件 HTML 与 PWA manifest / SW / 图标组装成可整目录发布的站点。"""
+    import build_pwa_icons
+    build_pwa_icons.main()
+
+    site = HERE / "pwa_site"
+    shutil.rmtree(site, ignore_errors=True)
+    site.mkdir(parents=True, exist_ok=True)
+    (site / "index.html").write_text(html, encoding="utf-8")
+    shutil.copy2(HERE / "pwa" / "manifest.webmanifest", site / "manifest.webmanifest")
+    shutil.copy2(HERE / "pwa" / "sw.js", site / "sw.js")
+    shutil.copytree(HERE / "pwa" / "icons", site / "icons")
+    return site
+
+
 def main():
     template = (HERE / "app_template.html").read_text(encoding="utf-8")
     validate_outbound_hosts(template)
@@ -72,6 +88,7 @@ def main():
     html = template.replace("__PY_BUNDLE_B64__", b64).replace("__SAMPLE_INPUT_JSON__", sample_js)
     out = HERE / "partner_engine.html"
     out.write_text(html, encoding="utf-8")
+    site = assemble_pwa_site(html)
     manifest = {
         "artifact": "web/partner_engine.html",
         "size_bytes": out.stat().st_size,
@@ -88,8 +105,16 @@ def main():
         "python_requirements": ["lunar_python==1.4.9"],
         "note": "Pyodide 静态运行时当前由白名单 CDN 提供（已锁定版本与文件 sha256）；正式推广前仍需按 v1.4 §7.3 全量自托管。",
     }
+    manifest["pwa"] = {
+        "site_dir": "web/pwa_site",
+        "entry": "index.html",
+        "manifest": "manifest.webmanifest",
+        "service_worker": "sw.js",
+        "offline_scope": "应用外壳与图标进入本地缓存；Pyodide/PDF CDN 运行时不纳入全量离线包。",
+    }
     (HERE / "build_manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f"built {out}  size={out.stat().st_size/1024:.1f} KB  bundle_b64={len(b64)/1024:.1f} KB  sha256={manifest['sha256'][:12]}")
+    print(f"pwa site: {site}")
 
 
 if __name__ == "__main__":
